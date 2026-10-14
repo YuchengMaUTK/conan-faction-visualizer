@@ -115,19 +115,19 @@ const styles: Record<string, React.CSSProperties> = {
   sidebar: {
     width: 200,
     minWidth: 200,
-    background: '#0f1011',
+    background: 'var(--bg-panel)',
     borderRadius: 12,
     padding: 16,
     display: 'flex',
     flexDirection: 'column',
     gap: 0,
     flexShrink: 0,
-    border: '1px solid rgba(255,255,255,0.05)',
+    border: '1px solid var(--border-subtle)',
   },
   title: {
     fontSize: 12,
     fontWeight: 590,
-    color: '#8a8f98',
+    color: 'var(--text-tertiary)',
     letterSpacing: 0.5,
     marginBottom: 12,
     textTransform: 'uppercase' as const,
@@ -138,7 +138,7 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 8,
     paddingTop: 12,
     paddingBottom: 12,
-    borderBottom: '1px solid rgba(255,255,255,0.05)',
+    borderBottom: '1px solid var(--border-subtle)',
   },
   mainToggleLabel: {
     display: 'flex',
@@ -154,7 +154,7 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 6,
     fontSize: 13,
     fontWeight: 510,
-    color: '#f7f8f8',
+    color: 'var(--text-primary)',
   },
   factionDot: {
     display: 'inline-block',
@@ -203,13 +203,13 @@ const styles: Record<string, React.CSSProperties> = {
     borderRadius: 4,
   },
   checkbox: {
-    accentColor: '#5e6ad2',
+    accentColor: 'var(--accent)',
     width: 14,
     height: 14,
     cursor: 'pointer',
   },
   subFactionText: {
     fontSize: 13,
-    color: '#d0d6e0',
+    color: 'var(--text-secondary)',
   },
 };

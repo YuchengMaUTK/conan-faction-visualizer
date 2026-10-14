@@ -40,14 +40,14 @@ const styles: Record<string, React.CSSProperties> = {
   },
   active: {
     background: 'rgba(94, 106, 210, 0.15)',
-    borderColor: '#5e6ad2',
-    color: '#7170ff',
-    boxShadow: '0 0 0 1px #5e6ad2',
+    borderColor: 'var(--accent)',
+    color: 'var(--accent)',
+    boxShadow: '0 0 0 1px var(--accent)',
   },
   inactive: {
-    background: 'rgba(255,255,255,0.05)',
-    borderColor: 'rgba(255,255,255,0.08)',
-    color: '#8a8f98',
+    background: 'var(--border-subtle)',
+    borderColor: 'var(--border-standard)',
+    color: 'var(--text-tertiary)',
   },
   icon: {
     fontSize: 12,

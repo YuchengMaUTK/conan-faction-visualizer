@@ -110,25 +110,22 @@ export default function Visualizer({ dataUrl }: VisualizerProps) {
       </ErrorBoundary>
 
       {/* Search Bar (simplified — just the search input) */}
-      <div style={styles.toolBar}>
+      <div className="visualizer-toolbar" style={styles.toolBar}>
         <ErrorBoundary>
           <SearchBar
             searchQuery={searchQuery}
             onSearchChange={setSearchQuery}
           />
         </ErrorBoundary>
-      </div>
-
-      {/* Main content: Sidebar + ForceGraph */}
-      <div style={styles.mainContent}>
-        {/* Left sidebar: FactionFilter + GodEyeToggle */}
-        <div style={styles.sidebar}>
+        <div className="visualizer-sidebar" style={styles.sidebar}>
+          <details className="filter-disclosure"><summary>阵营与组织筛选</summary>
           <ErrorBoundary>
             <FactionFilterSidebar
               filters={graphFactionFilters}
               onFilterChange={setGraphFactionFilter}
             />
           </ErrorBoundary>
+          </details>
           <ErrorBoundary>
             <GodEyeToggle
               godEyeMode={godEyeMode}
@@ -136,7 +133,9 @@ export default function Visualizer({ dataUrl }: VisualizerProps) {
             />
           </ErrorBoundary>
         </div>
+      </div>
 
+      <div className="visualizer-main" style={styles.mainContent}>
         {/* Right: ForceGraph or empty state */}
         <div style={styles.graphArea}>
           {allFiltersOff ? (
@@ -208,13 +207,13 @@ const styles: Record<string, React.CSSProperties> = {
     textAlign: 'center',
     padding: 40,
     fontSize: 16,
-    color: '#8a8f98',
+    color: 'var(--text-tertiary)',
   },
   errorBox: {
     maxWidth: 600,
     margin: '24px auto',
     padding: 20,
-    background: '#191a1b',
+    background: 'var(--bg-surface)',
     borderRadius: 8,
     border: '1px solid rgba(239,68,68,0.3)',
     color: '#f87171',
@@ -229,7 +228,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '8px 20px',
     borderRadius: 6,
     border: 'none',
-    background: '#5e6ad2',
+    background: 'var(--accent)',
     color: '#fff',
     fontWeight: 510,
     cursor: 'pointer',
@@ -242,7 +241,7 @@ const styles: Record<string, React.CSSProperties> = {
   mainContent: {
     display: 'flex',
     gap: 16,
-    minHeight: 500,
+    minHeight: 0,
   },
   sidebar: {
     display: 'flex',
@@ -253,22 +252,22 @@ const styles: Record<string, React.CSSProperties> = {
   graphArea: {
     flex: 1,
     minWidth: 0,
-    border: '1px solid rgba(255,255,255,0.05)',
+    border: '1px solid var(--border-subtle)',
     borderRadius: 12,
     overflow: 'hidden',
   },
   emptyState: {
     width: '100%',
     height: '100%',
-    minHeight: 500,
-    background: '#0f1011',
+    minHeight: 0,
+    background: 'var(--bg-panel)',
     borderRadius: 12,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
   },
   emptyStateText: {
-    color: '#8a8f98',
+    color: 'var(--text-tertiary)',
     fontSize: 15,
   },
 };

@@ -17,11 +17,11 @@ export default function SearchBar({
         style={styles.input}
         aria-label="搜索角色"
         onFocus={(e) => {
-          e.currentTarget.style.borderColor = '#5e6ad2';
+          e.currentTarget.style.borderColor = 'var(--accent)';
           e.currentTarget.style.boxShadow = '0 0 0 2px rgba(94,106,210,0.15)';
         }}
         onBlur={(e) => {
-          e.currentTarget.style.borderColor = 'rgba(255,255,255,0.08)';
+          e.currentTarget.style.borderColor = 'var(--border-standard)';
           e.currentTarget.style.boxShadow = 'none';
         }}
       />
@@ -40,11 +40,11 @@ const styles: Record<string, React.CSSProperties> = {
     height: 36,
     padding: '0 12px',
     borderRadius: 6,
-    border: '1px solid rgba(255,255,255,0.08)',
+    border: '1px solid var(--border-standard)',
     fontSize: 14,
     outline: 'none',
-    background: '#191a1b',
-    color: '#f7f8f8',
+    background: 'var(--bg-surface)',
+    color: 'var(--text-primary)',
     transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
     fontFamily: "'Inter Variable', Inter, 'Noto Sans SC', system-ui, sans-serif",
   },

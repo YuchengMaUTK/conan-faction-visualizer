@@ -284,10 +284,10 @@ describe('graph-adapter', () => {
 
     it('should use correct colors for categories', () => {
       const result = buildGraphData(mockSnapshot, mockLinks, mockEntities, false, factionFilters);
-      expect(result.categories[0].itemStyle.color).toBe('#dc2626');
-      expect(result.categories[1].itemStyle.color).toBe('#475569');
-      expect(result.categories[2].itemStyle.color).toBe('#6b7280');
-      expect(result.categories[3].itemStyle.color).toBe('#8b5cf6');
+      expect(result.categories[0].itemStyle.color).toBe('#bd5752');
+      expect(result.categories[1].itemStyle.color).toBe('#536577');
+      expect(result.categories[2].itemStyle.color).toBe('#96948c');
+      expect(result.categories[3].itemStyle.color).toBe('#77758b');
     });
   });
 });

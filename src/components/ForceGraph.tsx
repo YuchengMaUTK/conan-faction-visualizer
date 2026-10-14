@@ -50,7 +50,7 @@ export default function ForceGraph({
       const img = new Image();
       img.onload = () => {
         const size = 128;
-        const border = 6;
+        const border = 3;
         const canvas = document.createElement('canvas');
         canvas.width = size;
         canvas.height = size;
@@ -63,7 +63,8 @@ export default function ForceGraph({
           ctx.arc(r, r, r - border / 2, 0, Math.PI * 2);
           ctx.closePath();
           ctx.clip();
-          ctx.drawImage(img, 0, 0, size, size);
+          const crop = Math.min(img.naturalWidth, img.naturalHeight);
+          ctx.drawImage(img, (img.naturalWidth - crop) / 2, (img.naturalHeight - crop) / 2, crop, crop, 0, 0, size, size);
           ctx.restore();
           // Draw border ring
           const borderColor = node.itemStyle.borderColor || '#94a3b8';
@@ -108,7 +109,7 @@ export default function ForceGraph({
           ...node,
           name: node.id,
           itemStyle: { ...node.itemStyle },
-          label: { ...node.label },
+          label: { ...node.label, show: node.symbolSize >= 40, fontSize: 11 },
         };
 
         // Use circular SVG symbol if available
@@ -169,37 +170,42 @@ export default function ForceGraph({
         {
           type: 'graph' as const,
           layout: 'force' as const,
+          left: 40, right: 40, top: 30, bottom: 40,
           roam: true,
+          zoom: (containerRef.current?.clientWidth ?? 1000) < 600 ? 0.28 : 0.5,
+          scaleLimit: { min: 0.2, max: 3 },
           draggable: true,
           symbolClip: true,
+          symbolKeepAspect: true,
           categories: graphData.categories,
           label: {
             show: false,
             fontSize: 10,
-            color: '#d0d6e0',
-            textBorderColor: '#08090a',
+            color: '#444b54',
+            textBorderColor: '#ffffff',
             textBorderWidth: 2,
             overflow: 'truncate',
-            width: 60,
+            width: 100,
           },
           edgeLabel: { show: false },
           lineStyle: {
-            color: 'rgba(255,255,255,0.08)',
+            color: '#b8bec5',
             width: 1,
             curveness: 0.3,
           },
           force: {
-            repulsion: 300,
-            gravity: 0.1,
-            edgeLength: [80, 200],
+            repulsion: [65, 260],
+            gravity: 0.16,
+            edgeLength: [60, 180],
+            friction: 0.4,
             layoutAnimation: true,
           },
           emphasis: {
             focus: 'adjacency' as const,
             blurScope: 'global' as const,
             itemStyle: { borderWidth: 4 },
-            lineStyle: { width: 3, color: 'rgba(255,255,255,0.25)' },
-            label: { show: true, fontSize: 10, color: '#d0d6e0', textBorderColor: '#08090a', textBorderWidth: 2 },
+            lineStyle: { width: 3, color: '#66737c' },
+            label: { show: true, fontSize: 10, color: '#444b54', textBorderColor: '#ffffff', textBorderWidth: 2 },
           },
           blur: {
             itemStyle: { opacity: 0.1 },
@@ -207,7 +213,7 @@ export default function ForceGraph({
             label: { show: false },
           },
           data: nodes,
-          edges: graphData.edges,
+          edges: graphData.edges.map(edge => ({ ...edge, value: ({ '家人': 5, '恋人': 5, '师徒': 4, '友情': 3, '上下级': 3, '同事': 2, '对手': 1 } as Record<string, number>)[edge.label.formatter] ?? 2, lineStyle: { ...edge.lineStyle, color: '#a9b3bb', opacity: 0.65, width: 1.2 } })),
           animationDuration: 500,
           animationEasingUpdate: 'cubicInOut',
         },
@@ -320,11 +326,14 @@ export default function ForceGraph({
   }
 
   return (
-    <div
-      ref={containerRef}
-      data-testid="force-graph-container"
-      style={styles.container}
-    />
+    <section className="network-panel">
+      <div className="network-toolbar">
+        <div><h2>人物关系</h2><p>头像大小表示出场次数，连线表示人物关系</p></div>
+        <div className="graph-legend"><span><i className="red-dot" />正义阵营</span><span><i className="black-dot" />黑衣组织</span><span><i className="other-dot" />其他身份</span></div>
+      </div>
+      <div ref={containerRef} data-testid="force-graph-container" className="network-canvas" style={styles.container} />
+      <div className="network-caption"><span>{graphData.nodes.length} 个身份 · {graphData.edges.length} 条关系</span><span>点击人物查看档案 · 拖动与滚轮探索</span></div>
+    </section>
   );
 }
 
@@ -333,15 +342,15 @@ export default function ForceGraph({
 const styles: Record<string, React.CSSProperties> = {
   container: {
     width: '100%',
-    height: 550,
-    background: '#08090a',
+    height: 620,
+    background: 'transparent',
     borderRadius: 12,
     border: '1px solid rgba(255,255,255,0.05)',
   },
   emptyContainer: {
     width: '100%',
     minHeight: 500,
-    background: '#08090a',
+    background: 'transparent',
     borderRadius: 12,
     border: '1px solid rgba(255,255,255,0.05)',
     display: 'flex',
@@ -355,7 +364,7 @@ const styles: Record<string, React.CSSProperties> = {
   errorContainer: {
     width: '100%',
     minHeight: 500,
-    background: '#08090a',
+    background: 'transparent',
     borderRadius: 12,
     border: '1px solid rgba(255,255,255,0.05)',
     display: 'flex',

@@ -15,17 +15,17 @@ const MAX_SYMBOL_SIZE = 80;
 const DEFAULT_SYMBOL_SIZE = 40;
 
 const FACTION_COLORS: Record<string, string> = {
-  RED: '#dc2626',
-  BLACK: '#475569',
-  OTHER: '#6b7280',
-  DUAL: '#8b5cf6',
+  RED: '#bd5752',
+  BLACK: '#536577',
+  OTHER: '#96948c',
+  DUAL: '#77758b',
 };
 
 const CATEGORIES = [
-  { name: 'RED', itemStyle: { color: '#dc2626' } },
-  { name: 'BLACK', itemStyle: { color: '#475569' } },
-  { name: 'OTHER', itemStyle: { color: '#6b7280' } },
-  { name: 'DUAL', itemStyle: { color: '#8b5cf6' } },
+  { name: 'RED', itemStyle: { color: '#bd5752' } },
+  { name: 'BLACK', itemStyle: { color: '#536577' } },
+  { name: 'OTHER', itemStyle: { color: '#96948c' } },
+  { name: 'DUAL', itemStyle: { color: '#77758b' } },
 ];
 
 /** Category indices */

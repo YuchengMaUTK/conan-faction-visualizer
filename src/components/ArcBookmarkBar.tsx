@@ -40,7 +40,7 @@ export default function ArcBookmarkBar({
               onClick={() => handleClick(arc.id)}
               title={arc.description}
             >
-              <span style={{ ...styles.dot, background: isSelected ? 'rgba(255,255,255,0.5)' : '#62666d' }} />
+              <span style={{ ...styles.dot, background: isSelected ? 'rgba(255,255,255,0.5)' : 'var(--text-muted)' }} />
               {arc.name}
             </button>
           );
@@ -57,13 +57,13 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 10,
     padding: '8px 14px',
     borderRadius: 12,
-    background: '#0f1011',
-    border: '1px solid rgba(255,255,255,0.05)',
+    background: 'var(--bg-panel)',
+    border: '1px solid var(--border-subtle)',
   },
   label: {
     fontSize: 12,
     fontWeight: 510,
-    color: '#8a8f98',
+    color: 'var(--text-tertiary)',
     whiteSpace: 'nowrap',
     letterSpacing: 0.5,
   },
@@ -79,17 +79,17 @@ const styles: Record<string, React.CSSProperties> = {
     gap: 5,
     padding: '4px 12px',
     borderRadius: 9999,
-    border: '1px solid rgba(255,255,255,0.08)',
+    border: '1px solid var(--border-standard)',
     background: 'transparent',
     fontSize: 12,
     fontWeight: 510,
-    color: '#d0d6e0',
+    color: 'var(--text-secondary)',
     cursor: 'pointer',
     whiteSpace: 'nowrap',
     transition: 'all 0.2s ease',
   },
   chipSelected: {
-    background: '#5e6ad2',
+    background: 'var(--accent)',
     color: '#ffffff',
     borderColor: 'transparent',
   },

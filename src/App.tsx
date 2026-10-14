@@ -3,12 +3,10 @@ import Visualizer from './components/Visualizer';
 function App() {
   return (
     <div style={styles.root}>
-      <div style={styles.banner}>
-        <h1 style={styles.title}>
-          名侦探柯南 — 红黑阵营可视化工具
-        </h1>
-        <p style={styles.tagline}>真相只有一个</p>
-      </div>
+      <header className="page-header">
+        <div><h1>名侦探柯南<span>人物关系图谱</span></h1><p>从人物之间的联系，追踪故事的全貌。</p></div>
+        <span className="header-note">阵营 · 身份 · 时间线</span>
+      </header>
 
       <Visualizer dataUrl={`${import.meta.env.BASE_URL}conan-data.json`} />
     </div>

@@ -48,15 +48,15 @@ export default function CharacterCard({
     alignItems: 'center',
     padding: `${10 * scale}px`,
     borderRadius: 8,
-    background: '#191a1b',
+    background: 'var(--bg-surface)',
     boxShadow: isHighlighted
-      ? '0 0 0 2px #7170ff, 0 4px 16px rgba(94,106,210,0.3)'
+      ? '0 0 0 2px var(--accent), 0 4px 16px rgba(94,106,210,0.3)'
       : 'rgba(0,0,0,0.2) 0px 0px 0px 1px',
     cursor: onClick ? 'pointer' : 'default',
     transform: `scale(${scale})`,
     transformOrigin: 'center center',
     transition: 'transform 0.25s ease, box-shadow 0.25s ease, opacity 0.25s ease',
-    border: '1px solid rgba(255,255,255,0.05)',
+    border: '1px solid var(--border-subtle)',
     opacity: isLeft ? 0.5 : 1,
     filter: isDead ? 'grayscale(100%)' : 'none',
     position: 'relative',
@@ -73,7 +73,7 @@ export default function CharacterCard({
     position: 'relative',
     boxShadow: '0 2px 8px rgba(0,0,0,0.15)',
     border: `2px solid ${faction === 'RED' ? '#dc2626' : faction === 'BLACK' ? '#475569' : '#6b7280'}`,
-    background: '#191a1b',
+    background: 'var(--bg-surface)',
     flexShrink: 0,
   };
 
@@ -91,7 +91,7 @@ export default function CharacterCard({
     alignItems: 'center',
     justifyContent: 'center',
     background: '#28282c',
-    color: '#f7f8f8',
+    color: 'var(--text-primary)',
     fontSize: 20,
     fontWeight: 590,
   };
@@ -114,8 +114,8 @@ export default function CharacterCard({
         )}
       </div>
       <div style={{ fontSize: 12, fontWeight: 590, textAlign: 'center', lineHeight: 1.3,
-        color: '#f7f8f8', marginBottom: codename ? 1 : 3 }}>{displayName}</div>
-      {codename && <div style={{ fontSize: 10, color: '#8a8f98', textAlign: 'center',
+        color: 'var(--text-primary)', marginBottom: codename ? 1 : 3 }}>{displayName}</div>
+      {codename && <div style={{ fontSize: 10, color: 'var(--text-tertiary)', textAlign: 'center',
         marginBottom: 3, fontStyle: 'italic' }}>{codename}</div>}
       <span style={{ fontSize: 9, padding: '2px 8px', borderRadius: 9999,
         backgroundColor: STATUS_COLORS[status] + '20', color: STATUS_COLORS[status],

@@ -48,7 +48,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: 16,
     margin: 8,
     borderRadius: 8,
-    background: '#191a1b',
+    background: 'var(--bg-surface)',
     border: '1px solid rgba(239,68,68,0.3)',
     textAlign: 'center',
   },

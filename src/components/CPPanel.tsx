@@ -32,11 +32,11 @@ const LINK_TYPE_LABELS: Record<LinkType, string> = {
 const LINK_TYPE_COLORS: Record<LinkType, string> = {
   romantic: '#ec4899',
   family: '#f59e0b',
-  master_apprentice: '#5e6ad2',
+  master_apprentice: 'var(--accent)',
   colleague: '#22c55e',
   rivalry: '#ef4444',
-  friendship: '#7170ff',
-  superior_subordinate: '#8a8f98',
+  friendship: 'var(--accent)',
+  superior_subordinate: 'var(--text-tertiary)',
 };
 
 /** Get display name from I18nName: prefer zh, fallback to en */
@@ -80,7 +80,7 @@ export default function CPPanel({
 
   if (links.length === 0) {
     return (
-      <div style={styles.container} data-testid="cp-panel">
+      <div className="relationship-panel" style={styles.container} data-testid="cp-panel">
         <div style={styles.title}>关系面板</div>
         <div style={styles.empty}>暂无关系数据</div>
       </div>
@@ -88,7 +88,7 @@ export default function CPPanel({
   }
 
   return (
-    <div style={styles.container} data-testid="cp-panel">
+    <div className="relationship-panel" style={styles.container} data-testid="cp-panel">
       <div style={styles.title}>关系面板</div>
       <div style={styles.list}>
         {links.map((link) => {
@@ -99,7 +99,7 @@ export default function CPPanel({
           const name2 = getPersonaName(dataSet, link.target_persona_id);
           const typeLabel = LINK_TYPE_LABELS[link.type] ?? link.type;
           const typeIcon = LINK_TYPE_ICONS[link.type] ?? '●';
-          const typeColor = LINK_TYPE_COLORS[link.type] ?? '#8a8f98';
+          const typeColor = LINK_TYPE_COLORS[link.type] ?? 'var(--text-tertiary)';
 
           return (
             <div key={id}>
@@ -167,20 +167,20 @@ const styles: Record<string, React.CSSProperties> = {
   container: {
     padding: '14px 16px',
     borderRadius: 12,
-    background: '#0f1011',
-    border: '1px solid rgba(255,255,255,0.05)',
+    background: 'var(--bg-panel)',
+    border: '1px solid var(--border-subtle)',
   },
   title: {
     fontSize: 14,
     fontWeight: 510,
-    color: '#d0d6e0',
+    color: 'var(--text-secondary)',
     marginBottom: 12,
     textAlign: 'center',
     letterSpacing: 0,
   },
   empty: {
     fontSize: 13,
-    color: '#62666d',
+    color: 'var(--text-muted)',
     textAlign: 'center',
     padding: 12,
   },
@@ -200,10 +200,10 @@ const styles: Record<string, React.CSSProperties> = {
     background: 'transparent',
     cursor: 'pointer',
     transition: 'background 0.15s ease',
-    borderBottom: '1px solid rgba(255,255,255,0.03)',
+    borderBottom: '1px solid var(--border-subtle)',
   },
   cpItemSelected: {
-    background: 'rgba(94,106,210,0.1)',
+    background: 'var(--bg-hover)',
   },
   cpNames: {
     display: 'flex',
@@ -216,10 +216,10 @@ const styles: Record<string, React.CSSProperties> = {
   },
   nameText: {
     fontWeight: 510,
-    color: '#f7f8f8',
+    color: 'var(--text-primary)',
   },
   cross: {
-    color: '#62666d',
+    color: 'var(--text-muted)',
     fontWeight: 510,
     fontSize: 12,
   },
@@ -241,7 +241,7 @@ const styles: Record<string, React.CSSProperties> = {
   historyEmpty: {
     padding: '6px 12px 6px 24px',
     fontSize: 12,
-    color: '#62666d',
+    color: 'var(--text-muted)',
   },
   historyItem: {
     display: 'flex',
@@ -254,21 +254,21 @@ const styles: Record<string, React.CSSProperties> = {
   historyDot: {
     fontSize: 6,
     marginTop: 5,
-    color: '#62666d',
+    color: 'var(--text-muted)',
   },
   historyContent: {
     flex: 1,
   },
   historyDesc: {
     fontSize: 12,
-    color: '#f7f8f8',
+    color: 'var(--text-primary)',
     lineHeight: 1.5,
   },
   historyMeta: {
     display: 'flex',
     gap: 8,
     fontSize: 11,
-    color: '#8a8f98',
+    color: 'var(--text-tertiary)',
     marginTop: 3,
   },
 };

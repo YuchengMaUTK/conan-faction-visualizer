@@ -170,7 +170,7 @@ export default function TimelineSlider({
           appearance: none;
           width: 100%;
           height: 4px;
-          background: linear-gradient(90deg, rgba(94,106,210,0.1), rgba(94,106,210,0.3));
+          background: linear-gradient(90deg, var(--bg-hover), rgba(94,106,210,0.3));
           border-radius: 2px;
           outline: none;
           cursor: pointer;
@@ -247,7 +247,7 @@ export default function TimelineSlider({
       </div>
       <div style={styles.trackContainer}>
         {mode === 'date' && dateTicks.map((tick, i) => (
-          <div key={i} style={{ ...styles.tick, left: `${getPositionPercent(tick.value, min, max)}%`, height: tick.isMajor ? 14 : 8, background: tick.isMajor ? '#5e6ad2' : '#62666d' }}>
+          <div key={i} style={{ ...styles.tick, left: `${getPositionPercent(tick.value, min, max)}%`, height: tick.isMajor ? 14 : 8, background: tick.isMajor ? 'var(--accent)' : 'var(--text-muted)' }}>
             <span style={{ ...styles.tickLabel, fontSize: tick.isMajor ? 10 : 8, fontWeight: tick.isMajor ? 700 : 400 }}>{tick.label}</span>
           </div>
         ))}
@@ -255,12 +255,12 @@ export default function TimelineSlider({
           <div key={`marker-${i}`} className="timeline-marker" style={{ ...styles.marker, left: `${Math.max(0, Math.min(100, marker.position))}%` }}
             onMouseEnter={() => setHoveredMarker(marker)} onMouseLeave={() => setHoveredMarker(null)}
             onClick={() => handleMarkerClick(marker)} data-testid={`marker-${marker.kind}`} title={marker.label}>
-            <span style={{ ...styles.markerIcon, color: marker.kind === 'character' ? '#7170ff' : marker.kind === 'relationship' ? '#f472b6' : '#5e6ad2' }}>{marker.icon}</span>
+            <span style={{ ...styles.markerIcon, color: marker.kind === 'character' ? 'var(--accent)' : marker.kind === 'relationship' ? '#f472b6' : 'var(--accent)' }}>{marker.icon}</span>
           </div>
         ))}
         {hoveredMarker && (
           <div style={{ ...styles.tooltip, left: `${Math.max(5, Math.min(85, hoveredMarker.position))}%` }} data-testid="marker-tooltip">
-            <div style={styles.tooltipTitle}><span style={{ color: hoveredMarker.kind === 'character' ? '#7170ff' : hoveredMarker.kind === 'relationship' ? '#f472b6' : '#5e6ad2' }}>{hoveredMarker.icon}</span> {hoveredMarker.label}</div>
+            <div style={styles.tooltipTitle}><span style={{ color: hoveredMarker.kind === 'character' ? 'var(--accent)' : hoveredMarker.kind === 'relationship' ? '#f472b6' : 'var(--accent)' }}>{hoveredMarker.icon}</span> {hoveredMarker.label}</div>
             <div style={styles.tooltipDesc}>{hoveredMarker.description}</div>
           </div>
         )}
@@ -316,34 +316,34 @@ const styles: Record<string, React.CSSProperties> = {
   root: {
     padding: '12px 16px',
     borderRadius: 12,
-    background: '#0f1011',
-    border: '1px solid rgba(255,255,255,0.05)',
+    background: 'var(--bg-panel)',
+    border: '1px solid var(--border-subtle)',
   },
   modeBar: { display: 'flex', alignItems: 'center', gap: 6, marginBottom: 10 },
   modeBtn: {
-    padding: '3px 12px', borderRadius: 9999, border: '1px solid rgba(255,255,255,0.08)',
+    padding: '3px 12px', borderRadius: 9999, border: '1px solid var(--border-standard)',
     background: 'transparent', fontSize: 12, fontWeight: 510,
-    cursor: 'pointer', color: '#8a8f98', transition: 'all 0.2s ease',
+    cursor: 'pointer', color: 'var(--text-tertiary)', transition: 'all 0.2s ease',
     fontFamily: "'Inter Variable', Inter, 'Noto Sans SC', system-ui, sans-serif",
   },
   modeBtnActive: {
-    background: '#5e6ad2', color: '#ffffff',
-    borderColor: '#5e6ad2',
+    background: 'var(--accent)', color: '#ffffff',
+    borderColor: 'var(--accent)',
   },
-  currentValue: { marginLeft: 'auto', fontSize: 13, fontWeight: 510, color: '#7170ff', letterSpacing: 0 },
+  currentValue: { marginLeft: 'auto', fontSize: 13, fontWeight: 510, color: 'var(--accent)', letterSpacing: 0 },
   trackContainer: { position: 'relative', height: 72, paddingTop: 24 },
   slider: { width: '100%', cursor: 'pointer' },
   tick: { position: 'absolute', bottom: 0, width: 1, transform: 'translateX(-50%)' },
-  tickLabel: { position: 'absolute', top: -16, left: '50%', transform: 'translateX(-50%)', whiteSpace: 'nowrap', color: '#62666d' },
+  tickLabel: { position: 'absolute', top: -16, left: '50%', transform: 'translateX(-50%)', whiteSpace: 'nowrap', color: 'var(--text-muted)' },
   marker: { position: 'absolute', top: 4, transform: 'translateX(-50%)', cursor: 'pointer', zIndex: 2, userSelect: 'none' },
   markerIcon: { fontSize: 8, lineHeight: 1 },
   tooltip: {
     position: 'absolute', top: -56, transform: 'translateX(-50%)',
-    background: '#191a1b', color: '#f7f8f8',
+    background: 'var(--bg-surface)', color: 'var(--text-primary)',
     padding: '6px 10px', borderRadius: 8, fontSize: 12, zIndex: 10, maxWidth: 200,
     pointerEvents: 'none', whiteSpace: 'nowrap',
-    border: '1px solid rgba(255,255,255,0.08)', boxShadow: '0 4px 16px rgba(0,0,0,0.4)',
+    border: '1px solid var(--border-standard)', boxShadow: '0 4px 16px rgba(0,0,0,0.4)',
   },
   tooltipTitle: { fontWeight: 590, marginBottom: 2, fontSize: 12 },
-  tooltipDesc: { fontWeight: 400, opacity: 0.7, whiteSpace: 'normal', color: '#d0d6e0', fontSize: 11 },
+  tooltipDesc: { fontWeight: 400, opacity: 0.7, whiteSpace: 'normal', color: 'var(--text-secondary)', fontSize: 11 },
 };

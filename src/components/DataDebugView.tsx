@@ -84,7 +84,7 @@ const styles: Record<string, React.CSSProperties> = {
     margin: '0 auto',
     padding: 24,
     fontFamily: "'Inter Variable', Inter, 'Noto Sans SC', system-ui, sans-serif",
-    color: '#f7f8f8',
+    color: 'var(--text-primary)',
   },
   title: {
     fontSize: 22,
@@ -96,7 +96,7 @@ const styles: Record<string, React.CSSProperties> = {
     padding: '12px 16px',
     borderRadius: 8,
     lineHeight: 1.6,
-    color: '#d0d6e0',
+    color: 'var(--text-secondary)',
   },
   subtitle: {
     fontSize: 16,
@@ -104,8 +104,8 @@ const styles: Record<string, React.CSSProperties> = {
     marginBottom: 8,
   },
   jsonPre: {
-    background: '#191a1b',
-    color: '#d0d6e0',
+    background: 'var(--bg-surface)',
+    color: 'var(--text-secondary)',
     padding: 16,
     borderRadius: 8,
     overflow: 'auto',
@@ -116,7 +116,7 @@ const styles: Record<string, React.CSSProperties> = {
     color: '#f87171',
   },
   errorPre: {
-    background: '#191a1b',
+    background: 'var(--bg-surface)',
     color: '#fca5a5',
     padding: 16,
     borderRadius: 8,
