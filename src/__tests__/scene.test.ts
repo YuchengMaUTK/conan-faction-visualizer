@@ -126,6 +126,26 @@ describe('partial merging (two-step reveals)', () => {
     }
   });
 
+  it('stance label of merged nodes comes only from revealed identities (Furuya File 850 vs 900)', () => {
+    const at850 = furuya({ chapterIndex: 850 })[0];
+    expect(at850.stance).toEqual({ label: '双面 · 立场未明', tone: 'GOLD' });
+    expect(at850.zone).toBe('middle');
+    expect(at850.faction).toBe('DUAL'); // gold ring
+    const at900 = furuya({ chapterIndex: 900 })[0];
+    expect(at900.stance).toEqual({ label: '正义阵营 · 公安', tone: 'RED' });
+    // surface mode after a flip uses the same rule
+    const flipped = sceneAt({ chapterIndex: 850 }, { flipped: new Set(['e_furuya']) }).nodes.find((n) => n.id === 'e_furuya')!;
+    expect(flipped.stance?.label).toBe('双面 · 立场未明');
+  });
+
+  it('Akai between File 599 and 824 shows Justice: his FBI identity is already public', () => {
+    const akai = sceneAt({ chapterIndex: 700 }, { godEye: true }).nodes.find((n) => n.id === 'e_akai')!;
+    expect(akai.zone).toBe('middle');
+    expect(akai.stance).toEqual({ label: '正义阵营 · FBI', tone: 'RED' });
+    const kir = sceneAt({ chapterIndex: 700 }, { godEye: true }).nodes.find((n) => n.id === 'e_hondou')!;
+    expect(kir.stance).toEqual({ label: '正义阵营 · CIA', tone: 'RED' });
+  });
+
   it('Akai: FBI alone, then + Moroboshi Dai after File 599, then + Okiya after File 824', () => {
     const akai = (pt: TimePoint) => sceneAt(pt, { godEye: true }).nodes.filter((n) => n.entityId === 'e_akai');
     const a = akai({ chapterIndex: 598 });

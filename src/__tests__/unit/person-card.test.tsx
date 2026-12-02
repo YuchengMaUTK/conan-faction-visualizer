@@ -1,0 +1,33 @@
+import { describe, it, expect } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import rawData from '../../../public/conan-data.json';
+import type { DataSet, TimePoint } from '../../types';
+import PersonCard from '../../components/PersonCard';
+import { computeSnapshot } from '../../engines/event-engine';
+import { buildScene, snapshotStates } from '../../engines/scene';
+import { filterLinksBySpoiler } from '../../engines/spoiler';
+
+const data = rawData as unknown as DataSet;
+
+function furuyaCard(point: TimePoint) {
+  const sc = buildScene(data, snapshotStates(computeSnapshot(data, point)), filterLinksBySpoiler(data.links, point, null, data.episodeChapterMappings), point, {
+    godEye: true, flipped: new Set(), showSupporting: false, factionFilters: {},
+  });
+  const node = sc.nodes.find((n) => n.id === 'e_furuya')!;
+  return render(<PersonCard node={node} dataSet={data} point={point} mode="chapter" progress={null} godEye onClose={() => {}} onJump={() => {}} />);
+}
+
+describe('person card faction label', () => {
+  it('Furuya at File 850: 双面 · 立场未明, no 正义阵营 and no 降谷零', () => {
+    const { container, unmount } = furuyaCard({ chapterIndex: 850 });
+    expect(screen.getByTestId('card-stance').textContent).toBe('双面 · 立场未明');
+    expect(container.textContent).not.toContain('正义阵营');
+    expect(container.textContent).not.toContain('降谷零');
+    unmount();
+  });
+  it('Furuya at File 900: 正义阵营 · 公安', () => {
+    const { unmount } = furuyaCard({ chapterIndex: 900 });
+    expect(screen.getByTestId('card-stance').textContent).toBe('正义阵营 · 公安');
+    unmount();
+  });
+});

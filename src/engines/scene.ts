@@ -53,6 +53,11 @@ export interface SceneNode {
   /** importance rank among visible nodes on the same side (0 = biggest) */
   rank: number;
   isMain: boolean;
+  /**
+   * Faction label of a merged (entity) node, derived only from revealed identities.
+   * GOLD = 双面 · 立场未明: red and black identities are linked but the true identity is still secret.
+   */
+  stance?: { label: string; tone: 'RED' | 'BLACK' | 'OTHER' | 'GOLD' };
 }
 
 export interface SceneEdge {
@@ -136,6 +141,27 @@ export function personaZone(_entity: Entity, persona: Persona): Zone {
   if (persona.faction === 'RED') return 'red';
   if (persona.faction === 'BLACK') return 'black';
   return 'other';
+}
+
+export const FACTION_LABEL: Record<string, string> = { RED: '正义阵营', BLACK: '黑衣组织', OTHER: '其他' };
+export const SUB_LABEL: Record<string, string> = {
+  FBI: 'FBI', CIA: 'CIA', MI6: 'MI6', PSB: '公安', TOKYO_MPD: '警视厅', OSAKA_PD: '大阪府警', NAGANO_PD: '长野县警',
+  OTHER_PD: '警察', DETECTIVE: '侦探', DETECTIVE_BOYS: '少年侦探团', BO_CORE: '组织核心', BO_OUTER: '组织成员',
+  BO_INFILTRATOR: '卧底', BO_DEFECTOR: '叛逃者', KAITOU_KID: '怪盗基德',
+};
+
+/**
+ * Stance of a merged group. If its identities span red and black while the entity's true identity
+ * (default persona or a hiddenUntilRevealed persona) is still unrevealed, the side is unknown:
+ * "双面 · 立场未明" (Furuya between File 823 and 897). Otherwise the true identity's faction.
+ */
+export function stanceOf(entity: Entity, revealed: Persona[]): NonNullable<SceneNode['stance']> {
+  const truth = entity.personas.filter((p) => p.is_default_display || p.hiddenUntilRevealed);
+  const truthKnown = truth.every((p) => revealed.includes(p));
+  if (isCrossFaction(revealed) && !truthKnown) return { label: '双面 · 立场未明', tone: 'GOLD' };
+  const def = revealed.find((p) => p.is_default_display) ?? truth.find((p) => revealed.includes(p)) ?? revealed[0];
+  const sub = def.sub_faction ? SUB_LABEL[def.sub_faction] ?? def.sub_faction : undefined;
+  return { label: sub ? `${FACTION_LABEL[def.faction]} · ${sub}` : FACTION_LABEL[def.faction], tone: def.faction };
 }
 
 /** Chinese names of org codenames (the persona codename field is English). */
@@ -295,6 +321,7 @@ export function buildScene(
         avatar: display.avatar,
         masked: false,
         silhouette: false,
+        stance: stanceOf(entity, revealed),
       });
       for (const p of revealed) personaToNode.set(p.persona_id, id);
     } else {

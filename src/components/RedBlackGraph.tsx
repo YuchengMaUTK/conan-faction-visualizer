@@ -355,7 +355,7 @@ export default function RedBlackGraph({
           box[1] < topLimit ||
           boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) ||
           // the two biggest names per side may overlap a small neighbour's avatar rather than vanish
-          (n.zone !== 'middle' && n.rank >= 2 && hitsNode(box, n.id));
+          (n.zone !== 'middle' && (n.rank >= 2 || n.zone === 'other') && hitsNode(box, n.id));
         if (!hit || isFocus) { placed = { y, box }; break; }
       }
       if (!placed) continue;

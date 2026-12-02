@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { CharacterEventType, DataSet, Persona, TimePoint } from '../types';
 import type { SceneNode } from '../engines/scene';
-import { codenameLabel, isCrossFaction, revealedPersonas } from '../engines/scene';
+import { codenameLabel, FACTION_LABEL, isCrossFaction, revealedPersonas, SUB_LABEL } from '../engines/scene';
 import { eventIndexForMode } from '../engines/event-engine';
 import { isWithinProgress, type SpoilerProgress } from '../engines/spoiler';
 
@@ -10,13 +10,6 @@ const BASE_URL = import.meta.env.BASE_URL ?? '/';
 const EVENT_LABEL: Record<CharacterEventType, string> = {
   JOIN: '登场', LEAVE: '离开', DEATH: '死亡', EXPOSED: '身份暴露', DEFECT: '叛逃', PLOT: '剧情', FAKE_DEATH: '假死',
 };
-const FACTION_LABEL: Record<string, string> = { RED: '正义阵营', BLACK: '黑衣组织', OTHER: '其他' };
-const SUB_LABEL: Record<string, string> = {
-  FBI: 'FBI', CIA: 'CIA', MI6: 'MI6', PSB: '公安', TOKYO_MPD: '警视厅', OSAKA_PD: '大阪府警', NAGANO_PD: '长野县警',
-  OTHER_PD: '警察', DETECTIVE: '侦探', DETECTIVE_BOYS: '少年侦探团', BO_CORE: '组织核心', BO_OUTER: '组织成员',
-  BO_INFILTRATOR: '卧底', BO_DEFECTOR: '叛逃者', KAITOU_KID: '怪盗基德',
-};
-
 export interface PersonCardProps {
   node: SceneNode;
   dataSet: DataSet;
@@ -86,7 +79,7 @@ export default function PersonCard({ node, dataSet, point, mode, progress, godEy
         </div>
       ) : p ? (
         <>
-          <div className={`card-face faction-${p.faction}${turning ? ' is-turning' : ''}`} onClick={flipNext}>
+          <div className={`card-face faction-${node.stance?.tone === 'GOLD' ? 'GOLD' : p.faction}${turning ? ' is-turning' : ''}`} onClick={flipNext}>
             <div className="card-avatar">
               <img src={p.avatar.startsWith('http') ? p.avatar : `${BASE_URL}${p.avatar}`} alt="" />
             </div>
@@ -96,8 +89,15 @@ export default function PersonCard({ node, dataSet, point, mode, progress, godEy
                 {p.name.ja && <span>{p.name.ja}</span>} {p.codename && <b className="codename">{codenameLabel(p)}</b>}
               </p>
               <p className="card-tags">
-                <span className={`tag tag-${p.faction}`}>{FACTION_LABEL[p.faction]}</span>
-                {p.sub_faction && <span className="tag">{SUB_LABEL[p.sub_faction] ?? p.sub_faction}</span>}
+                {node.stance ? (
+                  // merged node: stance from revealed identities only (never spoils the true side)
+                  <span className={`tag tag-${node.stance.tone}`} data-testid="card-stance">{node.stance.label}</span>
+                ) : (
+                  <>
+                    <span className={`tag tag-${p.faction}`}>{FACTION_LABEL[p.faction]}</span>
+                    {p.sub_faction && <span className="tag">{SUB_LABEL[p.sub_faction] ?? p.sub_faction}</span>}
+                  </>
+                )}
                 <span className="tag tag-status">{status}</span>
               </p>
             </div>
