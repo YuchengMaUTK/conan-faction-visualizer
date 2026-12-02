@@ -9,29 +9,27 @@ describe('URL view state', () => {
 
   it('round-trips every field', () => {
     const s: UrlViewState = {
-      view: 'story', godEye: false, time: { chapterIndex: 595 }, selected: 'e_akai',
-      showSupporting: true, showCoAppearance: true, filtersOff: ['PSB', 'OTHER'], flipped: ['e_kir', 'e_akai'],
+      view: 'story', time: { chapterIndex: 595 }, selected: 'e_akai',
+      showSupporting: true, showCoAppearance: true, filtersOff: ['PSB', 'OTHER'],
     };
     const qs = serializeUrlState(s);
-    expect(qs).toBe('?v=story&t=c595&sel=e_akai&sup=1&co=1&off=OTHER,PSB&flip=e_akai,e_kir');
+    expect(qs).toBe('?v=story&t=c595&sel=e_akai&sup=1&co=1&off=OTHER,PSB');
     const back = parseUrlState(qs);
-    expect(back).toEqual({ ...s, filtersOff: ['OTHER', 'PSB'], flipped: ['e_akai', 'e_kir'] });
+    expect(back).toEqual({ ...s, filtersOff: ['OTHER', 'PSB'] });
   });
 
-  it('writes god mode and episode time; flips are implied by god mode', () => {
-    const qs = serializeUrlState({ ...DEFAULT_URL_STATE, godEye: true, time: { episodeIndex: 491 }, flipped: ['e_akai'] });
-    expect(qs).toBe('?m=god&t=e491');
-    expect(parseUrlState(qs)).toMatchObject({ godEye: true, time: { episodeIndex: 491 } });
+  it('writes episode time; old surface/god params (m=, flip=) from earlier links are ignored', () => {
+    const qs = serializeUrlState({ ...DEFAULT_URL_STATE, time: { episodeIndex: 491 } });
+    expect(qs).toBe('?t=e491');
+    expect(parseUrlState('?m=god&flip=e_akai&t=e491')).toEqual({ ...DEFAULT_URL_STATE, filtersOff: [], time: { episodeIndex: 491 } });
   });
 
   it('ignores malformed values', () => {
     const s = parseUrlState('?v=nope&m=x&t=e-4&sel=<script>&off=RED,%3Cb%3E&flip=,,e_a');
     expect(s.view).toBe('graph');
-    expect(s.godEye).toBe(false);
     expect(s.time).toBeUndefined();
     expect(s.selected).toBeUndefined();
     expect(s.filtersOff).toEqual(['RED']);
-    expect(s.flipped).toEqual(['e_a']);
     expect(parseUrlState('?t=e0').time).toBeUndefined();
     expect(parseUrlState('t=c12').time).toEqual({ chapterIndex: 12 });
   });

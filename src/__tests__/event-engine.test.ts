@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { computeSnapshot, getKeyEvents, statusFromEventType, eventIndexForMode } from '../engines/event-engine';
-import { buildGraphData } from '../engines/graph-adapter';
+import { buildScene, snapshotStates } from '../engines/scene';
 import { checkReferenceConsistency } from '../engines/data-store';
 import type { DataSet, CharacterEvent } from '../types';
 
@@ -85,27 +85,31 @@ describe('event-engine — PLOT and FAKE_DEATH', () => {
     expect(statusOf(data, 20, 'e_akai')).toBe('ACTIVE');
   });
 
-  it('FAKE_DEAD is hidden in Surface Mode and shown in God Eye Mode', () => {
+  const sceneAt = (data: DataSet, ep: number) =>
+    buildScene(data, snapshotStates(computeSnapshot(data, { episodeIndex: ep })), [], { episodeIndex: ep }, { showSupporting: true, factionFilters: {} });
+
+  it('FAKE_DEAD is drawn alive (not dimmed) with the fake-death badge flag', () => {
     const data = makeData([
       { id: 'a', entity_id: 'e_akai', type: 'JOIN', episodeIndex: 1, description: '' },
       { id: 'b', entity_id: 'e_akai', type: 'FAKE_DEATH', episodeIndex: 10, description: '' },
       { id: 'c', entity_id: 'e_gin', type: 'JOIN', episodeIndex: 1, description: '' },
     ]);
-    const snap = computeSnapshot(data, { episodeIndex: 10 });
-    const surface = buildGraphData(snap, [], data.entities, false, {});
-    const godEye = buildGraphData(snap, [], data.entities, true, {});
-    expect(surface.nodes.map((n) => n.entity_id)).not.toContain('e_akai');
-    expect(godEye.nodes.map((n) => n.entity_id)).toContain('e_akai');
+    const before = sceneAt(data, 9).nodes.find((n) => n.entityId === 'e_akai')!;
+    expect(before.fakeDead).toBe(false);
+    const akai = sceneAt(data, 10).nodes.find((n) => n.entityId === 'e_akai')!;
+    expect(akai.dimmed).toBe(false);
+    expect(akai.fakeDead).toBe(true);
+    expect(sceneAt(data, 10).nodes.find((n) => n.entityId === 'e_gin')!.fakeDead).toBe(false);
   });
 
-  it('DEATH stays hidden in both modes', () => {
+  it('DEATH is drawn dimmed and never gets the fake-death badge', () => {
     const data = makeData([
       { id: 'a', entity_id: 'e_gin', type: 'JOIN', episodeIndex: 1, description: '' },
       { id: 'b', entity_id: 'e_gin', type: 'DEATH', episodeIndex: 2, description: '' },
     ]);
-    const snap = computeSnapshot(data, { episodeIndex: 2 });
-    expect(buildGraphData(snap, [], data.entities, false, {}).nodes).toHaveLength(0);
-    expect(buildGraphData(snap, [], data.entities, true, {}).nodes).toHaveLength(0);
+    const gin = sceneAt(data, 2).nodes.find((n) => n.entityId === 'e_gin')!;
+    expect(gin.dimmed).toBe(true);
+    expect(gin.fakeDead).toBe(false);
   });
 });
 

@@ -105,10 +105,6 @@ export default function CapsuleTimeline({
 
       <div className="tl-body">
         <div className="tl-top">
-          <span className="tl-now" data-testid="timeline-now">
-            第 {current} {unit}
-            {arc && <em> · {arc.name}</em>}
-          </span>
           <div className="tl-controls">
             <div className="seg" role="group" aria-label="时间轴单位">
               <button className={mode === 'episode' ? 'on' : ''} onClick={() => onModeChange('episode')} data-testid="mode-btn-episode">动画集数</button>
@@ -127,10 +123,10 @@ export default function CapsuleTimeline({
         </div>
 
         <div
-          className="tl-track"
+          className={`tl-track${playing ? ' is-playing' : ''}${hover ? ' is-hovering' : ''}`}
           ref={trackRef}
           onPointerDown={(e) => {
-            (e.currentTarget as Element).setPointerCapture?.(e.pointerId);
+            trackRef.current?.setPointerCapture?.(e.pointerId);
             onChange(Math.min(limit, pickFromPointer(e.clientX)));
           }}
           onPointerMove={(e) => {
@@ -141,21 +137,56 @@ export default function CapsuleTimeline({
           }}
           onPointerLeave={() => setHover(null)}
         >
-          <div className="tl-capsule">
-            <div className="tl-fill" style={{ width: `${pct(current)}%` }} />
+          {/* bubble above the pill: current episode / chapter and arc */}
+          <div className="tl-bubble" style={{ left: `clamp(var(--bubble-half), ${pct(current)}%, calc(100% - var(--bubble-half)))` }} data-testid="timeline-now">
+            第 {current} {unit}
+            {arc && <em> · {arc.name}</em>}
+          </div>
+          <div className="tl-bubble-tip" style={{ left: `${pct(current)}%` }} aria-hidden />
+
+          <div className="tl-line" aria-hidden>
+            <div className="tl-done" style={{ width: `${pct(current)}%` }} />
             {limit < total && <div className="tl-locked" style={{ left: `${pct(limit)}%` }} title="超出你的观看进度（防剧透）" />}
           </div>
           {events.map((e, i) => (
             <button
               key={`${e.index}-${i}`}
-              className={`tl-tick tick-${e.kind}${e.index <= current ? ' is-past' : ''}`}
+              className={`tl-mark ${e.kind === 'reveal' ? 'tl-dot' : 'tl-tick'} tick-${e.kind}${e.index <= current ? ' is-past' : ''}`}
               style={{ left: `${pct(e.index)}%` }}
               onPointerDown={(ev) => { ev.stopPropagation(); onChange(e.index); }}
               aria-label={`第 ${e.index} ${unit}：${e.title}`}
               tabIndex={-1}
             />
           ))}
-          <div className="tl-thumb" style={{ left: `${pct(current)}%` }} aria-hidden />
+          {/* the APTX 4869 pill is the handle: left red, right white, seam + highlight; wobbles while playing */}
+          <div
+            className="tl-pill"
+            style={{ left: `${pct(current)}%` }}
+            data-testid="timeline-pill"
+            onPointerDown={(e) => {
+              // grabbing the pill must not jump the time point; dragging is handled by the track
+              e.stopPropagation();
+              trackRef.current?.setPointerCapture?.(e.pointerId);
+            }}
+            aria-hidden
+          >
+            <span className="tl-pill-glow" />
+            <svg viewBox="0 0 60 30" className="tl-pill-svg">
+              <defs>
+                <linearGradient id="aptx-red" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#ff5b6b" /><stop offset=".55" stopColor="#d21f35" /><stop offset="1" stopColor="#8e0f20" />
+                </linearGradient>
+                <linearGradient id="aptx-white" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stopColor="#ffffff" /><stop offset=".6" stopColor="#e9e5dc" /><stop offset="1" stopColor="#b9b3a6" />
+                </linearGradient>
+              </defs>
+              <path d="M15 1 h15 v28 h-15 a14 14 0 0 1 0 -28 z" fill="url(#aptx-red)" />
+              <path d="M30 1 h15 a14 14 0 0 1 0 28 h-15 z" fill="url(#aptx-white)" />
+              <line x1="30" y1="1" x2="30" y2="29" stroke="#7a1420" strokeWidth="1.5" />
+              <path d="M8 8 q9 -5 19 -4" stroke="#fff" strokeOpacity=".7" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+              <path d="M35 6 q8 -2 13 0" stroke="#fff" strokeWidth="2.6" fill="none" strokeLinecap="round" />
+            </svg>
+          </div>
           <input
             type="range"
             className="sr-only"

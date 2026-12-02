@@ -3,18 +3,17 @@
  *
  * Turns a FactionSnapshot + links into the nodes/edges the graph draws, deciding for every
  * node which zone it sits in (Justice left, Black Org right, mole band in the middle),
- * whether it is masked ("who is the mole?"), merged (god view / flipped) or a silhouette
- * (identity not yet revealed).
+ * whether it is merged or a silhouette (identity not yet revealed).
  *
+ * There is a single (god) view: the old surface-world / god-view switch was removed.
  * Rules (agreed with the reviewer):
- * - Surface mode: every persona is its own node; links attach to the persona they name.
- *   The BLACK persona of a cross-faction entity whose identity is revealed at the current
- *   point sits in the middle band, masked with a generic "?". Its red personas stay red.
- * - Flipping a masked node (or god view) merges that entity's revealed personas into one
- *   gold node in the middle band, and their links merge onto it.
+ * - An entity's personas that are revealed at the current point merge into one node; a
+ *   cross-faction (RED+BLACK) merge sits in the middle band with a gold ring, and their links
+ *   merge onto it.
  * - A persona whose revealedAt is later than the current point is drawn on its own, in its
- *   surface faction, never merged or masked. A single-persona entity in that state is a
- *   silhouette (e.g. the Boss before ep942 / File 1008).
+ *   surface faction, never merged. A single-persona entity in that state is a silhouette
+ *   (e.g. the Boss before ep942 / File 1008).
+ * - FAKE_DEAD is shown as alive, with a "假死" badge (fakeDead).
  * - Vermouth-type entities (BLACK + OTHER) sit on the black side close to the divider.
  */
 import type {
@@ -44,10 +43,11 @@ export interface SceneNode {
   label: string;
   codename?: string;
   avatar?: string;
-  masked: boolean;
   silhouette: boolean;
-  /** greyed out: dead, left, or fake-dead in surface mode */
+  /** greyed out: dead or left (fake-dead is shown alive) */
   dimmed: boolean;
+  /** after a FAKE_DEATH event: drawn alive with a small "假死" badge */
+  fakeDead: boolean;
   status: CharacterState['status'];
   appearances: number;
   /** importance rank among visible nodes on the same side (0 = biggest) */
@@ -72,16 +72,11 @@ export interface SceneEdge {
 export interface Scene {
   nodes: SceneNode[];
   edges: SceneEdge[];
-  /** entity ids that are currently masked in the middle band */
-  maskedEntityIds: string[];
   /** persona id → id of the node it is drawn as (absent = not drawn) */
   personaNode: Map<string, string>;
 }
 
 export interface SceneOptions {
-  godEye: boolean;
-  /** entity ids the user has flipped in surface mode */
-  flipped: ReadonlySet<string>;
   showSupporting: boolean;
   factionFilters: Record<string, boolean>;
 }
@@ -261,11 +256,9 @@ export function buildScene(
   const stateByPersona = new Map(snapshotStates.map((s) => [s.persona_id, s]));
   const nodes: SceneNode[] = [];
   const personaToNode = new Map<string, string>();
-  const maskedEntityIds: string[] = [];
 
   const isVisibleStatus = (s: CharacterState) => s.status !== undefined;
-  const dimmedFor = (s: CharacterState) =>
-    s.status === 'DEAD' || s.status === 'LEFT' || (s.status === 'FAKE_DEAD' && !opts.godEye);
+  const dimmedFor = (s: CharacterState) => s.status === 'DEAD' || s.status === 'LEFT';
 
   // a persona with its own JOIN event (persona_id set) only exists from that JOIN on (Okiya: ep509 / File 622)
   const pMode = point.chapterIndex !== undefined && point.episodeIndex === undefined ? 'chapter' : 'episode';
@@ -291,19 +284,18 @@ export function buildScene(
     const revealed = revealedPersonas(entity, point, data).filter((p) => present.includes(p));
     // hiddenUntilRevealed: the identity's existence is itself a secret → not drawn at all (nor its links)
     const unrevealed = present.filter((p) => !revealed.includes(p) && !p.hiddenUntilRevealed);
-    const crossKnown = isCrossFaction(revealed);
-    const merge = revealed.length > 0 && (opts.godEye || (crossKnown && opts.flipped.has(entity.entity_id)));
 
     const base = {
       entityId: entity.entity_id,
       dimmed: dimmedFor(state),
+      fakeDead: state.status === 'FAKE_DEAD',
       status: state.status,
       appearances: entity.base_appearances,
       rank: 0,
       isMain,
     };
 
-    if (merge) {
+    if (revealed.length > 0) {
       const shown = mergedDisplay(revealed, point, data);
       const display = shown.find((p) => p.faction !== 'BLACK') ?? shown[0];
       const zone = classifyZone(revealed);
@@ -319,35 +311,13 @@ export function buildScene(
         label: shown.map(displayName).join(' / '),
         codename: revealed.find((p) => p.codename)?.codename ?? undefined,
         avatar: display.avatar,
-        masked: false,
         silhouette: false,
         stance: stanceOf(entity, revealed),
       });
       for (const p of revealed) personaToNode.set(p.persona_id, id);
-    } else {
-      for (const p of revealed) {
-        const masked = crossKnown && p.faction === 'BLACK';
-        if (masked && !maskedEntityIds.includes(entity.entity_id)) maskedEntityIds.push(entity.entity_id);
-        nodes.push({
-          ...base,
-          id: p.persona_id,
-          kind: 'persona',
-          personaIds: [p.persona_id],
-          zone: masked ? 'middle' : personaZone(entity, p),
-          faction: p.faction,
-          sub_faction: p.sub_faction,
-          // masked moles show only their codename (雪莉, not 宫野志保)
-          label: masked ? codenameLabel(p) : displayName(p),
-          codename: p.codename ?? undefined,
-          avatar: p.avatar,
-          masked,
-          silhouette: false,
-        });
-        personaToNode.set(p.persona_id, p.persona_id);
-      }
     }
 
-    // Personas not revealed yet: on their own, surface faction, no mask, no merge.
+    // Personas not revealed yet: on their own, surface faction, no merge.
     for (const p of unrevealed) {
       const silhouette = entity.personas.length === 1;
       nodes.push({
@@ -361,7 +331,6 @@ export function buildScene(
         label: silhouette ? (p.codename ?? (p.faction === 'BLACK' ? 'BOSS ?' : '???')) : displayName(p),
         codename: silhouette ? undefined : p.codename ?? undefined,
         avatar: silhouette ? undefined : p.avatar,
-        masked: false,
         silhouette,
       });
       personaToNode.set(p.persona_id, p.persona_id);
@@ -401,7 +370,7 @@ export function buildScene(
     });
   }
 
-  return { nodes, edges, maskedEntityIds, personaNode: personaToNode };
+  return { nodes, edges, personaNode: personaToNode };
 }
 
 /** All states of a snapshot as one list. */

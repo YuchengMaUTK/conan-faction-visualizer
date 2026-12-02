@@ -27,7 +27,7 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
   const ui = useUi();
   const {
     loadingState, loadError, dataSet, factionSnapshot, links, timelineMode, currentTimePoint,
-    godEyeMode, graphFactionFilters, spoilerProgress, selectedCharacterId, searchQuery, searchResults,
+    graphFactionFilters, spoilerProgress, selectedCharacterId, searchQuery, searchResults,
   } = store;
   const [appearances, setAppearances] = useState<AppearancesFile | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -54,8 +54,6 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     ui.setView(s.view);
     ui.setShowSupporting(s.showSupporting);
     ui.setShowCoAppearance(s.showCoAppearance);
-    ui.setFlipped(s.flipped);
-    store.setGodEyeMode(s.godEye);
     for (const k of s.filtersOff) store.setGraphFactionFilter(k, false);
     if (s.time?.chapterIndex !== undefined) store.setTimelineMode('chapter');
     if (s.time) store.setTimePoint(s.time);
@@ -66,38 +64,25 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     if (!urlApplied.current) return;
     const qs = serializeUrlState({
       view: ui.view,
-      godEye: godEyeMode,
       // the latest point is the default: keep the plain URL clean
       time: current >= total ? undefined : point,
       selected: selectedCharacterId ?? undefined,
       showSupporting: ui.showSupporting,
       showCoAppearance: ui.showCoAppearance,
       filtersOff: Object.entries(graphFactionFilters).filter(([, v]) => !v).map(([k]) => k),
-      flipped: [...ui.flipped],
     });
     const url = `${window.location.pathname}${qs}${window.location.hash}`;
     if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(null, '', url);
-  }, [ui.view, godEyeMode, current, total, mode, selectedCharacterId, ui.showSupporting, ui.showCoAppearance, graphFactionFilters, ui.flipped]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ui.view, current, total, mode, selectedCharacterId, ui.showSupporting, ui.showCoAppearance, graphFactionFilters]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- scene ----
   const scene = useMemo(() => {
     if (!dataSet || !factionSnapshot) return null;
     return buildScene(dataSet, snapshotStates(factionSnapshot), links, point, {
-      godEye: godEyeMode,
-      flipped: ui.flipped,
       showSupporting: ui.showSupporting,
       factionFilters: graphFactionFilters,
     });
-  }, [dataSet, factionSnapshot, links, current, mode, godEyeMode, ui.flipped, ui.showSupporting, graphFactionFilters]); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // all moles flipped → full god view
-  useEffect(() => {
-    if (!scene || godEyeMode || ui.flipped.size === 0) return;
-    if (scene.maskedEntityIds.length === 0) {
-      store.setGodEyeMode(true);
-      setToast('全部身份已揭晓 · 进入上帝视角');
-    }
-  }, [scene, godEyeMode, ui.flipped]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [dataSet, factionSnapshot, links, current, mode, ui.showSupporting, graphFactionFilters]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const coPairs = useMemo(() => {
     if (!scene || !ui.showCoAppearance) return [];
@@ -169,14 +154,7 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     );
   }, [scene, selectedCharacterId]);
 
-  const onNodeClick = (n: SceneNode) => {
-    if (n.masked) {
-      ui.flip(n.entityId);
-      store.selectCharacter(n.entityId);
-      return;
-    }
-    store.selectCharacter(n.id);
-  };
+  const onNodeClick = (n: SceneNode) => store.selectCharacter(n.id);
 
   // ---- CP panel ----
   const cps = useMemo(() => {
@@ -201,13 +179,14 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     if (cpHighlight) return cpHighlight;
     if (!scene || !searchQuery.trim()) return null;
     const hits = new Set(searchResults);
-    return new Set(scene.nodes.filter((n) => !n.masked && n.personaIds.some((p) => hits.has(p))).map((n) => n.id));
+    return new Set(scene.nodes.filter((n) => n.personaIds.some((p) => hits.has(p))).map((n) => n.id));
   }, [scene, searchQuery, searchResults, cpHighlight]);
 
   const storylines = useMemo(() => {
     if (!dataSet || ui.view !== 'story') return [];
-    return buildStorylines(dataSet, { mode, limit, godEye: godEyeMode, progress: spoilerProgress });
-  }, [dataSet, ui.view, mode, limit, godEyeMode, spoilerProgress]);
+    // single (god) view: fake deaths do not end a line
+    return buildStorylines(dataSet, { mode, limit, godEye: true, progress: spoilerProgress });
+  }, [dataSet, ui.view, mode, limit, spoilerProgress]);
 
   const share = async () => {
     try {
@@ -216,11 +195,6 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     } catch {
       setToast(window.location.href);
     }
-  };
-
-  const toggleGod = (on: boolean) => {
-    store.setGodEyeMode(on);
-    if (!on) ui.setFlipped([]);
   };
 
   if (loadingState === 'loading' || loadingState === 'idle') {
@@ -236,7 +210,6 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     );
   }
 
-  const masked = scene.maskedEntityIds.length;
   const progressLabel = !hasProgress(spoilerProgress)
     ? '防剧透：未设置'
     : `我看到：${[spoilerProgress.episode ? `动画第 ${spoilerProgress.episode} 集` : '', spoilerProgress.chapter ? `漫画第 ${spoilerProgress.chapter} 话` : ''].filter(Boolean).join(' / ')}`;
@@ -263,10 +236,6 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
             aria-label="搜索人物"
             data-testid="search-input"
           />
-          <div className="mode-toggle" role="group" aria-label="视角" data-testid="god-eye-toggle">
-            <button className={!godEyeMode ? 'on' : ''} onClick={() => toggleGod(false)}>表世界</button>
-            <button className={godEyeMode ? 'on' : ''} onClick={() => toggleGod(true)}>上帝视角</button>
-          </div>
           <button className="icon-btn" onClick={() => ui.setDrawerOpen(!ui.drawerOpen)} aria-expanded={ui.drawerOpen} data-testid="filter-btn" title="筛选">
             <svg viewBox="0 0 20 20" width="16" height="16"><path d="M3 5h14M6 10h8M8.5 15h3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
             <span>筛选</span>
@@ -309,7 +278,6 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
                 onHover={ui.setHovered}
                 onNodeClick={onNodeClick}
                 onBackgroundClick={() => store.selectCharacter(null)}
-                flippedIds={ui.flipped}
                 highlightIds={searchHits}
               />
             </ErrorBoundary>
@@ -328,14 +296,6 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
             </ErrorBoundary>
           )}
 
-          {ui.view === 'graph' && !godEyeMode && masked > 0 && (
-            <div className="mole-hook" data-testid="mole-hook">
-              <strong>谁是卧底？</strong>
-              <span>{masked} 个身份尚未揭晓 · 点击中间的 <b>?</b> 翻牌</span>
-              <button onClick={() => toggleGod(true)}>全部揭晓</button>
-            </div>
-          )}
-
           {nowEvents.length > 0 && (ui.playing || ui.view === 'graph') && (
             <div className={`event-caption${ui.playing ? ' is-live' : ''}`} key={current} data-testid="event-caption">
               <span className="when">{mode === 'episode' ? `第 ${current} 集` : `第 ${current} 话`}</span>
@@ -352,7 +312,6 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
               point={point}
               mode={mode}
               progress={spoilerProgress}
-              godEye={godEyeMode}
               onClose={() => store.selectCharacter(null)}
               onJump={setIndex}
             />

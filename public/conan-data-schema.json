@@ -333,7 +333,7 @@
         "type": {
           "type": "string",
           "enum": ["JOIN", "LEAVE", "DEATH", "EXPOSED", "DEFECT", "PLOT", "FAKE_DEATH"],
-          "description": "事件类型 / Event type. PLOT = 剧情节点，不改变状态 / plot milestone, no status change; FAKE_DEATH = 假死：表世界按死亡显示，上帝视角按存活显示 / fake death: dead in Surface Mode, alive in God Eye Mode"
+          "description": "事件类型 / Event type. PLOT = 剧情节点，不改变状态 / plot milestone, no status change; FAKE_DEATH = 假死：按存活显示，并加“假死”标记 / fake death: shown alive with a 假死 badge"
         },
         "episodeIndex": {
           "type": "integer",

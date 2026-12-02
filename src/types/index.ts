@@ -235,7 +235,7 @@ export interface Link {
 /**
  * 角色事件类型
  * - PLOT：主线剧情节点，只做时间轴标注，不改变角色状态
- * - FAKE_DEATH：假死。表世界模式按已死亡显示（不出现在关系图中），上帝视角按存活显示
+ * - FAKE_DEATH：假死。按存活显示，假死事件之后在节点和档案卡上加“假死”小标
  */
 export type CharacterEventType = 'JOIN' | 'LEAVE' | 'DEATH' | 'EXPOSED' | 'DEFECT' | 'PLOT' | 'FAKE_DEATH';
 

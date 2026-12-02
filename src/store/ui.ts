@@ -3,7 +3,6 @@ import { create } from 'zustand';
 /** UI-only state of the redesigned screen (not part of the data store). */
 export interface UiState {
   view: 'graph' | 'story';
-  flipped: Set<string>;
   showSupporting: boolean;
   showCoAppearance: boolean;
   drawerOpen: boolean;
@@ -12,8 +11,6 @@ export interface UiState {
   speed: number;
   hoveredId: string | null;
   setView: (v: 'graph' | 'story') => void;
-  flip: (entityId: string) => void;
-  setFlipped: (ids: Iterable<string>) => void;
   setShowSupporting: (on: boolean) => void;
   setShowCoAppearance: (on: boolean) => void;
   setDrawerOpen: (on: boolean) => void;
@@ -25,7 +22,6 @@ export interface UiState {
 
 export const useUi = create<UiState>((set) => ({
   view: 'graph',
-  flipped: new Set<string>(),
   showSupporting: false,
   showCoAppearance: false,
   drawerOpen: false,
@@ -34,8 +30,6 @@ export const useUi = create<UiState>((set) => ({
   speed: 1,
   hoveredId: null,
   setView: (view) => set({ view }),
-  flip: (id) => set((s) => ({ flipped: new Set([...s.flipped, id]) })),
-  setFlipped: (ids) => set({ flipped: new Set(ids) }),
   setShowSupporting: (showSupporting) => set({ showSupporting }),
   setShowCoAppearance: (showCoAppearance) => set({ showCoAppearance }),
   setDrawerOpen: (drawerOpen) => set({ drawerOpen }),

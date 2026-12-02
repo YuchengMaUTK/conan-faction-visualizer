@@ -11,10 +11,10 @@ const data = rawData as unknown as DataSet;
 
 function furuyaCard(point: TimePoint) {
   const sc = buildScene(data, snapshotStates(computeSnapshot(data, point)), filterLinksBySpoiler(data.links, point, null, data.episodeChapterMappings), point, {
-    godEye: true, flipped: new Set(), showSupporting: false, factionFilters: {},
+    showSupporting: false, factionFilters: {},
   });
   const node = sc.nodes.find((n) => n.id === 'e_furuya')!;
-  return render(<PersonCard node={node} dataSet={data} point={point} mode="chapter" progress={null} godEye onClose={() => {}} onJump={() => {}} />);
+  return render(<PersonCard node={node} dataSet={data} point={point} mode="chapter" progress={null} onClose={() => {}} onJump={() => {}} />);
 }
 
 describe('person card faction label', () => {
@@ -28,6 +28,28 @@ describe('person card faction label', () => {
   it('Furuya at File 900: 正义阵营 · 公安', () => {
     const { unmount } = furuyaCard({ chapterIndex: 900 });
     expect(screen.getByTestId('card-stance').textContent).toBe('正义阵营 · 公安');
+    unmount();
+  });
+});
+
+describe('person card fake death', () => {
+  it('shows a 假死 badge after a FAKE_DEATH event, and the status stays alive', () => {
+    const point = { episodeIndex: 20 };
+    const fake: DataSet = {
+      ...data,
+      characterEvents: [
+        ...data.characterEvents.filter((e) => e.entity_id !== 'e_gin'),
+        { id: 'fx1', entity_id: 'e_gin', type: 'JOIN', episodeIndex: 1, description: '' },
+        { id: 'fx2', entity_id: 'e_gin', type: 'FAKE_DEATH', episodeIndex: 10, description: '假死测试' },
+      ],
+    };
+    const sc = buildScene(fake, snapshotStates(computeSnapshot(fake, point)), [], point, { showSupporting: false, factionFilters: {} });
+    const node = sc.nodes.find((n) => n.entityId === 'e_gin')!;
+    expect(node.fakeDead).toBe(true);
+    const { container, unmount } = render(<PersonCard node={node} dataSet={fake} point={point} mode="episode" progress={null} onClose={() => {}} onJump={() => {}} />);
+    expect(screen.getByTestId('card-fake-badge').textContent).toBe('假死');
+    expect(container.textContent).toContain('活跃');
+    expect(container.textContent).not.toContain('已死亡');
     unmount();
   });
 });

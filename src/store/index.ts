@@ -101,7 +101,6 @@ export interface AppState {
   selectedArcId: string | null;
 
   // Graph state
-  godEyeMode: boolean;
   graphFactionFilters: Record<string, boolean>;
 
   // Spoiler guard: "I've seen up to anime episode N / manga chapter M" (null = no limit)
@@ -115,9 +114,7 @@ export interface AppState {
   selectCharacter: (id: string | null) => void;
   selectCP: (id: string | null) => void;
   selectArc: (arcId: string | null) => void;
-  toggleGodEyeMode: () => void;
   setGraphFactionFilter: (key: string, value: boolean) => void;
-  setGodEyeMode: (on: boolean) => void;
   setSpoilerProgress: (progress: SpoilerProgress | null) => void;
 }
 
@@ -145,7 +142,6 @@ export const useStore = create<AppState>((set, get) => ({
   selectedArcId: null,
 
   // Graph state
-  godEyeMode: false,
   graphFactionFilters: {
     RED: true,
     BLACK: true,
@@ -326,18 +322,10 @@ export const useStore = create<AppState>((set, get) => ({
     });
   },
 
-  toggleGodEyeMode: () => {
-    set((state) => ({ godEyeMode: !state.godEyeMode }));
-  },
-
   setGraphFactionFilter: (key: string, value: boolean) => {
     set((state) => ({
       graphFactionFilters: { ...state.graphFactionFilters, [key]: value },
     }));
-  },
-
-  setGodEyeMode: (on: boolean) => {
-    set({ godEyeMode: on });
   },
 
   setSpoilerProgress: (progress: SpoilerProgress | null) => {

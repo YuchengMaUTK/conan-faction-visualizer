@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { CharacterEventType, DataSet, Persona, TimePoint } from '../types';
 import type { SceneNode } from '../engines/scene';
-import { codenameLabel, FACTION_LABEL, isCrossFaction, revealedPersonas, SUB_LABEL } from '../engines/scene';
+import { codenameLabel, FACTION_LABEL, revealedPersonas, SUB_LABEL } from '../engines/scene';
 import { eventIndexForMode } from '../engines/event-engine';
 import { isWithinProgress, type SpoilerProgress } from '../engines/spoiler';
 
@@ -16,24 +16,21 @@ export interface PersonCardProps {
   point: TimePoint;
   mode: 'episode' | 'chapter';
   progress: SpoilerProgress | null;
-  godEye: boolean;
   onClose: () => void;
   onJump: (index: number) => void;
 }
 
-export default function PersonCard({ node, dataSet, point, mode, progress, godEye, onClose, onJump }: PersonCardProps) {
+export default function PersonCard({ node, dataSet, point, mode, progress, onClose, onJump }: PersonCardProps) {
   const entity = dataSet.entities.find((e) => e.entity_id === node.entityId);
   const mappings = dataSet.episodeChapterMappings;
 
   const personas: Persona[] = useMemo(() => {
     if (!entity) return [];
     if (node.silhouette) return [];
+    // a persona node is an identity not revealed yet: it only shows itself (no hint of the other side)
+    if (node.kind === 'persona') return entity.personas.filter((p) => p.persona_id === node.id);
     const revealed = revealedPersonas(entity, point, dataSet);
-    // a surface persona of a mole only shows itself (no hint of the other side)
-    if (node.kind === 'persona' && (isCrossFaction(revealed) || !revealed.some((p) => p.persona_id === node.id))) {
-      return entity.personas.filter((p) => p.persona_id === node.id);
-    }
-    const shown = node.kind === 'entity' ? revealed.filter((p) => node.personaIds.includes(p.persona_id)) : revealed;
+    const shown = revealed.filter((p) => node.personaIds.includes(p.persona_id));
     const def = shown.find((p) => p.is_default_display);
     return def ? [def, ...shown.filter((p) => p !== def)] : shown;
   }, [entity, node, point, dataSet]);
@@ -45,16 +42,16 @@ export default function PersonCard({ node, dataSet, point, mode, progress, godEy
   const curIndex = (mode === 'episode' ? point.episodeIndex : point.chapterIndex) ?? Infinity;
   const events = useMemo(() => {
     if (!entity || node.silhouette) return [];
-    const only = personas.length === 1 && node.kind === 'persona' && isCrossFaction(revealedPersonas(entity, point, dataSet));
     return dataSet.characterEvents
       .filter((e) => e.entity_id === entity.entity_id)
-      .filter((e) => !only || e.persona_id === node.id)
+      // events naming one identity show only on the node that identity is drawn as (Okiya's JOIN stays off Akai's card before File 824)
+      .filter((e) => (node.kind === 'persona' ? e.persona_id === node.id : !e.persona_id || node.personaIds.includes(e.persona_id)))
       .filter((e) => isWithinProgress(e, progress, mappings))
       .map((e) => ({ e, i: eventIndexForMode(e, mode, mappings) }))
       // only up to the current point: later events can name identities that are not revealed yet
       .filter((x): x is { e: typeof x.e; i: number } => x.i !== undefined && x.i <= curIndex)
       .sort((a, b) => a.i - b.i);
-  }, [entity, node, personas, progress, mappings, mode, point, dataSet, curIndex]);
+  }, [entity, node, progress, mappings, mode, curIndex, dataSet]);
 
   if (!entity) return null;
   const p = personas[face % Math.max(1, personas.length)];
@@ -65,7 +62,7 @@ export default function PersonCard({ node, dataSet, point, mode, progress, godEy
   };
   const cur = mode === 'episode' ? point.episodeIndex ?? 0 : point.chapterIndex ?? 0;
   const fa = entity.first_appearance;
-  const status = node.dimmed ? (node.status === 'FAKE_DEAD' && !godEye ? '已死亡（表世界）' : node.status === 'LEFT' ? '离开' : '已死亡') : node.status === 'FAKE_DEAD' ? '存活（假死）' : node.status === 'EXPOSED' ? '身份已暴露' : '活跃';
+  const status = node.dimmed ? (node.status === 'LEFT' ? '离开' : '已死亡') : node.status === 'EXPOSED' ? '身份已暴露' : '活跃';
   const unit = mode === 'episode' ? '集' : '话';
 
   return (
@@ -99,6 +96,7 @@ export default function PersonCard({ node, dataSet, point, mode, progress, godEy
                   </>
                 )}
                 <span className="tag tag-status">{status}</span>
+                {node.fakeDead && <span className="tag tag-fake" data-testid="card-fake-badge" title="假死：对外宣称已死亡，其实还活着">假死</span>}
               </p>
             </div>
           </div>

@@ -23,7 +23,7 @@ const p = (id: string, faction: Persona['faction'], extra: Partial<Persona> = {}
 });
 
 const opts = (o: Partial<SceneOptions> = {}): SceneOptions => ({
-  godEye: false, flipped: new Set(), showSupporting: false, factionFilters: {}, ...o,
+  showSupporting: false, factionFilters: {}, ...o,
 });
 
 function sceneAt(point: TimePoint, o: Partial<SceneOptions> = {}) {
@@ -70,18 +70,21 @@ describe('middle-band classification', () => {
     expect(classifyZone(vermouth.personas)).toBe('black-edge');
   });
 
-  it('OTHER personas (Sharon Vineyard) get their own neutral strip at the top of the black zone, never the mole band', () => {
+  it('OTHER personas get their own neutral strip at the top of the black zone, never the mole band', () => {
     const vermouth = data.entities.find((e) => e.entity_id === 'e_vermouth') as Entity;
     const sharon = vermouth.personas.find((x) => x.persona_id === 'p_sharon_vineyard')!;
     expect(personaZone(vermouth, sharon)).toBe('other');
     expect(ZONE_BOUNDS.other[0]).toBeGreaterThan(ZONE_BOUNDS.middle[1]);
     expect(ZONE_Y_BAND.other![1]).toBeLessThanOrEqual(0.25);
-    const sc = sceneAt({ episodeIndex: data.metadata.totalEpisodes });
-    const sharonNode = sc.nodes.find((n) => n.id === 'p_sharon_vineyard')!;
-    expect(sharonNode.zone).toBe('other');
-    expect(sharonNode.masked).toBe(false);
+    const sc = sceneAt({ episodeIndex: data.metadata.totalEpisodes }, { showSupporting: true });
+    // Sharon is a revealed identity of Vermouth, so she merges into Vermouth's node on the black edge
+    expect(sc.personaNode.get('p_sharon_vineyard')).toBe('e_vermouth');
+    // OTHER-only entities (Toichi Kuroba, Kaitou Kid) sit in the neutral strip
+    expect(sc.nodes.find((n) => n.id === 'e_toichi_kuroba')?.zone).toBe('other');
+    expect(sc.nodes.find((n) => n.id === 'e_kaitou_kid')?.zone).toBe('other');
     // links touching OTHER are never drawn as gold cross-faction links
-    expect(sc.edges.filter((e) => e.source === 'p_sharon_vineyard' || e.target === 'p_sharon_vineyard').every((e) => !e.cross)).toBe(true);
+    const others = new Set(sc.nodes.filter((n) => n.zone === 'other').map((n) => n.id));
+    expect(sc.edges.filter((e) => others.has(e.source) || others.has(e.target)).every((e) => !e.cross)).toBe(true);
   });
 
   it('main line: BLACK personas, cross-faction, FBI/CIA/PSB and anyone in a link (~40-50 people)', () => {
@@ -95,7 +98,7 @@ describe('middle-band classification', () => {
 });
 
 describe('partial merging (two-step reveals)', () => {
-  const furuya = (pt: TimePoint) => sceneAt(pt, { godEye: true }).nodes.filter((n) => n.entityId === 'e_furuya');
+  const furuya = (pt: TimePoint) => sceneAt(pt).nodes.filter((n) => n.entityId === 'e_furuya');
 
   it('Furuya at File 822 / 850 / 900: Amuro red + Bourbon black → 安室透 / 波本 in the band → 降谷零 joins', () => {
     const a = furuya({ chapterIndex: 822 });
@@ -118,11 +121,9 @@ describe('partial merging (two-step reveals)', () => {
 
   it('"降谷零" never appears anywhere in the scene before File 897 / ep 783', () => {
     for (const pt of [{ chapterIndex: 793 }, { chapterIndex: 896 }, { episodeIndex: 782 }]) {
-      for (const godEye of [false, true]) {
-        const sc = sceneAt(pt, { godEye, flipped: new Set(['e_furuya']) });
-        expect(sc.nodes.some((n) => n.label.includes('降谷零'))).toBe(false);
-        expect(sc.personaNode.has('p_furuya_psb')).toBe(false);
-      }
+      const sc = sceneAt(pt);
+      expect(sc.nodes.some((n) => n.label.includes('降谷零'))).toBe(false);
+      expect(sc.personaNode.has('p_furuya_psb')).toBe(false);
     }
   });
 
@@ -133,23 +134,20 @@ describe('partial merging (two-step reveals)', () => {
     expect(at850.faction).toBe('DUAL'); // gold ring
     const at900 = furuya({ chapterIndex: 900 })[0];
     expect(at900.stance).toEqual({ label: '正义阵营 · 公安', tone: 'RED' });
-    // surface mode after a flip uses the same rule
-    const flipped = sceneAt({ chapterIndex: 850 }, { flipped: new Set(['e_furuya']) }).nodes.find((n) => n.id === 'e_furuya')!;
-    expect(flipped.stance?.label).toBe('双面 · 立场未明');
   });
 
   it('Akai between File 599 and 824 shows Justice: his FBI identity is already public', () => {
-    const akai = sceneAt({ chapterIndex: 700 }, { godEye: true }).nodes.find((n) => n.id === 'e_akai')!;
+    const akai = sceneAt({ chapterIndex: 700 }).nodes.find((n) => n.id === 'e_akai')!;
     expect(akai.zone).toBe('middle');
     expect(akai.stance).toEqual({ label: '正义阵营 · FBI', tone: 'RED' });
-    const kir = sceneAt({ chapterIndex: 700 }, { godEye: true }).nodes.find((n) => n.id === 'e_hondou')!;
+    const kir = sceneAt({ chapterIndex: 700 }).nodes.find((n) => n.id === 'e_hondou')!;
     expect(kir.stance).toEqual({ label: '正义阵营 · CIA', tone: 'RED' });
   });
 
   it('Akai: FBI alone, then + Moroboshi Dai after File 599, then + Okiya after File 824', () => {
-    const akai = (pt: TimePoint) => sceneAt(pt, { godEye: true }).nodes.filter((n) => n.entityId === 'e_akai');
+    const akai = (pt: TimePoint) => sceneAt(pt).nodes.filter((n) => n.entityId === 'e_akai');
     const a = akai({ chapterIndex: 598 });
-    // Dai is hidden, Okiya is not on stage yet (File 622): the god-view node holds only the FBI persona
+    // Dai is hidden, Okiya is not on stage yet (File 622): the merged node holds only the FBI persona
     expect(a.map((n) => n.id)).toEqual(['e_akai']);
     expect(a[0].personaIds).toEqual(['p_akai_fbi']);
     expect(a[0].zone).toBe('red');
@@ -167,7 +165,7 @@ describe('partial merging (two-step reveals)', () => {
     const before = sceneAt({ chapterIndex: 598 });
     expect(before.personaNode.has('p_akai_bo')).toBe(false);
     expect(before.edges.some((e) => e.source === 'p_akai_bo' || e.target === 'p_akai_bo')).toBe(false);
-    const kir = sceneAt({ episodeIndex: 450 }, { godEye: true });
+    const kir = sceneAt({ episodeIndex: 450 });
     expect(kir.personaNode.has('p_hondou')).toBe(false);
     expect(kir.nodes.find((n) => n.id === 'p_kir')?.zone).toBe('black');
   });
@@ -179,75 +177,60 @@ describe('partial merging (two-step reveals)', () => {
   });
 });
 
-describe('scene: surface mode and the mole opening', () => {
+describe('scene: single (god) view', () => {
   const latest = { episodeIndex: data.metadata.totalEpisodes };
 
-  it('masks the four BLACK mole personas in the middle band and keeps their red personas red', () => {
+  it('at the latest point the four moles are merged gold nodes in the middle band; no persona of theirs is drawn alone', () => {
     const sc = sceneAt(latest);
-    const masked = sc.nodes.filter((n) => n.masked).map((n) => n.id).sort();
-    expect(masked).toEqual(['p_akai_bo', 'p_furuya_bourbon', 'p_kir', 'p_miyano_shiho']);
-    // masked labels are codenames only, never real names
-    const label = (id: string) => sc.nodes.find((n) => n.id === id)!.label;
-    expect(label('p_miyano_shiho')).toBe('雪莉');
-    expect(label('p_kir')).toBe('基尔');
-    expect(label('p_furuya_bourbon')).toBe('波本');
-    expect(label('p_akai_bo')).toBe('黑麦威士忌');
-    for (const n of sc.nodes.filter((x) => x.masked)) expect(n.zone).toBe('middle');
-    expect(sc.nodes.find((n) => n.id === 'p_furuya_amuro')?.zone).toBe('red');
-    expect(sc.nodes.find((n) => n.id === 'p_haibara')?.zone).toBe('red');
-    expect(sc.maskedEntityIds.sort()).toEqual(['e_akai', 'e_furuya', 'e_hondou', 'e_miyano_shiho']);
+    for (const id of ['e_akai', 'e_furuya', 'e_hondou', 'e_miyano_shiho']) {
+      const n = sc.nodes.find((x) => x.id === id)!;
+      expect(n.kind).toBe('entity');
+      expect(n.zone).toBe('middle');
+      expect(n.faction).toBe('DUAL'); // gold ring
+    }
+    for (const pid of ['p_akai_bo', 'p_furuya_bourbon', 'p_furuya_amuro', 'p_kir', 'p_miyano_shiho', 'p_haibara']) {
+      expect(sc.nodes.some((n) => n.id === pid)).toBe(false);
+    }
+    expect(sc.nodes.find((n) => n.id === 'e_furuya')!.personaIds.sort()).toEqual(['p_furuya_amuro', 'p_furuya_bourbon', 'p_furuya_psb']);
   });
 
-  it('does not redirect links onto the masked node', () => {
+  it('links of merged personas move onto the merged node', () => {
     const sc = sceneAt(latest);
     const amuroLinks = data.links.filter((l) => l.source_persona_id === 'p_furuya_amuro' || l.target_persona_id === 'p_furuya_amuro');
-    const nodeEdges = sc.edges.filter((e) => e.source === 'p_furuya_amuro' || e.target === 'p_furuya_amuro');
-    expect(nodeEdges.length).toBe(amuroLinks.length);
-    expect(sc.edges.some((e) => e.source === 'p_furuya_bourbon' && amuroLinks.some((l) => l.target_persona_id === e.target))).toBe(false);
+    expect(amuroLinks.length).toBeGreaterThan(0);
+    expect(sc.personaNode.get('p_furuya_amuro')).toBe('e_furuya');
+    expect(sc.edges.some((e) => e.source === 'e_furuya' || e.target === 'e_furuya')).toBe(true);
+    expect(sc.edges.some((e) => e.source === 'p_furuya_amuro' || e.target === 'p_furuya_amuro')).toBe(false);
   });
 
-  it('flipping merges the revealed personas into one gold node in the middle band', () => {
-    const sc = sceneAt(latest, { flipped: new Set(['e_furuya']) });
-    const node = sc.nodes.find((n) => n.id === 'e_furuya')!;
-    expect(node.kind).toBe('entity');
-    expect(node.zone).toBe('middle');
-    expect(node.faction).toBe('DUAL');
-    expect(node.personaIds.sort()).toEqual(['p_furuya_amuro', 'p_furuya_bourbon', 'p_furuya_psb']);
-    expect(sc.nodes.some((n) => n.id === 'p_furuya_amuro' || n.id === 'p_furuya_bourbon')).toBe(false);
-    expect(sc.maskedEntityIds).not.toContain('e_furuya');
-  });
-
-  it('before Bourbon is revealed (ep 700) he is an ordinary org member: not masked, not merged', () => {
-    for (const godEye of [false, true]) {
-      const sc = sceneAt({ episodeIndex: 700 }, { godEye });
-      expect(sc.nodes.find((n) => n.id === 'p_furuya_amuro')?.zone).toBe('red');
-      const bourbon = sc.nodes.find((n) => n.id === 'p_furuya_bourbon')!;
-      expect(bourbon.masked).toBe(false);
-      expect(bourbon.zone).toBe('black');
-      expect(bourbon.kind).toBe('persona');
-    }
+  it('before Bourbon is revealed (ep 700) he is an ordinary org member, not merged', () => {
+    const sc = sceneAt({ episodeIndex: 700 });
+    expect(sc.nodes.find((n) => n.id === 'p_furuya_amuro')?.zone).toBe('red');
+    const bourbon = sc.nodes.find((n) => n.id === 'p_furuya_bourbon')!;
+    expect(bourbon.zone).toBe('black');
+    expect(bourbon.kind).toBe('persona');
+    expect(sc.nodes.some((n) => n.id === 'e_furuya')).toBe(false);
   });
 
   it('the Boss is a "BOSS ?" silhouette before ep 942, Renya Karasuma after', () => {
-    const before = sceneAt({ episodeIndex: 941 }, { godEye: true }).nodes.find((n) => n.entityId === 'e_renya_karasuma')!;
+    const before = sceneAt({ episodeIndex: 941 }).nodes.find((n) => n.entityId === 'e_renya_karasuma')!;
     expect(before.silhouette).toBe(true);
     expect(before.label).toBe('BOSS ?');
     expect(before.avatar).toBeUndefined();
-    const after = sceneAt({ episodeIndex: 942 }, { godEye: true }).nodes.find((n) => n.entityId === 'e_renya_karasuma')!;
+    const after = sceneAt({ episodeIndex: 942 }).nodes.find((n) => n.entityId === 'e_renya_karasuma')!;
     expect(after.silhouette).toBe(false);
     expect(after.label).toBe('乌丸莲耶');
   });
 
-  it('god view: every revealed cross-faction entity is one node in the middle band, Vermouth on the black edge', () => {
-    const sc = sceneAt(latest, { godEye: true });
+  it('every revealed cross-faction entity is one node in the middle band, Vermouth on the black edge', () => {
+    const sc = sceneAt(latest);
     const middle = sc.nodes.filter((n) => n.zone === 'middle').map((n) => n.id).sort();
     expect(middle).toEqual(['e_akai', 'e_furuya', 'e_hondou', 'e_miyano_shiho']);
     expect(sc.nodes.find((n) => n.id === 'e_vermouth')?.zone).toBe('black-edge');
-    expect(sc.nodes.every((n) => !n.masked)).toBe(true);
   });
 
   it('cross-faction links are flagged', () => {
-    const sc = sceneAt(latest, { godEye: true });
+    const sc = sceneAt(latest);
     const gin = sc.edges.find((e) => (e.source === 'e_gin' && e.target === 'e_vermouth') || (e.target === 'e_gin' && e.source === 'e_vermouth'));
     if (gin) expect(gin.cross).toBe(false);
     expect(sc.edges.some((e) => e.cross)).toBe(true);
@@ -259,7 +242,7 @@ describe('scene: surface mode and the mole opening', () => {
     expect(b).toBeGreaterThan(a);
   });
 
-  it('FAKE_DEATH: dimmed (dead) in surface mode, alive in god view; DEATH dimmed in both', () => {
+  it('FAKE_DEATH: shown alive with the 假死 badge flag (only after the event); DEATH dimmed', () => {
     const mini: DataSet = {
       ...data,
       entities: [
@@ -274,13 +257,9 @@ describe('scene: surface mode and the mole opening', () => {
         { id: 'd', entity_id: 'e_y', type: 'DEATH', episodeIndex: 5, description: '' },
       ],
     };
-    const pt = { episodeIndex: 6 };
-    const states = snapshotStates(computeSnapshot(mini, pt));
-    const surf = buildScene(mini, states, [], pt, opts());
-    const god = buildScene(mini, states, [], pt, opts({ godEye: true }));
-    expect(surf.nodes.find((n) => n.entityId === 'e_x')?.dimmed).toBe(true);
-    expect(god.nodes.find((n) => n.entityId === 'e_x')?.dimmed).toBe(false);
-    expect(surf.nodes.find((n) => n.entityId === 'e_y')?.dimmed).toBe(true);
-    expect(god.nodes.find((n) => n.entityId === 'e_y')?.dimmed).toBe(true);
+    const at = (ep: number) => buildScene(mini, snapshotStates(computeSnapshot(mini, { episodeIndex: ep })), [], { episodeIndex: ep }, opts());
+    expect(at(4).nodes.find((n) => n.entityId === 'e_x')).toMatchObject({ dimmed: false, fakeDead: false });
+    expect(at(6).nodes.find((n) => n.entityId === 'e_x')).toMatchObject({ dimmed: false, fakeDead: true, status: 'FAKE_DEAD' });
+    expect(at(6).nodes.find((n) => n.entityId === 'e_y')).toMatchObject({ dimmed: true, fakeDead: false });
   });
 });

@@ -15,8 +15,6 @@ import { ZONE_ANCHOR, ZONE_BOUNDS, ZONE_Y_BAND, sideOf } from '../engines/scene'
 import type { CoAppearancePair } from '../engines/co-appearance';
 
 const BASE_URL = import.meta.env.BASE_URL ?? '/';
-/** links a masked mole shows before it is hovered / selected */
-export const MASKED_EDGE_LIMIT = 2;
 
 interface SimNode extends SimulationNodeDatum {
   id: string;
@@ -35,8 +33,6 @@ export interface RedBlackGraphProps {
   onHover: (id: string | null) => void;
   onNodeClick: (node: SceneNode) => void;
   onBackgroundClick: () => void;
-  /** entity ids that entered the scene by flipping (play the flip animation) */
-  flippedIds: ReadonlySet<string>;
   /** search hits: when set, every other node is faded */
   highlightIds?: ReadonlySet<string> | null;
 }
@@ -56,8 +52,6 @@ function avatarUrl(a?: string) {
 function radiusFor(n: SceneNode, min: number, max: number, compact: boolean): number {
   const t = max === min ? 0.5 : Math.sqrt((n.appearances - min) / (max - min));
   const r = (compact ? 7 : 12) + t * (compact ? 11 : 22);
-  // masked moles all look the same: their size must not hint at who they are
-  if (n.masked) return compact ? 14 : 24;
   return n.zone === 'middle' ? Math.max(r, compact ? 14 : 22) : r;
 }
 
@@ -78,7 +72,6 @@ export default function RedBlackGraph({
   onHover,
   onNodeClick,
   onBackgroundClick,
-  flippedIds,
   highlightIds,
 }: RedBlackGraphProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -114,7 +107,7 @@ export default function RedBlackGraph({
     const pick = (eid: string) => {
       const ns = nodesByEntity.get(eid);
       if (!ns) return undefined;
-      return ns.find((n) => n.kind === 'entity') ?? ns.find((n) => !n.masked) ?? ns[0];
+      return ns.find((n) => n.kind === 'entity') ?? ns[0];
     };
     const maxCount = Math.max(1, ...coPairs.map((p) => p.count));
     const out: { id: string; source: string; target: string; w: number; count: number; sameSide: boolean }[] = [];
@@ -296,23 +289,6 @@ export default function RedBlackGraph({
   const labelRank = compact ? 4 : 8;
   const { w, h } = size;
 
-  // masked moles show only a couple of links until they are hovered or selected
-  const hiddenEdges = useMemo(() => {
-    const PRIORITY: Record<string, number> = { superior_subordinate: 0, colleague: 1, family: 2, romantic: 3, rivalry: 4, friendship: 5, master_apprentice: 6 };
-    const masked = new Set(scene.nodes.filter((n) => n.masked).map((n) => n.id));
-    const hidden = new Set<string>();
-    for (const m of masked) {
-      if (m === focusId) continue;
-      const mine = scene.edges
-        .filter((e) => e.source === m || e.target === m)
-        .sort((a, b) => (PRIORITY[a.type] ?? 9) - (PRIORITY[b.type] ?? 9) || a.id.localeCompare(b.id));
-      for (const e of mine.slice(MASKED_EDGE_LIMIT)) {
-        if (e.source !== focusId && e.target !== focusId) hidden.add(e.id);
-      }
-    }
-    return hidden;
-  }, [scene, focusId]);
-
   // greedy label placement: focus first, then the mole band, neighbours, big names; skip collisions
   const labelPos = (() => {
     const out = new Map<string, { x: number; y: number }>();
@@ -371,7 +347,6 @@ export default function RedBlackGraph({
     if (!a || !b) return null;
     const active = neighbours ? neighbours.has(e.source) && neighbours.has(e.target) && (e.source === focusId || e.target === focusId) : false;
     const faded = neighbours && !active;
-    if (hiddenEdges.has(e.id)) return null;
     const tone = e.cross ? 'cross' : a.node.zone === 'other' || b.node.zone === 'other' ? 'neutral' : a.node.zone === 'red' ? 'red' : 'black';
     return (
       <g key={e.id} className={`edge edge-${tone}${active ? ' is-active' : ''}${faded ? ' is-faded' : ''}`}>
@@ -440,16 +415,15 @@ export default function RedBlackGraph({
               const isFocus = n.id === selectedId || n.id === hoveredId;
               const lp = labelPos.get(n.id);
               const href = avatarUrl(n.avatar);
-              const ring = n.masked ? 'var(--c-gold)' : n.silhouette ? '#3a3a42' : RING[n.faction] ?? RING.OTHER;
+              const ring = n.silhouette ? '#3a3a42' : RING[n.faction] ?? RING.OTHER;
               const cls = [
                 'node',
-                n.kind === 'entity' && flippedIds.has(n.entityId) ? 'node-flip' : 'node-enter',
+                'node-enter',
                 n.dimmed ? 'is-dimmed' : '',
-                n.status === 'EXPOSED' && !n.masked ? 'is-exposed' : '',
+                n.status === 'EXPOSED' ? 'is-exposed' : '',
                 faded ? 'is-faded' : '',
                 isFocus ? 'is-focus' : '',
-                n.masked ? 'is-masked' : '',
-                n.zone === 'middle' && !n.masked ? 'is-mole' : '',
+                n.zone === 'middle' ? 'is-mole' : '',
               ].join(' ');
               return (
                 <g
@@ -461,15 +435,15 @@ export default function RedBlackGraph({
                   onPointerEnter={() => onHover(n.id)}
                   onPointerLeave={() => onHover(null)}
                   role="button"
-                  aria-label={n.masked ? `${n.label}：身份未揭晓，点击翻牌` : n.label}
+                  aria-label={n.fakeDead ? `${n.label}（假死）` : n.label}
                   tabIndex={0}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onNodeClick(n); }}
                 >
                   <g className={cls}>
-                    {n.zone === 'middle' && !n.masked && <circle r={r + 5} className="mole-halo" />}
+                    {n.zone === 'middle' && <circle r={r + 5} className="mole-halo" />}
                     <circle r={r} className="node-bg" />
-                    {n.masked || n.silhouette ? (
-                      <text className={n.masked ? 'mask-q' : 'sil-q'} dy="0.36em" fontSize={r * 0.95}>?</text>
+                    {n.silhouette ? (
+                      <text className="sil-q" dy="0.36em" fontSize={r * 0.95}>?</text>
                     ) : href ? (
                       <image href={href} x={-r} y={-r} width={r * 2} height={r * 2} clipPath="url(#rb-clip)" preserveAspectRatio="xMidYMid slice" className="node-img" />
                     ) : (
@@ -477,6 +451,12 @@ export default function RedBlackGraph({
                     )}
                     <circle r={r} className="node-ring" stroke={ring} strokeWidth={n.zone === 'middle' ? 2.5 : n.rank < labelRank ? 2.2 : 1.6} strokeDasharray={n.silhouette ? '3 3' : undefined} />
                     {n.dimmed && <line x1={-r * 0.7} y1={-r * 0.7} x2={r * 0.7} y2={r * 0.7} className="dead-mark" />}
+                    {n.fakeDead && (
+                      <g className="fake-badge" transform={`translate(${r * 0.72},${-r * 0.78})`} data-testid={`fake-badge-${n.id}`}>
+                        <rect x={-13} y={-7} width={26} height={14} rx={7} />
+                        <text dy="0.35em">假死</text>
+                      </g>
+                    )}
                   </g>
                   {lp && (
                     <text x={lp.x} y={lp.y} className={`node-label${n.zone === 'middle' ? ' node-label-gold' : n.zone === 'other' ? ' node-label-neutral' : ''}`}>
