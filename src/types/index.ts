@@ -23,6 +23,8 @@ export interface KeyEvent {
   description: string;
   involvedCharacterIds: string[];
   type: 'character' | 'relationship';
+  /** 仅在某一版本成立（来自 CharacterEvent.onlyIn），另一模式下不显示 */
+  onlyIn?: 'manga' | 'anime';
 }
 
 /** 剧情篇章 */
@@ -215,16 +217,25 @@ export interface Link {
 // ============================================================
 
 /** 角色事件类型 */
-export type CharacterEventType = 'JOIN' | 'LEAVE' | 'DEATH' | 'EXPOSED' | 'DEFECT';
+/**
+ * 角色事件类型
+ * - PLOT：主线剧情节点，只做时间轴标注，不改变角色状态
+ * - FAKE_DEATH：假死。表世界模式按已死亡显示（不出现在关系图中），上帝视角按存活显示
+ */
+export type CharacterEventType = 'JOIN' | 'LEAVE' | 'DEATH' | 'EXPOSED' | 'DEFECT' | 'PLOT' | 'FAKE_DEATH';
 
 /** 角色事件 */
 export interface CharacterEvent {
   id: string;
   /** 引用 Entity */
   entity_id: string;
+  /** 事件发生时使用的身份（可选，须属于同一 Entity） */
+  persona_id?: string;
   type: CharacterEventType;
   episodeIndex?: number;
   chapterIndex?: number;
+  /** 仅在某一版本成立：manga = 只在漫画模式显示（动画模式下忽略，不经映射换算）；anime 反之 */
+  onlyIn?: 'manga' | 'anime';
   description: string;
 }
 
@@ -273,7 +284,8 @@ export interface CharacterState {
   name: I18nName;
   codename?: string;
   avatar: string;
-  status: 'ACTIVE' | 'LEFT' | 'DEAD' | 'EXPOSED';
+  /** FAKE_DEAD：假死（表世界视为死亡，上帝视角视为存活） */
+  status: 'ACTIVE' | 'LEFT' | 'DEAD' | 'EXPOSED' | 'FAKE_DEAD';
   /** 所属阵营 */
   faction: Faction;
   /** 子阵营（可选） */

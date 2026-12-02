@@ -1,0 +1,71 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_shinichi",
+    "data": {
+      "entity_id": "e_shinichi",
+      "type": "PLOT",
+      "episodeIndex": 1,
+      "chapterIndex": 1,
+      "description": "新一在热带乐园撞见琴酒与伏特加的勒索交易，被打晕后灌下APTX4869。"
+    },
+    "description": "新一在热带乐园撞见琴酒与伏特加的勒索交易，被打晕后灌下APTX4869。",
+    "confidence": "high"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_conan",
+    "data": {
+      "entity_id": "e_shinichi",
+      "type": "JOIN",
+      "episodeIndex": 1,
+      "chapterIndex": 1,
+      "description": "新一服药后身体缩小，开始以江户川柯南的身份生活，并立誓揪出黑衣人。"
+    },
+    "description": "新一服药后身体缩小，开始以江户川柯南的身份生活，并立誓揪出黑衣人。",
+    "confidence": "high"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_gin",
+    "data": {
+      "entity_id": "e_gin",
+      "type": "PLOT",
+      "episodeIndex": 1,
+      "chapterIndex": 1,
+      "description": "琴酒为避开警方耳目，没有开枪，而是用组织的新毒药处理新一，并以为他已经死亡。"
+    },
+    "description": "琴酒为避开警方耳目，没有开枪，而是用组织的新毒药处理新一，并以为他已经死亡。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_gin",
+      "target_persona_id": "p_vodka",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Partner and subordinate",
+        "zh": "搭档兼下属",
+        "ja": "相棒・部下"
+      }
+    },
+    "description": "伏特加一直跟随琴酒行动，听从其指挥。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_conan",
+      "target_persona_id": "p_gin",
+      "type": "rivalry",
+      "label": {
+        "en": "Nemesis",
+        "zh": "宿敌",
+        "ja": "宿敵"
+      }
+    },
+    "description": "琴酒是把新一变小的元凶，柯南一心要将其绳之以法。",
+    "confidence": "high"
+  }
+]

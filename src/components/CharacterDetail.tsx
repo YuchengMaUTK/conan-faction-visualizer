@@ -14,6 +14,8 @@ const EVENT_TYPE_LABELS: Record<CharacterEventType, string> = {
   DEATH: '牺牲',
   EXPOSED: '身份暴露',
   DEFECT: '叛变',
+  PLOT: '剧情',
+  FAKE_DEATH: '假死',
 };
 
 const EVENT_TYPE_COLORS: Record<CharacterEventType, string> = {
@@ -22,6 +24,8 @@ const EVENT_TYPE_COLORS: Record<CharacterEventType, string> = {
   DEATH: '#6b7280',
   EXPOSED: '#f59e0b',
   DEFECT: '#ef4444',
+  PLOT: '#64748b',
+  FAKE_DEATH: '#a855f7',
 };
 
 const FACTION_LABELS: Record<Faction, string> = {

@@ -1,0 +1,15 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_vermouth",
+    "data": {
+      "entity_id": "e_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 274,
+      "chapterIndex": 355,
+      "description": "贝尔摩德以新出医生的身份给兰看病，扮演开始露出破绽，被病人说\"像换了个人\"。"
+    },
+    "description": "贝尔摩德以新出医生的身份给兰看病，扮演开始露出破绽，被病人说\"像换了个人\"。",
+    "confidence": "high"
+  }
+]

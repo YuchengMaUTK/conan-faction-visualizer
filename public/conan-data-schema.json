@@ -303,10 +303,15 @@
           "description": "关联 Entity ID / Associated Entity ID",
           "pattern": "^e_"
         },
+        "persona_id": {
+          "type": "string",
+          "description": "事件发生时使用的身份（可选，须属于同一 Entity） / Persona in use for this event (optional, must belong to the same Entity)",
+          "pattern": "^p_"
+        },
         "type": {
           "type": "string",
-          "enum": ["JOIN", "LEAVE", "DEATH", "EXPOSED", "DEFECT"],
-          "description": "事件类型 / Event type"
+          "enum": ["JOIN", "LEAVE", "DEATH", "EXPOSED", "DEFECT", "PLOT", "FAKE_DEATH"],
+          "description": "事件类型 / Event type. PLOT = 剧情节点，不改变状态 / plot milestone, no status change; FAKE_DEATH = 假死：表世界按死亡显示，上帝视角按存活显示 / fake death: dead in Surface Mode, alive in God Eye Mode"
         },
         "episodeIndex": {
           "type": "integer",
@@ -315,6 +320,11 @@
         "chapterIndex": {
           "type": "integer",
           "description": "关联漫画话数 / Associated manga chapter index"
+        },
+        "onlyIn": {
+          "type": "string",
+          "enum": ["manga", "anime"],
+          "description": "仅在某一版本成立（可选）。manga = 只在漫画模式显示，动画模式下忽略且不经映射换算；anime 反之 / Only true in one adaptation (optional): the event is ignored in the other timeline mode, with no mapping fallback"
         },
         "description": {
           "type": "string",

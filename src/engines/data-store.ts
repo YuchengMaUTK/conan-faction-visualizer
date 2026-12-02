@@ -91,18 +91,35 @@ export function checkReferenceConsistency(data: DataSet): { cleaned: DataSet; wa
     }
   }
 
-  // 5. Validate characterEvents[].entity_id references a valid Entity
-  const validCharacterEvents = data.characterEvents.filter((evt) => {
-    if (!entityIdSet.has(evt.entity_id)) {
+  // 5. Validate characterEvents[].entity_id references a valid Entity,
+  //    and optional persona_id belongs to that Entity (otherwise the persona_id is dropped)
+  const personaOwner = new Map<string, string>();
+  for (const entity of data.entities) {
+    for (const persona of entity.personas) personaOwner.set(persona.persona_id, entity.entity_id);
+  }
+  const validCharacterEvents = data.characterEvents
+    .filter((evt) => {
+      if (!entityIdSet.has(evt.entity_id)) {
+        warnings.push({
+          path: `characterEvents[${evt.id}].entity_id`,
+          message: `CharacterEvent "${evt.id}" references non-existent entity "${evt.entity_id}"`,
+          code: 'INVALID_REFERENCE',
+        });
+        return false;
+      }
+      return true;
+    })
+    .map((evt) => {
+      if (evt.persona_id === undefined || personaOwner.get(evt.persona_id) === evt.entity_id) return evt;
       warnings.push({
-        path: `characterEvents[${evt.id}].entity_id`,
-        message: `CharacterEvent "${evt.id}" references non-existent entity "${evt.entity_id}"`,
+        path: `characterEvents[${evt.id}].persona_id`,
+        message: `CharacterEvent "${evt.id}" persona "${evt.persona_id}" does not belong to entity "${evt.entity_id}"`,
         code: 'INVALID_REFERENCE',
       });
-      return false;
-    }
-    return true;
-  });
+      const { persona_id: _p, ...rest } = evt;
+      void _p;
+      return rest;
+    });
 
   // 6. Validate links[].source_persona_id and target_persona_id reference valid Personas
   const validLinks = data.links.filter((link) => {

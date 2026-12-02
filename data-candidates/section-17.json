@@ -1,0 +1,64 @@
+[
+  {
+    "id": "evt-bo-s17-01",
+    "kind": "characterEvent",
+    "data": {
+      "id": "evt-bo-s17-01",
+      "entity_id": "e_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 272,
+      "chapterIndex": 340,
+      "description": "贝尔摩德给琴酒写了一封带挑逗意味的信，又把飞镖射向雪莉的照片。"
+    },
+    "description": "贝尔摩德给琴酒写了一封带挑逗意味的信，又把飞镖射向雪莉的照片。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 17,
+      "revid": 394350
+    },
+    "persona_id": "p_vermouth"
+  },
+  {
+    "id": "lnk-bo-s17-01",
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_ran",
+      "type": "friendship",
+      "label": {
+        "en": "\"Angel\"",
+        "zh": "\"天使\"",
+        "ja": "エンジェル"
+      }
+    },
+    "description": "贝尔摩德把兰称作\"天使\"，对她怀有特殊感情。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 17,
+      "revid": 394350
+    }
+  },
+  {
+    "id": "lnk-bo-s17-02",
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "rivalry",
+      "label": {
+        "en": "Wants her dead",
+        "zh": "欲除之而后快",
+        "ja": "抹殺対象"
+      }
+    },
+    "description": "雪莉的照片钉在贝尔摩德的飞镖靶上，她一心想杀掉雪莉。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 17,
+      "revid": 394350
+    }
+  }
+]

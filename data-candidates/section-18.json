@@ -1,0 +1,130 @@
+[
+  {
+    "id": "evt-bo-s18-01",
+    "kind": "characterEvent",
+    "data": {
+      "id": "evt-bo-s18-01",
+      "entity_id": "e_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 286,
+      "chapterIndex": 350,
+      "description": "回忆一年前的纽约：莎朗·温亚德以有希子老友的身份，结识了新一和兰。"
+    },
+    "description": "回忆一年前的纽约：莎朗·温亚德以有希子老友的身份，结识了新一和兰。",
+    "confidence": "medium",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 18,
+      "revid": 394350
+    },
+    "persona_id": "p_sharon_vineyard",
+    "confidence_reason": "这一段是回忆，事件实际发生在一年前，时间点取它在作品中出现的那一话。"
+  },
+  {
+    "id": "evt-bo-s18-02",
+    "kind": "characterEvent",
+    "data": {
+      "id": "evt-bo-s18-02",
+      "entity_id": "e_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 288,
+      "chapterIndex": 354,
+      "description": "贝尔摩德扮成银发连环杀手时险些坠楼，被新一和兰救下。"
+    },
+    "description": "贝尔摩德扮成银发连环杀手时险些坠楼，被新一和兰救下。",
+    "confidence": "medium",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 18,
+      "revid": 394350
+    },
+    "persona_id": "p_vermouth",
+    "confidence_reason": "这一段是回忆，事件实际发生在一年前，时间点取它在作品中出现的那一话。"
+  },
+  {
+    "id": "lnk-bo-s18-01",
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_sharon_vineyard",
+      "target_persona_id": "p_yukiko_kudo",
+      "type": "friendship",
+      "label": {
+        "en": "Old friends",
+        "zh": "老友",
+        "ja": "旧友"
+      }
+    },
+    "description": "莎朗与工藤有希子是多年好友，也都是女演员。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 18,
+      "revid": 394350
+    }
+  },
+  {
+    "id": "lnk-bo-s18-02",
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_sharon_vineyard",
+      "target_persona_id": "p_toichi_kuroba",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Disguise teacher",
+        "zh": "易容术师父",
+        "ja": "変装の師匠"
+      }
+    },
+    "description": "莎朗和有希子都跟一位著名魔术师学过易容术。",
+    "confidence": "medium",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 18,
+      "revid": 394350
+    },
+    "confidence_reason": "原文只说\"一位著名的日本魔术师\"，是根据链接对应到黑羽盗一的。"
+  },
+  {
+    "id": "lnk-bo-s18-03",
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_yukiko_kudo",
+      "target_persona_id": "p_toichi_kuroba",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Disguise teacher",
+        "zh": "易容术师父",
+        "ja": "変装の師匠"
+      }
+    },
+    "description": "有希子年轻时向黑羽盗一学习易容术。",
+    "confidence": "medium",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 18,
+      "revid": 394350
+    },
+    "confidence_reason": "原文只说\"一位著名的日本魔术师\"，是根据链接对应到黑羽盗一的。"
+  },
+  {
+    "id": "lnk-bo-s18-04",
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_shinichi",
+      "target_persona_id": "p_vermouth",
+      "type": "rivalry",
+      "label": {
+        "en": "Vowed to arrest her",
+        "zh": "誓要将其逮捕",
+        "ja": "逮捕を誓う"
+      }
+    },
+    "description": "新一救了贝尔摩德一命，同时发誓总有一天要把她送进监狱。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 18,
+      "revid": 394350
+    }
+  }
+]

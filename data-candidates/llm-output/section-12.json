@@ -1,0 +1,142 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_gin",
+    "data": {
+      "entity_id": "e_gin",
+      "type": "PLOT",
+      "episodeIndex": 176,
+      "chapterIndex": 238,
+      "description": "琴酒在保时捷上发现雪莉的头发，在杯户城市饭店设伏等她现身。"
+    },
+    "description": "琴酒在保时捷上发现雪莉的头发，在杯户城市饭店设伏等她现身。",
+    "confidence": "high"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_miyano_shiho",
+    "data": {
+      "entity_id": "e_miyano_shiho",
+      "type": "PLOT",
+      "episodeIndex": 178,
+      "chapterIndex": 241,
+      "description": "灰原喝下白干暂时恢复成宫野志保，在屋顶被琴酒枪伤，在柯南掩护下逃脱。"
+    },
+    "description": "灰原喝下白干暂时恢复成宫野志保，在屋顶被琴酒枪伤，在柯南掩护下逃脱。",
+    "confidence": "high"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_pisco",
+    "data": {
+      "entity_id": "e_pisco",
+      "type": "DEATH",
+      "episodeIndex": 178,
+      "chapterIndex": 242,
+      "description": "皮斯科因作案时被拍到，被琴酒当场处决。"
+    },
+    "description": "皮斯科因作案时被拍到，被琴酒当场处决。",
+    "confidence": "high"
+  },
+  {
+    "kind": "correction",
+    "data": {
+      "collection": "entities",
+      "id": "e_pisco",
+      "patch": {
+        "status": "dead"
+      }
+    },
+    "description": "皮斯科在本节被琴酒处决，状态应为 dead。",
+    "confidence": "high"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_vermouth",
+    "data": {
+      "entity_id": "e_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 178,
+      "chapterIndex": 242,
+      "description": "贝尔摩德协助琴酒等人脱身，并决定暂时留在日本。"
+    },
+    "description": "贝尔摩德协助琴酒等人脱身，并决定暂时留在日本。",
+    "confidence": "medium",
+    "confidence_reason": "原文只是一句带过，她在日本的目的要到后续章节才逐步揭示。"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_pisco",
+      "target_persona_id": "p_gin",
+      "type": "colleague",
+      "label": {
+        "en": "Accomplice (executed by Gin)",
+        "zh": "同伙（被琴酒处决）",
+        "ja": "仲間（ジンに処刑）"
+      }
+    },
+    "description": "皮斯科按琴酒的命令行动，事后却被琴酒灭口。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_pisco",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "rivalry",
+      "label": {
+        "en": "Kidnapper",
+        "zh": "绑架者",
+        "ja": "誘拐犯"
+      }
+    },
+    "description": "皮斯科认出变小的雪莉并把她绑走，奉命要杀她。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_gin",
+      "type": "colleague",
+      "label": {
+        "en": "Associates",
+        "zh": "同伙",
+        "ja": "仲間"
+      }
+    },
+    "description": "贝尔摩德与琴酒同为组织核心成员，经常合作。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_pisco",
+      "type": "colleague",
+      "label": {
+        "en": "Accomplice",
+        "zh": "协助者",
+        "ja": "協力者"
+      }
+    },
+    "description": "皮斯科被警方盘问时，靠贝尔摩德帮忙脱身。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_conan",
+      "target_persona_id": "p_pisco",
+      "type": "rivalry",
+      "label": {
+        "en": "Adversary",
+        "zh": "对手",
+        "ja": "敵対"
+      }
+    },
+    "description": "柯南识破皮斯科的罪行，并从他手里救出灰原。",
+    "confidence": "high"
+  }
+]

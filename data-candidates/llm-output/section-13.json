@@ -1,0 +1,31 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_shinichi",
+    "data": {
+      "entity_id": "e_shinichi",
+      "type": "PLOT",
+      "episodeIndex": 193,
+      "chapterIndex": 260,
+      "description": "新一借助解药暂时恢复原貌，在学园剧的舞台上破解了命案。"
+    },
+    "description": "新一借助解药暂时恢复原貌，在学园剧的舞台上破解了命案。",
+    "confidence": "medium",
+    "confidence_reason": "原文没有写具体话数，取本节最后一话/最后一集。"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_conan",
+      "type": "rivalry",
+      "label": {
+        "en": "Watcher and target",
+        "zh": "监视对象",
+        "ja": "監視対象"
+      }
+    },
+    "description": "贝尔摩德潜伏在柯南身边，暗中调查他和他身边的人。",
+    "confidence": "high"
+  }
+]

@@ -172,10 +172,13 @@ export function buildGraphData(
     ...snapshot.otherFaction,
   ];
 
-  // Filter by faction filters and active status
+  // Filter by faction filters and active status.
+  // FAKE_DEAD: shown as dead (hidden) in Surface Mode, as alive in God Eye Mode.
   const filteredStates = allStates.filter(
     (cs) =>
-      (cs.status === 'ACTIVE' || cs.status === 'EXPOSED') &&
+      (cs.status === 'ACTIVE' ||
+        cs.status === 'EXPOSED' ||
+        (godEyeMode && cs.status === 'FAKE_DEAD')) &&
       passesFilter(cs, factionFilters)
   );
 

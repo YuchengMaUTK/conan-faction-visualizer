@@ -1,0 +1,22 @@
+[
+  {
+    "id": "evt-bo-s19-01",
+    "kind": "characterEvent",
+    "data": {
+      "id": "evt-bo-s19-01",
+      "entity_id": "e_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 274,
+      "chapterIndex": 355,
+      "description": "贝尔摩德以新出医生的身份给兰看病，扮演开始露出破绽，被病人说\"像换了个人\"。"
+    },
+    "description": "贝尔摩德以新出医生的身份给兰看病，扮演开始露出破绽，被病人说\"像换了个人\"。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 19,
+      "revid": 394350
+    },
+    "persona_id": "p_vermouth"
+  }
+]

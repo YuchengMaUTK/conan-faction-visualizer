@@ -1,5 +1,19 @@
+/**
+ * Validate public/conan-data.json (or the file given as first argument).
+ *
+ * Usage: node scripts/validate-data.cjs [path/to/data.json]
+ * Exits with code 1 when any check fails.
+ */
 const fs = require('fs');
-const data = JSON.parse(fs.readFileSync('public/conan-data.json', 'utf8'));
+const path = require('path');
+const Ajv = require('ajv');
+
+const file = process.argv[2] || 'public/conan-data.json';
+const data = JSON.parse(fs.readFileSync(file, 'utf8'));
+const schema = JSON.parse(fs.readFileSync(path.join(__dirname, '../public/conan-data-schema.json'), 'utf8'));
+
+const errors = [];
+const fail = (msg) => errors.push(msg);
 
 console.log('Entities:', data.entities.length);
 console.log('CharacterEvents:', data.characterEvents.length);
@@ -7,23 +21,94 @@ console.log('Links:', data.links.length);
 console.log('RelationshipEvents:', data.relationshipEvents.length);
 console.log('StoryArcs:', data.storyArcs.length);
 
-const badEntities = data.entities.filter(e => !e.entity_id.startsWith('e_'));
-if (badEntities.length) console.log('BAD entity_ids:', badEntities.map(e => e.entity_id));
+// 1. JSON schema
+const ajv = new Ajv({ allErrors: true, strict: false, validateFormats: false });
+const validate = ajv.compile(schema);
+if (!validate(data)) {
+  for (const e of validate.errors) fail(`schema: ${e.instancePath || '/'} ${e.message}`);
+}
 
-const allPersonas = data.entities.flatMap(e => e.personas);
-console.log('Total Personas:', allPersonas.length);
-const badPersonas = allPersonas.filter(p => !p.persona_id.startsWith('p_'));
-if (badPersonas.length) console.log('BAD persona_ids:', badPersonas.map(p => p.persona_id));
-
+// 2. ID prefixes, default personas
 for (const e of data.entities) {
-  const defaults = e.personas.filter(p => p.is_default_display);
-  if (defaults.length !== 1) console.log('Entity', e.entity_id, 'has', defaults.length, 'default personas');
+  if (!e.entity_id.startsWith('e_')) fail(`bad entity_id ${e.entity_id}`);
+  const defaults = e.personas.filter((p) => p.is_default_display);
+  if (defaults.length !== 1) fail(`entity ${e.entity_id} has ${defaults.length} default personas`);
+}
+const allPersonas = data.entities.flatMap((e) => e.personas);
+console.log('Total Personas:', allPersonas.length);
+
+// 3. Unique entity / persona ids
+const dupes = (arr) => [...new Set(arr.filter((x, i) => arr.indexOf(x) !== i))];
+for (const d of dupes(data.entities.map((e) => e.entity_id))) fail(`duplicate entity_id ${d}`);
+for (const d of dupes(allPersonas.map((p) => p.persona_id))) fail(`duplicate persona_id ${d}`);
+
+// 4. References: entity_id / persona_id must exist; persona must belong to the event's entity
+const entityIds = new Set(data.entities.map((e) => e.entity_id));
+const personaOwner = new Map();
+for (const e of data.entities) for (const p of e.personas) personaOwner.set(p.persona_id, e.entity_id);
+for (const ev of data.characterEvents) {
+  if (!entityIds.has(ev.entity_id)) fail(`event ${ev.id}: unknown entity_id ${ev.entity_id}`);
+  if (ev.persona_id !== undefined) {
+    if (!personaOwner.has(ev.persona_id)) fail(`event ${ev.id}: unknown persona_id ${ev.persona_id}`);
+    else if (personaOwner.get(ev.persona_id) !== ev.entity_id)
+      fail(`event ${ev.id}: persona ${ev.persona_id} belongs to ${personaOwner.get(ev.persona_id)}, not ${ev.entity_id}`);
+  }
+}
+for (const l of data.links) {
+  if (!personaOwner.has(l.source_persona_id)) fail(`link: unknown source ${l.source_persona_id}`);
+  if (!personaOwner.has(l.target_persona_id)) fail(`link: unknown target ${l.target_persona_id}`);
+}
+for (const e of data.entities)
+  for (const r of e.relatives || []) if (!entityIds.has(r.entity_id)) fail(`entity ${e.entity_id}: unknown relative ${r.entity_id}`);
+
+// 4b. onlyIn: the excluded mode's index must be absent, the other one present
+for (const ev of data.characterEvents) {
+  if (ev.onlyIn === 'manga' && (ev.episodeIndex !== undefined || ev.chapterIndex === undefined)) fail(`event ${ev.id}: onlyIn=manga needs chapterIndex and no episodeIndex`);
+  if (ev.onlyIn === 'anime' && (ev.chapterIndex !== undefined || ev.episodeIndex === undefined)) fail(`event ${ev.id}: onlyIn=anime needs episodeIndex and no chapterIndex`);
 }
 
-const personaIds = new Set(allPersonas.map(p => p.persona_id));
-for (const link of data.links) {
-  if (!personaIds.has(link.source_persona_id)) console.log('BAD link source:', link.source_persona_id);
-  if (!personaIds.has(link.target_persona_id)) console.log('BAD link target:', link.target_persona_id);
+// 5. dead entities need a DEATH event (FAKE_DEATH does not count)
+for (const e of data.entities) {
+  if (e.status !== 'dead') continue;
+  if (!data.characterEvents.some((ev) => ev.entity_id === e.entity_id && ev.type === 'DEATH'))
+    fail(`entity ${e.entity_id} is dead but has no DEATH event`);
 }
 
+// 6. chapter / episode bounds
+const { totalChapters, totalEpisodes } = data.metadata;
+const checkBounds = (where, x) => {
+  if (x.episodeIndex !== undefined && x.episodeIndex > totalEpisodes) fail(`${where}: episodeIndex ${x.episodeIndex} > totalEpisodes ${totalEpisodes}`);
+  if (x.chapterIndex !== undefined && x.chapterIndex > totalChapters) fail(`${where}: chapterIndex ${x.chapterIndex} > totalChapters ${totalChapters}`);
+};
+data.characterEvents.forEach((ev) => checkBounds(`event ${ev.id}`, ev));
+data.relationshipEvents.forEach((ev) => checkBounds(`relationshipEvent ${ev.id}`, ev));
+data.episodeChapterMappings.forEach((m, i) => checkBounds(`episodeChapterMappings[${i}]`, m));
+data.storyArcs.forEach((a) => {
+  checkBounds(`storyArc ${a.id} start`, { episodeIndex: a.startEpisodeIndex, chapterIndex: a.startChapterIndex });
+  checkBounds(`storyArc ${a.id} end`, { episodeIndex: a.endEpisodeIndex, chapterIndex: a.endChapterIndex });
+});
+for (const e of data.entities) if (e.first_appearance) checkBounds(`entity ${e.entity_id} first_appearance`, { episodeIndex: e.first_appearance.anime_episode, chapterIndex: e.first_appearance.manga_file });
+
+// 7. unique event ids / relationship ids (links have no id field: use source+target+type)
+const allEventIds = [...data.characterEvents.map((e) => e.id), ...data.relationshipEvents.map((e) => e.id)];
+for (const d of dupes(allEventIds)) fail(`duplicate event id ${d}`);
+for (const d of dupes(data.storyArcs.map((a) => a.id))) fail(`duplicate storyArc id ${d}`);
+const linkKeys = data.links.map((l) => [l.source_persona_id, l.target_persona_id].sort().join('|') + '|' + l.type);
+for (const d of dupes(linkKeys)) fail(`duplicate link ${d}`);
+
+// 8. storyArcs sorted by start episode (then start chapter)
+for (let i = 1; i < data.storyArcs.length; i++) {
+  const a = data.storyArcs[i - 1], b = data.storyArcs[i];
+  if (a.startEpisodeIndex > b.startEpisodeIndex || (a.startEpisodeIndex === b.startEpisodeIndex && a.startChapterIndex > b.startChapterIndex))
+    fail(`storyArcs not sorted: ${a.id} (ep${a.startEpisodeIndex}) before ${b.id} (ep${b.startEpisodeIndex})`);
+}
+
+// 9. every persona has a Chinese name
+for (const e of data.entities) for (const p of e.personas) if (!p.name.zh) fail(`persona ${p.persona_id} has no name.zh`);
+
+if (errors.length) {
+  console.error(`\n${errors.length} check(s) failed:`);
+  for (const e of errors) console.error('  - ' + e);
+  process.exit(1);
+}
 console.log('All checks passed!');

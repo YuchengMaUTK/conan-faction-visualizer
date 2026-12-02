@@ -1,0 +1,100 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_miyano_shiho",
+    "data": {
+      "entity_id": "e_miyano_shiho",
+      "type": "DEFECT",
+      "episodeIndex": 129,
+      "chapterIndex": 178,
+      "description": "雪莉因姐姐被杀而拒绝继续研究，被关进毒气室后服下APTX4869变小，逃离组织。"
+    },
+    "description": "雪莉因姐姐被杀而拒绝继续研究，被关进毒气室后服下APTX4869变小，逃离组织。",
+    "confidence": "medium",
+    "confidence_reason": "叛逃发生在正篇之前、在本节回顾中揭示；话数取灰原向柯南坦白身份的一话。"
+  },
+  {
+    "kind": "correction",
+    "data": {
+      "collection": "characterEvents",
+      "id": "evt-009",
+      "patch": {
+        "persona_id": "p_haibara"
+      }
+    },
+    "description": "灰原哀的首次登场事件补上身份 p_haibara（以灰原哀的身份转入帝丹小学）。",
+    "confidence": "high"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_haibara",
+    "data": {
+      "entity_id": "e_miyano_shiho",
+      "type": "PLOT",
+      "episodeIndex": 129,
+      "chapterIndex": 181,
+      "description": "灰原取回明美留下的软盘，却发现数据受\"夜之男爵\"病毒保护，一读取就会被删除。"
+    },
+    "description": "灰原取回明美留下的软盘，却发现数据受\"夜之男爵\"病毒保护，一读取就会被删除。",
+    "confidence": "medium",
+    "confidence_reason": "动画第129集只有一集，软盘情节在漫画结尾一话，集数按本节唯一一集记录。"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_gin",
+    "data": {
+      "entity_id": "e_gin",
+      "type": "PLOT",
+      "episodeIndex": 129,
+      "chapterIndex": 181,
+      "description": "琴酒与伏特加确认雪莉下落不明，决心找出她以及帮她逃跑的人。"
+    },
+    "description": "琴酒与伏特加确认雪莉下落不明，决心找出她以及帮她逃跑的人。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_haibara",
+      "target_persona_id": "p_hiroshi_agasa",
+      "type": "family",
+      "label": {
+        "en": "Guardian",
+        "zh": "监护人",
+        "ja": "保護者"
+      }
+    },
+    "description": "阿笠博士收留了倒在门口的灰原，成为她的监护人。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_haibara",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Fellow APTX survivors",
+        "zh": "同为APTX受害者",
+        "ja": "同じ境遇"
+      }
+    },
+    "description": "两人都因APTX4869变小，从互相猜疑变成共同对抗组织的伙伴。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_gin",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "rivalry",
+      "label": {
+        "en": "Hunter and target",
+        "zh": "追杀者",
+        "ja": "追跡者"
+      }
+    },
+    "description": "琴酒执意要找到并处决叛逃的雪莉。",
+    "confidence": "high"
+  }
+]

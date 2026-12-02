@@ -1,0 +1,57 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_suguru_itakura",
+    "data": {
+      "entity_id": "e_suguru_itakura",
+      "type": "DEATH",
+      "episodeIndex": 309,
+      "chapterIndex": 377,
+      "description": "被组织胁迫编写程序的软件工程师板仓卓遇害身亡。"
+    },
+    "description": "被组织胁迫编写程序的软件工程师板仓卓遇害身亡。",
+    "confidence": "medium",
+    "confidence_reason": "原文没写他的死，只提到他与组织的往来；他遇害是本案的主线，依据的是角色页面。"
+  },
+  {
+    "kind": "correction",
+    "data": {
+      "collection": "entities",
+      "id": "e_suguru_itakura",
+      "patch": {
+        "status": "dead"
+      }
+    },
+    "description": "板仓卓在本案中遇害，状态应为 dead（验收人已同意）。",
+    "confidence": "high"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_gin",
+    "data": {
+      "entity_id": "e_gin",
+      "type": "PLOT",
+      "episodeIndex": 311,
+      "chapterIndex": 383,
+      "description": "琴酒识破柯南设下的交易圈套，带走软盘，并察觉到有人在调查组织。"
+    },
+    "description": "琴酒识破柯南设下的交易圈套，带走软盘，并察觉到有人在调查组织。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_suguru_itakura",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Coerced contractor",
+        "zh": "胁迫委托",
+        "ja": "脅迫による依頼"
+      }
+    },
+    "description": "贝尔摩德在电话里逼板仓在一年内完成为组织编写的程序。",
+    "confidence": "medium",
+    "confidence_reason": "板仓并非组织成员，只是被胁迫的外包人员，用\"上下级\"类型只是近似。"
+  }
+]

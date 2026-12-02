@@ -6,58 +6,87 @@ import type {
   CharacterEvent,
   CharacterEventType,
   KeyEvent,
+  EpisodeChapterMapping,
 } from '../types';
+import { convertTimePoint } from './timeline-utils';
 
 /**
- * Compare an event's time against a TimePoint.
- * Returns true if the event occurs at or before the given timePoint.
- * Uses episodeIndex first, falls back to chapterIndex.
+ * The event's index in the given timeline mode.
+ * Uses the event's own episodeIndex / chapterIndex when it has one for that mode
+ * (anime and manga orders differ, e.g. ep128 ↔ ch13-16, ep118 ↔ ch185-188), and only
+ * falls back to the nearest episode-chapter mapping when that number is missing.
+ * Events marked onlyIn ('manga' | 'anime') return undefined in the other mode.
  */
-function isEventBeforeOrAt(event: CharacterEvent, timePoint: TimePoint): boolean {
-  if (timePoint.episodeIndex !== undefined && event.episodeIndex !== undefined) {
-    return event.episodeIndex <= timePoint.episodeIndex;
-  }
-  if (timePoint.chapterIndex !== undefined && event.chapterIndex !== undefined) {
-    return event.chapterIndex <= timePoint.chapterIndex;
-  }
-  if (timePoint.episodeIndex !== undefined && event.chapterIndex !== undefined) {
-    return false;
-  }
-  if (timePoint.chapterIndex !== undefined && event.episodeIndex !== undefined) {
-    return false;
-  }
-  return false;
+export function eventIndexForMode(
+  event: Pick<CharacterEvent, 'episodeIndex' | 'chapterIndex' | 'onlyIn'>,
+  mode: 'episode' | 'chapter',
+  mappings: EpisodeChapterMapping[]
+): number | undefined {
+  // Events that only hold in one adaptation never appear in the other mode (no mapping fallback)
+  if (event.onlyIn === 'manga' && mode === 'episode') return undefined;
+  if (event.onlyIn === 'anime' && mode === 'chapter') return undefined;
+  const own = mode === 'episode' ? event.episodeIndex : event.chapterIndex;
+  if (own !== undefined) return own;
+  if (mappings.length === 0) return undefined;
+  const other: TimePoint =
+    mode === 'episode'
+      ? event.chapterIndex !== undefined ? { chapterIndex: event.chapterIndex } : {}
+      : event.episodeIndex !== undefined ? { episodeIndex: event.episodeIndex } : {};
+  if (other.episodeIndex === undefined && other.chapterIndex === undefined) return undefined;
+  const converted = convertTimePoint(other, mode, mappings);
+  return mode === 'episode' ? converted.episodeIndex : converted.chapterIndex;
+}
+
+/** Which mode a TimePoint is expressed in (episode wins when both are set). */
+function modeOf(timePoint: TimePoint): { mode: 'episode' | 'chapter'; value: number } | null {
+  if (timePoint.episodeIndex !== undefined) return { mode: 'episode', value: timePoint.episodeIndex };
+  if (timePoint.chapterIndex !== undefined) return { mode: 'chapter', value: timePoint.chapterIndex };
+  return null;
+}
+
+/**
+ * Returns true if the event occurs at or before the given timePoint,
+ * compared in the timePoint's own mode (episode or chapter).
+ */
+function isEventBeforeOrAt(event: CharacterEvent, timePoint: TimePoint, mappings: EpisodeChapterMapping[]): boolean {
+  const m = modeOf(timePoint);
+  if (!m) return false;
+  const idx = eventIndexForMode(event, m.mode, mappings);
+  return idx !== undefined && idx <= m.value;
 }
 
 /**
  * Check if an event occurs exactly at the given timePoint.
  */
-function isEventAtExact(event: CharacterEvent, timePoint: TimePoint): boolean {
-  if (timePoint.episodeIndex !== undefined && event.episodeIndex !== undefined) {
-    return event.episodeIndex === timePoint.episodeIndex;
-  }
-  if (timePoint.chapterIndex !== undefined && event.chapterIndex !== undefined) {
-    return event.chapterIndex === timePoint.chapterIndex;
-  }
-  return false;
+function isEventAtExact(event: CharacterEvent, timePoint: TimePoint, mappings: EpisodeChapterMapping[]): boolean {
+  const m = modeOf(timePoint);
+  if (!m) return false;
+  return eventIndexForMode(event, m.mode, mappings) === m.value;
 }
 
 /**
  * Sort events in chronological order by episodeIndex, then chapterIndex.
  */
-function sortEventsChronologically(events: CharacterEvent[]): CharacterEvent[] {
-  return [...events].sort((a, b) => {
-    const aTime = a.episodeIndex ?? a.chapterIndex ?? 0;
-    const bTime = b.episodeIndex ?? b.chapterIndex ?? 0;
-    return aTime - bTime;
-  });
+function sortEventsChronologically(
+  events: CharacterEvent[],
+  mode: 'episode' | 'chapter' = 'episode',
+  mappings: EpisodeChapterMapping[] = []
+): CharacterEvent[] {
+  const time = (e: CharacterEvent) =>
+    eventIndexForMode(e, mode, mappings) ?? e.episodeIndex ?? e.chapterIndex ?? 0;
+  return [...events].sort((a, b) => time(a) - time(b));
 }
 
 /**
  * Derive the character status from an event type.
+ * Returns null for PLOT events, which annotate the timeline without changing status.
  */
-function statusFromEventType(eventType: CharacterEventType): CharacterState['status'] {
+export function statusFromEventType(eventType: CharacterEventType): CharacterState['status'] | null {
   switch (eventType) {
+    case 'PLOT':
+      return null;
+    case 'FAKE_DEATH':
+      return 'FAKE_DEAD';
     case 'JOIN':
     case 'DEFECT':
       return 'ACTIVE';
@@ -108,26 +137,30 @@ export function computeSnapshot(data: DataSet, timePoint: TimePoint): FactionSna
   const redFaction: CharacterState[] = [];
   const blackFaction: CharacterState[] = [];
   const otherFaction: CharacterState[] = [];
+  const mappings = data.episodeChapterMappings ?? [];
+  const mode = modeOf(timePoint)?.mode ?? 'episode';
 
   for (const entity of data.entities) {
     // Get all events for this entity that are at or before the timePoint
     const relevantEvents = sortEventsChronologically(
       data.characterEvents.filter(
-        (e) => e.entity_id === entity.entity_id && isEventBeforeOrAt(e, timePoint)
-      )
+        (e) => e.entity_id === entity.entity_id && isEventBeforeOrAt(e, timePoint, mappings)
+      ),
+      mode,
+      mappings
     );
 
-    // If no events at all, entity hasn't appeared yet — skip
-    if (relevantEvents.length === 0) continue;
-
-    // Compute cumulative status by applying events in order
-    let status: CharacterState['status'] = 'ACTIVE';
+    // Compute cumulative status by applying events in order (PLOT events keep the status)
+    let status: CharacterState['status'] | null = null;
     for (const event of relevantEvents) {
-      status = statusFromEventType(event.type);
+      status = statusFromEventType(event.type) ?? status;
     }
 
+    // No status-bearing event yet (none at all, or only PLOT) — entity hasn't appeared yet
+    if (status === null) continue;
+
     // Check if there's an event at exactly the current timePoint
-    const currentEvents = relevantEvents.filter((e) => isEventAtExact(e, timePoint));
+    const currentEvents = relevantEvents.filter((e) => isEventAtExact(e, timePoint, mappings));
     const hasCurrentEvent = currentEvents.length > 0;
     const currentEvent = hasCurrentEvent ? currentEvents[currentEvents.length - 1] : undefined;
 
@@ -191,7 +224,7 @@ export function getKeyEvents(data: DataSet): KeyEvent[] {
   const timePointMap = new Map<string, CharacterEvent[]>();
 
   for (const event of data.characterEvents) {
-    const key = `ep:${event.episodeIndex ?? 'none'}_ch:${event.chapterIndex ?? 'none'}`;
+    const key = `ep:${event.episodeIndex ?? 'none'}_ch:${event.chapterIndex ?? 'none'}_only:${event.onlyIn ?? 'all'}`;
     const existing = timePointMap.get(key) ?? [];
     existing.push(event);
     timePointMap.set(key, existing);
@@ -224,6 +257,7 @@ export function getKeyEvents(data: DataSet): KeyEvent[] {
       description,
       involvedCharacterIds,
       type: 'character',
+      ...(events[0].onlyIn ? { onlyIn: events[0].onlyIn } : {}),
     });
   }
 

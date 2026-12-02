@@ -13,6 +13,7 @@ const STATUS_LABELS: Record<CharacterState['status'], string> = {
   LEFT: '已离开',
   DEAD: '已牺牲',
   EXPOSED: '身份暴露',
+  FAKE_DEAD: '已牺牲',
 };
 
 const STATUS_COLORS: Record<CharacterState['status'], string> = {
@@ -20,6 +21,7 @@ const STATUS_COLORS: Record<CharacterState['status'], string> = {
   LEFT: '#94a3b8',
   DEAD: '#6b7280',
   EXPOSED: '#f59e0b',
+  FAKE_DEAD: '#6b7280',
 };
 
 /** Get display name from I18nName: prefer zh, fallback to en */
@@ -37,7 +39,8 @@ export default function CharacterCard({
   const { codename, status, avatar, hasCurrentEvent, faction } = character;
   const [imgError, setImgError] = useState(false);
 
-  const isDead = status === 'DEAD';
+  // CharacterCard has no God Eye context, so a fake death is shown as dead (Surface Mode rule)
+  const isDead = status === 'DEAD' || status === 'FAKE_DEAD';
   const isLeft = status === 'LEFT';
   const avatarSrc = avatar.startsWith('http') ? avatar : `${import.meta.env.BASE_URL}${avatar}`;
   const isValidAvatar = !!avatar;

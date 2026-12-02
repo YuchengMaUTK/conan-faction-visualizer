@@ -1,0 +1,499 @@
+{
+  "page": "Black_Organization_timeline",
+  "revid": 394350,
+  "revTimestamp": "2025-08-29T22:50:19Z",
+  "limit": 20,
+  "sections": [
+    {
+      "index": 4,
+      "title": "Gin, Vodka, and the Shrinking of Shinichi Kudo (Manga: 1, Anime: 1)",
+      "chapters": {
+        "start": 1,
+        "end": 1
+      },
+      "episodes": {
+        "start": 1,
+        "end": 1
+      },
+      "linkedPeople": [
+        "e_gin",
+        "e_vodka",
+        "e_shinichi"
+      ],
+      "mentionedPeople": [],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 5,
+      "title": "Akemi Miyano's Robbery (Manga: 13-16, Anime: 128)",
+      "chapters": {
+        "start": 13,
+        "end": 16
+      },
+      "episodes": {
+        "start": 128,
+        "end": 128
+      },
+      "linkedPeople": [
+        "e_miyano_shiho",
+        "e_akemi",
+        "e_kogoro",
+        "e_gin",
+        "e_shinichi (persona page)",
+        "e_juzo_megure"
+      ],
+      "mentionedPeople": [
+        "e_vodka"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 8,
+      "title": "The Bullet Train Bomb (Manga: 33, Anime: 5)",
+      "chapters": {
+        "start": 33,
+        "end": 33
+      },
+      "episodes": {
+        "start": 5,
+        "end": 5
+      },
+      "linkedPeople": [
+        "e_gin",
+        "e_vodka",
+        "e_shinichi (persona page)"
+      ],
+      "mentionedPeople": [],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 9,
+      "title": "Tequila at the Mantendo Convention (Manga: 114-116, Anime: 54)",
+      "chapters": {
+        "start": 114,
+        "end": 116
+      },
+      "episodes": {
+        "start": 54,
+        "end": 54
+      },
+      "linkedPeople": [
+        "e_tequila"
+      ],
+      "mentionedPeople": [
+        "e_shinichi",
+        "e_kogoro"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 10,
+      "title": "Ai Haibara, AKA Sherry (Manga: 176-181, Anime: 129)",
+      "chapters": {
+        "start": 176,
+        "end": 181
+      },
+      "episodes": {
+        "start": 129,
+        "end": 129
+      },
+      "linkedPeople": [
+        "e_miyano_shiho",
+        "e_akemi",
+        "e_shinichi",
+        "e_ran",
+        "e_hiroshi_agasa"
+      ],
+      "mentionedPeople": [
+        "e_kogoro",
+        "e_gin",
+        "e_vodka"
+      ],
+      "unmatchedCharacters": [
+        "Night Baron"
+      ]
+    },
+    {
+      "index": 11,
+      "title": "Osaka Serial Killer Case (Manga: 185-188, Anime: 118)",
+      "chapters": {
+        "start": 185,
+        "end": 188
+      },
+      "episodes": {
+        "start": 118,
+        "end": 118
+      },
+      "linkedPeople": [],
+      "mentionedPeople": [
+        "e_shinichi",
+        "e_heiji",
+        "e_ki_ichiro_numabuchi"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 12,
+      "title": "Pisco, Vermouth, and the return of Shiho Miyano (Manga: 238-242, Anime: 176-178)",
+      "chapters": {
+        "start": 238,
+        "end": 242
+      },
+      "episodes": {
+        "start": 176,
+        "end": 178
+      },
+      "linkedPeople": [
+        "e_pisco",
+        "e_vermouth"
+      ],
+      "mentionedPeople": [
+        "e_shinichi",
+        "e_miyano_shiho",
+        "e_gin",
+        "e_vodka"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 13,
+      "title": "The Desperate Revival (Manga: 251-260, Anime: 188-193)",
+      "chapters": {
+        "start": 251,
+        "end": 260
+      },
+      "episodes": {
+        "start": 188,
+        "end": 193
+      },
+      "linkedPeople": [
+        "e_tomoaki_araide"
+      ],
+      "mentionedPeople": [
+        "e_shinichi",
+        "e_miyano_shiho",
+        "e_vermouth"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 14,
+      "title": "Busjacking and Akai's introduction (Manga: 287-289, Anime: 230-231)",
+      "chapters": {
+        "start": 287,
+        "end": 289
+      },
+      "episodes": {
+        "start": 230,
+        "end": 231
+      },
+      "linkedPeople": [
+        "e_vermouth",
+        "e_akai",
+        "e_kogoro"
+      ],
+      "mentionedPeople": [
+        "e_shinichi",
+        "e_miyano_shiho",
+        "e_gin",
+        "e_vodka",
+        "e_jodie",
+        "e_pisco",
+        "e_tomoaki_araide"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 15,
+      "title": "Mermaid's Curse Case (Manga: 281, Anime: 222-224)",
+      "chapters": {
+        "start": 281,
+        "end": 281
+      },
+      "episodes": {
+        "start": 222,
+        "end": 224
+      },
+      "linkedPeople": [],
+      "mentionedPeople": [],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 16,
+      "title": "Sato's Marriage Arrangement (Manga: 328-330, Anime: 253-254)",
+      "chapters": {
+        "start": 328,
+        "end": 330
+      },
+      "episodes": {
+        "start": 253,
+        "end": 254
+      },
+      "linkedPeople": [
+        "e_ninzaburo_shiratori",
+        "e_sato",
+        "e_takagi"
+      ],
+      "mentionedPeople": [
+        "e_shinichi",
+        "e_vermouth",
+        "e_tomoaki_araide"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 17,
+      "title": "Time To Pick The Apple (Manga: 340, Anime: 272)",
+      "chapters": {
+        "start": 340,
+        "end": 340
+      },
+      "episodes": {
+        "start": 272,
+        "end": 272
+      },
+      "linkedPeople": [],
+      "mentionedPeople": [
+        "e_shinichi",
+        "e_gin",
+        "e_vermouth",
+        "e_jodie"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 18,
+      "title": "Vermouth in New York City (Manga: 350-354, Anime: 286-288)",
+      "chapters": {
+        "start": 350,
+        "end": 354
+      },
+      "episodes": {
+        "start": 286,
+        "end": 288
+      },
+      "linkedPeople": [
+        "e_yukiko_kudo",
+        "e_toichi_kuroba"
+      ],
+      "mentionedPeople": [
+        "e_shinichi",
+        "e_vermouth",
+        "e_sharon_vineyard"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 19,
+      "title": "The Haunted House Mystery (Manga: 355, Anime: 274)",
+      "chapters": {
+        "start": 355,
+        "end": 355
+      },
+      "episodes": {
+        "start": 274,
+        "end": 274
+      },
+      "linkedPeople": [],
+      "mentionedPeople": [
+        "e_vermouth",
+        "e_tomoaki_araide"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 20,
+      "title": "Numabuchi and Mitsuhiko (Manga: 358-360, Anime: 289-290)",
+      "chapters": {
+        "start": 358,
+        "end": 360
+      },
+      "episodes": {
+        "start": 289,
+        "end": 290
+      },
+      "linkedPeople": [
+        "e_ki_ichiro_numabuchi",
+        "e_miyano_shiho",
+        "e_misao_yamamura",
+        "e_mitsuhiko_tsuburaya",
+        "e_ayumi_yoshida"
+      ],
+      "mentionedPeople": [],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 21,
+      "title": "Footsteps of Darkness (Manga: 377-383, Anime: 309-311)",
+      "chapters": {
+        "start": 377,
+        "end": 383
+      },
+      "episodes": {
+        "start": 309,
+        "end": 311
+      },
+      "linkedPeople": [],
+      "mentionedPeople": [
+        "e_shinichi",
+        "e_gin",
+        "e_vodka",
+        "e_vermouth",
+        "e_suguru_itakura"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 22,
+      "title": "Four Porsches (Manga: 420-422, Anime 338-339)",
+      "chapters": {
+        "start": 420,
+        "end": 422
+      },
+      "episodes": {
+        "start": 338,
+        "end": 339
+      },
+      "linkedPeople": [],
+      "mentionedPeople": [
+        "e_shinichi",
+        "e_miyano_shiho",
+        "e_vermouth",
+        "e_jodie",
+        "e_hiroshi_agasa",
+        "e_tomoaki_araide"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 23,
+      "title": "Hidden Bathroom Secret (Manga: 423-425, Anime: 340-341)",
+      "chapters": {
+        "start": 423,
+        "end": 425
+      },
+      "episodes": {
+        "start": 340,
+        "end": 341
+      },
+      "linkedPeople": [
+        "e_calvados"
+      ],
+      "mentionedPeople": [
+        "e_shinichi",
+        "e_miyano_shiho",
+        "e_vermouth",
+        "e_jodie",
+        "e_akemi",
+        "e_hiroshi_agasa",
+        "e_elena_miyano"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 24,
+      "title": "Showdown with Vermouth and the FBI (Manga: 429-434, Anime: 345)",
+      "chapters": {
+        "start": 429,
+        "end": 434
+      },
+      "episodes": {
+        "start": 345,
+        "end": 345
+      },
+      "linkedPeople": [
+        "e_calvados"
+      ],
+      "mentionedPeople": [
+        "e_shinichi",
+        "e_miyano_shiho",
+        "e_kogoro",
+        "e_heiji",
+        "e_gin",
+        "e_vodka",
+        "e_vermouth",
+        "e_jodie",
+        "e_tomoaki_araide",
+        "e_sharon_vineyard"
+      ],
+      "unmatchedCharacters": []
+    },
+    {
+      "index": 26,
+      "title": "Assassination plot with Chianti, Korn, and Kir (Manga: 499-504, Anime: 425)",
+      "chapters": {
+        "start": 499,
+        "end": 504
+      },
+      "episodes": {
+        "start": 425,
+        "end": 425
+      },
+      "linkedPeople": [
+        "e_heiji"
+      ],
+      "mentionedPeople": [
+        "e_shinichi",
+        "e_hondou",
+        "e_gin",
+        "e_yoko_okino",
+        "e_chianti",
+        "e_korn"
+      ],
+      "unmatchedCharacters": []
+    }
+  ],
+  "unnumbered": [
+    {
+      "index": "1",
+      "level": 1,
+      "title": "Timeline of events",
+      "reason": "container / no chapter-episode numbers"
+    },
+    {
+      "index": "2",
+      "level": 2,
+      "title": "History prior to Conan shrinking",
+      "reason": "container / no chapter-episode numbers"
+    },
+    {
+      "index": "3",
+      "level": 2,
+      "title": "Current timeline",
+      "reason": "container / no chapter-episode numbers"
+    },
+    {
+      "index": "6",
+      "level": 4,
+      "title": "Manga version",
+      "reason": "subsection (merged into parent section)"
+    },
+    {
+      "index": "7",
+      "level": 4,
+      "title": "Anime version",
+      "reason": "subsection (merged into parent section)"
+    },
+    {
+      "index": "25",
+      "level": 3,
+      "title": "Boss's phone number",
+      "reason": "no chapter/episode numbers in heading — skipped"
+    }
+  ],
+  "possibleNewCharacters": [
+    {
+      "title": "Night Baron",
+      "sections": [
+        "10"
+      ],
+      "categories": [
+        "Black Organization",
+        "Characters",
+        "Culture",
+        "Entertainment",
+        "Fictional characters"
+      ]
+    }
+  ]
+}
