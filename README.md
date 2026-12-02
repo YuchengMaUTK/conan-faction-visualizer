@@ -6,17 +6,15 @@ A comprehensive visualization tool for tracking character factions, relationship
 
 ## 🎯 Features
 
-- **ECharts Force-Directed Graph**: Interactive network visualization of character relationships using ECharts
-- **Circular Avatar Nodes**: Character avatars displayed as circular nodes with faction-colored borders (red for Justice, gray for Organization)
-- **Character Faction Tracking**: Visualize RED (Justice) vs BLACK (Organization) faction members
-- **Dual Identity Support**: Track undercover agents and their multiple identities (Surface Mode / God Eye Mode)
-- **Faction Filter Sidebar**: Toggle visibility of factions and sub-factions
-- **Relationship Mapping**: Explore romantic, rivalry, friendship, and other relationships between characters
-- **APTX-4869 Timeline Slider**: Navigate through time with an iconic capsule-shaped slider
-- **Timeline Navigation**: Navigate through episodes, manga chapters, and publication dates
-- **Story Arc Visualization**: See major plot developments across different arcs
-- **Interactive Interface**: Search, filter, and explore character connections
-- **Adjacency Highlight**: Hover a node to spotlight its direct connections
+- **赤と黒 red/black first screen**: Justice on the left, the Black Organization on the right (force layout with per-faction x anchoring), moles and double agents in a gold middle band
+- **"Who is the mole?" opening**: in surface mode the BLACK personas of Akai, Furuya, Miyano Shiho and Hondou Hidemi are masked `?` cards; click to flip them, flip all to enter god view
+- **APTX-4869 capsule timeline**: pinned to the bottom of the screen, with a play button that steps through key events (adjustable speed), event captions and anime-episode / manga-chapter modes
+- **Spoiler guard**: "I've seen up to anime episode N / manga chapter M" (localStorage); later events, identity reveals (`Persona.revealedAt`) and links (`Link.revealedAt`) stay hidden
+- **Storyline view**: every main-line character as a line moving between a Justice band and an Organization band — infiltration, reveal, exposure, defection, death
+- **Character card**: flip between identities, key events, first appearance (episode and chapter); bottom sheet on mobile
+- **Co-appearance lines**: faint weighted lines computed in the browser from `public/appearances.json`, counted only up to the current point
+- **Shareable URLs**: view, mode, time point, filters, flips and selected person live in the query string
+- **Filters in a side drawer**, supporting characters behind a toggle, hover to spotlight neighbours and link labels
 
 ## 🚀 Live Demo
 
@@ -100,6 +98,14 @@ Raw wikitext is never committed; `data-candidates/` only holds structured candid
 
 ## 🛠️ Development
 
+### Appearances (`scripts/appearances/`)
+
+```bash
+npx tsx scripts/appearances/fetch.ts [--refresh]   # "<Name> Appearances" pages → public/appearances.json
+```
+
+Same MediaWiki client as the timeline pipeline (project User-Agent, ≤1 request/s, cache in `scripts/cache/`). Only the main Manga and Anime lists count; background cameos are skipped, flashbacks count, and `option=inverse` lists (Conan, Ran, Kogoro) are expanded. Pairwise counts are not stored — the frontend counts shared issues up to the current point.
+
 ### Available Scripts
 
 - `npm run dev` - Start development server
@@ -115,7 +121,7 @@ Raw wikitext is never committed; `data-candidates/` only holds structured candid
 ### Tech Stack
 
 - **Frontend**: React 18 + TypeScript
-- **Visualization**: ECharts 6 (Force-Directed Graph)
+- **Visualization**: d3-force + SVG (custom red/black layout), hand-drawn SVG storyline
 - **Build Tool**: Vite
 - **State Management**: Zustand
 - **Testing**: Vitest + Testing Library + fast-check
@@ -127,17 +133,21 @@ Raw wikitext is never committed; `data-candidates/` only holds structured candid
 ```
 src/
 ├── components/          # React components
-│   ├── Visualizer.tsx   # Main visualization orchestrator
-│   ├── ForceGraph.tsx   # ECharts force-directed graph with circular avatars
-│   ├── FactionFilterSidebar.tsx  # Faction/sub-faction toggle filters
-│   ├── GodEyeToggle.tsx # Surface / God Eye mode switch
-│   ├── CharacterCard.tsx
+│   ├── RedBlackApp.tsx  # Shell: header, URL state, playback, spoiler guard
+│   ├── RedBlackGraph.tsx # d3-force + SVG red/black graph (zones, masks, flips)
+│   ├── CapsuleTimeline.tsx # APTX-4869 capsule timeline with play button
+│   ├── StorylineView.tsx # Plan B storyline (Justice / Org bands)
+│   ├── PersonCard.tsx   # Character card (identities, key events)
+│   ├── FilterDrawer.tsx / SpoilerDialog.tsx
 │   └── ...
 ├── engines/             # Core logic engines
 │   ├── data-store.ts    # Data loading & validation
-│   ├── graph-adapter.ts # ECharts graph data adapter
-│   ├── relationship-engine.ts
-│   ├── search-engine.ts
+│   ├── event-engine.ts  # Snapshots at a time point
+│   ├── scene.ts         # Zones, middle band, masking, merging for the first screen
+│   ├── spoiler.ts       # Spoiler progress, Persona/Link revealedAt
+│   ├── storyline.ts     # Storyline lines and markers
+│   ├── co-appearance.ts # Co-appearance counts up to a point
+│   ├── url-state.ts     # Shareable query-string state
 │   └── ...
 ├── store/               # Zustand state management
 ├── types/               # TypeScript definitions
