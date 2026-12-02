@@ -11,6 +11,7 @@ import {
   snapshotStates,
   ZONE_ANCHOR,
   ZONE_BOUNDS,
+  ZONE_Y_BAND,
   type SceneOptions,
 } from '../engines/scene';
 import { filterLinksBySpoiler } from '../engines/spoiler';
@@ -33,16 +34,15 @@ function sceneAt(point: TimePoint, o: Partial<SceneOptions> = {}) {
 
 describe('faction anchoring', () => {
   it('anchors Justice left, the mole band in the middle and the Black Org right', () => {
-    expect(ZONE_ANCHOR.red).toBeLessThan(ZONE_ANCHOR.other);
-    expect(ZONE_ANCHOR.other).toBeLessThan(ZONE_ANCHOR.middle);
+    expect(ZONE_ANCHOR.red).toBeLessThan(ZONE_ANCHOR.middle);
     expect(ZONE_ANCHOR.middle).toBe(0.5);
     expect(ZONE_ANCHOR.middle).toBeLessThan(ZONE_ANCHOR['black-edge']);
     expect(ZONE_ANCHOR['black-edge']).toBeLessThan(ZONE_ANCHOR.black);
   });
 
   it('zone bounds never overlap across the divider, so co-appearance cannot pull a node across', () => {
-    const leftMax = Math.max(ZONE_BOUNDS.red[1], ZONE_BOUNDS.other[1]);
-    const rightMin = Math.min(ZONE_BOUNDS.black[0], ZONE_BOUNDS['black-edge'][0]);
+    const leftMax = ZONE_BOUNDS.red[1];
+    const rightMin = Math.min(ZONE_BOUNDS.black[0], ZONE_BOUNDS['black-edge'][0], ZONE_BOUNDS.other[0]);
     expect(leftMax).toBeLessThan(ZONE_BOUNDS.middle[0]);
     expect(ZONE_BOUNDS.middle[1]).toBeLessThan(rightMin);
     for (const [zone, [lo, hi]] of Object.entries(ZONE_BOUNDS)) {
@@ -70,10 +70,18 @@ describe('middle-band classification', () => {
     expect(classifyZone(vermouth.personas)).toBe('black-edge');
   });
 
-  it('an OTHER persona of an org member stays by the org (Sharon Vineyard)', () => {
+  it('OTHER personas (Sharon Vineyard) get their own neutral strip at the top of the black zone, never the mole band', () => {
     const vermouth = data.entities.find((e) => e.entity_id === 'e_vermouth') as Entity;
     const sharon = vermouth.personas.find((x) => x.persona_id === 'p_sharon_vineyard')!;
-    expect(personaZone(vermouth, sharon)).toBe('black-edge');
+    expect(personaZone(vermouth, sharon)).toBe('other');
+    expect(ZONE_BOUNDS.other[0]).toBeGreaterThan(ZONE_BOUNDS.middle[1]);
+    expect(ZONE_Y_BAND.other![1]).toBeLessThanOrEqual(0.25);
+    const sc = sceneAt({ episodeIndex: data.metadata.totalEpisodes });
+    const sharonNode = sc.nodes.find((n) => n.id === 'p_sharon_vineyard')!;
+    expect(sharonNode.zone).toBe('other');
+    expect(sharonNode.masked).toBe(false);
+    // links touching OTHER are never drawn as gold cross-faction links
+    expect(sc.edges.filter((e) => e.source === 'p_sharon_vineyard' || e.target === 'p_sharon_vineyard').every((e) => !e.cross)).toBe(true);
   });
 
   it('main line: BLACK personas, cross-faction, FBI/CIA/PSB and anyone in a link (~40-50 people)', () => {
@@ -86,6 +94,71 @@ describe('middle-band classification', () => {
   });
 });
 
+describe('partial merging (two-step reveals)', () => {
+  const furuya = (pt: TimePoint) => sceneAt(pt, { godEye: true }).nodes.filter((n) => n.entityId === 'e_furuya');
+
+  it('Furuya at File 822 / 850 / 900: Amuro red + Bourbon black → 安室透 / 波本 in the band → 降谷零 joins', () => {
+    const a = furuya({ chapterIndex: 822 });
+    expect(a.map((n) => `${n.id}:${n.zone}`).sort()).toEqual(['p_furuya_amuro:red', 'p_furuya_bourbon:black']);
+    const b = furuya({ chapterIndex: 850 });
+    expect(b).toHaveLength(1);
+    expect(b[0]).toMatchObject({ id: 'e_furuya', zone: 'middle', label: '安室透 / 波本' });
+    expect(b[0].personaIds.sort()).toEqual(['p_furuya_amuro', 'p_furuya_bourbon']);
+    const c = furuya({ chapterIndex: 900 });
+    expect(c).toHaveLength(1);
+    expect(c[0]).toMatchObject({ id: 'e_furuya', zone: 'middle', label: '降谷零' });
+    expect(c[0].personaIds).toHaveLength(3);
+  });
+
+  it('the same three states in anime episodes (703 / 750 / 790)', () => {
+    expect(furuya({ episodeIndex: 703 }).map((n) => n.id).sort()).toEqual(['p_furuya_amuro', 'p_furuya_bourbon']);
+    expect(furuya({ episodeIndex: 750 })[0].label).toBe('安室透 / 波本');
+    expect(furuya({ episodeIndex: 790 })[0].label).toBe('降谷零');
+  });
+
+  it('"降谷零" never appears anywhere in the scene before File 897 / ep 783', () => {
+    for (const pt of [{ chapterIndex: 793 }, { chapterIndex: 896 }, { episodeIndex: 782 }]) {
+      for (const godEye of [false, true]) {
+        const sc = sceneAt(pt, { godEye, flipped: new Set(['e_furuya']) });
+        expect(sc.nodes.some((n) => n.label.includes('降谷零'))).toBe(false);
+        expect(sc.personaNode.has('p_furuya_psb')).toBe(false);
+      }
+    }
+  });
+
+  it('Akai: FBI alone, then + Moroboshi Dai after File 599, then + Okiya after File 824', () => {
+    const akai = (pt: TimePoint) => sceneAt(pt, { godEye: true }).nodes.filter((n) => n.entityId === 'e_akai');
+    const a = akai({ chapterIndex: 598 });
+    // Dai is hidden, Okiya is not on stage yet (File 622): the god-view node holds only the FBI persona
+    expect(a.map((n) => n.id)).toEqual(['e_akai']);
+    expect(a[0].personaIds).toEqual(['p_akai_fbi']);
+    expect(a[0].zone).toBe('red');
+    const b = akai({ chapterIndex: 700 });
+    expect(b.map((n) => n.id).sort()).toEqual(['e_akai', 'p_akai_okiya']);
+    expect(b.find((n) => n.id === 'e_akai')!.personaIds.sort()).toEqual(['p_akai_bo', 'p_akai_fbi']);
+    expect(b.find((n) => n.id === 'e_akai')!.zone).toBe('middle');
+    const c = akai({ chapterIndex: 824 });
+    expect(c).toHaveLength(1);
+    expect(c[0].personaIds).toHaveLength(3);
+    expect(c[0].label).toBe('赤井秀一');
+  });
+
+  it('hiddenUntilRevealed personas are not drawn, and neither are their links', () => {
+    const before = sceneAt({ chapterIndex: 598 });
+    expect(before.personaNode.has('p_akai_bo')).toBe(false);
+    expect(before.edges.some((e) => e.source === 'p_akai_bo' || e.target === 'p_akai_bo')).toBe(false);
+    const kir = sceneAt({ episodeIndex: 450 }, { godEye: true });
+    expect(kir.personaNode.has('p_hondou')).toBe(false);
+    expect(kir.nodes.find((n) => n.id === 'p_kir')?.zone).toBe('black');
+  });
+
+  it('a persona with its own JOIN is not drawn before it (Okiya: ep 509 / File 622)', () => {
+    expect(sceneAt({ episodeIndex: 508 }).personaNode.has('p_akai_okiya')).toBe(false);
+    expect(sceneAt({ episodeIndex: 509 }).personaNode.has('p_akai_okiya')).toBe(true);
+    expect(sceneAt({ chapterIndex: 621 }).personaNode.has('p_akai_okiya')).toBe(false);
+  });
+});
+
 describe('scene: surface mode and the mole opening', () => {
   const latest = { episodeIndex: data.metadata.totalEpisodes };
 
@@ -93,6 +166,12 @@ describe('scene: surface mode and the mole opening', () => {
     const sc = sceneAt(latest);
     const masked = sc.nodes.filter((n) => n.masked).map((n) => n.id).sort();
     expect(masked).toEqual(['p_akai_bo', 'p_furuya_bourbon', 'p_kir', 'p_miyano_shiho']);
+    // masked labels are codenames only, never real names
+    const label = (id: string) => sc.nodes.find((n) => n.id === id)!.label;
+    expect(label('p_miyano_shiho')).toBe('雪莉');
+    expect(label('p_kir')).toBe('基尔');
+    expect(label('p_furuya_bourbon')).toBe('波本');
+    expect(label('p_akai_bo')).toBe('黑麦威士忌');
     for (const n of sc.nodes.filter((x) => x.masked)) expect(n.zone).toBe('middle');
     expect(sc.nodes.find((n) => n.id === 'p_furuya_amuro')?.zone).toBe('red');
     expect(sc.nodes.find((n) => n.id === 'p_haibara')?.zone).toBe('red');
@@ -121,6 +200,7 @@ describe('scene: surface mode and the mole opening', () => {
   it('before Bourbon is revealed (ep 700) he is an ordinary org member: not masked, not merged', () => {
     for (const godEye of [false, true]) {
       const sc = sceneAt({ episodeIndex: 700 }, { godEye });
+      expect(sc.nodes.find((n) => n.id === 'p_furuya_amuro')?.zone).toBe('red');
       const bourbon = sc.nodes.find((n) => n.id === 'p_furuya_bourbon')!;
       expect(bourbon.masked).toBe(false);
       expect(bourbon.zone).toBe('black');

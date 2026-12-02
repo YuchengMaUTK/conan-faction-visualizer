@@ -1,4 +1,17 @@
+export interface CPItem {
+  id: string;
+  a: string;
+  b: string;
+  label: string;
+  status?: string;
+  history: { index: number; text: string }[];
+}
+
 export interface FilterDrawerProps {
+  cps: CPItem[];
+  unit: string;
+  selectedCP: string | null;
+  onSelectCP: (id: string | null) => void;
   open: boolean;
   filters: Record<string, boolean>;
   onFilter: (key: string, value: boolean) => void;
@@ -51,6 +64,25 @@ export default function FilterDrawer(p: FilterDrawerProps) {
         <h2>筛选</h2>
         <button className="card-close" onClick={p.onClose} aria-label="关闭筛选">×</button>
       </div>
+      <section className="cp-section" data-testid="cp-panel">
+        <h3>CP · 情感线</h3>
+        {p.cps.length === 0 && <p className="muted small">当前时间点没有可显示的 CP</p>}
+        <ul className="cp-list">
+          {p.cps.map((c) => (
+            <li key={c.id} className={p.selectedCP === c.id ? 'on' : ''}>
+              <button onClick={() => p.onSelectCP(p.selectedCP === c.id ? null : c.id)} data-testid={`cp-item-${c.id}`}>
+                <span className="cp-names">{c.a} <i className="heart">♥</i> {c.b}</span>
+                <span className="cp-meta">{c.label}{c.status && <b> · {c.status}</b>}</span>
+              </button>
+              {p.selectedCP === c.id && c.history.length > 0 && (
+                <ol className="cp-history">
+                  {c.history.map((h, i) => <li key={i}><span>第 {h.index} {p.unit}</span>{h.text}</li>)}
+                </ol>
+              )}
+            </li>
+          ))}
+        </ul>
+      </section>
       <section>
         <h3>显示</h3>
         <Switch on={p.showSupporting} onChange={p.onShowSupporting} label="显示配角" hint="默认只显示主线人物" testId="toggle-supporting" />

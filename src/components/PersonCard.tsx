@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { CharacterEventType, DataSet, Persona, TimePoint } from '../types';
 import type { SceneNode } from '../engines/scene';
-import { isCrossFaction, revealedPersonas } from '../engines/scene';
+import { codenameLabel, isCrossFaction, revealedPersonas } from '../engines/scene';
 import { eventIndexForMode } from '../engines/event-engine';
 import { isWithinProgress, type SpoilerProgress } from '../engines/spoiler';
 
@@ -49,6 +49,7 @@ export default function PersonCard({ node, dataSet, point, mode, progress, godEy
   const [turning, setTurning] = useState(false);
   useEffect(() => { setFace(0); }, [node.id]);
 
+  const curIndex = (mode === 'episode' ? point.episodeIndex : point.chapterIndex) ?? Infinity;
   const events = useMemo(() => {
     if (!entity || node.silhouette) return [];
     const only = personas.length === 1 && node.kind === 'persona' && isCrossFaction(revealedPersonas(entity, point, dataSet));
@@ -57,9 +58,10 @@ export default function PersonCard({ node, dataSet, point, mode, progress, godEy
       .filter((e) => !only || e.persona_id === node.id)
       .filter((e) => isWithinProgress(e, progress, mappings))
       .map((e) => ({ e, i: eventIndexForMode(e, mode, mappings) }))
-      .filter((x): x is { e: typeof x.e; i: number } => x.i !== undefined)
+      // only up to the current point: later events can name identities that are not revealed yet
+      .filter((x): x is { e: typeof x.e; i: number } => x.i !== undefined && x.i <= curIndex)
       .sort((a, b) => a.i - b.i);
-  }, [entity, node, personas, progress, mappings, mode, point, dataSet]);
+  }, [entity, node, personas, progress, mappings, mode, point, dataSet, curIndex]);
 
   if (!entity) return null;
   const p = personas[face % Math.max(1, personas.length)];
@@ -91,7 +93,7 @@ export default function PersonCard({ node, dataSet, point, mode, progress, godEy
             <div className="card-id">
               <h3>{p.name.zh || p.name.en}</h3>
               <p className="card-sub">
-                {p.name.ja && <span>{p.name.ja}</span>} {p.codename && <b className="codename">{p.codename}</b>}
+                {p.name.ja && <span>{p.name.ja}</span>} {p.codename && <b className="codename">{codenameLabel(p)}</b>}
               </p>
               <p className="card-tags">
                 <span className={`tag tag-${p.faction}`}>{FACTION_LABEL[p.faction]}</span>
@@ -104,7 +106,7 @@ export default function PersonCard({ node, dataSet, point, mode, progress, godEy
             <div className="card-identities">
               {personas.map((q, i) => (
                 <button key={q.persona_id} className={i === face % personas.length ? 'on' : ''} onClick={() => { setTurning(true); window.setTimeout(() => { setFace(i); setTurning(false); }, 220); }}>
-                  {q.codename ?? (q.name.zh || q.name.en)}
+                  {q.codename ? codenameLabel(q) : q.name.zh || q.name.en}
                 </button>
               ))}
               <button className="flip-btn" onClick={flipNext} title="翻转身份">↻ 翻转</button>

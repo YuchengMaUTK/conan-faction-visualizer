@@ -11,10 +11,12 @@ import {
   type SimulationNodeDatum,
 } from 'd3-force';
 import type { Scene, SceneNode, SceneEdge } from '../engines/scene';
-import { ZONE_ANCHOR, ZONE_BOUNDS, sideOf } from '../engines/scene';
+import { ZONE_ANCHOR, ZONE_BOUNDS, ZONE_Y_BAND, sideOf } from '../engines/scene';
 import type { CoAppearancePair } from '../engines/co-appearance';
 
 const BASE_URL = import.meta.env.BASE_URL ?? '/';
+/** links a masked mole shows before it is hovered / selected */
+export const MASKED_EDGE_LIMIT = 2;
 
 interface SimNode extends SimulationNodeDatum {
   id: string;
@@ -42,7 +44,7 @@ export interface RedBlackGraphProps {
 const RING: Record<string, string> = {
   RED: 'var(--c-red)',
   BLACK: 'var(--c-steel)',
-  OTHER: 'var(--c-other)',
+  OTHER: 'var(--c-neutral)',
   DUAL: 'var(--c-gold)',
 };
 
@@ -171,14 +173,24 @@ export default function RedBlackGraph({
 
     simRef.current?.stop();
     const padTop = compact ? 34 : 44;
-    const padBottom = compact ? 18 : 26;
+    const padBottom = compact ? 22 : 26;
+    const side = compact ? 10 : 14; // safe margin left/right (labels are clamped separately)
     // the few people in the middle band are spread evenly down the divider
     const middle = simNodes.filter((d) => d.node.zone === 'middle').sort((a, b) => a.node.entityId.localeCompare(b.node.entityId));
     const slotY = new Map<string, number>();
-    middle.forEach((d, i) => slotY.set(d.id, padTop + 30 + ((i + 0.5) / middle.length) * (h - padTop - padBottom - 60)));
+    // evenly spaced slots, never closer than a node diameter plus its label
+    const minGap = Math.max(...middle.map((d) => d.r * 2 + 22), 0);
+    const span = Math.max(h - padTop - padBottom - 60, minGap * middle.length);
+    middle.forEach((d, i) => slotY.set(d.id, padTop + 30 + ((i + 0.5) / middle.length) * span));
+    const yBand = (d: SimNode): [number, number] => {
+      const b = ZONE_Y_BAND[d.node.zone];
+      const lo = padTop + d.r, hi = h - padBottom - d.r - 14;
+      if (!b) return [lo, hi];
+      return [Math.max(lo, b[0] * h + padTop * 0.5 + d.r), Math.min(hi, b[1] * h - d.r)];
+    };
     const sim = forceSimulation<SimNode, SimLink>(simNodes)
       .force('x', forceX<SimNode>((d) => ZONE_ANCHOR[d.node.zone] * w).strength((d) => (d.node.zone === 'middle' ? 0.8 : 0.1)))
-      .force('y', forceY<SimNode>((d) => slotY.get(d.id) ?? h / 2 + (padTop - padBottom) / 2).strength((d) => (d.node.zone === 'middle' ? 0.25 : 0.06)))
+      .force('y', forceY<SimNode>((d) => slotY.get(d.id) ?? (yBand(d)[0] + yBand(d)[1]) / 2).strength((d) => (d.node.zone === 'middle' ? 0.5 : 0.06)))
       .force('charge', forceManyBody<SimNode>().strength((d) => -(compact ? 30 : 60) - d.r * (compact ? 3 : 6)))
       .force('collide', forceCollide<SimNode>((d) => d.r + (compact ? 5 : 9)).iterations(2))
       .force(
@@ -191,12 +203,19 @@ export default function RedBlackGraph({
       .force('bounds', () => {
         for (const d of simNodes) {
           const [lo, hi] = ZONE_BOUNDS[d.node.zone];
-          const minX = lo * w + d.r, maxX = hi * w - d.r;
+          const minX = Math.max(lo * w, side) + d.r, maxX = Math.min(hi * w, w - side) - d.r;
           if (d.x! < minX) { d.x = minX; d.vx = Math.abs(d.vx ?? 0) * 0.3; }
           if (d.x! > maxX) { d.x = maxX; d.vx = -Math.abs(d.vx ?? 0) * 0.3; }
-          const minY = padTop + d.r, maxY = h - padBottom - d.r;
+          const [minY, maxY] = yBand(d);
           if (d.y! < minY) d.y = minY;
           if (d.y! > maxY) d.y = maxY;
+          // middle-band nodes stay within reach of their slot so they never overlap
+          const slot = slotY.get(d.id);
+          if (slot !== undefined) {
+            const lim = Math.max(4, minGap / 2 - d.r - 6);
+            if (d.y! < slot - lim) d.y = slot - lim;
+            if (d.y! > slot + lim) d.y = slot + lim;
+          }
         }
       })
       .alpha(prev.size ? 0.6 : 1)
@@ -277,12 +296,83 @@ export default function RedBlackGraph({
   const labelRank = compact ? 4 : 8;
   const { w, h } = size;
 
+  // masked moles show only a couple of links until they are hovered or selected
+  const hiddenEdges = useMemo(() => {
+    const PRIORITY: Record<string, number> = { superior_subordinate: 0, colleague: 1, family: 2, romantic: 3, rivalry: 4, friendship: 5, master_apprentice: 6 };
+    const masked = new Set(scene.nodes.filter((n) => n.masked).map((n) => n.id));
+    const hidden = new Set<string>();
+    for (const m of masked) {
+      if (m === focusId) continue;
+      const mine = scene.edges
+        .filter((e) => e.source === m || e.target === m)
+        .sort((a, b) => (PRIORITY[a.type] ?? 9) - (PRIORITY[b.type] ?? 9) || a.id.localeCompare(b.id));
+      for (const e of mine.slice(MASKED_EDGE_LIMIT)) {
+        if (e.source !== focusId && e.target !== focusId) hidden.add(e.id);
+      }
+    }
+    return hidden;
+  }, [scene, focusId]);
+
+  // greedy label placement: focus first, then the mole band, neighbours, big names; skip collisions
+  const labelPos = (() => {
+    const out = new Map<string, { x: number; y: number }>();
+    const boxes: [number, number, number, number][] = [];
+    const k = view.k;
+    const minX = (4 - view.x) / k, maxX = (w - 4 - view.x) / k;
+    const fs = compact ? 10.5 : 11;
+    const cands = scene.nodes
+      .map((n) => {
+        const sn = sims.get(n.id);
+        if (!sn || sn.x === undefined || sn.y === undefined) return null;
+        const isFocus = n.id === selectedId || n.id === hoveredId;
+        const wanted = isFocus || (neighbours ? neighbours.has(n.id) : n.rank < labelRank || n.zone === 'middle' || n.silhouette);
+        if (!wanted) return null;
+        const prio = isFocus ? 0 : n.zone === 'middle' || n.silhouette ? 1 : neighbours ? 2 : 3 + n.rank / 100;
+        return { n, sn, isFocus, prio };
+      })
+      .filter((c): c is NonNullable<typeof c> => !!c)
+      .sort((a, b) => a.prio - b.prio);
+    // other nodes are obstacles too, so a label never sits on top of someone's avatar
+    const circles = scene.nodes
+      .map((n) => sims.get(n.id))
+      .filter((c): c is SimNode => !!c && c.x !== undefined && c.y !== undefined);
+    const hitsNode = (box: [number, number, number, number], self: string) =>
+      circles.some((c) => {
+        if (c.id === self) return false;
+        const cx = Math.max(box[0], Math.min(c.x!, box[2]));
+        const cy = Math.max(box[1], Math.min(c.y!, box[3]));
+        return (cx - c.x!) ** 2 + (cy - c.y!) ** 2 < (c.r - 1) ** 2;
+      });
+    for (const { n, sn, isFocus } of cands) {
+      const half = (n.label.length * fs) / 2 + 2;
+      const x = Math.min(Math.max(sn.x!, minX + half), maxX - half);
+      // try below the node first, then above it
+      let placed: { y: number; box: [number, number, number, number] } | null = null;
+      for (const y of [sn.y! + sn.r + 13, sn.y! - sn.r - 5]) {
+        const box: [number, number, number, number] = [x - half, y - fs, x + half, y + 3];
+        const topLimit = ((compact ? 26 : 34) - view.y) / k; // keep clear of the zone titles
+        const hit =
+          box[1] < topLimit ||
+          boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) ||
+          // the two biggest names per side may overlap a small neighbour's avatar rather than vanish
+          (n.zone !== 'middle' && n.rank >= 2 && hitsNode(box, n.id));
+        if (!hit || isFocus) { placed = { y, box }; break; }
+      }
+      if (!placed) continue;
+      const y = placed.y;
+      boxes.push(placed.box);
+      out.set(n.id, { x: x - sn.x!, y: y - sn.y! });
+    }
+    return out;
+  })(); // recomputed every render (positions move every tick)
+
   const renderEdge = (e: SceneEdge) => {
     const a = sims.get(e.source), b = sims.get(e.target);
     if (!a || !b) return null;
     const active = neighbours ? neighbours.has(e.source) && neighbours.has(e.target) && (e.source === focusId || e.target === focusId) : false;
     const faded = neighbours && !active;
-    const tone = e.cross ? 'cross' : a.node.zone === 'red' || a.node.zone === 'other' ? 'red' : 'black';
+    if (hiddenEdges.has(e.id)) return null;
+    const tone = e.cross ? 'cross' : a.node.zone === 'other' || b.node.zone === 'other' ? 'neutral' : a.node.zone === 'red' ? 'red' : 'black';
     return (
       <g key={e.id} className={`edge edge-${tone}${active ? ' is-active' : ''}${faded ? ' is-faded' : ''}`}>
         <path d={edgePath(a, b)} />
@@ -333,7 +423,7 @@ export default function RedBlackGraph({
                 const a = sims.get(c.source), b = sims.get(c.target);
                 if (!a || !b) return null;
                 return (
-                  <line key={c.id} x1={a.x} y1={a.y} x2={b.x} y2={b.y} strokeWidth={0.6 + c.w * 3} strokeOpacity={0.06 + c.w * 0.22}>
+                  <line key={c.id} x1={a.x} y1={a.y} x2={b.x} y2={b.y} strokeWidth={0.5 + c.w * 1.2} strokeOpacity={0.04 + c.w * 0.11}>
                     <title>{`同框 ${c.count} ${'次'}`}</title>
                   </line>
                 );
@@ -348,7 +438,7 @@ export default function RedBlackGraph({
               const r = s.r;
               const faded = neighbours ? !neighbours.has(n.id) : false;
               const isFocus = n.id === selectedId || n.id === hoveredId;
-              const showLabel = isFocus || (neighbours ? neighbours.has(n.id) : n.rank < labelRank || n.zone === 'middle' || n.silhouette);
+              const lp = labelPos.get(n.id);
               const href = avatarUrl(n.avatar);
               const ring = n.masked ? 'var(--c-gold)' : n.silhouette ? '#3a3a42' : RING[n.faction] ?? RING.OTHER;
               const cls = [
@@ -388,8 +478,8 @@ export default function RedBlackGraph({
                     <circle r={r} className="node-ring" stroke={ring} strokeWidth={n.zone === 'middle' ? 2.5 : n.rank < labelRank ? 2.2 : 1.6} strokeDasharray={n.silhouette ? '3 3' : undefined} />
                     {n.dimmed && <line x1={-r * 0.7} y1={-r * 0.7} x2={r * 0.7} y2={r * 0.7} className="dead-mark" />}
                   </g>
-                  {showLabel && (
-                    <text y={r + 13} className={`node-label${n.zone === 'middle' ? ' node-label-gold' : ''}`}>
+                  {lp && (
+                    <text x={lp.x} y={lp.y} className={`node-label${n.zone === 'middle' ? ' node-label-gold' : n.zone === 'other' ? ' node-label-neutral' : ''}`}>
                       {n.label}
                     </text>
                   )}

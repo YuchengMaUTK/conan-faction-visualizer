@@ -14,7 +14,7 @@
  */
 import type { CharacterEvent, DataSet, Entity, Persona } from '../types';
 import { eventIndexForMode } from './event-engine';
-import { isCrossFaction, mainLineEntityIds } from './scene';
+import { codenameLabel, isCrossFaction, mainLineEntityIds, mergedDisplay } from './scene';
 import { isWithinProgress, type SpoilerProgress } from './spoiler';
 
 export type Band = 'RED' | 'BLACK';
@@ -132,8 +132,8 @@ export function buildStorylines(data: DataSet, opts: StorylineOptions): StoryLin
       if (x < points[0].x) continue;
       const bandAt = [...points].reverse().find((pt) => pt.x <= x)?.band ?? points[0].band;
       const same = markers.find((m) => m.type === 'REVEAL' && m.x === x);
-      if (same) same.label += ` / ${p.codename ?? name(p)}`;
-      else markers.push({ x, band: bandAt, type: 'REVEAL', label: `揭晓：${p.codename ?? name(p)}` });
+      if (same) same.label += ` / ${codenameLabel(p)}`;
+      else markers.push({ x, band: bandAt, type: 'REVEAL', label: `揭晓：${codenameLabel(p)}` });
     }
     markers.sort((a, b) => a.x - b.x);
 
@@ -141,11 +141,20 @@ export function buildStorylines(data: DataSet, opts: StorylineOptions): StoryLin
       (p) => !p.revealedAt || (eventIndexForMode(p.revealedAt, opts.mode, mappings) ?? Infinity) <= opts.limit
     );
     const mole = isCrossFaction(revealed);
-    const def = revealed.find((p) => p.is_default_display) ?? lastPersona ?? revealed[0] ?? entity.personas[0];
+    const limitPoint = opts.mode === 'episode' ? { episodeIndex: opts.limit } : { chapterIndex: opts.limit };
+    let label: string;
+    if (revealed.length > 0) {
+      label = mergedDisplay(revealed, limitPoint, data).map(name).join(' / ');
+    } else if (entity.personas.length === 1) {
+      // the Boss before ep942 / File 1008: anonymous
+      label = entity.personas[0].codename ? codenameLabel(entity.personas[0]) : 'BOSS ?';
+    } else {
+      const seen = (lastPersona && !lastPersona.hiddenUntilRevealed ? lastPersona : undefined) ?? entity.personas.find((p) => !p.hiddenUntilRevealed)!;
+      label = name(seen);
+    }
     lines.push({
       entityId: entity.entity_id,
-      // nothing revealed yet (the Boss before ep942 / File 1008): anonymous
-      label: revealed.length === 0 ? (entity.personas[0].codename ?? 'BOSS ?') : name(def),
+      label,
       tone: mole ? 'mole' : band === 'RED' ? 'red' : 'black',
       points,
       end,

@@ -29,6 +29,11 @@ describe('storyline', () => {
     expect(boss.label).toBe('BOSS ?');
     expect(ls.find((x) => x.entityId === 'e_furuya')!.markers.some((m) => m.type === 'REVEAL')).toBe(true);
     expect(lines({ limit: 700 }).find((x) => x.entityId === 'e_furuya')!.tone).toBe('black');
+    // Furuya's label follows the partial reveal: never 降谷零 before File 897
+    const fur = (limit: number) => lines({ mode: 'chapter', limit }).find((x) => x.entityId === 'e_furuya')!.label;
+    expect(fur(822)).toBe('安室透');
+    expect(fur(850)).toBe('安室透 / 波本');
+    expect(fur(900)).toBe('降谷零');
   });
 
   it('follows the timeline mode and onlyIn (manga-only events vanish in anime mode)', () => {

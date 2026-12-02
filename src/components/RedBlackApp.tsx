@@ -2,11 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../store';
 import { useUi } from '../store/ui';
 import type { TimePoint } from '../types';
-import { buildScene, snapshotStates, type SceneNode } from '../engines/scene';
+import { buildScene, codenameLabel, snapshotStates, type SceneNode } from '../engines/scene';
 import { eventIndexForMode } from '../engines/event-engine';
 import { isWithinProgress, progressLimit, hasProgress } from '../engines/spoiler';
 import { coAppearancePairs, type AppearancesFile } from '../engines/co-appearance';
 import { buildStorylines } from '../engines/storyline';
+import { cpEntries, relationshipEventsUpTo } from '../engines/cp';
 import { parseUrlState, serializeUrlState } from '../engines/url-state';
 import RedBlackGraph from './RedBlackGraph';
 import CapsuleTimeline, { type TimelineEvent } from './CapsuleTimeline';
@@ -30,6 +31,7 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
   } = store;
   const [appearances, setAppearances] = useState<AppearancesFile | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  const [selectedCP, setSelectedCP] = useState<string | null>(null);
   const urlApplied = useRef(false);
 
   useEffect(() => { store.loadData(dataUrl); }, [dataUrl]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -112,11 +114,14 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
       if (i === undefined || i > limit || !isWithinProgress(e, spoilerProgress, mappings)) continue;
       out.push({ index: i, title: e.description, kind: e.type === 'DEATH' ? 'death' : e.type === 'EXPOSED' || e.type === 'DEFECT' ? 'exposed' : 'event' });
     }
+    for (const e of relationshipEventsUpTo(dataSet.relationshipEvents, mode === 'episode' ? { episodeIndex: limit } : { chapterIndex: limit }, spoilerProgress, mappings)) {
+      out.push({ index: e.index, title: `♥ ${e.description}`, kind: 'cp' });
+    }
     for (const en of dataSet.entities) for (const p of en.personas) {
       if (!p.revealedAt) continue;
       const i = eventIndexForMode(p.revealedAt, mode, mappings);
       if (i === undefined || i > limit || !isWithinProgress(p.revealedAt, spoilerProgress, mappings)) continue;
-      out.push({ index: i, title: `身份揭晓：${p.codename ?? (p.name.zh || p.name.en)}`, kind: 'reveal' });
+      out.push({ index: i, title: `身份揭晓：${codenameLabel(p)}`, kind: 'reveal' });
     }
     return out.sort((a, b) => a.index - b.index);
   }, [dataSet, mode, mappings, limit, spoilerProgress]);
@@ -173,11 +178,31 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     store.selectCharacter(n.id);
   };
 
+  // ---- CP panel ----
+  const cps = useMemo(() => {
+    if (!dataSet || !scene) return [];
+    const labelOf = (pid: string) => scene.nodes.find((n) => n.id === scene.personaNode.get(pid))?.label ?? pid;
+    return cpEntries(dataSet, links, point, spoilerProgress, (pid) => scene.personaNode.has(pid)).map((c) => ({
+      id: c.id,
+      a: labelOf(c.link.source_persona_id),
+      b: labelOf(c.link.target_persona_id),
+      label: c.link.label.zh || c.link.label.en,
+      status: c.status,
+      history: c.history.map((h) => ({ index: h.index, text: h.description })),
+      nodes: [scene.personaNode.get(c.link.source_persona_id)!, scene.personaNode.get(c.link.target_persona_id)!],
+    }));
+  }, [dataSet, scene, links, current, mode, spoilerProgress]); // eslint-disable-line react-hooks/exhaustive-deps
+  const cpHighlight = useMemo(() => {
+    const c = cps.find((x) => x.id === selectedCP);
+    return c ? new Set(c.nodes) : null;
+  }, [cps, selectedCP]);
+
   const searchHits = useMemo(() => {
+    if (cpHighlight) return cpHighlight;
     if (!scene || !searchQuery.trim()) return null;
     const hits = new Set(searchResults);
     return new Set(scene.nodes.filter((n) => !n.masked && n.personaIds.some((p) => hits.has(p))).map((n) => n.id));
-  }, [scene, searchQuery, searchResults]);
+  }, [scene, searchQuery, searchResults, cpHighlight]);
 
   const storylines = useMemo(() => {
     if (!dataSet || ui.view !== 'story') return [];
@@ -255,6 +280,10 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
 
       <div className="rb-main">
         <FilterDrawer
+          cps={cps}
+          unit={mode === 'episode' ? '集' : '话'}
+          selectedCP={selectedCP}
+          onSelectCP={setSelectedCP}
           open={ui.drawerOpen}
           filters={graphFactionFilters}
           onFilter={store.setGraphFactionFilter}

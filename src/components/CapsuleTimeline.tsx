@@ -4,7 +4,7 @@ import type { StoryArc } from '../types';
 export interface TimelineEvent {
   index: number;
   title: string;
-  kind: 'event' | 'death' | 'reveal' | 'exposed';
+  kind: 'event' | 'death' | 'reveal' | 'exposed' | 'cp';
 }
 
 export interface CapsuleTimelineProps {

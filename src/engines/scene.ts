@@ -27,6 +27,7 @@ import type {
   TimePoint,
 } from '../types';
 import { isRevealedAt } from './spoiler';
+import { eventIndexForMode } from './event-engine';
 
 export type Zone = 'red' | 'black' | 'middle' | 'black-edge' | 'other';
 export type NodeFaction = Faction | 'DUAL';
@@ -68,6 +69,8 @@ export interface Scene {
   edges: SceneEdge[];
   /** entity ids that are currently masked in the middle band */
   maskedEntityIds: string[];
+  /** persona id → id of the node it is drawn as (absent = not drawn) */
+  personaNode: Map<string, string>;
 }
 
 export interface SceneOptions {
@@ -83,16 +86,23 @@ export const MAIN_SUB_FACTIONS = new Set(['FBI', 'CIA', 'PSB']);
 /** x anchor (0..1 of the width) for each zone */
 export const ZONE_ANCHOR: Record<Zone, number> = {
   red: 0.24,
-  other: 0.36,
   middle: 0.5,
   'black-edge': 0.62,
   black: 0.77,
+  /** OTHER faction (Sharon Vineyard, Toichi Kuroba): a neutral strip along the top of the black zone */
+  other: 0.8,
+};
+
+/** Vertical band (0..1 of the height) a zone is limited to; zones not listed use the full height. */
+export const ZONE_Y_BAND: Partial<Record<Zone, [number, number]>> = {
+  other: [0, 0.2],
+  black: [0.18, 1],
 };
 
 /** Hard x bounds (0..1) each zone is clamped to, so the red-left / black-right split always holds. */
 export const ZONE_BOUNDS: Record<Zone, [number, number]> = {
   red: [0.03, 0.43],
-  other: [0.28, 0.44],
+  other: [0.6, 0.97],
   middle: [0.46, 0.54],
   'black-edge': [0.56, 0.68],
   black: [0.57, 0.97],
@@ -121,12 +131,22 @@ export function classifyZone(personas: Persona[]): Zone {
   return 'other';
 }
 
-/** Zone of a single persona drawn on its own (surface position). */
-export function personaZone(entity: Entity, persona: Persona): Zone {
+/** Zone of a single persona drawn on its own (surface position). OTHER is never in the mole band. */
+export function personaZone(_entity: Entity, persona: Persona): Zone {
   if (persona.faction === 'RED') return 'red';
   if (persona.faction === 'BLACK') return 'black';
-  // OTHER persona of an entity that also has a BLACK persona (Sharon Vineyard) stays near the org
-  return entity.personas.some((p) => p.faction === 'BLACK') ? 'black-edge' : 'other';
+  return 'other';
+}
+
+/** Chinese names of org codenames (the persona codename field is English). */
+export const CODENAME_ZH: Record<string, string> = {
+  Gin: '琴酒', Vodka: '伏特加', Vermouth: '贝尔摩德', Sherry: '雪莉', Kir: '基尔', Bourbon: '波本',
+  Rye: '黑麦威士忌', Chianti: '基安蒂', Korn: '科恩', Tequila: '龙舌兰', Calvados: '卡尔瓦多斯',
+  Scotch: '苏格兰威士忌', Pisco: '皮斯科', Rum: '朗姆', Irish: '爱尔兰威士忌', Curacao: '库拉索',
+};
+
+export function codenameLabel(p: Persona): string {
+  return p.codename ? CODENAME_ZH[p.codename] ?? p.codename : displayName(p);
 }
 
 /**
@@ -181,10 +201,24 @@ function displayName(p: Persona): string {
   return p.name.zh || p.name.en;
 }
 
-export function sideOf(zone: Zone): 'red' | 'black' | 'middle' {
-  if (zone === 'red' || zone === 'other') return 'red';
+export function sideOf(zone: Zone): 'red' | 'black' | 'middle' | 'other' {
+  if (zone === 'red') return 'red';
   if (zone === 'middle') return 'middle';
+  if (zone === 'other') return 'other';
   return 'black';
+}
+
+/**
+ * Display persona(s) of a merged node: the default persona if it is revealed, otherwise the most
+ * recently revealed one(s) — so "安室透 / 波本" between File 823 and 897, "降谷零" only after 897.
+ */
+export function mergedDisplay(revealed: Persona[], point: TimePoint, data: DataSet): Persona[] {
+  const def = revealed.find((p) => p.is_default_display);
+  if (def) return [def];
+  const mode = point.chapterIndex !== undefined && point.episodeIndex === undefined ? 'chapter' : 'episode';
+  const at = (p: Persona) => (p.revealedAt ? eventIndexForMode(p.revealedAt, mode, data.episodeChapterMappings) ?? 0 : 0);
+  const latest = Math.max(...revealed.map(at));
+  return revealed.filter((p) => at(p) === latest);
 }
 
 /**
@@ -207,17 +241,30 @@ export function buildScene(
   const dimmedFor = (s: CharacterState) =>
     s.status === 'DEAD' || s.status === 'LEFT' || (s.status === 'FAKE_DEAD' && !opts.godEye);
 
+  // a persona with its own JOIN event (persona_id set) only exists from that JOIN on (Okiya: ep509 / File 622)
+  const pMode = point.chapterIndex !== undefined && point.episodeIndex === undefined ? 'chapter' : 'episode';
+  const pValue = (pMode === 'chapter' ? point.chapterIndex : point.episodeIndex) ?? Infinity;
+  const firstJoin = new Map<string, number>();
+  for (const e of data.characterEvents) {
+    if (e.type !== 'JOIN' || !e.persona_id) continue;
+    const i = eventIndexForMode(e, pMode, data.episodeChapterMappings);
+    if (i === undefined) continue;
+    firstJoin.set(e.persona_id, Math.min(firstJoin.get(e.persona_id) ?? Infinity, i));
+  }
+  const joined = (p: Persona) => (firstJoin.get(p.persona_id) ?? -Infinity) <= pValue;
+
   for (const entity of data.entities) {
     const isMain = main.has(entity.entity_id);
     if (!opts.showSupporting && !isMain) continue;
     const present = entity.personas.filter((p) => {
       const s = stateByPersona.get(p.persona_id);
-      return s && isVisibleStatus(s) && passesFilter(p, opts.factionFilters);
+      return s && isVisibleStatus(s) && joined(p) && passesFilter(p, opts.factionFilters);
     });
     if (present.length === 0) continue;
     const state = stateByPersona.get(present[0].persona_id)!;
     const revealed = revealedPersonas(entity, point, data).filter((p) => present.includes(p));
-    const unrevealed = present.filter((p) => !revealed.includes(p));
+    // hiddenUntilRevealed: the identity's existence is itself a secret → not drawn at all (nor its links)
+    const unrevealed = present.filter((p) => !revealed.includes(p) && !p.hiddenUntilRevealed);
     const crossKnown = isCrossFaction(revealed);
     const merge = revealed.length > 0 && (opts.godEye || (crossKnown && opts.flipped.has(entity.entity_id)));
 
@@ -231,8 +278,8 @@ export function buildScene(
     };
 
     if (merge) {
-      const display =
-        revealed.find((p) => p.is_default_display) ?? revealed.find((p) => p.faction !== 'BLACK') ?? revealed[0];
+      const shown = mergedDisplay(revealed, point, data);
+      const display = shown.find((p) => p.faction !== 'BLACK') ?? shown[0];
       const zone = classifyZone(revealed);
       const id = entity.entity_id;
       nodes.push({
@@ -243,7 +290,7 @@ export function buildScene(
         zone,
         faction: zone === 'middle' ? 'DUAL' : display.faction,
         sub_faction: display.sub_faction,
-        label: displayName(display),
+        label: shown.map(displayName).join(' / '),
         codename: revealed.find((p) => p.codename)?.codename ?? undefined,
         avatar: display.avatar,
         masked: false,
@@ -262,7 +309,8 @@ export function buildScene(
           zone: masked ? 'middle' : personaZone(entity, p),
           faction: p.faction,
           sub_faction: p.sub_faction,
-          label: displayName(p),
+          // masked moles show only their codename (雪莉, not 宫野志保)
+          label: masked ? codenameLabel(p) : displayName(p),
           codename: p.codename ?? undefined,
           avatar: p.avatar,
           masked,
@@ -294,7 +342,7 @@ export function buildScene(
   }
 
   // importance rank by appearances, within each side (so the org side gets its own big names)
-  for (const side of ['red', 'middle', 'black'] as const) {
+  for (const side of ['red', 'middle', 'black', 'other'] as const) {
     nodes
       .filter((n) => sideOf(n.zone) === side)
       .sort((a, b) => b.appearances - a.appearances)
@@ -313,7 +361,9 @@ export function buildScene(
     const key = s < t ? `${s}|${t}` : `${t}|${s}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    const cross = sideOf(zoneById.get(s)!) !== sideOf(zoneById.get(t)!);
+    // gold "cross-faction" only between Justice, mole band and org; OTHER links stay neutral
+    const sa = sideOf(zoneById.get(s)!), sb = sideOf(zoneById.get(t)!);
+    const cross = sa !== 'other' && sb !== 'other' && sa !== sb;
     edges.push({
       id: key,
       source: s,
@@ -324,7 +374,7 @@ export function buildScene(
     });
   }
 
-  return { nodes, edges, maskedEntityIds };
+  return { nodes, edges, maskedEntityIds, personaNode: personaToNode };
 }
 
 /** All states of a snapshot as one list. */

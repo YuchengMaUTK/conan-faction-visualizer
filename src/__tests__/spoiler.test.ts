@@ -108,10 +108,12 @@ describe('link revealedAt', () => {
     expect(visible({ chapterIndex: 1008 })).toBe(2);
   });
 
-  it('all nine persona reveal points are present', () => {
+  it('all ten persona reveal points are present', () => {
     const ids = data.entities.flatMap((e) => e.personas).filter((x) => x.revealedAt).map((x) => x.persona_id).sort();
     expect(ids).toEqual([
-      'p_akai_bo', 'p_akai_okiya', 'p_furuya_amuro', 'p_furuya_bourbon', 'p_hondou', 'p_kir', 'p_miyano_shiho', 'p_renya_karasuma', 'p_sharon_vineyard',
+      'p_akai_bo', 'p_akai_okiya', 'p_furuya_amuro', 'p_furuya_bourbon', 'p_furuya_psb', 'p_hondou', 'p_kir', 'p_miyano_shiho', 'p_renya_karasuma', 'p_sharon_vineyard',
     ]);
+    const hidden = data.entities.flatMap((e) => e.personas).filter((x) => x.hiddenUntilRevealed).map((x) => x.persona_id).sort();
+    expect(hidden).toEqual(['p_akai_bo', 'p_furuya_psb', 'p_hondou']);
   });
 });
