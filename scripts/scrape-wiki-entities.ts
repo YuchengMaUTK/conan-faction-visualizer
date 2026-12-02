@@ -26,6 +26,7 @@ import {
   slugify,
 } from './lib/wiki-utils.ts';
 import type { Entity, Persona, Faction, SubFaction } from '../src/types/index.ts';
+import { resolveRedirects, redirectDuplicates } from './lib/wiki-redirects.ts';
 
 // ── Category pages to crawl ────────────────────────────────
 interface CategoryDef {
@@ -268,8 +269,21 @@ async function main() {
 
   // 1. Discover characters from category pages
   const raw = await discoverCharacters();
-  const chars = deduplicate(raw);
-  console.log(`\n🔎 ${chars.length} unique characters discovered\n`);
+  const deduped = deduplicate(raw);
+
+  // 1b. Resolve redirects first: skip pages (e.g. /wiki/Rye, /wiki/Sherry) whose target is a
+  //     character we already have, so they don't become duplicate entities.
+  const existingUrls: string[] = (loadData().entities ?? []).map((e: Entity) => e.wiki_url).filter(Boolean);
+  const resolved = await resolveRedirects(deduped.map(c => c.wikiPage));
+  const redirectSkips = redirectDuplicates(deduped.map(c => c.wikiPage), resolved, existingUrls);
+  for (const [page, why] of redirectSkips) console.log(`   ↪ skip ${page}: ${why}`);
+  const chars = deduped
+    .filter(c => !redirectSkips.has(c.wikiPage))
+    .map(c => {
+      const target = resolved.get(c.wikiPage.replace(/_/g, ' '));
+      return target ? { ...c, wikiPage: target.replace(/ /g, '_') } : c;
+    });
+  console.log(`\n🔎 ${chars.length} unique characters discovered (${redirectSkips.size} redirect duplicates skipped)\n`);
 
   // 2. Fetch per-character details (concurrency 3, 500ms gap)
   const limit = pLimit(3);

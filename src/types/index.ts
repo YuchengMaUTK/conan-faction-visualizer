@@ -9,6 +9,15 @@ export interface TimePoint {
   publicationDate?: string; // YYYY-MM 格式
 }
 
+/**
+ * 揭晓时间点（防剧透）。观众在这一集 / 这一话得知该信息，之前视为剧透。
+ * Reveal point: the anime episode and/or manga chapter at which the viewer learns something.
+ */
+export interface RevealPoint {
+  episodeIndex?: number;
+  chapterIndex?: number;
+}
+
 /** 集数-话数映射（含发行日期） */
 export interface EpisodeChapterMapping {
   episodeIndex: number;
@@ -142,6 +151,8 @@ export interface Persona {
   is_default_display: boolean;
   /** 简要描述（可选，如职业） */
   description?: I18nName;
+  /** 该身份被揭晓属于此 Entity 的时间点（可选）。之前它作为独立人物显示，不合并、不能翻牌 */
+  revealedAt?: RevealPoint;
 }
 
 // ============================================================
@@ -210,6 +221,8 @@ export interface Link {
   label: I18nName;
   /** 关系状态（可选） */
   status?: string;
+  /** 关系揭晓的时间点（可选）。时间点或观看进度早于它时不显示 */
+  revealedAt?: RevealPoint;
 }
 
 // ============================================================

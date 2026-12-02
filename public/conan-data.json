@@ -157,6 +157,10 @@
             "en": "BO infiltrator",
             "zh": "组织卧底",
             "ja": "組織への潜入捜査官"
+          },
+          "revealedAt": {
+            "episodeIndex": 497,
+            "chapterIndex": 599
           }
         },
         {
@@ -175,6 +179,10 @@
             "en": "Civilian disguise",
             "zh": "民间伪装身份",
             "ja": "民間人の変装"
+          },
+          "revealedAt": {
+            "episodeIndex": 783,
+            "chapterIndex": 897
           }
         }
       ]
@@ -243,6 +251,10 @@
             "en": "Civilian / Detective apprentice",
             "zh": "民间身份/侦探学徒",
             "ja": "探偵の弟子"
+          },
+          "revealedAt": {
+            "episodeIndex": 783,
+            "chapterIndex": 897
           }
         },
         {
@@ -261,6 +273,10 @@
             "en": "BO member (infiltrator)",
             "zh": "组织成员（卧底）",
             "ja": "組織のメンバー（潜入）"
+          },
+          "revealedAt": {
+            "episodeIndex": 783,
+            "chapterIndex": 897
           }
         }
       ]
@@ -316,6 +332,10 @@
             "en": "BO scientist, APTX4869 developer",
             "zh": "组织科学家，APTX4869开发者",
             "ja": "組織の科学者"
+          },
+          "revealedAt": {
+            "episodeIndex": 129,
+            "chapterIndex": 178
           }
         },
         {
@@ -377,6 +397,10 @@
             "en": "CIA Agent",
             "zh": "CIA探员",
             "ja": "CIA捜査官"
+          },
+          "revealedAt": {
+            "episodeIndex": 500,
+            "chapterIndex": 604
           }
         },
         {
@@ -396,6 +420,10 @@
             "en": "BO infiltrator / News anchor",
             "zh": "组织卧底/新闻主播",
             "ja": "組織への潜入/ニュースキャスター"
+          },
+          "revealedAt": {
+            "episodeIndex": 500,
+            "chapterIndex": 604
           }
         }
       ]
@@ -696,6 +724,10 @@
             "en": "Actress — Vermouth's public identity",
             "zh": "女演员（贝尔摩德的表面身份）",
             "ja": "女優（ベルモットの表の顔）"
+          },
+          "revealedAt": {
+            "episodeIndex": 345,
+            "chapterIndex": 433
           }
         }
       ]
@@ -901,7 +933,11 @@
           "faction": "BLACK",
           "sub_faction": "BO_CORE",
           "avatar": "avatars/p_renya_karasuma.jpg",
-          "is_default_display": true
+          "is_default_display": true,
+          "revealedAt": {
+            "episodeIndex": 942,
+            "chapterIndex": 1008
+          }
         }
       ]
     },
@@ -4490,86 +4526,6 @@
           }
         }
       ]
-    },
-    {
-      "entity_id": "e_rye",
-      "true_name": {
-        "en": "Shuichi Akai",
-        "ja": "赤井秀一",
-        "zh": "赤井秀一"
-      },
-      "status": "alive",
-      "base_appearances": 5,
-      "wiki_url": "https://www.detectiveconanworld.com/wiki/Rye",
-      "first_appearance": {
-        "manga_file": 287,
-        "anime_episode": 230
-      },
-      "voice_actors": {
-        "ja": "池田秀一",
-        "en": "Keith Silverstein"
-      },
-      "gender": "male",
-      "personas": [
-        {
-          "persona_id": "p_rye",
-          "name": {
-            "en": "Rye",
-            "ja": "ライ",
-            "zh": "黑麦威士忌"
-          },
-          "faction": "BLACK",
-          "sub_faction": "BO_INFILTRATOR",
-          "avatar": "avatars/p_rye.jpg",
-          "codename": "Rye",
-          "is_default_display": true,
-          "description": {
-            "en": "Shuichi Akai's undercover FBI identity in the BO",
-            "zh": "赤井秀一潜入组织时的身份",
-            "ja": "赤井秀一が組織に潜入した際の身分"
-          }
-        }
-      ]
-    },
-    {
-      "entity_id": "e_sherry",
-      "true_name": {
-        "en": "Shiho Miyano",
-        "ja": "宮野志保",
-        "zh": "宫野志保"
-      },
-      "status": "alive",
-      "base_appearances": 10,
-      "wiki_url": "https://www.detectiveconanworld.com/wiki/Sherry",
-      "first_appearance": {
-        "manga_file": 176,
-        "anime_episode": 129
-      },
-      "voice_actors": {
-        "ja": "林原めぐみ",
-        "en": "Brina Palencia"
-      },
-      "gender": "female",
-      "personas": [
-        {
-          "persona_id": "p_sherry",
-          "name": {
-            "en": "Sherry",
-            "ja": "シェリー",
-            "zh": "雪莉"
-          },
-          "faction": "BLACK",
-          "sub_faction": "BO_DEFECTOR",
-          "avatar": "avatars/p_sherry.jpg",
-          "codename": "Sherry",
-          "is_default_display": true,
-          "description": {
-            "en": "Former BO scientist who defected, creator of APTX-4869",
-            "zh": "脱离组织的科学家，APTX4869的开发者",
-            "ja": "組織を脱退した科学者、APTX4869の開発者"
-          }
-        }
-      ]
     }
   ],
   "characterEvents": [
@@ -5786,22 +5742,6 @@
       "description": "苏格兰威士忌首次登场，公安卧底"
     },
     {
-      "id": "evt-auto-e_rye",
-      "entity_id": "e_rye",
-      "type": "JOIN",
-      "episodeIndex": 230,
-      "chapterIndex": 287,
-      "description": "黑麦威士忌首次登场"
-    },
-    {
-      "id": "evt-auto-e_sherry",
-      "entity_id": "e_sherry",
-      "type": "JOIN",
-      "episodeIndex": 129,
-      "chapterIndex": 176,
-      "description": "雪莉的组织身份首次被提及"
-    },
-    {
       "id": "evt-bo-scotch-death",
       "entity_id": "e_scotch",
       "persona_id": "p_scotch",
@@ -6604,6 +6544,10 @@
         "en": "The boss",
         "zh": "直属老板",
         "ja": "ボス"
+      },
+      "revealedAt": {
+        "episodeIndex": 942,
+        "chapterIndex": 1008
       }
     },
     {
@@ -6614,6 +6558,10 @@
         "en": "\"Silver Bullet\"",
         "zh": "\"银色子弹\"",
         "ja": "シルバーブレット"
+      },
+      "revealedAt": {
+        "episodeIndex": 942,
+        "chapterIndex": 1008
       }
     },
     {

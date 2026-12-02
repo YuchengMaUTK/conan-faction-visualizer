@@ -185,6 +185,10 @@
           "type": "boolean",
           "description": "是否为默认展示身份 / Whether this is the default display persona"
         },
+        "revealedAt": {
+          "$ref": "#/$defs/RevealPoint",
+          "description": "该身份被揭晓属于此 Entity 的时间点（可选，之前视为剧透）/ When the viewer learns this persona belongs to this entity (optional; a spoiler before it)"
+        },
         "description": {
           "$ref": "#/$defs/I18nName",
           "description": "简要描述（可选，如职业） / Brief description (optional)"
@@ -285,7 +289,21 @@
         "status": {
           "type": "string",
           "description": "关系状态（可选） / Relationship status (optional)"
+        },
+        "revealedAt": {
+          "$ref": "#/$defs/RevealPoint",
+          "description": "该关系被揭晓的时间点（可选，之前不显示）/ When this link is revealed (optional; hidden before it)"
         }
+      }
+    },
+    "RevealPoint": {
+      "type": "object",
+      "description": "揭晓时间点（动画集数和/或漫画话数）/ Reveal point (anime episode and/or manga chapter)",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "episodeIndex": { "type": "integer", "minimum": 1, "description": "动画集数 / Anime episode" },
+        "chapterIndex": { "type": "integer", "minimum": 1, "description": "漫画话数 / Manga chapter (File)" }
       }
     },
     "CharacterEvent": {
