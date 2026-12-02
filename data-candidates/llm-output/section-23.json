@@ -1,0 +1,105 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_haibara",
+    "data": {
+      "entity_id": "e_miyano_shiho",
+      "type": "PLOT",
+      "episodeIndex": 341,
+      "chapterIndex": 425,
+      "description": "柯南找到明美藏在旧宅浴室里的录音带，是母亲艾莲娜留给志保的生日寄语。"
+    },
+    "description": "柯南找到明美藏在旧宅浴室里的录音带，是母亲艾莲娜留给志保的生日寄语。",
+    "confidence": "high"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_vermouth",
+    "data": {
+      "entity_id": "e_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 341,
+      "chapterIndex": 425,
+      "description": "贝尔摩德打电话给卡尔瓦多斯，商量要除掉\"她\"（雪莉或朱蒂）。"
+    },
+    "description": "贝尔摩德打电话给卡尔瓦多斯，商量要除掉\"她\"（雪莉或朱蒂）。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_elena_miyano",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "family",
+      "label": {
+        "en": "Mother and daughter",
+        "zh": "母女",
+        "ja": "母娘"
+      }
+    },
+    "description": "宫野艾莲娜为女儿志保录下每年的生日录音带。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_elena_miyano",
+      "target_persona_id": "p_akemi",
+      "type": "family",
+      "label": {
+        "en": "Mother and daughter",
+        "zh": "母女",
+        "ja": "母娘"
+      }
+    },
+    "description": "艾莲娜是明美的母亲，明美替她保管了留给妹妹的录音带。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_atsushi_miyano",
+      "target_persona_id": "p_elena_miyano",
+      "type": "family",
+      "label": {
+        "en": "Spouses",
+        "zh": "夫妻",
+        "ja": "夫婦"
+      }
+    },
+    "description": "宫野厚司与艾莲娜是夫妻，曾带着年幼的明美回到旧宅。",
+    "confidence": "medium",
+    "confidence_reason": "宫野厚司在正文中只以\"Professor Miyano\"出现，没有链接，是按姓名对应的。"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_atsushi_miyano",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "family",
+      "label": {
+        "en": "Father and daughter",
+        "zh": "父女",
+        "ja": "父娘"
+      }
+    },
+    "description": "宫野厚司是志保的父亲。",
+    "confidence": "medium",
+    "confidence_reason": "宫野厚司在正文中只以\"Professor Miyano\"出现，没有链接，是按姓名对应的。"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_calvados",
+      "type": "colleague",
+      "label": {
+        "en": "Accomplices",
+        "zh": "同伙",
+        "ja": "仲間"
+      }
+    },
+    "description": "贝尔摩德拉卡尔瓦多斯一起策划暗杀。",
+    "confidence": "high"
+  }
+]

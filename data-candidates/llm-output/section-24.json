@@ -1,0 +1,149 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_vermouth",
+    "data": {
+      "entity_id": "e_vermouth",
+      "type": "EXPOSED",
+      "episodeIndex": 345,
+      "chapterIndex": 433,
+      "description": "贝尔摩德的多重身份被揭穿：新出医生、克丽丝·温亚德、莎朗·温亚德，也是杀害朱蒂父亲的凶手。"
+    },
+    "description": "贝尔摩德的多重身份被揭穿：新出医生、克丽丝·温亚德、莎朗·温亚德，也是杀害朱蒂父亲的凶手。",
+    "confidence": "medium",
+    "confidence_reason": "本节横跨第429–434话，身份被揭穿的具体话数是估计的。"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_calvados",
+    "data": {
+      "entity_id": "e_calvados",
+      "type": "DEATH",
+      "episodeIndex": 345,
+      "chapterIndex": 434,
+      "description": "卡尔瓦多斯被赤井打伤，又被贝尔摩德抛下，在码头开枪自杀。"
+    },
+    "description": "卡尔瓦多斯被赤井打伤，又被贝尔摩德抛下，在码头开枪自杀。",
+    "confidence": "medium",
+    "confidence_reason": "原文只写他被赤井制服；他自杀身亡依据的是角色页面。"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_conan",
+    "data": {
+      "entity_id": "e_shinichi",
+      "type": "PLOT",
+      "episodeIndex": 345,
+      "chapterIndex": 434,
+      "description": "柯南录下了贝尔摩德拨打老板电话的按键音，以此逼她带自己去见老板。"
+    },
+    "description": "柯南录下了贝尔摩德拨打老板电话的按键音，以此逼她带自己去见老板。",
+    "confidence": "high"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_heiji",
+    "data": {
+      "entity_id": "e_heiji",
+      "type": "PLOT",
+      "episodeIndex": 345,
+      "chapterIndex": 430,
+      "description": "服部平次在化装舞会上假扮工藤新一，扰乱组织的判断。"
+    },
+    "description": "服部平次在化装舞会上假扮工藤新一，扰乱组织的判断。",
+    "confidence": "medium",
+    "confidence_reason": "具体话数是估计的。"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_calvados",
+      "target_persona_id": "p_akai_fbi",
+      "type": "rivalry",
+      "label": {
+        "en": "Defeated by Akai",
+        "zh": "被赤井击败",
+        "ja": "赤井に敗北"
+      }
+    },
+    "description": "卡尔瓦多斯埋伏狙击，被赤井反制。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_akai_fbi",
+      "type": "rivalry",
+      "label": {
+        "en": "Targets the \"Silver Bullet\"",
+        "zh": "欲除掉\"银色子弹\"",
+        "ja": "シルバーブレット抹殺"
+      }
+    },
+    "description": "贝尔摩德认为银色子弹有一颗就够了，毫不犹豫地想除掉赤井。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_ran",
+      "target_persona_id": "p_haibara",
+      "type": "friendship",
+      "label": {
+        "en": "Shield",
+        "zh": "以身相护",
+        "ja": "身を挺して守る"
+      }
+    },
+    "description": "兰挺身挡在灰原身前，不让任何人开枪。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_jodie",
+      "target_persona_id": "p_vermouth",
+      "type": "rivalry",
+      "label": {
+        "en": "Father's killer",
+        "zh": "杀父仇人",
+        "ja": "父の仇"
+      }
+    },
+    "description": "贝尔摩德在20年前杀害了朱蒂身为FBI探员的父亲。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_renya_karasuma",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "The boss",
+        "zh": "直属老板",
+        "ja": "ボス"
+      }
+    },
+    "description": "贝尔摩德直接联系组织老板，老板命她回到自己身边。",
+    "confidence": "medium",
+    "confidence_reason": "老板就是乌丸莲耶，这一点是后来才揭示的。"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_akai_fbi",
+      "target_persona_id": "p_renya_karasuma",
+      "type": "rivalry",
+      "label": {
+        "en": "\"Silver Bullet\"",
+        "zh": "\"银色子弹\"",
+        "ja": "シルバーブレット"
+      }
+    },
+    "description": "包括老板在内的很多组织成员把赤井视为可能毁掉组织的银色子弹。",
+    "confidence": "medium",
+    "confidence_reason": "老板就是乌丸莲耶，这一点是后来才揭示的。"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_tequila",
+    "data": {
+      "entity_id": "e_tequila",
+      "type": "DEATH",
+      "episodeIndex": 54,
+      "chapterIndex": 114,
+      "description": "龙舌兰在游戏公司展会上交易程序员名单，打开被调包的公文包时被炸身亡。"
+    },
+    "description": "龙舌兰在游戏公司展会上交易程序员名单，打开被调包的公文包时被炸身亡。",
+    "confidence": "medium",
+    "confidence_reason": "本节横跨第114–116话，爆炸发生的具体话数按案件开头一话估计。"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_conan",
+    "data": {
+      "entity_id": "e_shinichi",
+      "type": "PLOT",
+      "episodeIndex": 54,
+      "chapterIndex": 116,
+      "description": "柯南顺着线索赶往米花的\"黑色大楼\"，但酒吧在他到达前被炸毁，线索中断。"
+    },
+    "description": "柯南顺着线索赶往米花的\"黑色大楼\"，但酒吧在他到达前被炸毁，线索中断。",
+    "confidence": "high"
+  }
+]

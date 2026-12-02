@@ -1,0 +1,84 @@
+[
+  {
+    "id": "evt-bo-s21-01",
+    "kind": "characterEvent",
+    "data": {
+      "id": "evt-bo-s21-01",
+      "entity_id": "e_suguru_itakura",
+      "type": "DEATH",
+      "episodeIndex": 309,
+      "chapterIndex": 377,
+      "description": "被组织胁迫编写程序的软件工程师板仓卓遇害身亡。"
+    },
+    "description": "被组织胁迫编写程序的软件工程师板仓卓遇害身亡。",
+    "confidence": "medium",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 21,
+      "revid": 394350
+    },
+    "persona_id": "p_suguru_itakura",
+    "confidence_reason": "原文没写他的死，只提到他与组织的往来；他遇害是本案的主线，依据的是角色页面。"
+  },
+  {
+    "id": "fix-bo-s21-01",
+    "kind": "correction",
+    "data": {
+      "collection": "entities",
+      "id": "e_suguru_itakura",
+      "patch": {
+        "status": "dead"
+      }
+    },
+    "description": "板仓卓在本案中遇害，状态应为 dead。",
+    "confidence": "medium",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 21,
+      "revid": 394350
+    },
+    "confidence_reason": "这一条不在验收人已同意的纠错范围内，需要确认。"
+  },
+  {
+    "id": "evt-bo-s21-02",
+    "kind": "characterEvent",
+    "data": {
+      "id": "evt-bo-s21-02",
+      "entity_id": "e_gin",
+      "type": "PLOT",
+      "episodeIndex": 311,
+      "chapterIndex": 383,
+      "description": "琴酒识破柯南设下的交易圈套，带走软盘，并察觉到有人在调查组织。"
+    },
+    "description": "琴酒识破柯南设下的交易圈套，带走软盘，并察觉到有人在调查组织。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 21,
+      "revid": 394350
+    },
+    "persona_id": "p_gin"
+  },
+  {
+    "id": "lnk-bo-s21-01",
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_suguru_itakura",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Coerced contractor",
+        "zh": "胁迫委托",
+        "ja": "脅迫による依頼"
+      }
+    },
+    "description": "贝尔摩德用长期跟踪胁迫板仓，逼他为组织编写程序。",
+    "confidence": "medium",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 21,
+      "revid": 394350
+    },
+    "confidence_reason": "板仓并非组织成员，只是被胁迫的外包人员，用\"上下级\"类型只是近似。"
+  }
+]

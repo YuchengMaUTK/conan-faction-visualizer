@@ -1,0 +1,82 @@
+[
+  {
+    "id": "evt-bo-s14-01",
+    "kind": "characterEvent",
+    "data": {
+      "id": "evt-bo-s14-01",
+      "entity_id": "e_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 230,
+      "chapterIndex": 287,
+      "description": "贝尔摩德化装成酒保接近琴酒与伏特加，伏特加没认出来，琴酒一眼就看穿了她。"
+    },
+    "description": "贝尔摩德化装成酒保接近琴酒与伏特加，伏特加没认出来，琴酒一眼就看穿了她。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 14,
+      "revid": 394350
+    },
+    "persona_id": "p_vermouth"
+  },
+  {
+    "id": "evt-bo-s14-02",
+    "kind": "characterEvent",
+    "data": {
+      "id": "evt-bo-s14-02",
+      "entity_id": "e_miyano_shiho",
+      "type": "PLOT",
+      "episodeIndex": 230,
+      "chapterIndex": 287,
+      "description": "灰原向柯南透露，她能感觉到组织成员身上特有的\"气味\"。"
+    },
+    "description": "灰原向柯南透露，她能感觉到组织成员身上特有的\"气味\"。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 14,
+      "revid": 394350
+    },
+    "persona_id": "p_haibara"
+  },
+  {
+    "id": "fix-bo-s14-01",
+    "kind": "correction",
+    "data": {
+      "collection": "characterEvents",
+      "id": "evt-014",
+      "patch": {
+        "persona_id": "p_akai_fbi"
+      }
+    },
+    "description": "赤井的首次登场（巴士上戴毛线帽的男子）补上身份 p_akai_fbi。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 14,
+      "revid": 394350
+    }
+  },
+  {
+    "id": "lnk-bo-s14-01",
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_jodie",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Allies",
+        "zh": "盟友",
+        "ja": "協力者"
+      }
+    },
+    "description": "FBI的朱蒂与柯南同在巴士上，后来成为对抗组织的盟友。",
+    "confidence": "medium",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 14,
+      "revid": 394350
+    },
+    "confidence_reason": "本节里两人还没有公开合作，\"盟友\"关系要到后续章节才明确。"
+  }
+]

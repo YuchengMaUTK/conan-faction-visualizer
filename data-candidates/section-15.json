@@ -1,0 +1,23 @@
+[
+  {
+    "id": "evt-bo-s15-01",
+    "kind": "characterEvent",
+    "data": {
+      "id": "evt-bo-s15-01",
+      "entity_id": "e_miyano_shiho",
+      "type": "PLOT",
+      "episodeIndex": 222,
+      "chapterIndex": 281,
+      "description": "叛逃之前，志保曾到人鱼岛一游，推测与APTX4869的研究有关。"
+    },
+    "description": "叛逃之前，志保曾到人鱼岛一游，推测与APTX4869的研究有关。",
+    "confidence": "low",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 15,
+      "revid": 394350
+    },
+    "persona_id": "p_miyano_shiho",
+    "confidence_reason": "原文本身只是推测（\"likely\"），这次出行发生在正篇之前。"
+  }
+]

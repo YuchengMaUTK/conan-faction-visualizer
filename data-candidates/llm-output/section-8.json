@@ -1,0 +1,31 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_conan",
+    "data": {
+      "entity_id": "e_shinichi",
+      "type": "PLOT",
+      "episodeIndex": 5,
+      "chapterIndex": 33,
+      "description": "柯南在新干线上偷听琴酒与伏特加，第一次得知两人的代号，并及时把炸弹踢出列车。"
+    },
+    "description": "柯南在新干线上偷听琴酒与伏特加，第一次得知两人的代号，并及时把炸弹踢出列车。",
+    "confidence": "medium",
+    "confidence_reason": "动画第5集把两名黑衣人改成了长相相似的路人，只有漫画版是琴酒和伏特加本人。"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_conan",
+      "target_persona_id": "p_vodka",
+      "type": "rivalry",
+      "label": {
+        "en": "Adversary",
+        "zh": "对手",
+        "ja": "敵対"
+      }
+    },
+    "description": "柯南多次窃听并破坏伏特加参与的交易。",
+    "confidence": "high"
+  }
+]

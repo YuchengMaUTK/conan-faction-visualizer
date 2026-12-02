@@ -21,6 +21,7 @@ import * as path from 'path';
 import { execSync } from 'child_process';
 import { ROOT, CACHE_DIR } from './mw-client.ts';
 import { validateItems, stampItems, extractJsonArray } from './candidate-lib.ts';
+import { applyManualFixes, loadManualFixes } from './apply-lib.ts';
 
 const args = process.argv.slice(2);
 const mode = args[0];
@@ -28,7 +29,8 @@ const opt = (name: string) => { const i = args.indexOf(name); return i >= 0 ? ar
 const PROMPT_DIR = path.join(CACHE_DIR, 'prompts');
 const RAW_DIR = path.join(ROOT, 'data-candidates/llm-output');
 const OUT_DIR = path.join(ROOT, 'data-candidates');
-const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/conan-data.json'), 'utf-8'));
+// Validate against the dataset *after* the reviewer-approved manual fixes (e.g. Sharon Vineyard merged into Vermouth)
+const DATA = applyManualFixes(JSON.parse(fs.readFileSync(path.join(ROOT, 'public/conan-data.json'), 'utf-8')), loadManualFixes(ROOT)).data;
 const report = JSON.parse(fs.readFileSync(path.join(OUT_DIR, 'parse-report.json'), 'utf-8'));
 
 const wanted = opt('--sections')?.split(',').map(Number);

@@ -1,0 +1,125 @@
+[
+  {
+    "id": "evt-bo-s5-01",
+    "kind": "characterEvent",
+    "data": {
+      "id": "evt-bo-s5-01",
+      "entity_id": "e_akemi",
+      "type": "PLOT",
+      "episodeIndex": 128,
+      "chapterIndex": 13,
+      "description": "明美为让自己和妹妹脱离组织，接下抢劫十亿日元的任务，并化名\"广田雅美\"委托毛利小五郎。"
+    },
+    "description": "明美为让自己和妹妹脱离组织，接下抢劫十亿日元的任务，并化名\"广田雅美\"委托毛利小五郎。",
+    "confidence": "medium",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 5,
+      "revid": 394350
+    },
+    "persona_id": "p_akemi",
+    "confidence_reason": "动画第128集是重制版，漫画在第13话开始；化名委托的情节仅在漫画版里完整出现。"
+  },
+  {
+    "id": "fix-bo-s5-01",
+    "kind": "correction",
+    "data": {
+      "collection": "characterEvents",
+      "id": "evt-008",
+      "patch": {
+        "chapterIndex": 16
+      }
+    },
+    "description": "宫野明美的死亡发生在漫画第16话（动画第128集），原数据误写为第176话。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 5,
+      "revid": 394350
+    }
+  },
+  {
+    "id": "evt-bo-s5-02",
+    "kind": "characterEvent",
+    "data": {
+      "id": "evt-bo-s5-02",
+      "entity_id": "e_shinichi",
+      "type": "PLOT",
+      "episodeIndex": 128,
+      "chapterIndex": 16,
+      "description": "柯南赶到时明美已中枪垂死，从她口中第一次得知黑衣组织是幕后黑手。"
+    },
+    "description": "柯南赶到时明美已中枪垂死，从她口中第一次得知黑衣组织是幕后黑手。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 5,
+      "revid": 394350
+    },
+    "persona_id": "p_conan"
+  },
+  {
+    "id": "lnk-bo-s5-01",
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_gin",
+      "target_persona_id": "p_akemi",
+      "type": "rivalry",
+      "label": {
+        "en": "Killer",
+        "zh": "杀害者",
+        "ja": "殺害者"
+      }
+    },
+    "description": "琴酒假意交易，最终背叛并枪杀了明美。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 5,
+      "revid": 394350
+    }
+  },
+  {
+    "id": "lnk-bo-s5-02",
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_akemi",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "family",
+      "label": {
+        "en": "Sisters",
+        "zh": "姐妹",
+        "ja": "姉妹"
+      }
+    },
+    "description": "明美与志保是亲姐妹，明美冒险行动正是为了让妹妹脱离组织。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 5,
+      "revid": 394350
+    }
+  },
+  {
+    "id": "lnk-bo-s5-03",
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_akemi",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Last request",
+        "zh": "临终托付",
+        "ja": "最期の頼み"
+      }
+    },
+    "description": "明美临死前把找回十亿日元的事托付给柯南。",
+    "confidence": "medium",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 5,
+      "revid": 394350
+    },
+    "confidence_reason": "两人只在明美临终时有短暂交流，用\"友情\"类型表示托付关系较勉强。"
+  }
+]

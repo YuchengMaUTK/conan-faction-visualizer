@@ -59,7 +59,9 @@ export interface ParsedSection {
 export function parseSectionWikitext(wikitext: string): ParsedSection {
   const lines = wikitext.split('\n');
   const heading = parseHeading(lines[0]);
-  const doc = wtf(wikitext);
+  // Feed wtf a plain heading: it mis-parses headings whose links contain "#anchors"
+  // (heading links only point at volume/episode pages, so nothing is lost).
+  const doc = wtf([`=== ${heading.title} ===`, ...lines.slice(1)].join('\n'));
   const parts: string[] = [];
   doc.sections().forEach((s: any, i: number) => {
     const body = s.text().trim();

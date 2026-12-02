@@ -1,0 +1,45 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_ki_ichiro_numabuchi",
+    "data": {
+      "entity_id": "e_ki_ichiro_numabuchi",
+      "type": "PLOT",
+      "episodeIndex": 289,
+      "chapterIndex": 358,
+      "description": "揭示沼渊曾被组织看中培养成杀手，后来又被定为APTX4869的人体实验对象，因此出逃。"
+    },
+    "description": "揭示沼渊曾被组织看中培养成杀手，后来又被定为APTX4869的人体实验对象，因此出逃。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_haibara",
+      "target_persona_id": "p_mitsuhiko_tsuburaya",
+      "type": "friendship",
+      "label": {
+        "en": "Detective Boys",
+        "zh": "少年侦探团伙伴",
+        "ja": "少年探偵団"
+      }
+    },
+    "description": "光彦想抓萤火虫送给灰原，两人同为少年侦探团成员。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_haibara",
+      "target_persona_id": "p_ayumi_yoshida",
+      "type": "friendship",
+      "label": {
+        "en": "Detective Boys",
+        "zh": "少年侦探团伙伴",
+        "ja": "少年探偵団"
+      }
+    },
+    "description": "步美与灰原同为少年侦探团成员，是亲近的朋友。",
+    "confidence": "high"
+  }
+]

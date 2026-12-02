@@ -1,0 +1,93 @@
+{
+  "_comment": "Reviewer-approved structural fixes applied before the section candidates (see merge.ts). Not LLM output.",
+  "decisions": "Reviewer answers relayed by the coordinator on 2026-12-02 (questions 1–5).",
+  "ops": [
+    {
+      "id": "fix-merge-sharon",
+      "op": "mergeEntity",
+      "from": "e_sharon_vineyard",
+      "into": "e_vermouth",
+      "personaPatch": {
+        "p_sharon_vineyard": {
+          "name": {
+            "en": "Sharon Vineyard",
+            "ja": "シャロン・ヴィンヤード",
+            "ja_romaji": "Sharon Vin'yādo",
+            "zh": "莎朗·温亚德"
+          },
+          "faction": "OTHER",
+          "sub_faction": null,
+          "is_default_display": false,
+          "description": {
+            "en": "Actress — Vermouth's public identity",
+            "zh": "女演员（贝尔摩德的表面身份）",
+            "ja": "女優（ベルモットの表の顔）"
+          }
+        }
+      },
+      "description": "把莎朗·温亚德并入 e_vermouth，作为她的一个身份（沿用 p_sharon_vineyard 的 ID 和头像），删除 e_sharon_vineyard；引用它的事件改挂到 e_vermouth 并补上 persona_id。",
+      "confidence": "medium",
+      "confidence_reason": "合并本身已获验收人同意。但原 persona 标的是 RED/DETECTIVE，日文名和中文名也错了（ベルモット / 温亚德克莉丝）。这里改成 OTHER（贝尔摩德的表面身份），名字也一并更正，阵营归属请确认。"
+    },
+    {
+      "id": "fix-scotch-death",
+      "op": "addEvent",
+      "event": {
+        "id": "evt-bo-scotch-death",
+        "entity_id": "e_scotch",
+        "persona_id": "p_scotch",
+        "type": "DEATH",
+        "episodeIndex": 836,
+        "chapterIndex": 937,
+        "description": "苏格兰（诸伏景光）卧底身份暴露后自尽。死亡发生在正篇之前，在回忆中揭示。"
+      },
+      "description": "苏格兰标记为 dead，但缺少 DEATH 事件；按验收人意见补在 ep836/ch937。",
+      "confidence": "medium",
+      "confidence_reason": "死亡发生在正篇之前，时间点取他在作品中首次出场（回忆中揭示）的那一集/话。"
+    },
+    {
+      "id": "fix-persona-zh",
+      "op": "personaNameZh",
+      "names": {
+        "p_ethan_hondou": "本堂伊森",
+        "p_kanenori_wakita": "胁田兼则",
+        "p_kate_lauren": "凯特·劳伦",
+        "p_man_in_bar_black_organization": "酒吧里的男人（黑衣组织）",
+        "p_pisco": "皮斯科",
+        "p_riesling": "雷司令",
+        "p_tsuyoshi_shikatsuno": "鹿角刚士",
+        "p_andre_camel": "安德烈·卡迈尔",
+        "p_amanda_hughes": "阿曼达·休斯",
+        "p_yoko_okino": "冲野洋子",
+        "p_mary_sera": "世良玛丽",
+        "p_elena_miyano": "宫野艾莲娜",
+        "p_kaitou_corbeau": "怪盗科尔波"
+      },
+      "alsoTrueName": true,
+      "description": "补上缺失的 persona 中文名（entity 的 true_name.zh 缺失时一并补上）。",
+      "confidence": "medium",
+      "confidence_reason": "大部分是通行译名；鹿角刚士（来自 wiki 的日文汉字 鹿角 剛士）和怪盗科尔波（音译）没有找到通行的中文译名。"
+    },
+    {
+      "id": "fix-sort-arcs",
+      "op": "sortStoryArcs",
+      "description": "storyArcs 按起始集数（相同时按起始话数）排序。",
+      "confidence": "high"
+    },
+    {
+      "id": "fix-metadata-totals",
+      "op": "metadataTotals",
+      "totalEpisodes": 1184,
+      "totalChapters": 1144,
+      "description": "metadata.totalEpisodes/totalChapters 已经落后于现有数据（已有事件写到 ep1184、ch1144），调到现有数据里的最大值，让话数/集数上限检查能通过。",
+      "confidence": "medium",
+      "confidence_reason": "只是按现有数据里的最大值调高，并没有核对最新的集数和话数，请验收人确认或给出准确数字。"
+    }
+  ],
+  "pending": [
+    {
+      "what": "Chris Vineyard（克丽丝·温亚德）作为 e_vermouth 的 persona",
+      "why": "仓库里没有现成的头像（public/avatars 下只有 p_vermouth.jpg 和 p_sharon_vineyard.jpg），按验收人意见本期不加。"
+    }
+  ]
+}

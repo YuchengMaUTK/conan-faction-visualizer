@@ -1,0 +1,16 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_vermouth",
+    "data": {
+      "entity_id": "e_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 254,
+      "chapterIndex": 330,
+      "description": "以新出医生身份出现的贝尔摩德，看到柯南用变声领结冒充高木，还帮他圆了场。"
+    },
+    "description": "以新出医生身份出现的贝尔摩德，看到柯南用变声领结冒充高木，还帮他圆了场。",
+    "confidence": "medium",
+    "confidence_reason": "原文没有写具体话数，取本节最后一话/最后一集。"
+  }
+]

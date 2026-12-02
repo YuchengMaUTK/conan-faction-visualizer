@@ -1,0 +1,116 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_gin",
+    "data": {
+      "entity_id": "e_gin",
+      "type": "PLOT",
+      "episodeIndex": 425,
+      "chapterIndex": 499,
+      "description": "琴酒召集基安蒂、科恩和基尔，策划一次暗杀行动。"
+    },
+    "description": "琴酒召集基安蒂、科恩和基尔，策划一次暗杀行动。",
+    "confidence": "medium",
+    "confidence_reason": "动画第425集把漫画中多话的内容压缩成了一集。"
+  },
+  {
+    "kind": "correction",
+    "data": {
+      "collection": "characterEvents",
+      "id": "evt-015",
+      "patch": {
+        "persona_id": "p_kir"
+      }
+    },
+    "description": "本堂瑛海首次登场时用的是组织身份基尔（水无怜奈），补上 persona_id。",
+    "confidence": "high"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_kir",
+    "data": {
+      "entity_id": "e_hondou",
+      "type": "PLOT",
+      "episodeIndex": 425,
+      "chapterIndex": 504,
+      "description": "基尔执行任务时遭遇FBI，逃跑时撞车昏迷，被FBI带走。"
+    },
+    "description": "基尔执行任务时遭遇FBI，逃跑时撞车昏迷，被FBI带走。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_gin",
+      "target_persona_id": "p_chianti",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Sniper under Gin",
+        "zh": "琴酒麾下狙击手",
+        "ja": "ジンの部下"
+      }
+    },
+    "description": "琴酒看中基安蒂的狙击本领，把她纳入行动小组。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_gin",
+      "target_persona_id": "p_korn",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Sniper under Gin",
+        "zh": "琴酒麾下狙击手",
+        "ja": "ジンの部下"
+      }
+    },
+    "description": "科恩同样是琴酒手下的狙击手。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_chianti",
+      "target_persona_id": "p_korn",
+      "type": "colleague",
+      "label": {
+        "en": "Sniper partners",
+        "zh": "狙击搭档",
+        "ja": "狙撃コンビ"
+      }
+    },
+    "description": "基安蒂与科恩经常搭档执行狙击任务。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_kir",
+      "target_persona_id": "p_gin",
+      "type": "colleague",
+      "label": {
+        "en": "Associates",
+        "zh": "同伙",
+        "ja": "仲間"
+      }
+    },
+    "description": "基尔以组织成员的身份参与琴酒的行动。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_kir",
+      "target_persona_id": "p_yoko_okino",
+      "type": "friendship",
+      "label": {
+        "en": "Friends",
+        "zh": "朋友",
+        "ja": "友人"
+      }
+    },
+    "description": "水无怜奈以新闻主播的身份出场，是冲野洋子的朋友。",
+    "confidence": "high"
+  }
+]

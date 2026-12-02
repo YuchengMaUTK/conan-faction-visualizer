@@ -79,6 +79,25 @@ The visualization is powered by a comprehensive JSON dataset that includes:
 
 See `public/conan-data-schema.json` for the complete data schema.
 
+剧情数据来源于 Detective Conan World wiki，经整理改写。
+
+### Black Organization timeline pipeline (`scripts/bo-timeline/`)
+
+Re-runnable steps that turn the wiki's [Black Organization timeline](https://www.detectiveconanworld.com/wiki/Black_Organization_timeline) into reviewed candidate data:
+
+```bash
+npx tsx scripts/bo-timeline/fetch.ts            # 1. MediaWiki API → scripts/cache/ (git-ignored, ≤1 req/s)
+npx tsx scripts/bo-timeline/prepare.ts          # 2. parse sections (wtf_wikipedia), match people, write prompts + data-candidates/parse-report.json
+npx tsx scripts/bo-timeline/extract.ts run --cmd "claude -p"   # 3a. ask any stdin→stdout LLM CLI per section
+npx tsx scripts/bo-timeline/extract.ts ingest   # 3b. or just re-validate data-candidates/llm-output/*.json
+npx tsx scripts/bo-timeline/merge.ts diff       # 4. data-candidates/DIFF.md + SUMMARY.md for review
+npx tsx scripts/bo-timeline/merge.ts check      #    dry-run validation of the merged result
+npx tsx scripts/bo-timeline/merge.ts apply      # 5. after review: write public/conan-data.json and validate
+node scripts/validate-data.cjs                  # schema + reference + consistency checks
+```
+
+Raw wikitext is never committed; `data-candidates/` only holds structured candidates with Chinese descriptions written for this project. No API keys live in this repository — the LLM CLI uses its own configuration.
+
 ## 🛠️ Development
 
 ### Available Scripts

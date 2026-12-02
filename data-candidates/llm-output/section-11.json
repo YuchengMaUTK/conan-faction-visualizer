@@ -1,0 +1,31 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_ki_ichiro_numabuchi",
+    "data": {
+      "entity_id": "e_ki_ichiro_numabuchi",
+      "type": "PLOT",
+      "episodeIndex": 118,
+      "chapterIndex": 188,
+      "description": "越狱的连环杀手沼渊己一郎在箕面山被捕，逃跑时刺伤柯南。"
+    },
+    "description": "越狱的连环杀手沼渊己一郎在箕面山被捕，逃跑时刺伤柯南。",
+    "confidence": "medium",
+    "confidence_reason": "本节正文没有提到黑衣组织；沼渊与组织的关系要到第358话才揭示。"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_heiji",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Detective partners",
+        "zh": "侦探搭档",
+        "ja": "探偵仲間"
+      }
+    },
+    "description": "服部平次和柯南在大阪联手破案，平次的护身符还救了柯南一命。",
+    "confidence": "high"
+  }
+]

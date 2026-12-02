@@ -1,0 +1,44 @@
+[
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_vermouth",
+    "data": {
+      "entity_id": "e_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 338,
+      "chapterIndex": 420,
+      "description": "贝尔摩德以新出医生的身份上门给灰原看病，趁机在阿笠家装了窃听器。"
+    },
+    "description": "贝尔摩德以新出医生的身份上门给灰原看病，趁机在阿笠家装了窃听器。",
+    "confidence": "high"
+  },
+  {
+    "kind": "characterEvent",
+    "persona_id": "p_vermouth",
+    "data": {
+      "entity_id": "e_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 339,
+      "chapterIndex": 422,
+      "description": "贝尔摩德烧掉雪莉的照片，宣称要亲自来找她。"
+    },
+    "description": "贝尔摩德烧掉雪莉的照片，宣称要亲自来找她。",
+    "confidence": "high"
+  },
+  {
+    "kind": "link",
+    "data": {
+      "source_persona_id": "p_akai_fbi",
+      "target_persona_id": "p_haibara",
+      "type": "friendship",
+      "label": {
+        "en": "Secret protector",
+        "zh": "暗中保护",
+        "ja": "陰ながら守る"
+      }
+    },
+    "description": "赤井一直暗中关注灰原，担心组织会找上她。",
+    "confidence": "medium",
+    "confidence_reason": "原文只写赤井跟着灰原去了咖啡店，保护的意图是推断出来的。"
+  }
+]
