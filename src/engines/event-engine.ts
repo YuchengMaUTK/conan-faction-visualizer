@@ -55,9 +55,14 @@ function sortEventsChronologically(events: CharacterEvent[]): CharacterEvent[] {
 
 /**
  * Derive the character status from an event type.
+ * Returns null for PLOT events, which annotate the timeline without changing status.
  */
-function statusFromEventType(eventType: CharacterEventType): CharacterState['status'] {
+export function statusFromEventType(eventType: CharacterEventType): CharacterState['status'] | null {
   switch (eventType) {
+    case 'PLOT':
+      return null;
+    case 'FAKE_DEATH':
+      return 'FAKE_DEAD';
     case 'JOIN':
     case 'DEFECT':
       return 'ACTIVE';
@@ -117,14 +122,14 @@ export function computeSnapshot(data: DataSet, timePoint: TimePoint): FactionSna
       )
     );
 
-    // If no events at all, entity hasn't appeared yet — skip
-    if (relevantEvents.length === 0) continue;
-
-    // Compute cumulative status by applying events in order
-    let status: CharacterState['status'] = 'ACTIVE';
+    // Compute cumulative status by applying events in order (PLOT events keep the status)
+    let status: CharacterState['status'] | null = null;
     for (const event of relevantEvents) {
-      status = statusFromEventType(event.type);
+      status = statusFromEventType(event.type) ?? status;
     }
+
+    // No status-bearing event yet (none at all, or only PLOT) — entity hasn't appeared yet
+    if (status === null) continue;
 
     // Check if there's an event at exactly the current timePoint
     const currentEvents = relevantEvents.filter((e) => isEventAtExact(e, timePoint));

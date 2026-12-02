@@ -40,3 +40,5 @@ Thumbs.db
 *.bak
 .sisyphus/
 playwright-responses/
+# Raw MediaWiki API responses (not committed)
+scripts/cache/
