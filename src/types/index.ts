@@ -153,6 +153,8 @@ export interface Persona {
   description?: I18nName;
   /** 该身份被揭晓属于此 Entity 的时间点（可选）。之前它作为独立人物显示，不合并、不能翻牌 */
   revealedAt?: RevealPoint;
+  /** 该身份的存在本身就是秘密（如降谷零的公安身份）：revealedAt 之前完全不显示，连同它的关系 */
+  hiddenUntilRevealed?: boolean;
 }
 
 // ============================================================

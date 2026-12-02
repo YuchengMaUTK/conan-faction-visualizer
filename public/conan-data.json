@@ -161,7 +161,8 @@
           "revealedAt": {
             "episodeIndex": 497,
             "chapterIndex": 599
-          }
+          },
+          "hiddenUntilRevealed": true
         },
         {
           "persona_id": "p_akai_okiya",
@@ -181,8 +182,8 @@
             "ja": "民間人の変装"
           },
           "revealedAt": {
-            "episodeIndex": 783,
-            "chapterIndex": 897
+            "episodeIndex": 704,
+            "chapterIndex": 824
           }
         }
       ]
@@ -233,7 +234,12 @@
             "en": "PSB Agent",
             "zh": "公安警察",
             "ja": "公安警察官"
-          }
+          },
+          "revealedAt": {
+            "episodeIndex": 783,
+            "chapterIndex": 897
+          },
+          "hiddenUntilRevealed": true
         },
         {
           "persona_id": "p_furuya_amuro",
@@ -253,8 +259,8 @@
             "ja": "探偵の弟子"
           },
           "revealedAt": {
-            "episodeIndex": 783,
-            "chapterIndex": 897
+            "episodeIndex": 704,
+            "chapterIndex": 823
           }
         },
         {
@@ -275,8 +281,8 @@
             "ja": "組織のメンバー（潜入）"
           },
           "revealedAt": {
-            "episodeIndex": 783,
-            "chapterIndex": 897
+            "episodeIndex": 704,
+            "chapterIndex": 823
           }
         }
       ]
@@ -401,7 +407,8 @@
           "revealedAt": {
             "episodeIndex": 500,
             "chapterIndex": 604
-          }
+          },
+          "hiddenUntilRevealed": true
         },
         {
           "persona_id": "p_kir",
@@ -4655,9 +4662,10 @@
     {
       "id": "evt-016",
       "entity_id": "e_akai",
+      "persona_id": "p_akai_okiya",
       "type": "JOIN",
       "episodeIndex": 509,
-      "chapterIndex": 609,
+      "chapterIndex": 622,
       "description": "冲矢昴身份首次登场"
     },
     {

@@ -88,6 +88,7 @@ data.storyArcs.forEach((a) => {
   checkBounds(`storyArc ${a.id} end`, { episodeIndex: a.endEpisodeIndex, chapterIndex: a.endChapterIndex });
 });
 for (const e of data.entities) for (const p of e.personas) if (p.revealedAt) checkBounds(`persona ${p.persona_id} revealedAt`, p.revealedAt);
+for (const e of data.entities) for (const p of e.personas) if (p.hiddenUntilRevealed && !p.revealedAt) fail(`persona ${p.persona_id}: hiddenUntilRevealed needs revealedAt`);
 data.links.forEach((l) => { if (l.revealedAt) checkBounds(`link ${l.source_persona_id}->${l.target_persona_id} revealedAt`, l.revealedAt); });
 for (const e of data.entities) if (e.first_appearance) checkBounds(`entity ${e.entity_id} first_appearance`, { episodeIndex: e.first_appearance.anime_episode, chapterIndex: e.first_appearance.manga_file });
 

@@ -189,6 +189,10 @@
           "$ref": "#/$defs/RevealPoint",
           "description": "该身份被揭晓属于此 Entity 的时间点（可选，之前视为剧透）/ When the viewer learns this persona belongs to this entity (optional; a spoiler before it)"
         },
+        "hiddenUntilRevealed": {
+          "type": "boolean",
+          "description": "该身份的存在本身就是秘密：revealedAt 之前完全不显示（连同其关系）/ The existence of this identity is itself a secret: not drawn at all before revealedAt, nor its links"
+        },
         "description": {
           "$ref": "#/$defs/I18nName",
           "description": "简要描述（可选，如职业） / Brief description (optional)"
