@@ -2,7 +2,7 @@
  * Step 5 — Review diff + merge.
  *
  * Usage:
- *   npx tsx scripts/bo-timeline/merge.ts diff    # writes data-candidates/DIFF.md and data-candidates/SUMMARY.md
+ *   npx tsx scripts/bo-timeline/merge.ts diff [--base <data.json>]   # writes data-candidates/DIFF.md and SUMMARY.md (base defaults to public/conan-data.json)
  *   npx tsx scripts/bo-timeline/merge.ts check   # dry run: validates the merged result in scripts/cache/merged-preview.json
  *   npx tsx scripts/bo-timeline/merge.ts apply   # writes public/conan-data.json (only after review!) and validates it
  *
@@ -19,7 +19,10 @@ import { applyManualFixes, applyCandidates, loadCandidateFiles, loadManualFixes,
 const mode = process.argv[2];
 const DATA_FILE = path.join(ROOT, 'public/conan-data.json');
 const OUT = path.join(ROOT, 'data-candidates');
-const original = JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'));
+// --base <file>: compare against another dataset (e.g. `git show main:public/conan-data.json > /tmp/base.json`)
+// so DIFF.md still lists every change after the merge has been applied once.
+const baseIdx = process.argv.indexOf('--base');
+const original = JSON.parse(fs.readFileSync(baseIdx > 0 && mode === 'diff' ? process.argv[baseIdx + 1] : DATA_FILE, 'utf-8'));
 const report = JSON.parse(fs.readFileSync(path.join(OUT, 'parse-report.json'), 'utf-8'));
 const fixes = loadManualFixes(ROOT);
 const files = loadCandidateFiles(ROOT);
@@ -38,7 +41,7 @@ const KIND_ZH: Record<string, string> = {
 const conf = (x: Change) => (x.confidence === 'high' ? 'high' : `**${x.confidence}**`);
 const clean = (t: string) => t.replace(/。+(?=。|$)/g, '').replace(/。。/g, '。');
 const row = (x: Change) =>
-  `| ${x.action} | ${KIND_ZH[x.kind] ?? x.kind} | ${conf(x)} | ${x.summary.replace(/\|/g, '\\|')}${x.confidence_reason ? `<br>*原因：${x.confidence_reason}*` : ''} | \`${x.candidateId}\` |`;
+  `| ${x.action} | ${KIND_ZH[x.kind] ?? x.kind} | ${conf(x)} | ${x.summary.replace(/\|/g, '\\|')}${x.confidence_reason ? `<br>*原因：${x.confidence_reason}*` : ''}${x.note ? `<br>*说明：${x.note}*` : ''} | \`${x.candidateId}\` |`;
 const table = (xs: Change[]) => ['| 操作 | 类型 | 置信度 | 内容 | ID |', '|---|---|---|---|---|', ...xs.map(row)].join('\n');
 const sortConf = (xs: Change[]) => [...xs].sort((a, b) => RANK[a.confidence] - RANK[b.confidence]);
 const sectionTitle = (i: number) => report.sections.find((s: any) => s.index === i)?.title ?? `section ${i}`;
@@ -98,7 +101,8 @@ function writeSummary() {
   L.push('- 待定：莎朗·温亚德的"死亡"是 e_vermouth 某一个 persona 的假死。按现在的规则（假死作用于整个 entity），如果给它加 FAKE_DEATH，贝尔摩德整个人都会在表世界里被隐藏，所以本期没有加。以后如果需要，可以考虑让带 persona_id 的 FAKE_DEATH 只作用于那一个 persona。', '');
   L.push('## 其他需要知道的', '');
   L.push('- 动画播出顺序和漫画顺序不一致（§5 ep128↔ch13、§11 ep118↔ch185、§15 ep222↔ch281、§19 ep274↔ch355），所以新加的集话映射不是单调递增的。时间轴现在按当前模式直接用事件自己的集数或话数筛选，只有缺少该编号时才用映射换算。原有那条错误的 ep128↔ch176 已删除。');
-  L.push('- 留给 UI 改版（本期不改）：指向 p_renya_karasuma 的 lnk-bo-s24-05、lnk-bo-s24-06（老板身份很后面才揭示，做防剧透模式时要处理）；evt-bo-s8-01（动画第5集换成了长相相似的路人，动画模式下可能不该出现）。');
+  L.push('- 留给 UI 改版（本期不改）：指向 p_renya_karasuma 的 lnk-bo-s24-05、lnk-bo-s24-06（老板身份很后面才揭示，做防剧透模式时要处理）。');
+  L.push('- 已处理：evt-bo-s8-01 只在漫画版成立（动画第5集换成了长相相似的路人），已去掉 episodeIndex 并标 onlyIn=manga，动画模式下不显示。');
   fs.writeFileSync(path.join(OUT, 'SUMMARY.md'), L.join('\n') + '\n');
 }
 

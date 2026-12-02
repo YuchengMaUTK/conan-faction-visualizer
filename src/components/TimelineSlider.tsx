@@ -95,6 +95,8 @@ export default function TimelineSlider({
   const markers = useMemo<MarkerInfo[]>(() => {
     const result: MarkerInfo[] = [];
     for (const evt of keyEvents) {
+      // adaptation-specific events (e.g. manga-only) are not shown in the other mode
+      if ((evt.onlyIn === 'manga' && mode === 'episode') || (evt.onlyIn === 'anime' && mode === 'chapter')) continue;
       const val = getEventValue(evt.timePoint, mode, mappings);
       if (val === null) continue;
       result.push({ position: getPositionPercent(val, min, max), icon: '★', label: evt.title, description: evt.description, timePoint: evt.timePoint, kind: 'character' });

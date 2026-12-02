@@ -61,6 +61,12 @@ for (const l of data.links) {
 for (const e of data.entities)
   for (const r of e.relatives || []) if (!entityIds.has(r.entity_id)) fail(`entity ${e.entity_id}: unknown relative ${r.entity_id}`);
 
+// 4b. onlyIn: the excluded mode's index must be absent, the other one present
+for (const ev of data.characterEvents) {
+  if (ev.onlyIn === 'manga' && (ev.episodeIndex !== undefined || ev.chapterIndex === undefined)) fail(`event ${ev.id}: onlyIn=manga needs chapterIndex and no episodeIndex`);
+  if (ev.onlyIn === 'anime' && (ev.chapterIndex !== undefined || ev.episodeIndex === undefined)) fail(`event ${ev.id}: onlyIn=anime needs episodeIndex and no chapterIndex`);
+}
+
 // 5. dead entities need a DEATH event (FAKE_DEATH does not count)
 for (const e of data.entities) {
   if (e.status !== 'dead') continue;

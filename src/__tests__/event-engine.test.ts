@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { computeSnapshot, getKeyEvents, statusFromEventType } from '../engines/event-engine';
+import { computeSnapshot, getKeyEvents, statusFromEventType, eventIndexForMode } from '../engines/event-engine';
 import { buildGraphData } from '../engines/graph-adapter';
 import { checkReferenceConsistency } from '../engines/data-store';
 import type { DataSet, CharacterEvent } from '../types';
@@ -168,5 +168,39 @@ describe('event-engine — anime/manga order differs (mode-specific indices)', (
     ]);
     expect(chapterStatus(data, 12, 'e_gin')).toBeUndefined();
     expect(chapterStatus(data, 13, 'e_gin')).toBe('ACTIVE');
+  });
+});
+
+describe('event-engine — onlyIn (adaptation-specific events)', () => {
+  const mappings = [
+    { episodeIndex: 1, chapterIndex: 1, publicationDate: '1994-01' },
+    { episodeIndex: 5, chapterIndex: 33, publicationDate: '1994-09' },
+  ];
+  const data = {
+    ...makeData([
+      { id: 'a', entity_id: 'e_gin', type: 'JOIN', episodeIndex: 1, chapterIndex: 1, description: '' },
+      // manga-only: anime ep5 replaced Gin and Vodka with lookalikes
+      { id: 'b', entity_id: 'e_gin', type: 'PLOT', chapterIndex: 33, onlyIn: 'manga', description: 'train' },
+    ]),
+    episodeChapterMappings: mappings,
+  };
+  const ginAt = (tp: { episodeIndex?: number; chapterIndex?: number }) =>
+    computeSnapshot(data, tp).blackFaction.find((c) => c.entity_id === 'e_gin');
+
+  it('shows a manga-only event in chapter mode', () => {
+    expect(ginAt({ chapterIndex: 33 })?.currentEvent?.id).toBe('b');
+  });
+
+  it('never maps a manga-only event back into episode mode (ch33 would map to ep5)', () => {
+    expect(eventIndexForMode({ chapterIndex: 33, onlyIn: 'manga' }, 'episode', mappings)).toBeUndefined();
+    expect(eventIndexForMode({ chapterIndex: 33 }, 'episode', mappings)).toBe(5);
+    expect(ginAt({ episodeIndex: 5 })?.hasCurrentEvent).toBe(false);
+    expect(ginAt({ episodeIndex: 5 })?.status).toBe('ACTIVE');
+  });
+
+  it('getKeyEvents keeps onlyIn so the slider can hide the marker in anime mode', () => {
+    const k = getKeyEvents(data).find((x) => x.description === 'train');
+    expect(k?.onlyIn).toBe('manga');
+    expect(k?.timePoint).toEqual({ chapterIndex: 33 });
   });
 });

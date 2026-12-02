@@ -321,6 +321,11 @@
           "type": "integer",
           "description": "关联漫画话数 / Associated manga chapter index"
         },
+        "onlyIn": {
+          "type": "string",
+          "enum": ["manga", "anime"],
+          "description": "仅在某一版本成立（可选）。manga = 只在漫画模式显示，动画模式下忽略且不经映射换算；anime 反之 / Only true in one adaptation (optional): the event is ignored in the other timeline mode, with no mapping fallback"
+        },
         "description": {
           "type": "string",
           "description": "事件描述 / Event description"

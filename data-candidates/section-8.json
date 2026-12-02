@@ -6,19 +6,19 @@
       "id": "evt-bo-s8-01",
       "entity_id": "e_shinichi",
       "type": "PLOT",
-      "episodeIndex": 5,
       "chapterIndex": 33,
-      "description": "柯南在新干线上偷听琴酒与伏特加，第一次得知两人的代号，并及时把炸弹踢出列车。"
+      "description": "柯南在新干线上偷听琴酒与伏特加，第一次得知两人的代号，并及时把炸弹踢出列车。",
+      "onlyIn": "manga"
     },
     "description": "柯南在新干线上偷听琴酒与伏特加，第一次得知两人的代号，并及时把炸弹踢出列车。",
-    "confidence": "medium",
+    "confidence": "high",
     "source": {
       "page": "Black_Organization_timeline",
       "section": 8,
       "revid": 394350
     },
     "persona_id": "p_conan",
-    "confidence_reason": "动画第5集把两名黑衣人改成了长相相似的路人，只有漫画版是琴酒和伏特加本人。"
+    "note": "只在漫画版成立：wiki 时间线写明动画第5集把两个黑衣人改成了长得像琴酒和伏特加的路人，所以去掉 episodeIndex 并标 onlyIn=manga，动画模式下不显示（也不会经映射换算回 ep5）。map-s8（ep5↔ch33）保留。"
   },
   {
     "id": "lnk-bo-s8-01",

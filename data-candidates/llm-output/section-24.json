@@ -51,8 +51,8 @@
       "description": "服部平次在化装舞会上假扮工藤新一，扰乱组织的判断。"
     },
     "description": "服部平次在化装舞会上假扮工藤新一，扰乱组织的判断。",
-    "confidence": "medium",
-    "confidence_reason": "具体话数是估计的。"
+    "confidence": "high",
+    "note": "wiki 时间线写明派对上的“工藤新一”是服部平次假扮的，验收人复核后提为 high。"
   },
   {
     "kind": "link",

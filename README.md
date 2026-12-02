@@ -90,7 +90,7 @@ npx tsx scripts/bo-timeline/fetch.ts            # 1. MediaWiki API → scripts/c
 npx tsx scripts/bo-timeline/prepare.ts          # 2. parse sections (wtf_wikipedia), match people, write prompts + data-candidates/parse-report.json
 npx tsx scripts/bo-timeline/extract.ts run --cmd "claude -p"   # 3a. ask any stdin→stdout LLM CLI per section
 npx tsx scripts/bo-timeline/extract.ts ingest   # 3b. or just re-validate data-candidates/llm-output/*.json
-npx tsx scripts/bo-timeline/merge.ts diff       # 4. data-candidates/DIFF.md + SUMMARY.md for review
+npx tsx scripts/bo-timeline/merge.ts diff [--base <data.json>]  # 4. DIFF.md + SUMMARY.md (after a merge, pass the main-branch data as base)
 npx tsx scripts/bo-timeline/merge.ts check      #    dry-run validation of the merged result
 npx tsx scripts/bo-timeline/merge.ts apply      # 5. after review: write public/conan-data.json and validate
 node scripts/validate-data.cjs                  # schema + reference + consistency checks

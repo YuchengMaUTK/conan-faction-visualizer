@@ -55,8 +55,8 @@
 
 | 操作 | 类型 | 置信度 | 内容 | ID |
 |---|---|---|---|---|
-| add | 事件 | **medium** | PLOT e_shinichi（p_conan） ep5/ch33：柯南在新干线上偷听琴酒与伏特加，第一次得知两人的代号，并及时把炸弹踢出列车。<br>*原因：动画第5集把两名黑衣人改成了长相相似的路人，只有漫画版是琴酒和伏特加本人。* | `evt-bo-s8-01` |
 | add | 集话映射 | **medium** | ep5 ↔ ch33（1995-01，估算）<br>*原因：publicationDate 是根据已有映射按话数线性插值估算的。* | `map-s8` |
+| add | 事件 | high | PLOT e_shinichi（p_conan） （无集数）/ch33，仅漫画模式：柯南在新干线上偷听琴酒与伏特加，第一次得知两人的代号，并及时把炸弹踢出列车。<br>*说明：只在漫画版成立：wiki 时间线写明动画第5集把两个黑衣人改成了长得像琴酒和伏特加的路人，所以去掉 episodeIndex 并标 onlyIn=manga，动画模式下不显示（也不会经映射换算回 ep5）。map-s8（ep5↔ch33）保留。* | `evt-bo-s8-01` |
 | add | 关系 | high | p_conan → p_vodka [rivalry] 对手：柯南多次窃听并破坏伏特加参与的交易。 | `lnk-bo-s8-01` |
 
 ## §9 Tequila at the Mantendo Convention (Manga: 114-116, Anime: 54)
@@ -240,11 +240,11 @@
 |---|---|---|---|---|
 | add | 事件 | **medium** | EXPOSED e_vermouth（p_vermouth） ep345/ch433：贝尔摩德的多重身份被揭穿：新出医生、克丽丝·温亚德、莎朗·温亚德，也是杀害朱蒂父亲的凶手。<br>*原因：本节横跨第429–434话，身份被揭穿的具体话数是估计的。* | `evt-bo-s24-01` |
 | add | 事件 | **medium** | DEATH e_calvados（p_calvados） ep345/ch434：卡尔瓦多斯被赤井打伤，又被贝尔摩德抛下，在码头开枪自杀。<br>*原因：原文只写他被赤井制服；他自杀身亡依据的是角色页面。* | `evt-bo-s24-02` |
-| add | 事件 | **medium** | PLOT e_heiji（p_heiji） ep345/ch430：服部平次在化装舞会上假扮工藤新一，扰乱组织的判断。<br>*原因：具体话数是估计的。* | `evt-bo-s24-04` |
 | add | 关系 | **medium** | p_vermouth → p_renya_karasuma [superior_subordinate] 直属老板：贝尔摩德直接联系组织老板，老板命她回到自己身边。<br>*原因：老板就是乌丸莲耶，这一点是后来才揭示的。* | `lnk-bo-s24-05` |
 | add | 关系 | **medium** | p_akai_fbi → p_renya_karasuma [rivalry] "银色子弹"：包括老板在内的很多组织成员把赤井视为可能毁掉组织的银色子弹。<br>*原因：老板就是乌丸莲耶，这一点是后来才揭示的。* | `lnk-bo-s24-06` |
 | add | 集话映射 | **medium** | ep345 ↔ ch429（2003-11，估算）<br>*原因：publicationDate 是根据已有映射按话数线性插值估算的。* | `map-s24` |
 | add | 事件 | high | PLOT e_shinichi（p_conan） ep345/ch434：柯南录下了贝尔摩德拨打老板电话的按键音，以此逼她带自己去见老板。 | `evt-bo-s24-03` |
+| add | 事件 | high | PLOT e_heiji（p_heiji） ep345/ch430：服部平次在化装舞会上假扮工藤新一，扰乱组织的判断。<br>*说明：wiki 时间线写明派对上的“工藤新一”是服部平次假扮的，验收人复核后提为 high。* | `evt-bo-s24-04` |
 | add | 关系 | high | p_calvados → p_akai_fbi [rivalry] 被赤井击败：卡尔瓦多斯埋伏狙击，被赤井反制。 | `lnk-bo-s24-01` |
 | add | 关系 | high | p_vermouth → p_akai_fbi [rivalry] 欲除掉"银色子弹"：贝尔摩德认为银色子弹有一颗就够了，毫不犹豫地想除掉赤井。 | `lnk-bo-s24-02` |
 | add | 关系 | high | p_ran → p_haibara [friendship] 以身相护：兰挺身挡在灰原身前，不让任何人开枪。 | `lnk-bo-s24-03` |

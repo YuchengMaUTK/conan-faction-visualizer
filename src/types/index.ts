@@ -23,6 +23,8 @@ export interface KeyEvent {
   description: string;
   involvedCharacterIds: string[];
   type: 'character' | 'relationship';
+  /** 仅在某一版本成立（来自 CharacterEvent.onlyIn），另一模式下不显示 */
+  onlyIn?: 'manga' | 'anime';
 }
 
 /** 剧情篇章 */
@@ -232,6 +234,8 @@ export interface CharacterEvent {
   type: CharacterEventType;
   episodeIndex?: number;
   chapterIndex?: number;
+  /** 仅在某一版本成立：manga = 只在漫画模式显示（动画模式下忽略，不经映射换算）；anime 反之 */
+  onlyIn?: 'manga' | 'anime';
   description: string;
 }
 

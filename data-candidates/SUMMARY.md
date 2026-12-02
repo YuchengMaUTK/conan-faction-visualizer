@@ -10,7 +10,7 @@
 |---|---|---|---|---|---|
 | §4 | Gin, Vodka, and the Shrinking of Shinichi Kudo (Manga: 1, Anime: 1) | 3 | 2 | 0 | 0 |
 | §5 | Akemi Miyano's Robbery (Manga: 13-16, Anime: 128) | 2 | 3 | 1 | 2 |
-| §8 | The Bullet Train Bomb (Manga: 33, Anime: 5) | 1 | 1 | 0 | 1 |
+| §8 | The Bullet Train Bomb (Manga: 33, Anime: 5) | 1 | 1 | 0 | 0 |
 | §9 | Tequila at the Mantendo Convention (Manga: 114-116, Anime: 54) | 2 | 0 | 0 | 1 |
 | §10 | Ai Haibara, AKA Sherry (Manga: 176-181, Anime: 129) | 3 | 3 | 1 | 2 |
 | §11 | Osaka Serial Killer Case (Manga: 185-188, Anime: 118) | 1 | 1 | 0 | 1 |
@@ -26,7 +26,7 @@
 | §21 | Footsteps of Darkness (Manga: 377-383, Anime: 309-311) | 2 | 1 | 1 | 2 |
 | §22 | Four Porsches (Manga: 420-422, Anime 338-339) | 2 | 1 | 0 | 1 |
 | §23 | Hidden Bathroom Secret (Manga: 423-425, Anime: 340-341) | 2 | 5 | 0 | 2 |
-| §24 | Showdown with Vermouth and the FBI (Manga: 429-434, Anime: 345) | 4 | 6 | 0 | 5 |
+| §24 | Showdown with Vermouth and the FBI (Manga: 429-434, Anime: 345) | 4 | 6 | 0 | 4 |
 | §26 | Assassination plot with Chianti, Korn, and Kir (Manga: 499-504, Anime: 425) | 2 | 5 | 1 | 1 |
 
 ## 低置信度条目（0）
@@ -61,4 +61,5 @@
 ## 其他需要知道的
 
 - 动画播出顺序和漫画顺序不一致（§5 ep128↔ch13、§11 ep118↔ch185、§15 ep222↔ch281、§19 ep274↔ch355），所以新加的集话映射不是单调递增的。时间轴现在按当前模式直接用事件自己的集数或话数筛选，只有缺少该编号时才用映射换算。原有那条错误的 ep128↔ch176 已删除。
-- 留给 UI 改版（本期不改）：指向 p_renya_karasuma 的 lnk-bo-s24-05、lnk-bo-s24-06（老板身份很后面才揭示，做防剧透模式时要处理）；evt-bo-s8-01（动画第5集换成了长相相似的路人，动画模式下可能不该出现）。
+- 留给 UI 改版（本期不改）：指向 p_renya_karasuma 的 lnk-bo-s24-05、lnk-bo-s24-06（老板身份很后面才揭示，做防剧透模式时要处理）。
+- 已处理：evt-bo-s8-01 只在漫画版成立（动画第5集换成了长相相似的路人），已去掉 episodeIndex 并标 onlyIn=manga，动画模式下不显示。

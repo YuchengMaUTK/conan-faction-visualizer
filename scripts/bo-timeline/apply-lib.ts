@@ -13,6 +13,7 @@ export interface Change {
   action: 'add' | 'patch' | 'skip' | 'op';
   confidence: string;
   confidence_reason?: string;
+  note?: string;
   summary: string;
   detail?: any;
 }
@@ -128,16 +129,27 @@ export function applyCandidates(input: any, files: { section: number; items: Can
   const linkKeys = new Set(data.links.map(pairKey));
   for (const { section, items } of files) {
     for (const c of items) {
-      const base = { section, candidateId: c.id, kind: c.kind, confidence: c.confidence, confidence_reason: c.confidence_reason };
+      const base = { section, candidateId: c.id, kind: c.kind, confidence: c.confidence, confidence_reason: c.confidence_reason, note: c.note };
       const d = c.data;
       switch (c.kind) {
         case 'characterEvent': {
           const ev = { ...d, ...(c.persona_id ? { persona_id: c.persona_id } : {}) };
           // keep schema key order: id, entity_id, persona_id, type, ...
-          const ordered = { id: ev.id, entity_id: ev.entity_id, ...(ev.persona_id ? { persona_id: ev.persona_id } : {}), type: ev.type, episodeIndex: ev.episodeIndex, chapterIndex: ev.chapterIndex, description: ev.description };
+          const ordered: any = { id: ev.id, entity_id: ev.entity_id, ...(ev.persona_id ? { persona_id: ev.persona_id } : {}), type: ev.type, episodeIndex: ev.episodeIndex, chapterIndex: ev.chapterIndex, ...(ev.onlyIn ? { onlyIn: ev.onlyIn } : {}), description: ev.description };
+          for (const k of Object.keys(ordered)) if (ordered[k] === undefined) delete ordered[k];
+          const where = `${ordered.episodeIndex !== undefined ? `ep${ordered.episodeIndex}` : '（无集数）'}/${ordered.chapterIndex !== undefined ? `ch${ordered.chapterIndex}` : '（无话数）'}${ordered.onlyIn ? `，仅${ordered.onlyIn === 'manga' ? '漫画' : '动画'}模式` : ''}`;
+          const summary = `${ordered.type} ${ordered.entity_id}${ordered.persona_id ? `（${ordered.persona_id}）` : ''} ${where}：${ordered.description}`;
+          const sameId = data.characterEvents.findIndex((x: any) => x.id === ordered.id);
+          if (sameId >= 0) {
+            // re-merge of an already merged candidate: replace it so candidate edits take effect
+            const changed = JSON.stringify(data.characterEvents[sameId]) !== JSON.stringify(ordered);
+            data.characterEvents[sameId] = ordered; evKeys.add(evKey(ordered));
+            changes.push({ ...base, action: changed ? 'patch' : 'skip', summary: changed ? `更新已合并事件 ${summary}` : `已合并，无变化：${ordered.id}` });
+            break;
+          }
           if (evKeys.has(evKey(ordered))) { changes.push({ ...base, action: 'skip', summary: `重复事件，跳过：${ordered.entity_id} ${ordered.type}` }); break; }
           data.characterEvents.push(ordered); evKeys.add(evKey(ordered));
-          changes.push({ ...base, action: 'add', summary: `${ordered.type} ${ordered.entity_id}${ordered.persona_id ? `（${ordered.persona_id}）` : ''} ep${ordered.episodeIndex}/ch${ordered.chapterIndex}：${ordered.description}` });
+          changes.push({ ...base, action: 'add', summary });
           break;
         }
         case 'link': {

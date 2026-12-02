@@ -23,6 +23,8 @@ export interface Candidate {
   description: string;
   confidence: Confidence;
   confidence_reason?: string;
+  /** Free-text reviewer-facing note shown in DIFF.md */
+  note?: string;
   source: Source;
 }
 
@@ -56,7 +58,12 @@ export function validateItems(items: any[], ctx: SectionCtx, data: any): string[
         errors.push(`${at}: episodeIndex ${d.episodeIndex} outside ${ctx.episodes.start}-${ctx.episodes.end}`);
       if (d.chapterIndex !== undefined && (d.chapterIndex < ctx.chapters.start || d.chapterIndex > ctx.chapters.end))
         errors.push(`${at}: chapterIndex ${d.chapterIndex} outside ${ctx.chapters.start}-${ctx.chapters.end}`);
-      if (!Number.isInteger(d.episodeIndex) || !Number.isInteger(d.chapterIndex)) errors.push(`${at}: episodeIndex and chapterIndex must be integers`);
+      if (d.onlyIn !== undefined && !['manga', 'anime'].includes(d.onlyIn)) errors.push(`${at}: onlyIn must be manga or anime`);
+      const needEp = d.onlyIn !== 'manga', needCh = d.onlyIn !== 'anime';
+      if ((needEp && !Number.isInteger(d.episodeIndex)) || (needCh && !Number.isInteger(d.chapterIndex)))
+        errors.push(`${at}: episodeIndex and chapterIndex must be integers (one may be omitted only with onlyIn)`);
+      if (d.onlyIn === 'manga' && d.episodeIndex !== undefined) errors.push(`${at}: onlyIn=manga events must not have episodeIndex`);
+      if (d.onlyIn === 'anime' && d.chapterIndex !== undefined) errors.push(`${at}: onlyIn=anime events must not have chapterIndex`);
     };
     switch (it.kind as Kind) {
       case 'characterEvent':
@@ -104,6 +111,7 @@ export function stampItems(items: any[], ctx: SectionCtx): Candidate[] {
     const out: Candidate = { id, kind: k, data: { ...it.data }, description: it.description, confidence: it.confidence, source };
     if (it.persona_id) out.persona_id = it.persona_id;
     if (it.confidence_reason) out.confidence_reason = it.confidence_reason;
+    if (it.note) out.note = it.note;
     if (k === 'characterEvent' || k === 'relationshipEvent') out.data = { id, ...out.data };
     return out;
   });

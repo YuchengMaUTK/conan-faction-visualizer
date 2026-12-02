@@ -15,12 +15,16 @@ import { convertTimePoint } from './timeline-utils';
  * Uses the event's own episodeIndex / chapterIndex when it has one for that mode
  * (anime and manga orders differ, e.g. ep128 ↔ ch13-16, ep118 ↔ ch185-188), and only
  * falls back to the nearest episode-chapter mapping when that number is missing.
+ * Events marked onlyIn ('manga' | 'anime') return undefined in the other mode.
  */
 export function eventIndexForMode(
-  event: Pick<CharacterEvent, 'episodeIndex' | 'chapterIndex'>,
+  event: Pick<CharacterEvent, 'episodeIndex' | 'chapterIndex' | 'onlyIn'>,
   mode: 'episode' | 'chapter',
   mappings: EpisodeChapterMapping[]
 ): number | undefined {
+  // Events that only hold in one adaptation never appear in the other mode (no mapping fallback)
+  if (event.onlyIn === 'manga' && mode === 'episode') return undefined;
+  if (event.onlyIn === 'anime' && mode === 'chapter') return undefined;
   const own = mode === 'episode' ? event.episodeIndex : event.chapterIndex;
   if (own !== undefined) return own;
   if (mappings.length === 0) return undefined;
@@ -220,7 +224,7 @@ export function getKeyEvents(data: DataSet): KeyEvent[] {
   const timePointMap = new Map<string, CharacterEvent[]>();
 
   for (const event of data.characterEvents) {
-    const key = `ep:${event.episodeIndex ?? 'none'}_ch:${event.chapterIndex ?? 'none'}`;
+    const key = `ep:${event.episodeIndex ?? 'none'}_ch:${event.chapterIndex ?? 'none'}_only:${event.onlyIn ?? 'all'}`;
     const existing = timePointMap.get(key) ?? [];
     existing.push(event);
     timePointMap.set(key, existing);
@@ -253,6 +257,7 @@ export function getKeyEvents(data: DataSet): KeyEvent[] {
       description,
       involvedCharacterIds,
       type: 'character',
+      ...(events[0].onlyIn ? { onlyIn: events[0].onlyIn } : {}),
     });
   }
 
