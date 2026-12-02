@@ -85,6 +85,13 @@ export function applyManualFixes(input: any, fixes: any): { data: any; changes: 
         changes.push({ ...base, action: 'patch', summary: before === after ? 'storyArcs 已有序' : `storyArcs 重新排序：${after}` });
         break;
       }
+      case 'removeMapping': {
+        const before = data.episodeChapterMappings.length;
+        data.episodeChapterMappings = data.episodeChapterMappings.filter((x: any) => !(x.episodeIndex === op.episodeIndex && x.chapterIndex === op.chapterIndex));
+        const removed = before - data.episodeChapterMappings.length;
+        changes.push({ ...base, action: removed ? 'patch' : 'skip', summary: removed ? `删除映射 ep${op.episodeIndex}↔ch${op.chapterIndex}` : `映射 ep${op.episodeIndex}↔ch${op.chapterIndex} 不存在（已删除？）` });
+        break;
+      }
       case 'metadataTotals': {
         const before = `${data.metadata.totalEpisodes}/${data.metadata.totalChapters}`;
         data.metadata.totalEpisodes = Math.max(data.metadata.totalEpisodes, op.totalEpisodes);

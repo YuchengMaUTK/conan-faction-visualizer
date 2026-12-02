@@ -30,14 +30,13 @@
         "status": "dead"
       }
     },
-    "description": "板仓卓在本案中遇害，状态应为 dead。",
-    "confidence": "medium",
+    "description": "板仓卓在本案中遇害，状态应为 dead（验收人已同意）。",
+    "confidence": "high",
     "source": {
       "page": "Black_Organization_timeline",
       "section": 21,
       "revid": 394350
-    },
-    "confidence_reason": "这一条不在验收人已同意的纠错范围内，需要确认。"
+    }
   },
   {
     "id": "evt-bo-s21-02",
@@ -72,7 +71,7 @@
         "ja": "脅迫による依頼"
       }
     },
-    "description": "贝尔摩德用长期跟踪胁迫板仓，逼他为组织编写程序。",
+    "description": "贝尔摩德在电话里逼板仓在一年内完成为组织编写的程序。",
     "confidence": "medium",
     "source": {
       "page": "Black_Organization_timeline",

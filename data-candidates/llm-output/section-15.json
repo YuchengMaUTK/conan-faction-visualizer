@@ -1,16 +1,1 @@
-[
-  {
-    "kind": "characterEvent",
-    "persona_id": "p_miyano_shiho",
-    "data": {
-      "entity_id": "e_miyano_shiho",
-      "type": "PLOT",
-      "episodeIndex": 222,
-      "chapterIndex": 281,
-      "description": "叛逃之前，志保曾到人鱼岛一游，推测与APTX4869的研究有关。"
-    },
-    "description": "叛逃之前，志保曾到人鱼岛一游，推测与APTX4869的研究有关。",
-    "confidence": "low",
-    "confidence_reason": "原文本身只是推测（\"likely\"），这次出行发生在正篇之前。"
-  }
-]
+[]

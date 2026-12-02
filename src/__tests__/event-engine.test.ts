@@ -123,3 +123,50 @@ describe('data-store — CharacterEvent.persona_id', () => {
     expect(warnings.some((w) => w.path === 'characterEvents[b].persona_id')).toBe(true);
   });
 });
+
+describe('event-engine — anime/manga order differs (mode-specific indices)', () => {
+  // Real mappings where the anime aired cases out of manga order
+  const mappings = [
+    { episodeIndex: 1, chapterIndex: 1, publicationDate: '1994-01' },
+    { episodeIndex: 128, chapterIndex: 13, publicationDate: '1994-04' },
+    { episodeIndex: 118, chapterIndex: 185, publicationDate: '1998-08' },
+    { episodeIndex: 129, chapterIndex: 176, publicationDate: '1998-06' },
+  ];
+  const withMappings = (events: CharacterEvent[]) => ({ ...makeData(events), episodeChapterMappings: mappings });
+  const chapterStatus = (data: DataSet, ch: number, entity: string) => {
+    const s = computeSnapshot(data, { chapterIndex: ch });
+    return [...s.redFaction, ...s.blackFaction, ...s.otherFaction].find((c) => c.entity_id === entity)?.status;
+  };
+
+  it('ep128/ch13: uses the event chapter in chapter mode and the event episode in episode mode', () => {
+    const data = withMappings([
+      { id: 'a', entity_id: 'e_gin', type: 'JOIN', episodeIndex: 1, chapterIndex: 1, description: '' },
+      { id: 'b', entity_id: 'e_gin', type: 'DEATH', episodeIndex: 128, chapterIndex: 16, description: '' },
+    ]);
+    // manga: already happened by chapter 20, even though episode 128 is "late"
+    expect(chapterStatus(data, 20, 'e_gin')).toBe('DEAD');
+    expect(chapterStatus(data, 15, 'e_gin')).toBe('ACTIVE');
+    // anime: not yet at episode 100
+    expect(statusOf(data, 100, 'e_gin')).toBe('ACTIVE');
+    expect(statusOf(data, 128, 'e_gin')).toBe('DEAD');
+  });
+
+  it('ep118/ch185: an event late in the manga but early in the anime', () => {
+    const data = withMappings([
+      { id: 'a', entity_id: 'e_gin', type: 'JOIN', episodeIndex: 118, chapterIndex: 187, description: '' },
+    ]);
+    expect(statusOf(data, 118, 'e_gin')).toBe('ACTIVE');
+    expect(statusOf(data, 117, 'e_gin')).toBeUndefined();
+    // chapter 180 is after episode 118's nearest chapter (if we wrongly converted) but before ch187
+    expect(chapterStatus(data, 180, 'e_gin')).toBeUndefined();
+    expect(chapterStatus(data, 187, 'e_gin')).toBe('ACTIVE');
+  });
+
+  it('falls back to the mapping only when the event lacks that mode', () => {
+    const data = withMappings([
+      { id: 'a', entity_id: 'e_gin', type: 'JOIN', episodeIndex: 128, description: '' }, // no chapter → ep128 ≈ ch13
+    ]);
+    expect(chapterStatus(data, 12, 'e_gin')).toBeUndefined();
+    expect(chapterStatus(data, 13, 'e_gin')).toBe('ACTIVE');
+  });
+});

@@ -2,26 +2,24 @@
 
 来源：Detective Conan World wiki 页面 `Black_Organization_timeline`，revid 394350（2025-08-29T22:50:19Z），前 20 个带编号小节。
 
-合计：新增事件 40 条，新增关系 43 条，新增关系事件 0 条，纠错 6 条，新增集话映射 15 条，结构性修复 5 项。
+合计：新增事件 38 条，新增关系 43 条，新增关系事件 0 条，纠错 6 条，新增集话映射 15 条，结构性修复 6 项。
 
 由 `npx tsx scripts/bo-timeline/merge.ts diff` 生成，请勿手改。置信度不是 high 的条目已加粗并写明原因。
 
-## 低置信度条目（2）
+## 低置信度条目（0）
+
+无
+
+## 结构性修复（manual-fixes.json，均已获验收人同意）
 
 | 操作 | 类型 | 置信度 | 内容 | ID |
 |---|---|---|---|---|
-| add | 事件 | **low** | PLOT e_vermouth（p_vermouth） ep188/ch251：贝尔摩德冒充帝丹的校医新出智明（真正的新出医生另有其人），借机接近柯南和灰原。<br>*原因：wiki 把这件事放在本节，但冒充具体从哪一话开始并不明确，是后来回溯得知的。* | `evt-bo-s13-01` |
-| add | 事件 | **low** | PLOT e_miyano_shiho（p_miyano_shiho） ep222/ch281：叛逃之前，志保曾到人鱼岛一游，推测与APTX4869的研究有关。<br>*原因：原文本身只是推测（"likely"），这次出行发生在正篇之前。* | `evt-bo-s15-01` |
-
-## 结构性修复（manual-fixes.json；合并苏格兰、莎朗的处理已获同意，其余见各条原因）
-
-| 操作 | 类型 | 置信度 | 内容 | ID |
-|---|---|---|---|---|
-| op | 合并实体 | **medium** | 合并 e_sharon_vineyard → e_vermouth：移入 persona p_sharon_vineyard；改挂事件 1 条<br>*原因：合并本身已获验收人同意。但原 persona 标的是 RED/DETECTIVE，日文名和中文名也错了（ベルモット / 温亚德克莉丝）。这里改成 OTHER（贝尔摩德的表面身份），名字也一并更正，阵营归属请确认。* | `fix-merge-sharon` |
 | add | 事件 | **medium** | e_scotch DEATH ep836/ch937：苏格兰（诸伏景光）卧底身份暴露后自尽。死亡发生在正篇之前，在回忆中揭示。<br>*原因：死亡发生在正篇之前，时间点取他在作品中首次出场（回忆中揭示）的那一集/话。* | `fix-scotch-death` |
-| patch | 中文名 | **medium** | 补中文名 13 个：p_ethan_hondou=本堂伊森，p_kanenori_wakita=胁田兼则，p_kate_lauren=凯特·劳伦，p_man_in_bar_black_organization=酒吧里的男人（黑衣组织），p_pisco=皮斯科，p_riesling=雷司令，p_tsuyoshi_shikatsuno=鹿角刚士，p_andre_camel=安德烈·卡迈尔，p_amanda_hughes=阿曼达·休斯，p_yoko_okino=冲野洋子，p_mary_sera=世良玛丽，p_elena_miyano=宫野艾莲娜，p_kaitou_corbeau=怪盗科尔波<br>*原因：大部分是通行译名；鹿角刚士（来自 wiki 的日文汉字 鹿角 剛士）和怪盗科尔波（音译）没有找到通行的中文译名。* | `fix-persona-zh` |
-| patch | 元数据 | **medium** | totalEpisodes/totalChapters 1150/1130 → 1184/1144<br>*原因：只是按现有数据里的最大值调高，并没有核对最新的集数和话数，请验收人确认或给出准确数字。* | `fix-metadata-totals` |
+| patch | 中文名 | **medium** | 补中文名 13 个：p_ethan_hondou=本堂伊森，p_kanenori_wakita=胁田兼则，p_kate_lauren=凯特·劳伦，p_man_in_bar_black_organization=酒吧里的男人（黑衣组织），p_pisco=皮斯科，p_riesling=雷司令，p_tsuyoshi_shikatsuno=鹿角刚士，p_andre_camel=安德烈·卡迈尔，p_amanda_hughes=阿曼达·休斯，p_yoko_okino=冲野洋子，p_mary_sera=世良玛丽，p_elena_miyano=宫野艾莲娜，p_kaitou_corbeau=怪盗科尔波<br>*原因：验收人同意按这些译名写。鹿角刚士（来自 wiki 日文汉字 鹿角 剛士）和怪盗科尔波（音译）没有通行译名，等 Eason 确认。* | `fix-persona-zh` |
+| op | 合并实体 | high | 合并 e_sharon_vineyard → e_vermouth：移入 persona p_sharon_vineyard；改挂事件 1 条 | `fix-merge-sharon` |
 | patch | 篇章排序 | high | storyArcs 重新排序：arc-001,arc-002,arc-003,arc-004,arc-005,arc-008,arc-006,arc-007,arc-010,arc-009,arc-011,arc-012,arc-013 | `fix-sort-arcs` |
+| patch | removeMapping | high | 删除映射 ep128↔ch176 | `fix-remove-map-128-176` |
+| patch | 元数据 | high | totalEpisodes/totalChapters 1150/1130 → 1221/1169 | `fix-metadata-totals` |
 
 - 待补：Chris Vineyard（克丽丝·温亚德）作为 e_vermouth 的 persona。仓库里没有现成的头像（public/avatars 下只有 p_vermouth.jpg 和 p_sharon_vineyard.jpg），按验收人意见本期不加。
 
@@ -114,12 +112,11 @@
 
 ## §13 The Desperate Revival (Manga: 251-260, Anime: 188-193)
 
-新增事件 2，新增关系 1
+新增事件 1，新增关系 1
 
 | 操作 | 类型 | 置信度 | 内容 | ID |
 |---|---|---|---|---|
-| add | 事件 | **low** | PLOT e_vermouth（p_vermouth） ep188/ch251：贝尔摩德冒充帝丹的校医新出智明（真正的新出医生另有其人），借机接近柯南和灰原。<br>*原因：wiki 把这件事放在本节，但冒充具体从哪一话开始并不明确，是后来回溯得知的。* | `evt-bo-s13-01` |
-| add | 事件 | **medium** | PLOT e_shinichi（p_shinichi） ep193/ch260：新一借助解药暂时恢复原貌，在学园剧的舞台上破解了命案。<br>*原因：原文没有写具体话数，取本节最后一话/最后一集。* | `evt-bo-s13-02` |
+| add | 事件 | **medium** | PLOT e_shinichi（p_shinichi） ep193/ch260：新一借助解药暂时恢复原貌，在学园剧的舞台上破解了命案。<br>*原因：原文没有写具体话数，取本节最后一话/最后一集。* | `evt-bo-s13-01` |
 | add | 集话映射 | **medium** | ep188 ↔ ch251（2000-05，估算）<br>*原因：publicationDate 是根据已有映射按话数线性插值估算的。* | `map-s13` |
 | add | 关系 | high | p_vermouth → p_conan [rivalry] 监视对象：贝尔摩德潜伏在柯南身边，暗中调查他和他身边的人。 | `lnk-bo-s13-01` |
 
@@ -129,18 +126,18 @@
 
 | 操作 | 类型 | 置信度 | 内容 | ID |
 |---|---|---|---|---|
+| add | 事件 | **medium** | PLOT e_vermouth（p_vermouth） ep230/ch287：从巴士劫持案起，贝尔摩德冒充帝丹的校医新出智明（真正的新出医生另有其人），借机接近柯南和灰原，一直持续到动画第345集身份败露。<br>*原因：时间线页面把冒充写在 §13；按 Tomoaki_Araide 页面，从巴士劫持案（漫画287–289，动画230–231）起出现的新出医生都是贝尔摩德假扮的，冒充具体从哪一刻开始原作没有明说。* | `evt-bo-s14-01` |
 | add | 关系 | **medium** | p_jodie → p_conan [friendship] 盟友：FBI的朱蒂与柯南同在巴士上，后来成为对抗组织的盟友。<br>*原因：本节里两人还没有公开合作，"盟友"关系要到后续章节才明确。* | `lnk-bo-s14-01` |
-| add | 事件 | high | PLOT e_vermouth（p_vermouth） ep230/ch287：贝尔摩德化装成酒保接近琴酒与伏特加，伏特加没认出来，琴酒一眼就看穿了她。 | `evt-bo-s14-01` |
-| add | 事件 | high | PLOT e_miyano_shiho（p_haibara） ep230/ch287：灰原向柯南透露，她能感觉到组织成员身上特有的"气味"。 | `evt-bo-s14-02` |
+| skip | 事件 | high | 重复事件，跳过：e_vermouth PLOT | `evt-bo-s14-02` |
+| add | 事件 | high | PLOT e_miyano_shiho（p_haibara） ep230/ch287：灰原向柯南透露，她能感觉到组织成员身上特有的"气味"。 | `evt-bo-s14-03` |
 | patch | 纠错 | high | characterEvents/evt-014: {} → {"persona_id":"p_akai_fbi"}：赤井的首次登场（巴士上戴毛线帽的男子）补上身份 p_akai_fbi。 | `fix-bo-s14-01` |
 
 ## §15 Mermaid's Curse Case (Manga: 281, Anime: 222-224)
 
-新增事件 1，新增关系 0
+新增事件 0，新增关系 0
 
 | 操作 | 类型 | 置信度 | 内容 | ID |
 |---|---|---|---|---|
-| add | 事件 | **low** | PLOT e_miyano_shiho（p_miyano_shiho） ep222/ch281：叛逃之前，志保曾到人鱼岛一游，推测与APTX4869的研究有关。<br>*原因：原文本身只是推测（"likely"），这次出行发生在正篇之前。* | `evt-bo-s15-01` |
 | add | 集话映射 | **medium** | ep222 ↔ ch281（2001-01，估算）<br>*原因：publicationDate 是根据已有映射按话数线性插值估算的。* | `map-s15` |
 
 ## §16 Sato's Marriage Arrangement (Manga: 328-330, Anime: 253-254)
@@ -204,9 +201,9 @@
 | 操作 | 类型 | 置信度 | 内容 | ID |
 |---|---|---|---|---|
 | add | 事件 | **medium** | DEATH e_suguru_itakura（p_suguru_itakura） ep309/ch377：被组织胁迫编写程序的软件工程师板仓卓遇害身亡。<br>*原因：原文没写他的死，只提到他与组织的往来；他遇害是本案的主线，依据的是角色页面。* | `evt-bo-s21-01` |
-| patch | 纠错 | **medium** | entities/e_suguru_itakura: {"status":"alive"} → {"status":"dead"}：板仓卓在本案中遇害，状态应为 dead。<br>*原因：这一条不在验收人已同意的纠错范围内，需要确认。* | `fix-bo-s21-01` |
-| add | 关系 | **medium** | p_vermouth → p_suguru_itakura [superior_subordinate] 胁迫委托：贝尔摩德用长期跟踪胁迫板仓，逼他为组织编写程序。<br>*原因：板仓并非组织成员，只是被胁迫的外包人员，用"上下级"类型只是近似。* | `lnk-bo-s21-01` |
+| add | 关系 | **medium** | p_vermouth → p_suguru_itakura [superior_subordinate] 胁迫委托：贝尔摩德在电话里逼板仓在一年内完成为组织编写的程序。<br>*原因：板仓并非组织成员，只是被胁迫的外包人员，用"上下级"类型只是近似。* | `lnk-bo-s21-01` |
 | add | 集话映射 | **medium** | ep309 ↔ ch377（2002-11，估算）<br>*原因：publicationDate 是根据已有映射按话数线性插值估算的。* | `map-s21` |
+| patch | 纠错 | high | entities/e_suguru_itakura: {"status":"alive"} → {"status":"dead"}：板仓卓在本案中遇害，状态应为 dead（验收人已同意）。 | `fix-bo-s21-01` |
 | add | 事件 | high | PLOT e_gin（p_gin） ep311/ch383：琴酒识破柯南设下的交易圈套，带走软盘，并察觉到有人在调查组织。 | `evt-bo-s21-02` |
 
 ## §22 Four Porsches (Manga: 420-422, Anime 338-339)

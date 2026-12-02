@@ -22,9 +22,8 @@
         "status": "dead"
       }
     },
-    "description": "板仓卓在本案中遇害，状态应为 dead。",
-    "confidence": "medium",
-    "confidence_reason": "这一条不在验收人已同意的纠错范围内，需要确认。"
+    "description": "板仓卓在本案中遇害，状态应为 dead（验收人已同意）。",
+    "confidence": "high"
   },
   {
     "kind": "characterEvent",
@@ -51,7 +50,7 @@
         "ja": "脅迫による依頼"
       }
     },
-    "description": "贝尔摩德用长期跟踪胁迫板仓，逼他为组织编写程序。",
+    "description": "贝尔摩德在电话里逼板仓在一年内完成为组织编写的程序。",
     "confidence": "medium",
     "confidence_reason": "板仓并非组织成员，只是被胁迫的外包人员，用\"上下级\"类型只是近似。"
   }

@@ -1,20 +1,6 @@
 [
   {
     "kind": "characterEvent",
-    "persona_id": "p_vermouth",
-    "data": {
-      "entity_id": "e_vermouth",
-      "type": "PLOT",
-      "episodeIndex": 188,
-      "chapterIndex": 251,
-      "description": "贝尔摩德冒充帝丹的校医新出智明（真正的新出医生另有其人），借机接近柯南和灰原。"
-    },
-    "description": "贝尔摩德冒充帝丹的校医新出智明（真正的新出医生另有其人），借机接近柯南和灰原。",
-    "confidence": "low",
-    "confidence_reason": "wiki 把这件事放在本节，但冒充具体从哪一话开始并不明确，是后来回溯得知的。"
-  },
-  {
-    "kind": "characterEvent",
     "persona_id": "p_shinichi",
     "data": {
       "entity_id": "e_shinichi",

@@ -1,6 +1,6 @@
 {
   "_comment": "Reviewer-approved structural fixes applied before the section candidates (see merge.ts). Not LLM output.",
-  "decisions": "Reviewer answers relayed by the coordinator on 2026-12-02 (questions 1–5).",
+  "decisions": "Reviewer answers relayed by the coordinator on 2026-12-02 (questions 1–5, then review of DIFF.md: points a–d approved).",
   "ops": [
     {
       "id": "fix-merge-sharon",
@@ -25,9 +25,8 @@
           }
         }
       },
-      "description": "把莎朗·温亚德并入 e_vermouth，作为她的一个身份（沿用 p_sharon_vineyard 的 ID 和头像），删除 e_sharon_vineyard；引用它的事件改挂到 e_vermouth 并补上 persona_id。",
-      "confidence": "medium",
-      "confidence_reason": "合并本身已获验收人同意。但原 persona 标的是 RED/DETECTIVE，日文名和中文名也错了（ベルモット / 温亚德克莉丝）。这里改成 OTHER（贝尔摩德的表面身份），名字也一并更正，阵营归属请确认。"
+      "description": "把莎朗·温亚德并入 e_vermouth，作为她的一个身份（沿用 p_sharon_vineyard 的 ID 和头像），删除 e_sharon_vineyard；引用它的事件改挂到 e_vermouth 并补上 persona_id。原 persona 标的是 RED/DETECTIVE，日文名和中文名也错了，已改为 OTHER（贝尔摩德的表面身份）并更正名字，验收人已确认。",
+      "confidence": "high"
     },
     {
       "id": "fix-scotch-death",
@@ -66,7 +65,7 @@
       "alsoTrueName": true,
       "description": "补上缺失的 persona 中文名（entity 的 true_name.zh 缺失时一并补上）。",
       "confidence": "medium",
-      "confidence_reason": "大部分是通行译名；鹿角刚士（来自 wiki 的日文汉字 鹿角 剛士）和怪盗科尔波（音译）没有找到通行的中文译名。"
+      "confidence_reason": "验收人同意按这些译名写。鹿角刚士（来自 wiki 日文汉字 鹿角 剛士）和怪盗科尔波（音译）没有通行译名，等 Eason 确认。"
     },
     {
       "id": "fix-sort-arcs",
@@ -75,13 +74,28 @@
       "confidence": "high"
     },
     {
+      "id": "fix-remove-map-128-176",
+      "op": "removeMapping",
+      "episodeIndex": 128,
+      "chapterIndex": 176,
+      "description": "删除原有的错误映射 ep128↔ch176（动画第128集对应漫画第13–16话，ch176 对应的是第129集）。",
+      "confidence": "high"
+    },
+    {
       "id": "fix-metadata-totals",
       "op": "metadataTotals",
-      "totalEpisodes": 1184,
-      "totalChapters": 1144,
-      "description": "metadata.totalEpisodes/totalChapters 已经落后于现有数据（已有事件写到 ep1184、ch1144），调到现有数据里的最大值，让话数/集数上限检查能通过。",
-      "confidence": "medium",
-      "confidence_reason": "只是按现有数据里的最大值调高，并没有核对最新的集数和话数，请验收人确认或给出准确数字。"
+      "totalEpisodes": 1221,
+      "totalChapters": 1169,
+      "description": "metadata 总数更新为 wiki 上的最新值（scripts/bo-timeline/fetch-totals.ts，2026-12-02 查询）：动画已播到第 1221 集（2026-11-21，Season 31 页面），漫画已出到第 1169 话（Chapters not yet scheduled to animate 页面）。",
+      "confidence": "high",
+      "source": [
+        {
+          "page": "Season 31"
+        },
+        {
+          "page": "Chapters not yet scheduled to animate"
+        }
+      ]
     }
   ],
   "pending": [

@@ -1,10 +1,10 @@
 {
   "$schema": "./conan-data-schema.json",
   "metadata": {
-    "version": "2.0.0",
-    "lastUpdated": "2026-03-27",
-    "totalEpisodes": 1150,
-    "totalChapters": 1130
+    "version": "2.1.0",
+    "lastUpdated": "2026-12-02",
+    "totalEpisodes": 1221,
+    "totalChapters": 1169
   },
   "entities": [
     {
@@ -680,6 +680,23 @@
             "zh": "组织核心成员，变装大师",
             "ja": "組織の幹部、変装の達人"
           }
+        },
+        {
+          "persona_id": "p_sharon_vineyard",
+          "name": {
+            "en": "Sharon Vineyard",
+            "ja": "シャロン・ヴィンヤード",
+            "ja_romaji": "Sharon Vin'yādo",
+            "zh": "莎朗·温亚德"
+          },
+          "faction": "OTHER",
+          "avatar": "avatars/p_sharon_vineyard.jpg",
+          "is_default_display": false,
+          "description": {
+            "en": "Actress — Vermouth's public identity",
+            "zh": "女演员（贝尔摩德的表面身份）",
+            "ja": "女優（ベルモットの表の顔）"
+          }
         }
       ]
     },
@@ -920,7 +937,8 @@
       "true_name": {
         "en": "Ethan Hondou",
         "ja": "イーサン・本堂",
-        "ja_romaji": "Īsan Hondō"
+        "ja_romaji": "Īsan Hondō",
+        "zh": "本堂伊森"
       },
       "status": "alive",
       "base_appearances": 6,
@@ -931,7 +949,8 @@
           "name": {
             "en": "Ethan Hondou",
             "ja": "イーサン・本堂",
-            "ja_romaji": "Īsan Hondō"
+            "ja_romaji": "Īsan Hondō",
+            "zh": "本堂伊森"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -972,7 +991,8 @@
       "true_name": {
         "en": "Kanenori Wakita",
         "ja": "ラム",
-        "ja_romaji": "Ramu"
+        "ja_romaji": "Ramu",
+        "zh": "胁田兼则"
       },
       "status": "alive",
       "base_appearances": 30,
@@ -983,7 +1003,8 @@
           "name": {
             "en": "Kanenori Wakita",
             "ja": "ラム",
-            "ja_romaji": "Ramu"
+            "ja_romaji": "Ramu",
+            "zh": "胁田兼则"
           },
           "faction": "BLACK",
           "sub_faction": "BO_CORE",
@@ -1078,7 +1099,8 @@
       "true_name": {
         "en": "Kate Lauren",
         "ja": "ケイト・ローレン",
-        "ja_romaji": "Keito Rōren"
+        "ja_romaji": "Keito Rōren",
+        "zh": "凯特·劳伦"
       },
       "status": "alive",
       "base_appearances": 0,
@@ -1089,7 +1111,8 @@
           "name": {
             "en": "Kate Lauren",
             "ja": "ケイト・ローレン",
-            "ja_romaji": "Keito Rōren"
+            "ja_romaji": "Keito Rōren",
+            "zh": "凯特·劳伦"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -1103,7 +1126,8 @@
       "true_name": {
         "en": "Man in bar (Black Organization)",
         "ja": "バーの男",
-        "ja_romaji": "Bā no otoko"
+        "ja_romaji": "Bā no otoko",
+        "zh": "酒吧里的男人（黑衣组织）"
       },
       "status": "alive",
       "base_appearances": 0,
@@ -1114,7 +1138,8 @@
           "name": {
             "en": "Man in bar (Black Organization)",
             "ja": "バーの男",
-            "ja_romaji": "Bā no otoko"
+            "ja_romaji": "Bā no otoko",
+            "zh": "酒吧里的男人（黑衣组织）"
           },
           "faction": "BLACK",
           "sub_faction": "BO_CORE",
@@ -1266,7 +1291,7 @@
         "ja_romaji": "Itakura Suguru",
         "zh": "板倉卓"
       },
-      "status": "alive",
+      "status": "dead",
       "base_appearances": 5,
       "wiki_url": "https://www.detectiveconanworld.com/wiki/Suguru_Itakura",
       "personas": [
@@ -1290,9 +1315,10 @@
       "true_name": {
         "en": "Pisco",
         "ja": "ピスコ",
-        "ja_romaji": "Pisuko"
+        "ja_romaji": "Pisuko",
+        "zh": "皮斯科"
       },
-      "status": "alive",
+      "status": "dead",
       "base_appearances": 5,
       "wiki_url": "https://www.detectiveconanworld.com/wiki/Pisco",
       "personas": [
@@ -1301,7 +1327,8 @@
           "name": {
             "en": "Pisco",
             "ja": "ピスコ",
-            "ja_romaji": "Pisuko"
+            "ja_romaji": "Pisuko",
+            "zh": "皮斯科"
           },
           "faction": "BLACK",
           "sub_faction": "BO_CORE",
@@ -1342,7 +1369,8 @@
       "true_name": {
         "en": "Riesling",
         "ja": "リースリング (Rīsuringu)  レオナ・ブッフホルツ",
-        "ja_romaji": "Reona Buffuhorutsu"
+        "ja_romaji": "Reona Buffuhorutsu",
+        "zh": "雷司令"
       },
       "status": "alive",
       "base_appearances": 0,
@@ -1353,7 +1381,8 @@
           "name": {
             "en": "Riesling",
             "ja": "リースリング (Rīsuringu)  レオナ・ブッフホルツ",
-            "ja_romaji": "Reona Buffuhorutsu"
+            "ja_romaji": "Reona Buffuhorutsu",
+            "zh": "雷司令"
           },
           "faction": "BLACK",
           "sub_faction": "BO_CORE",
@@ -3035,7 +3064,8 @@
     {
       "entity_id": "e_tsuyoshi_shikatsuno",
       "true_name": {
-        "en": "Tsuyoshi Shikatsuno"
+        "en": "Tsuyoshi Shikatsuno",
+        "zh": "鹿角刚士"
       },
       "status": "alive",
       "base_appearances": 0,
@@ -3044,7 +3074,8 @@
         {
           "persona_id": "p_tsuyoshi_shikatsuno",
           "name": {
-            "en": "Tsuyoshi Shikatsuno"
+            "en": "Tsuyoshi Shikatsuno",
+            "zh": "鹿角刚士"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -3139,7 +3170,8 @@
       "true_name": {
         "en": "Andre Camel",
         "ja": "アンドレ・キャメル",
-        "ja_romaji": "Andore Kyameru"
+        "ja_romaji": "Andore Kyameru",
+        "zh": "安德烈·卡迈尔"
       },
       "status": "alive",
       "base_appearances": 30,
@@ -3150,7 +3182,8 @@
           "name": {
             "en": "Andre Camel",
             "ja": "アンドレ・キャメル",
-            "ja_romaji": "Andore Kyameru"
+            "ja_romaji": "Andore Kyameru",
+            "zh": "安德烈·卡迈尔"
           },
           "faction": "RED",
           "sub_faction": "FBI",
@@ -3164,7 +3197,8 @@
       "true_name": {
         "en": "Amanda Hughes",
         "ja": "アマンダ・ヒューズ",
-        "ja_romaji": "Amanda Hyūzu"
+        "ja_romaji": "Amanda Hyūzu",
+        "zh": "阿曼达·休斯"
       },
       "status": "alive",
       "base_appearances": 6,
@@ -3175,7 +3209,8 @@
           "name": {
             "en": "Amanda Hughes",
             "ja": "アマンダ・ヒューズ",
-            "ja_romaji": "Amanda Hyūzu"
+            "ja_romaji": "Amanda Hyūzu",
+            "zh": "阿曼达·休斯"
           },
           "faction": "RED",
           "sub_faction": "FBI",
@@ -3513,7 +3548,8 @@
       "true_name": {
         "en": "Yoko Okino",
         "ja": "沖野 ヨーコ",
-        "ja_romaji": "Okino Yōko"
+        "ja_romaji": "Okino Yōko",
+        "zh": "冲野洋子"
       },
       "status": "alive",
       "base_appearances": 59,
@@ -3524,7 +3560,8 @@
           "name": {
             "en": "Yoko Okino",
             "ja": "沖野 ヨーコ",
-            "ja_romaji": "Okino Yōko"
+            "ja_romaji": "Okino Yōko",
+            "zh": "冲野洋子"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -3781,7 +3818,8 @@
       "true_name": {
         "en": "Mary Sera",
         "ja": "メアリー 世良",
-        "ja_romaji": "Mearī Sera"
+        "ja_romaji": "Mearī Sera",
+        "zh": "世良玛丽"
       },
       "status": "alive",
       "base_appearances": 27,
@@ -3792,7 +3830,8 @@
           "name": {
             "en": "Mary Sera",
             "ja": "メアリー 世良",
-            "ja_romaji": "Mearī Sera"
+            "ja_romaji": "Mearī Sera",
+            "zh": "世良玛丽"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -3802,38 +3841,12 @@
       ]
     },
     {
-      "entity_id": "e_sharon_vineyard",
-      "true_name": {
-        "en": "Sharon Vineyard",
-        "ja": "ベルモット",
-        "ja_romaji": "Berumotto",
-        "zh": "温亚德克莉丝"
-      },
-      "status": "alive",
-      "base_appearances": 78,
-      "wiki_url": "https://www.detectiveconanworld.com/wiki/Sharon_Vineyard",
-      "personas": [
-        {
-          "persona_id": "p_sharon_vineyard",
-          "name": {
-            "en": "Sharon Vineyard",
-            "ja": "ベルモット",
-            "ja_romaji": "Berumotto",
-            "zh": "温亚德克莉丝"
-          },
-          "faction": "RED",
-          "sub_faction": "DETECTIVE",
-          "avatar": "avatars/p_sharon_vineyard.jpg",
-          "is_default_display": true
-        }
-      ]
-    },
-    {
       "entity_id": "e_elena_miyano",
       "true_name": {
         "en": "Elena Miyano",
         "ja": "宮野 エレーナ",
-        "ja_romaji": "Miyano Erēna"
+        "ja_romaji": "Miyano Erēna",
+        "zh": "宫野艾莲娜"
       },
       "status": "alive",
       "base_appearances": 8,
@@ -3844,7 +3857,8 @@
           "name": {
             "en": "Elena Miyano",
             "ja": "宮野 エレーナ",
-            "ja_romaji": "Miyano Erēna"
+            "ja_romaji": "Miyano Erēna",
+            "zh": "宫野艾莲娜"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -4151,7 +4165,8 @@
       "true_name": {
         "en": "Kaitou Corbeau",
         "ja": "怪盗コルボー",
-        "ja_romaji": "Kaitō Korubō"
+        "ja_romaji": "Kaitō Korubō",
+        "zh": "怪盗科尔波"
       },
       "status": "alive",
       "base_appearances": 0,
@@ -4162,7 +4177,8 @@
           "name": {
             "en": "Kaitou Corbeau",
             "ja": "怪盗コルボー",
-            "ja_romaji": "Kaitō Korubō"
+            "ja_romaji": "Kaitō Korubō",
+            "zh": "怪盗科尔波"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -4618,12 +4634,13 @@
       "entity_id": "e_akemi",
       "type": "DEATH",
       "episodeIndex": 128,
-      "chapterIndex": 176,
+      "chapterIndex": 16,
       "description": "宫野明美被琴酒杀害"
     },
     {
       "id": "evt-009",
       "entity_id": "e_miyano_shiho",
+      "persona_id": "p_haibara",
       "type": "JOIN",
       "episodeIndex": 129,
       "chapterIndex": 176,
@@ -4664,6 +4681,7 @@
     {
       "id": "evt-014",
       "entity_id": "e_akai",
+      "persona_id": "p_akai_fbi",
       "type": "JOIN",
       "episodeIndex": 230,
       "chapterIndex": 287,
@@ -4672,6 +4690,7 @@
     {
       "id": "evt-015",
       "entity_id": "e_hondou",
+      "persona_id": "p_kir",
       "type": "JOIN",
       "episodeIndex": 425,
       "chapterIndex": 499,
@@ -5583,11 +5602,12 @@
     },
     {
       "id": "evt-auto-e_sharon_vineyard",
-      "entity_id": "e_sharon_vineyard",
+      "entity_id": "e_vermouth",
       "type": "JOIN",
       "episodeIndex": 176,
       "chapterIndex": 239,
-      "description": "Sharon Vineyard first appearance"
+      "description": "Sharon Vineyard first appearance",
+      "persona_id": "p_sharon_vineyard"
     },
     {
       "id": "evt-auto-e_elena_miyano",
@@ -5780,6 +5800,348 @@
       "episodeIndex": 129,
       "chapterIndex": 176,
       "description": "雪莉的组织身份首次被提及"
+    },
+    {
+      "id": "evt-bo-scotch-death",
+      "entity_id": "e_scotch",
+      "persona_id": "p_scotch",
+      "type": "DEATH",
+      "episodeIndex": 836,
+      "chapterIndex": 937,
+      "description": "苏格兰（诸伏景光）卧底身份暴露后自尽。死亡发生在正篇之前，在回忆中揭示。"
+    },
+    {
+      "id": "evt-bo-s4-01",
+      "entity_id": "e_shinichi",
+      "persona_id": "p_shinichi",
+      "type": "PLOT",
+      "episodeIndex": 1,
+      "chapterIndex": 1,
+      "description": "新一在热带乐园撞见琴酒与伏特加的勒索交易，被打晕后灌下APTX4869。"
+    },
+    {
+      "id": "evt-bo-s4-02",
+      "entity_id": "e_shinichi",
+      "persona_id": "p_conan",
+      "type": "JOIN",
+      "episodeIndex": 1,
+      "chapterIndex": 1,
+      "description": "新一服药后身体缩小，开始以江户川柯南的身份生活，并立誓揪出黑衣人。"
+    },
+    {
+      "id": "evt-bo-s4-03",
+      "entity_id": "e_gin",
+      "persona_id": "p_gin",
+      "type": "PLOT",
+      "episodeIndex": 1,
+      "chapterIndex": 1,
+      "description": "琴酒为避开警方耳目，没有开枪，而是用组织的新毒药处理新一，并以为他已经死亡。"
+    },
+    {
+      "id": "evt-bo-s5-01",
+      "entity_id": "e_akemi",
+      "persona_id": "p_akemi",
+      "type": "PLOT",
+      "episodeIndex": 128,
+      "chapterIndex": 13,
+      "description": "明美为让自己和妹妹脱离组织，接下抢劫十亿日元的任务，并化名\"广田雅美\"委托毛利小五郎。"
+    },
+    {
+      "id": "evt-bo-s5-02",
+      "entity_id": "e_shinichi",
+      "persona_id": "p_conan",
+      "type": "PLOT",
+      "episodeIndex": 128,
+      "chapterIndex": 16,
+      "description": "柯南赶到时明美已中枪垂死，从她口中第一次得知黑衣组织是幕后黑手。"
+    },
+    {
+      "id": "evt-bo-s8-01",
+      "entity_id": "e_shinichi",
+      "persona_id": "p_conan",
+      "type": "PLOT",
+      "episodeIndex": 5,
+      "chapterIndex": 33,
+      "description": "柯南在新干线上偷听琴酒与伏特加，第一次得知两人的代号，并及时把炸弹踢出列车。"
+    },
+    {
+      "id": "evt-bo-s9-01",
+      "entity_id": "e_tequila",
+      "persona_id": "p_tequila",
+      "type": "DEATH",
+      "episodeIndex": 54,
+      "chapterIndex": 114,
+      "description": "龙舌兰在游戏公司展会上交易程序员名单，打开被调包的公文包时被炸身亡。"
+    },
+    {
+      "id": "evt-bo-s9-02",
+      "entity_id": "e_shinichi",
+      "persona_id": "p_conan",
+      "type": "PLOT",
+      "episodeIndex": 54,
+      "chapterIndex": 116,
+      "description": "柯南顺着线索赶往米花的\"黑色大楼\"，但酒吧在他到达前被炸毁，线索中断。"
+    },
+    {
+      "id": "evt-bo-s10-01",
+      "entity_id": "e_miyano_shiho",
+      "persona_id": "p_miyano_shiho",
+      "type": "DEFECT",
+      "episodeIndex": 129,
+      "chapterIndex": 178,
+      "description": "雪莉因姐姐被杀而拒绝继续研究，被关进毒气室后服下APTX4869变小，逃离组织。"
+    },
+    {
+      "id": "evt-bo-s10-02",
+      "entity_id": "e_miyano_shiho",
+      "persona_id": "p_haibara",
+      "type": "PLOT",
+      "episodeIndex": 129,
+      "chapterIndex": 181,
+      "description": "灰原取回明美留下的软盘，却发现数据受\"夜之男爵\"病毒保护，一读取就会被删除。"
+    },
+    {
+      "id": "evt-bo-s10-03",
+      "entity_id": "e_gin",
+      "persona_id": "p_gin",
+      "type": "PLOT",
+      "episodeIndex": 129,
+      "chapterIndex": 181,
+      "description": "琴酒与伏特加确认雪莉下落不明，决心找出她以及帮她逃跑的人。"
+    },
+    {
+      "id": "evt-bo-s11-01",
+      "entity_id": "e_ki_ichiro_numabuchi",
+      "persona_id": "p_ki_ichiro_numabuchi",
+      "type": "PLOT",
+      "episodeIndex": 118,
+      "chapterIndex": 188,
+      "description": "越狱的连环杀手沼渊己一郎在箕面山被捕，逃跑时刺伤柯南。"
+    },
+    {
+      "id": "evt-bo-s12-01",
+      "entity_id": "e_gin",
+      "persona_id": "p_gin",
+      "type": "PLOT",
+      "episodeIndex": 176,
+      "chapterIndex": 238,
+      "description": "琴酒在保时捷上发现雪莉的头发，在杯户城市饭店设伏等她现身。"
+    },
+    {
+      "id": "evt-bo-s12-02",
+      "entity_id": "e_miyano_shiho",
+      "persona_id": "p_miyano_shiho",
+      "type": "PLOT",
+      "episodeIndex": 178,
+      "chapterIndex": 241,
+      "description": "灰原喝下白干暂时恢复成宫野志保，在屋顶被琴酒枪伤，在柯南掩护下逃脱。"
+    },
+    {
+      "id": "evt-bo-s12-03",
+      "entity_id": "e_pisco",
+      "persona_id": "p_pisco",
+      "type": "DEATH",
+      "episodeIndex": 178,
+      "chapterIndex": 242,
+      "description": "皮斯科因作案时被拍到，被琴酒当场处决。"
+    },
+    {
+      "id": "evt-bo-s12-04",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 178,
+      "chapterIndex": 242,
+      "description": "贝尔摩德协助琴酒等人脱身，并决定暂时留在日本。"
+    },
+    {
+      "id": "evt-bo-s13-01",
+      "entity_id": "e_shinichi",
+      "persona_id": "p_shinichi",
+      "type": "PLOT",
+      "episodeIndex": 193,
+      "chapterIndex": 260,
+      "description": "新一借助解药暂时恢复原貌，在学园剧的舞台上破解了命案。"
+    },
+    {
+      "id": "evt-bo-s14-01",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 230,
+      "chapterIndex": 287,
+      "description": "从巴士劫持案起，贝尔摩德冒充帝丹的校医新出智明（真正的新出医生另有其人），借机接近柯南和灰原，一直持续到动画第345集身份败露。"
+    },
+    {
+      "id": "evt-bo-s14-03",
+      "entity_id": "e_miyano_shiho",
+      "persona_id": "p_haibara",
+      "type": "PLOT",
+      "episodeIndex": 230,
+      "chapterIndex": 287,
+      "description": "灰原向柯南透露，她能感觉到组织成员身上特有的\"气味\"。"
+    },
+    {
+      "id": "evt-bo-s16-01",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 254,
+      "chapterIndex": 330,
+      "description": "以新出医生身份出现的贝尔摩德，看到柯南用变声领结冒充高木，还帮他圆了场。"
+    },
+    {
+      "id": "evt-bo-s17-01",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 272,
+      "chapterIndex": 340,
+      "description": "贝尔摩德给琴酒写了一封带挑逗意味的信，又把飞镖射向雪莉的照片。"
+    },
+    {
+      "id": "evt-bo-s18-01",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_sharon_vineyard",
+      "type": "PLOT",
+      "episodeIndex": 286,
+      "chapterIndex": 350,
+      "description": "回忆一年前的纽约：莎朗·温亚德以有希子老友的身份，结识了新一和兰。"
+    },
+    {
+      "id": "evt-bo-s18-02",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 288,
+      "chapterIndex": 354,
+      "description": "贝尔摩德扮成银发连环杀手时险些坠楼，被新一和兰救下。"
+    },
+    {
+      "id": "evt-bo-s19-01",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 274,
+      "chapterIndex": 355,
+      "description": "贝尔摩德以新出医生的身份给兰看病，扮演开始露出破绽，被病人说\"像换了个人\"。"
+    },
+    {
+      "id": "evt-bo-s20-01",
+      "entity_id": "e_ki_ichiro_numabuchi",
+      "persona_id": "p_ki_ichiro_numabuchi",
+      "type": "PLOT",
+      "episodeIndex": 289,
+      "chapterIndex": 358,
+      "description": "揭示沼渊曾被组织看中培养成杀手，后来又被定为APTX4869的人体实验对象，因此出逃。"
+    },
+    {
+      "id": "evt-bo-s21-01",
+      "entity_id": "e_suguru_itakura",
+      "persona_id": "p_suguru_itakura",
+      "type": "DEATH",
+      "episodeIndex": 309,
+      "chapterIndex": 377,
+      "description": "被组织胁迫编写程序的软件工程师板仓卓遇害身亡。"
+    },
+    {
+      "id": "evt-bo-s21-02",
+      "entity_id": "e_gin",
+      "persona_id": "p_gin",
+      "type": "PLOT",
+      "episodeIndex": 311,
+      "chapterIndex": 383,
+      "description": "琴酒识破柯南设下的交易圈套，带走软盘，并察觉到有人在调查组织。"
+    },
+    {
+      "id": "evt-bo-s22-01",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 338,
+      "chapterIndex": 420,
+      "description": "贝尔摩德以新出医生的身份上门给灰原看病，趁机在阿笠家装了窃听器。"
+    },
+    {
+      "id": "evt-bo-s22-02",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 339,
+      "chapterIndex": 422,
+      "description": "贝尔摩德烧掉雪莉的照片，宣称要亲自来找她。"
+    },
+    {
+      "id": "evt-bo-s23-01",
+      "entity_id": "e_miyano_shiho",
+      "persona_id": "p_haibara",
+      "type": "PLOT",
+      "episodeIndex": 341,
+      "chapterIndex": 425,
+      "description": "柯南找到明美藏在旧宅浴室里的录音带，是母亲艾莲娜留给志保的生日寄语。"
+    },
+    {
+      "id": "evt-bo-s23-02",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 341,
+      "chapterIndex": 425,
+      "description": "贝尔摩德打电话给卡尔瓦多斯，商量要除掉\"她\"（雪莉或朱蒂）。"
+    },
+    {
+      "id": "evt-bo-s24-01",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "EXPOSED",
+      "episodeIndex": 345,
+      "chapterIndex": 433,
+      "description": "贝尔摩德的多重身份被揭穿：新出医生、克丽丝·温亚德、莎朗·温亚德，也是杀害朱蒂父亲的凶手。"
+    },
+    {
+      "id": "evt-bo-s24-02",
+      "entity_id": "e_calvados",
+      "persona_id": "p_calvados",
+      "type": "DEATH",
+      "episodeIndex": 345,
+      "chapterIndex": 434,
+      "description": "卡尔瓦多斯被赤井打伤，又被贝尔摩德抛下，在码头开枪自杀。"
+    },
+    {
+      "id": "evt-bo-s24-03",
+      "entity_id": "e_shinichi",
+      "persona_id": "p_conan",
+      "type": "PLOT",
+      "episodeIndex": 345,
+      "chapterIndex": 434,
+      "description": "柯南录下了贝尔摩德拨打老板电话的按键音，以此逼她带自己去见老板。"
+    },
+    {
+      "id": "evt-bo-s24-04",
+      "entity_id": "e_heiji",
+      "persona_id": "p_heiji",
+      "type": "PLOT",
+      "episodeIndex": 345,
+      "chapterIndex": 430,
+      "description": "服部平次在化装舞会上假扮工藤新一，扰乱组织的判断。"
+    },
+    {
+      "id": "evt-bo-s26-01",
+      "entity_id": "e_gin",
+      "persona_id": "p_gin",
+      "type": "PLOT",
+      "episodeIndex": 425,
+      "chapterIndex": 499,
+      "description": "琴酒召集基安蒂、科恩和基尔，策划一次暗杀行动。"
+    },
+    {
+      "id": "evt-bo-s26-02",
+      "entity_id": "e_hondou",
+      "persona_id": "p_kir",
+      "type": "PLOT",
+      "episodeIndex": 425,
+      "chapterIndex": 504,
+      "description": "基尔执行任务时遭遇FBI，逃跑时撞车昏迷，被FBI带走。"
     }
   ],
   "links": [
@@ -5873,6 +6235,436 @@
         "zh": "对手",
         "ja": "ライバル"
       }
+    },
+    {
+      "source_persona_id": "p_gin",
+      "target_persona_id": "p_vodka",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Partner and subordinate",
+        "zh": "搭档兼下属",
+        "ja": "相棒・部下"
+      }
+    },
+    {
+      "source_persona_id": "p_conan",
+      "target_persona_id": "p_gin",
+      "type": "rivalry",
+      "label": {
+        "en": "Nemesis",
+        "zh": "宿敌",
+        "ja": "宿敵"
+      }
+    },
+    {
+      "source_persona_id": "p_gin",
+      "target_persona_id": "p_akemi",
+      "type": "rivalry",
+      "label": {
+        "en": "Killer",
+        "zh": "杀害者",
+        "ja": "殺害者"
+      }
+    },
+    {
+      "source_persona_id": "p_akemi",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "family",
+      "label": {
+        "en": "Sisters",
+        "zh": "姐妹",
+        "ja": "姉妹"
+      }
+    },
+    {
+      "source_persona_id": "p_akemi",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Last request",
+        "zh": "临终托付",
+        "ja": "最期の頼み"
+      }
+    },
+    {
+      "source_persona_id": "p_conan",
+      "target_persona_id": "p_vodka",
+      "type": "rivalry",
+      "label": {
+        "en": "Adversary",
+        "zh": "对手",
+        "ja": "敵対"
+      }
+    },
+    {
+      "source_persona_id": "p_haibara",
+      "target_persona_id": "p_hiroshi_agasa",
+      "type": "family",
+      "label": {
+        "en": "Guardian",
+        "zh": "监护人",
+        "ja": "保護者"
+      }
+    },
+    {
+      "source_persona_id": "p_haibara",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Fellow APTX survivors",
+        "zh": "同为APTX受害者",
+        "ja": "同じ境遇"
+      }
+    },
+    {
+      "source_persona_id": "p_gin",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "rivalry",
+      "label": {
+        "en": "Hunter and target",
+        "zh": "追杀者",
+        "ja": "追跡者"
+      }
+    },
+    {
+      "source_persona_id": "p_heiji",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Detective partners",
+        "zh": "侦探搭档",
+        "ja": "探偵仲間"
+      }
+    },
+    {
+      "source_persona_id": "p_pisco",
+      "target_persona_id": "p_gin",
+      "type": "colleague",
+      "label": {
+        "en": "Accomplice (executed by Gin)",
+        "zh": "同伙（被琴酒处决）",
+        "ja": "仲間（ジンに処刑）"
+      }
+    },
+    {
+      "source_persona_id": "p_pisco",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "rivalry",
+      "label": {
+        "en": "Kidnapper",
+        "zh": "绑架者",
+        "ja": "誘拐犯"
+      }
+    },
+    {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_gin",
+      "type": "colleague",
+      "label": {
+        "en": "Associates",
+        "zh": "同伙",
+        "ja": "仲間"
+      }
+    },
+    {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_pisco",
+      "type": "colleague",
+      "label": {
+        "en": "Accomplice",
+        "zh": "协助者",
+        "ja": "協力者"
+      }
+    },
+    {
+      "source_persona_id": "p_conan",
+      "target_persona_id": "p_pisco",
+      "type": "rivalry",
+      "label": {
+        "en": "Adversary",
+        "zh": "对手",
+        "ja": "敵対"
+      }
+    },
+    {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_conan",
+      "type": "rivalry",
+      "label": {
+        "en": "Watcher and target",
+        "zh": "监视对象",
+        "ja": "監視対象"
+      }
+    },
+    {
+      "source_persona_id": "p_jodie",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Allies",
+        "zh": "盟友",
+        "ja": "協力者"
+      }
+    },
+    {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_ran",
+      "type": "friendship",
+      "label": {
+        "en": "\"Angel\"",
+        "zh": "\"天使\"",
+        "ja": "エンジェル"
+      }
+    },
+    {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "rivalry",
+      "label": {
+        "en": "Wants her dead",
+        "zh": "欲除之而后快",
+        "ja": "抹殺対象"
+      }
+    },
+    {
+      "source_persona_id": "p_sharon_vineyard",
+      "target_persona_id": "p_yukiko_kudo",
+      "type": "friendship",
+      "label": {
+        "en": "Old friends",
+        "zh": "老友",
+        "ja": "旧友"
+      }
+    },
+    {
+      "source_persona_id": "p_sharon_vineyard",
+      "target_persona_id": "p_toichi_kuroba",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Disguise teacher",
+        "zh": "易容术师父",
+        "ja": "変装の師匠"
+      }
+    },
+    {
+      "source_persona_id": "p_yukiko_kudo",
+      "target_persona_id": "p_toichi_kuroba",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Disguise teacher",
+        "zh": "易容术师父",
+        "ja": "変装の師匠"
+      }
+    },
+    {
+      "source_persona_id": "p_shinichi",
+      "target_persona_id": "p_vermouth",
+      "type": "rivalry",
+      "label": {
+        "en": "Vowed to arrest her",
+        "zh": "誓要将其逮捕",
+        "ja": "逮捕を誓う"
+      }
+    },
+    {
+      "source_persona_id": "p_haibara",
+      "target_persona_id": "p_mitsuhiko_tsuburaya",
+      "type": "friendship",
+      "label": {
+        "en": "Detective Boys",
+        "zh": "少年侦探团伙伴",
+        "ja": "少年探偵団"
+      }
+    },
+    {
+      "source_persona_id": "p_haibara",
+      "target_persona_id": "p_ayumi_yoshida",
+      "type": "friendship",
+      "label": {
+        "en": "Detective Boys",
+        "zh": "少年侦探团伙伴",
+        "ja": "少年探偵団"
+      }
+    },
+    {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_suguru_itakura",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Coerced contractor",
+        "zh": "胁迫委托",
+        "ja": "脅迫による依頼"
+      }
+    },
+    {
+      "source_persona_id": "p_akai_fbi",
+      "target_persona_id": "p_haibara",
+      "type": "friendship",
+      "label": {
+        "en": "Secret protector",
+        "zh": "暗中保护",
+        "ja": "陰ながら守る"
+      }
+    },
+    {
+      "source_persona_id": "p_elena_miyano",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "family",
+      "label": {
+        "en": "Mother and daughter",
+        "zh": "母女",
+        "ja": "母娘"
+      }
+    },
+    {
+      "source_persona_id": "p_elena_miyano",
+      "target_persona_id": "p_akemi",
+      "type": "family",
+      "label": {
+        "en": "Mother and daughter",
+        "zh": "母女",
+        "ja": "母娘"
+      }
+    },
+    {
+      "source_persona_id": "p_atsushi_miyano",
+      "target_persona_id": "p_elena_miyano",
+      "type": "family",
+      "label": {
+        "en": "Spouses",
+        "zh": "夫妻",
+        "ja": "夫婦"
+      }
+    },
+    {
+      "source_persona_id": "p_atsushi_miyano",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "family",
+      "label": {
+        "en": "Father and daughter",
+        "zh": "父女",
+        "ja": "父娘"
+      }
+    },
+    {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_calvados",
+      "type": "colleague",
+      "label": {
+        "en": "Accomplices",
+        "zh": "同伙",
+        "ja": "仲間"
+      }
+    },
+    {
+      "source_persona_id": "p_calvados",
+      "target_persona_id": "p_akai_fbi",
+      "type": "rivalry",
+      "label": {
+        "en": "Defeated by Akai",
+        "zh": "被赤井击败",
+        "ja": "赤井に敗北"
+      }
+    },
+    {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_akai_fbi",
+      "type": "rivalry",
+      "label": {
+        "en": "Targets the \"Silver Bullet\"",
+        "zh": "欲除掉\"银色子弹\"",
+        "ja": "シルバーブレット抹殺"
+      }
+    },
+    {
+      "source_persona_id": "p_ran",
+      "target_persona_id": "p_haibara",
+      "type": "friendship",
+      "label": {
+        "en": "Shield",
+        "zh": "以身相护",
+        "ja": "身を挺して守る"
+      }
+    },
+    {
+      "source_persona_id": "p_jodie",
+      "target_persona_id": "p_vermouth",
+      "type": "rivalry",
+      "label": {
+        "en": "Father's killer",
+        "zh": "杀父仇人",
+        "ja": "父の仇"
+      }
+    },
+    {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_renya_karasuma",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "The boss",
+        "zh": "直属老板",
+        "ja": "ボス"
+      }
+    },
+    {
+      "source_persona_id": "p_akai_fbi",
+      "target_persona_id": "p_renya_karasuma",
+      "type": "rivalry",
+      "label": {
+        "en": "\"Silver Bullet\"",
+        "zh": "\"银色子弹\"",
+        "ja": "シルバーブレット"
+      }
+    },
+    {
+      "source_persona_id": "p_gin",
+      "target_persona_id": "p_chianti",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Sniper under Gin",
+        "zh": "琴酒麾下狙击手",
+        "ja": "ジンの部下"
+      }
+    },
+    {
+      "source_persona_id": "p_gin",
+      "target_persona_id": "p_korn",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Sniper under Gin",
+        "zh": "琴酒麾下狙击手",
+        "ja": "ジンの部下"
+      }
+    },
+    {
+      "source_persona_id": "p_chianti",
+      "target_persona_id": "p_korn",
+      "type": "colleague",
+      "label": {
+        "en": "Sniper partners",
+        "zh": "狙击搭档",
+        "ja": "狙撃コンビ"
+      }
+    },
+    {
+      "source_persona_id": "p_kir",
+      "target_persona_id": "p_gin",
+      "type": "colleague",
+      "label": {
+        "en": "Associates",
+        "zh": "同伙",
+        "ja": "仲間"
+      }
+    },
+    {
+      "source_persona_id": "p_kir",
+      "target_persona_id": "p_yoko_okino",
+      "type": "friendship",
+      "label": {
+        "en": "Friends",
+        "zh": "朋友",
+        "ja": "友人"
+      }
     }
   ],
   "relationshipEvents": [
@@ -5905,14 +6697,24 @@
       "publicationDate": "1994-06"
     },
     {
+      "episodeIndex": 128,
+      "chapterIndex": 13,
+      "publicationDate": "1994-06"
+    },
+    {
+      "episodeIndex": 5,
+      "chapterIndex": 33,
+      "publicationDate": "1995-01"
+    },
+    {
       "episodeIndex": 48,
       "chapterIndex": 92,
       "publicationDate": "1996-09"
     },
     {
-      "episodeIndex": 128,
-      "chapterIndex": 176,
-      "publicationDate": "1998-06"
+      "episodeIndex": 54,
+      "chapterIndex": 114,
+      "publicationDate": "1997-03"
     },
     {
       "episodeIndex": 129,
@@ -5925,6 +6727,11 @@
       "publicationDate": "1998-07"
     },
     {
+      "episodeIndex": 118,
+      "chapterIndex": 185,
+      "publicationDate": "1998-09"
+    },
+    {
       "episodeIndex": 170,
       "chapterIndex": 230,
       "publicationDate": "1999-10"
@@ -5935,9 +6742,64 @@
       "publicationDate": "2000-01"
     },
     {
+      "episodeIndex": 188,
+      "chapterIndex": 251,
+      "publicationDate": "2000-05"
+    },
+    {
+      "episodeIndex": 222,
+      "chapterIndex": 281,
+      "publicationDate": "2001-01"
+    },
+    {
       "episodeIndex": 230,
       "chapterIndex": 287,
       "publicationDate": "2001-03"
+    },
+    {
+      "episodeIndex": 253,
+      "chapterIndex": 328,
+      "publicationDate": "2001-12"
+    },
+    {
+      "episodeIndex": 272,
+      "chapterIndex": 340,
+      "publicationDate": "2002-03"
+    },
+    {
+      "episodeIndex": 286,
+      "chapterIndex": 350,
+      "publicationDate": "2002-05"
+    },
+    {
+      "episodeIndex": 274,
+      "chapterIndex": 355,
+      "publicationDate": "2002-06"
+    },
+    {
+      "episodeIndex": 289,
+      "chapterIndex": 358,
+      "publicationDate": "2002-07"
+    },
+    {
+      "episodeIndex": 309,
+      "chapterIndex": 377,
+      "publicationDate": "2002-11"
+    },
+    {
+      "episodeIndex": 338,
+      "chapterIndex": 420,
+      "publicationDate": "2003-09"
+    },
+    {
+      "episodeIndex": 340,
+      "chapterIndex": 423,
+      "publicationDate": "2003-10"
+    },
+    {
+      "episodeIndex": 345,
+      "chapterIndex": 429,
+      "publicationDate": "2003-11"
     },
     {
       "episodeIndex": 345,
@@ -6042,6 +6904,15 @@
       "endChapterIndex": 609
     },
     {
+      "id": "arc-008",
+      "name": "伦敦篇",
+      "description": "新一向小兰表白",
+      "startEpisodeIndex": 616,
+      "startChapterIndex": 743,
+      "endEpisodeIndex": 621,
+      "endChapterIndex": 752
+    },
+    {
       "id": "arc-006",
       "name": "波本篇",
       "description": "安室透以波本身份登场，三重身份逐步揭露",
@@ -6060,13 +6931,11 @@
       "endChapterIndex": 898
     },
     {
-      "id": "arc-008",
-      "name": "伦敦篇",
-      "description": "新一向小兰表白",
-      "startEpisodeIndex": 616,
-      "startChapterIndex": 743,
-      "endEpisodeIndex": 621,
-      "endChapterIndex": 752
+      "id": "arc-010",
+      "name": "朗姆篇",
+      "description": "组织二号人物朗姆身份之谜",
+      "startEpisodeIndex": 894,
+      "startChapterIndex": 975
     },
     {
       "id": "arc-009",
@@ -6076,13 +6945,6 @@
       "startChapterIndex": 1000,
       "endEpisodeIndex": 928,
       "endChapterIndex": 1005
-    },
-    {
-      "id": "arc-010",
-      "name": "朗姆篇",
-      "description": "组织二号人物朗姆身份之谜",
-      "startEpisodeIndex": 894,
-      "startChapterIndex": 975
     },
     {
       "id": "arc-011",

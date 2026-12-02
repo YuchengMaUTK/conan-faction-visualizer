@@ -43,6 +43,6 @@ ${input.text}
 - description 用中文自己写 1–2 句，不要翻译或照抄 wiki 原文。
 - episodeIndex / chapterIndex 必须落在本节范围内，取事件实际发生的那一话/集。
 - confidence 不是 high 时，confidence_reason 写明原因（例如动画与漫画顺序不同、原文表述含糊、身份推断）。
-- 不要输出 id 和 source，脚本会自动补上。
+- 不要输出 id 和 source，脚本会自动补上。如果依据了本页以外的 wiki 页面，加上 "extra_sources":[{"page":"<页面名>","revid":<修订号>}]。
 `;
 }

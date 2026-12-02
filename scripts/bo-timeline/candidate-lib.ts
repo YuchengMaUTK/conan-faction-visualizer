@@ -14,7 +14,7 @@ export const KINDS = ['characterEvent', 'link', 'relationshipEvent', 'eventTypeP
 export type Kind = (typeof KINDS)[number];
 export type Confidence = 'high' | 'medium' | 'low';
 
-export interface Source { page: string; section: number; revid: number }
+export interface Source { page: string; section: number; revid: number; also?: { page: string; revid: number }[] }
 export interface Candidate {
   id: string;
   kind: Kind;
@@ -48,6 +48,8 @@ export function validateItems(items: any[], ctx: SectionCtx, data: any): string[
     if (!['high', 'medium', 'low'].includes(it.confidence)) errors.push(`${at}: confidence must be high/medium/low`);
     if (it.confidence !== 'high' && !it.confidence_reason) errors.push(`${at}: confidence_reason required when not high`);
     if (!hasCJK(it.description)) errors.push(`${at}: description must be Chinese`);
+    if (it.extra_sources !== undefined && (!Array.isArray(it.extra_sources) || it.extra_sources.some((x: any) => !x.page || !Number.isInteger(x.revid))))
+      errors.push(`${at}: extra_sources must be [{page, revid}]`);
     const d = it.data ?? {};
     const inRange = () => {
       if (d.episodeIndex !== undefined && (d.episodeIndex < ctx.episodes.start || d.episodeIndex > ctx.episodes.end))
@@ -98,7 +100,8 @@ export function stampItems(items: any[], ctx: SectionCtx): Candidate[] {
     const k = it.kind as Kind;
     n[k]++;
     const id = `${prefix[k]}-bo-s${ctx.source.section}-${String(n[k]).padStart(2, '0')}`;
-    const out: Candidate = { id, kind: k, data: { ...it.data }, description: it.description, confidence: it.confidence, source: ctx.source };
+    const source: Source = it.extra_sources?.length ? { ...ctx.source, also: it.extra_sources } : ctx.source;
+    const out: Candidate = { id, kind: k, data: { ...it.data }, description: it.description, confidence: it.confidence, source };
     if (it.persona_id) out.persona_id = it.persona_id;
     if (it.confidence_reason) out.confidence_reason = it.confidence_reason;
     if (k === 'characterEvent' || k === 'relationshipEvent') out.data = { id, ...out.data };

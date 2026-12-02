@@ -53,7 +53,7 @@ function writeDiff() {
   lines.push('由 `npx tsx scripts/bo-timeline/merge.ts diff` 生成，请勿手改。置信度不是 high 的条目已加粗并写明原因。', '');
   const low = changes.filter(x => x.confidence === 'low');
   lines.push(`## 低置信度条目（${low.length}）`, '', low.length ? table(low) : '无', '');
-  lines.push('## 结构性修复（manual-fixes.json；合并苏格兰、莎朗的处理已获同意，其余见各条原因）', '', table(sortConf(m.changes)), '');
+  lines.push('## 结构性修复（manual-fixes.json，均已获验收人同意）', '', table(sortConf(m.changes)), '');
   for (const p of fixes.pending ?? []) lines.push(`- 待补：${p.what}。${p.why}`);
   lines.push('');
   for (const f of files) {
@@ -97,8 +97,8 @@ function writeSummary() {
   L.push('- `CharacterEvent.persona_id`（可选）：必须属于同一个 entity，由校验脚本和 data-store 检查。');
   L.push('- 待定：莎朗·温亚德的"死亡"是 e_vermouth 某一个 persona 的假死。按现在的规则（假死作用于整个 entity），如果给它加 FAKE_DEATH，贝尔摩德整个人都会在表世界里被隐藏，所以本期没有加。以后如果需要，可以考虑让带 persona_id 的 FAKE_DEATH 只作用于那一个 persona。', '');
   L.push('## 其他需要知道的', '');
-  L.push('- 动画播出顺序和漫画顺序不一致（§5 ep128↔ch13、§11 ep118↔ch185、§15 ep222↔ch281、§19 ep274↔ch355），所以新加的集话映射不是单调递增的。时间轴的"最近映射"换算在这些点附近会跳动，原有的 ep128↔ch176 也和 wiki 不一致。本期按任务要求照加，是否需要剔除请定。');
-  L.push('- §21 板仓卓：补了 DEATH 事件，并把 status 改成 dead（不在已同意的纠错范围内，需要确认）。');
+  L.push('- 动画播出顺序和漫画顺序不一致（§5 ep128↔ch13、§11 ep118↔ch185、§15 ep222↔ch281、§19 ep274↔ch355），所以新加的集话映射不是单调递增的。时间轴现在按当前模式直接用事件自己的集数或话数筛选，只有缺少该编号时才用映射换算。原有那条错误的 ep128↔ch176 已删除。');
+  L.push('- 留给 UI 改版（本期不改）：指向 p_renya_karasuma 的 lnk-bo-s24-05、lnk-bo-s24-06（老板身份很后面才揭示，做防剧透模式时要处理）；evt-bo-s8-01（动画第5集换成了长相相似的路人，动画模式下可能不该出现）。');
   fs.writeFileSync(path.join(OUT, 'SUMMARY.md'), L.join('\n') + '\n');
 }
 
