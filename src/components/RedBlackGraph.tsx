@@ -28,6 +28,8 @@ export interface RedBlackGraphProps {
 
 /** How long a node takes to move to its new zone (Wakita → black at the Rum reveal). */
 export const MIGRATE_MS = 1600;
+/** Avatar size follows the timeline: a size change is eased over this long instead of jumping. */
+export const RESIZE_MS = 300;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 const RING: Record<string, string> = {
@@ -68,6 +70,14 @@ export default function RedBlackGraph({
   const nodesRef = useRef(new Map<string, SimNode>());
   // nodes moving to another zone: drawn on a tween from where they were (the sim already sits in the new zone)
   const migRef = useRef(new Map<string, { x: number; y: number; t0: number; from: string }>());
+  // avatars growing / shrinking with the timeline: drawn radius eased from `from` to the sim's radius
+  const sizeRef = useRef(new Map<string, { from: number; t0: number }>());
+  const drawnR = (id: string, target: number, now = performance.now()) => {
+    const t = sizeRef.current.get(id);
+    if (!t) return target;
+    const k = Math.min(1, (now - t.t0) / RESIZE_MS);
+    return t.from + (target - t.from) * ease(k);
+  };
   const [, setTick] = useState(0);
   const [view, setView] = useState({ x: 0, y: 0, k: 1 });
   const dragRef = useRef<{ kind: 'pan' | 'node'; id?: string; sx: number; sy: number; ox: number; oy: number; moved: boolean } | null>(null);
@@ -129,6 +139,7 @@ export default function RedBlackGraph({
           migRef.current.set(n.id, { x: old.x, y: old.y, t0: performance.now(), from: old.node.zone });
         }
         old.node = n;
+        if (Math.abs(old.r - r) > 0.25) sizeRef.current.set(n.id, { from: drawnR(n.id, old.r), t0: performance.now() });
         old.r = r;
         next.set(n.id, old);
         continue;
@@ -163,10 +174,11 @@ export default function RedBlackGraph({
     const migLoop = () => {
       const now = performance.now();
       for (const [id, m] of migRef.current) if (now - m.t0 > MIGRATE_MS) migRef.current.delete(id);
+      for (const [id, z] of sizeRef.current) if (now - z.t0 > RESIZE_MS) sizeRef.current.delete(id);
       setTick((t) => t + 1);
-      if (migRef.current.size) migRaf = requestAnimationFrame(migLoop);
+      if (migRef.current.size || sizeRef.current.size) migRaf = requestAnimationFrame(migLoop);
     };
-    if (migRef.current.size) migRaf = requestAnimationFrame(migLoop);
+    if (migRef.current.size || sizeRef.current.size) migRaf = requestAnimationFrame(migLoop);
     return () => { sim.stop(); cancelAnimationFrame(raf); cancelAnimationFrame(migRaf); };
   }, [scene, coEdges, size, compact, clusterIds]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -237,11 +249,15 @@ export default function RedBlackGraph({
   // drawn positions: the simulation's, except for nodes still on their way to a new zone
   const sims = (() => {
     const real = nodesRef.current;
-    if (!migRef.current.size) return real;
+    if (!migRef.current.size && !sizeRef.current.size) return real;
     const now = performance.now();
     const out = new Map(real);
+    for (const id of sizeRef.current.keys()) {
+      const sn = out.get(id);
+      if (sn) out.set(id, { ...sn, r: drawnR(id, sn.r, now) });
+    }
     for (const [id, m] of migRef.current) {
-      const sn = real.get(id);
+      const sn = out.get(id);
       if (!sn || sn.x === undefined || sn.y === undefined) continue;
       const t = ease(Math.min(1, (now - m.t0) / MIGRATE_MS));
       out.set(id, { ...sn, x: m.x + (sn.x - m.x) * t, y: m.y + (sn.y - m.y) * t });

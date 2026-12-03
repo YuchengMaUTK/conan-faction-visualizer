@@ -113,7 +113,7 @@ describe('event-engine — PLOT and FAKE_DEATH', () => {
   });
 
   it('anime mode: an event with only a chapterIndex beyond the last mapping is hidden (not animated yet)', () => {
-    const mappings = [{ episodeIndex: 1, chapterIndex: 1 }, { episodeIndex: 1077, chapterIndex: 1061 }];
+    const mappings = [{ episodeIndex: 1, chapterIndex: 1, publicationDate: '1996-01' }, { episodeIndex: 1077, chapterIndex: 1061, publicationDate: '2023-04' }];
     expect(eventIndexForMode({ chapterIndex: 1150 }, 'episode', mappings)).toBeUndefined();
     expect(eventIndexForMode({ chapterIndex: 1150 }, 'chapter', mappings)).toBe(1150);
     expect(eventIndexForMode({ chapterIndex: 1000 }, 'episode', mappings)).toBeDefined();

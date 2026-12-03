@@ -43,12 +43,15 @@ export interface Geometry {
 }
 
 /**
- * Node radius: supporting characters are small dots; main characters scale with their appearances,
- * normalised per side so the org side is not dwarfed by the cast of the main story.
+ * Node radius: supporting characters are small dots; main characters scale with their appearances
+ * (up to the current point: scene.ts / appearance-size.ts), normalised per side at that point so the
+ * org side is not dwarfed by the cast of the main story. Movie / Magic Kaito characters (canon) are
+ * left out of the normalisation and always get the same medium size.
  */
 export function nodeRadii(nodes: SceneNode[], compact: boolean): Map<string, number> {
   const range = new Map<string, [number, number]>();
   for (const n of nodes) {
+    if (n.canon) continue;
     const k = sideOf(n.zone);
     const [lo, hi] = range.get(k) ?? [Infinity, -Infinity];
     range.set(k, [Math.min(lo, n.appearances), Math.max(hi, n.appearances)]);
@@ -56,6 +59,7 @@ export function nodeRadii(nodes: SceneNode[], compact: boolean): Map<string, num
   const out = new Map<string, number>();
   for (const n of nodes) {
     if (!n.isMain) { out.set(n.id, compact ? 4.5 : 7); continue; }
+    if (n.canon) { out.set(n.id, CANON_RADIUS(compact)); continue; }
     const [min, max] = range.get(sideOf(n.zone))!;
     const t = max === min ? 0.5 : Math.sqrt((n.appearances - min) / (max - min));
     const r = (compact ? 7 : 12) + t * (compact ? 11 : 22);
@@ -63,6 +67,9 @@ export function nodeRadii(nodes: SceneNode[], compact: boolean): Map<string, num
   }
   return out;
 }
+
+/** Fixed medium radius of main movie / Magic Kaito characters (t = 0.5 on the main-character scale). */
+export const CANON_RADIUS = (compact: boolean) => (compact ? 7 + 0.5 * 11 : 12 + 0.5 * 22);
 
 /** Zone rectangles for a canvas of w × h. */
 export function geometry(w: number, h: number, compact: boolean): Geometry {
