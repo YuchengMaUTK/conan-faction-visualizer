@@ -1287,8 +1287,7 @@
           "zh": "公安同僚"
         },
         "revealedAt": {
-          "chapterIndex": 1021,
-          "episodeIndex": 984
+          "chapterIndex": 1021
         }
       },
       "confidence": "low",
@@ -1727,13 +1726,12 @@
           "zh": "公安上司与直属部下"
         },
         "revealedAt": {
-          "chapterIndex": 998,
-          "episodeIndex": 783
+          "chapterIndex": 998
         }
       },
       "confidence": "medium",
       "note": "风见首次登场是剧场版第20部，正篇 File 998；动画首次登场 wiki 只写剧场版，揭晓点只给漫画话数，动画模式按映射换算。",
-      "revealBasis": "两人中较晚的首次登场（wiki infobox）；不早于 p_furuya_psb 的揭晓点",
+      "revealBasis": "两人中较晚的首次登场（wiki infobox）",
       "source": {
         "page": "Yuya Kazami",
         "revid": 412557,
@@ -1962,7 +1960,7 @@
         }
       },
       "confidence": "medium",
-      "note": "wiki Toichi Kuroba：「It is later revealed in movie 27 that Toichi and Yusaku are indeed twin brothers」。**来自剧场版第27部（2024-04-12 上映），不是正篇**；revealedAt 取上映后正篇的第一话/集：File 1126（2024-06-12）、Episode 1120（2024-04-13）。注意：wiki 引用的 2019 年长崎采访（Q39）挂在盗一\"仍然活着\"那一条上，不是双胞胎这条。",
+      "note": "来源是剧场版第27部，不是正篇。wiki Toichi Kuroba：「It is later revealed in movie 27 that Toichi and Yusaku are indeed twin brothers」。**来自剧场版第27部（2024-04-12 上映），不是正篇**；revealedAt 取上映后正篇的第一话/集：File 1126（2024-06-12）、Episode 1120（2024-04-13）。注意：wiki 引用的 2019 年长崎采访（Q39）挂在盗一\"仍然活着\"那一条上，不是双胞胎这条。",
       "revealBasis": "wiki 正文写明的揭晓篇",
       "source": {
         "page": "Toichi Kuroba",
@@ -2138,13 +2136,12 @@
           "zh": "母子"
         },
         "revealedAt": {
-          "episodeIndex": 627,
-          "chapterIndex": 159
+          "episodeIndex": 627
         }
       },
       "confidence": "medium",
       "note": "同上。",
-      "revealBasis": "两人中较晚的首次登场（wiki infobox）；不早于 p_kaito_kuroba 的揭晓点",
+      "revealBasis": "两人中较晚的首次登场（wiki infobox）",
       "source": {
         "page": "Chikage Kuroba",
         "revid": 402027,
@@ -2383,20 +2380,16 @@
       "section": "工藤家与黑羽家",
       "data": {
         "source_persona_id": "p_akako_koizumi",
-        "target_persona_id": "p_kaito_kuroba",
+        "target_persona_id": "p_kaitou_kid",
         "type": "romantic",
         "label": {
-          "en": "The witch who wants him to fall for her",
-          "zh": "想让他拜倒的魔女（一厢情愿）"
-        },
-        "revealedAt": {
-          "episodeIndex": 76,
-          "chapterIndex": 159
+          "en": "The witch who wants Kid to fall for her",
+          "zh": "想让基德拜倒的魔女（一厢情愿）"
         }
       },
-      "confidence": "low",
-      "note": "wiki Akako Koizumi：状态写着\"Non-existing (Detective Conan)\"，首次登场只有《魔术快斗》第6话和 OVA 1，正篇没有集数/话数可用。暂不设 revealedAt（默认显示），请验收人决定是否另设处理。",
-      "revealBasis": "不设（默认显示）；不早于 p_kaito_kuroba 的揭晓点",
+      "confidence": "medium",
+      "note": "wiki Akako Koizumi：状态写着\"Non-existing (Detective Conan)\"，只在《魔术快斗》出场 → entity 标 canon: magic_kaito，默认显示，不设 revealedAt（验收意见）。连到基德身份而不是快斗本人：快斗本人身份在 File 159 前隐藏，而红子的执念本来就源于基德（wiki：stems from Kaitou Kid）。",
+      "revealBasis": "不设（默认显示）",
       "source": {
         "page": "Akako Koizumi",
         "revid": 408798,
@@ -2416,8 +2409,8 @@
           "zh": "情敌"
         }
       },
-      "confidence": "low",
-      "note": "同上。",
+      "confidence": "medium",
+      "note": "canon: magic_kaito，不设 revealedAt（验收意见）。",
       "revealBasis": "不设（默认显示）",
       "source": {
         "page": "Akako Koizumi",
@@ -2773,7 +2766,7 @@
         }
       },
       "confidence": "high",
-      "note": "wiki：「工藤优作的电视节目」篇（Manga 1058–1060，动画 1071–1072）结尾柯南发现假优作是贝尔摩德。",
+      "note": "wiki：「工藤优作的电视节目」篇（Manga 1058–1060，动画 1071–1072）结尾柯南发现假优作是贝尔摩德。\"朗姆下令\"的出处是 Vermouth 页面（revid 413125）Relationships › Yusaku Kudo：「Vermouth once investigated him after being tasked by Rum to monitor the individual, considering him a threat to the Black Organization.」Yusaku Kudo 页面本身没有写朗姆。",
       "revealBasis": "wiki 正文写明的揭晓篇",
       "source": {
         "page": "Vermouth",
@@ -6232,10 +6225,10 @@
       "data": {
         "source_persona_id": "p_hyoue_kuroda",
         "target_persona_id": "p_kohji_haneda",
-        "type": "colleague",
+        "type": "other",
         "label": {
-          "en": "Failed to save him 17 years ago",
-          "zh": "十七年前的案件中没能救下他"
+          "en": "The case 17 years ago: failed to save him",
+          "zh": "十七年前的案件：没能救下他"
         },
         "revealedAt": {
           "chapterIndex": 989,
@@ -6243,7 +6236,7 @@
         }
       },
       "confidence": "low",
-      "note": "wiki 说黑田本应与阿曼达见面、没能救下两人；揭晓话数没写明，取 wiki 记载黑田翻阅17年前案卷的「燃烧帐篷」篇。类型用 colleague 较勉强。",
+      "note": "wiki 说黑田本应与阿曼达见面、没能救下两人；揭晓话数没写明，取 wiki 记载黑田翻阅17年前案卷的「燃烧帐篷」篇。类型按验收意见改为通用的 other。",
       "revealBasis": "wiki 正文写明的揭晓篇",
       "source": {
         "page": "Kohji Haneda",

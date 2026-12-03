@@ -269,8 +269,8 @@
         },
         "canon": {
           "type": "string",
-          "description": "非正篇来源（可选）。movie = 只在剧场版出现：默认显示，不受正篇集数/话数防剧透进度限制 / Non-main-series origin (optional). movie = movie-only character: always shown, not gated by main-series spoiler progress",
-          "enum": ["movie"]
+          "description": "非正篇来源（可选）。movie = 只在剧场版出现，magic_kaito = 只在《魔术快斗》出现：都默认显示，不受正篇集数/话数防剧透进度限制 / Non-main-series origin (optional): movie-only or Magic Kaito-only characters are always shown, not gated by main-series spoiler progress",
+          "enum": ["movie", "magic_kaito"]
         }
       }
     },
@@ -312,7 +312,7 @@
         "type": {
           "type": "string",
           "description": "关系类型 / Link type",
-          "enum": ["romantic", "family", "master_apprentice", "colleague", "rivalry", "friendship", "superior_subordinate", "classmate"]
+          "enum": ["romantic", "family", "master_apprentice", "colleague", "rivalry", "friendship", "superior_subordinate", "classmate", "other"]
         },
         "label": {
           "$ref": "#/$defs/I18nName",

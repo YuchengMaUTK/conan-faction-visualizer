@@ -78,7 +78,7 @@ rei-08|p_furuya_bourbon|p_renya_karasuma|superior_subordinate|受 BOSS 之命搜
 kudo-01|p_yusaku_kudo|p_yukiko_kudo|family|夫妻|Husband and wife|Yusaku_Kudo|fa|high|
 kudo-02|p_yusaku_kudo|p_shinichi|family|父子|Father and son|Yusaku_Kudo|fa|high|
 kudo-03|p_yukiko_kudo|p_shinichi|family|母子|Mother and son|Yukiko_Kudo|fa|high|
-kudo-04|p_toichi_kuroba|p_yusaku_kudo|family|双胞胎兄弟（盗一是哥哥）|Twin brothers (Toichi is older)|Toichi_Kuroba|ch=1126;ep=1120|medium|wiki Toichi Kuroba：「It is later revealed in movie 27 that Toichi and Yusaku are indeed twin brothers」。**来自剧场版第27部（2024-04-12 上映），不是正篇**；revealedAt 取上映后正篇的第一话/集：File 1126（2024-06-12）、Episode 1120（2024-04-13）。注意：wiki 引用的 2019 年长崎采访（Q39）挂在盗一"仍然活着"那一条上，不是双胞胎这条。
+kudo-04|p_toichi_kuroba|p_yusaku_kudo|family|双胞胎兄弟（盗一是哥哥）|Twin brothers (Toichi is older)|Toichi_Kuroba|ch=1126;ep=1120|medium|来源是剧场版第27部，不是正篇。wiki Toichi Kuroba：「It is later revealed in movie 27 that Toichi and Yusaku are indeed twin brothers」。**来自剧场版第27部（2024-04-12 上映），不是正篇**；revealedAt 取上映后正篇的第一话/集：File 1126（2024-06-12）、Episode 1120（2024-04-13）。注意：wiki 引用的 2019 年长崎采访（Q39）挂在盗一"仍然活着"那一条上，不是双胞胎这条。
 kudo-05|p_shinichi|p_kaito_kuroba|family|堂兄弟|Cousins|Shinichi_Kudo|ch=1126;ep=1120|medium|由 kudo-04 推出，wiki 两人页面 relatives 均列 cousin；来源与揭晓点同 kudo-04（剧场版第27部，不是正篇）。
 kudo-06|p_yusaku_kudo|p_toichi_kid|rivalry|亦敌亦友，"怪盗基德"之名由优作所起|Friendly rivals; Yusaku named him Kaitou Kid|Yusaku_Kudo|ch=573;ep=473|high|wiki：「新一的童年冒险」篇（Manga 570–573，动画 472–473）柯南解开初代基德（黑羽盗一）留给父亲的暗号。
 kudo-07|p_shinichi|p_toichi_kid|friendship|儿时被他邀去寻宝（自称"弟弟"）|Treasure-hunt challenge in childhood|Toichi_Kuroba|ch=573;ep=473|high|同上。
@@ -95,8 +95,8 @@ kudo-17|p_ginzo_nakamori|p_kaito_kuroba|friendship|看着长大的邻家孩子|L
 kudo-18|p_kaitou_kid|p_conan|rivalry|宿敌（侦探与怪盗）|Detective vs. thief|Kaito_Kuroba|fa|high|
 kudo-19|p_jirokichi_suzuki|p_kaitou_kid|rivalry|一心要抓住基德的财阀顾问|The tycoon obsessed with catching Kid|Jirokichi_Suzuki|fa|high|
 kudo-20|p_saguru_hakuba|p_kaito_kuroba|rivalry|怀疑他就是基德的同班侦探|Classmate detective who suspects him|Saguru_Hakuba|fa|high|
-kudo-21|p_akako_koizumi|p_kaito_kuroba|romantic|想让他拜倒的魔女（一厢情愿）|The witch who wants him to fall for her|Akako_Koizumi|none|low|wiki Akako Koizumi：状态写着"Non-existing (Detective Conan)"，首次登场只有《魔术快斗》第6话和 OVA 1，正篇没有集数/话数可用。暂不设 revealedAt（默认显示），请验收人决定是否另设处理。
-kudo-22|p_akako_koizumi|p_aoko_nakamori|rivalry|情敌|Love rivals|Akako_Koizumi|none|low|同上。
+kudo-21|p_akako_koizumi|p_kaitou_kid|romantic|想让基德拜倒的魔女（一厢情愿）|The witch who wants Kid to fall for her|Akako_Koizumi|none|medium|wiki Akako Koizumi：状态写着"Non-existing (Detective Conan)"，只在《魔术快斗》出场 → entity 标 canon: magic_kaito，默认显示，不设 revealedAt（验收意见）。连到基德身份而不是快斗本人：快斗本人身份在 File 159 前隐藏，而红子的执念本来就源于基德（wiki：stems from Kaitou Kid）。
+kudo-22|p_akako_koizumi|p_aoko_nakamori|rivalry|情敌|Love rivals|Akako_Koizumi|none|medium|canon: magic_kaito，不设 revealedAt（验收意见）。
 kudo-23|p_saguru_hakuba|p_aoko_nakamori|friendship|同班同学（曾以她为赌注与快斗打赌）|Classmates|Saguru_Hakuba|fa|medium|主要出自《魔术快斗》。
 kudo-24|p_saguru_hakuba|p_ginzo_nakamori|colleague|互不服气的搜查搭档|Reluctant partners against Kid|Saguru_Hakuba|fa|medium|主要出自《魔术快斗》。
 kudo-25|p_superintendent_general_hakuba|p_saguru_hakuba|family|父子（警视总监与儿子）|Father and son|Saguru_Hakuba|fa|medium|白马总监只在《魔术快斗》有首次登场记录，取白马探在正篇的首次登场。
@@ -110,7 +110,7 @@ kudo-32|p_yukiko_kudo|p_eri_kisaki|friendship|多年好友兼"帝丹小姐"选�
 kudo-33|p_yukiko_kudo|p_ran|friendship|把兰当成未来儿媳|Treats Ran like a future daughter-in-law|Yukiko_Kudo|fa|high|
 kudo-34|p_juzo_megure|p_yusaku_kudo|friendship|遇到难案会请教他的老朋友|Friend he consults on hard cases|Juzo_Megure|fa|high|
 kudo-35|p_juzo_megure|p_shinichi|friendship|信赖的高中生侦探|Trusted high-school detective|Juzo_Megure|fa|high|
-kudo-36|p_vermouth|p_yusaku_kudo|rivalry|受朗姆之命调查优作|Investigated him on Rum's orders|Vermouth|ch=1060;ep=1072|high|wiki：「工藤优作的电视节目」篇（Manga 1058–1060，动画 1071–1072）结尾柯南发现假优作是贝尔摩德。
+kudo-36|p_vermouth|p_yusaku_kudo|rivalry|受朗姆之命调查优作|Investigated him on Rum's orders|Vermouth|ch=1060;ep=1072|high|wiki：「工藤优作的电视节目」篇（Manga 1058–1060，动画 1071–1072）结尾柯南发现假优作是贝尔摩德。"朗姆下令"的出处是 Vermouth 页面（revid 413125）Relationships › Yusaku Kudo：「Vermouth once investigated him after being tasked by Rum to monitor the individual, considering him a threat to the Black Organization.」Yusaku Kudo 页面本身没有写朗姆。
 ## 毛利家
 mouri-17|p_eri_kisaki|p_conan|friendship|觉得柯南在案件里帮了大忙|Finds him a big help|Eri_Kisaki|fa|high|
 mouri-18|p_yukiko_kudo|p_kogoro|friendship|帝丹高中的老同学|Old high-school friends|Yukiko_Kudo|fa|high|
@@ -258,7 +258,7 @@ rum-04|p_rumi_wakasa|p_hyoue_kuroda|rivalry|彼此提防|Wary of each other|Rumi
 rum-05|p_tsutomu_akai|p_rumi_wakasa|friendship|十七年前曾挺身保护她|Protected her 17 years ago|Tsutomu_Akai|ch=1099;ep=1149|medium|wiki：海边小屋杀人事件（Manga 1097–1099，动画 1148–1149）若狭的回忆；wiki 写"关系仍不明"。
 rum-06|p_tsutomu_akai|p_kohji_haneda|friendship|受羽田之父所托调查他的死|Investigated his death for his father|Tsutomu_Akai|ch=1038;ep=1020|high|wiki：「古董切面」篇（Manga 1037–1038，动画 1019–1020）赤井的回忆。
 rum-07|p_kohji_haneda|p_amanda_hughes|friendship|棋迷与棋士，同日遇害|Fan and shogi player|Kohji_Haneda|ch=950;ep=862|high|wiki：「羽田浩司之死」篇（Manga 948–950，动画 861–862）。
-rum-08|p_hyoue_kuroda|p_kohji_haneda|colleague|十七年前的案件中没能救下他|Failed to save him 17 years ago|Kohji_Haneda|ch=989;ep=910|low|wiki 说黑田本应与阿曼达见面、没能救下两人；揭晓话数没写明，取 wiki 记载黑田翻阅17年前案卷的「燃烧帐篷」篇。类型用 colleague 较勉强。
+rum-08|p_hyoue_kuroda|p_kohji_haneda|other|十七年前的案件：没能救下他|The case 17 years ago: failed to save him|Kohji_Haneda|ch=989;ep=910|low|wiki 说黑田本应与阿曼达见面、没能救下两人；揭晓话数没写明，取 wiki 记载黑田翻阅17年前案卷的「燃烧帐篷」篇。类型按验收意见改为通用的 other。
 ## 长野
 nag-06|p_kansuke_yamato|p_conan|friendship|一眼看出案件背后是柯南在主导|Suspects Conan leads the cases|Kansuke_Yamato|fa|high|
 nag-01|p_taka_aki_morofushi|p_kansuke_yamato|rivalry|发小兼较劲的搭档|Childhood friends and rivals|Taka'aki_Morofushi|fa|high|

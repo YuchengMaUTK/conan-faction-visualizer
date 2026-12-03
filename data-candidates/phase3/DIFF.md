@@ -1,15 +1,15 @@
 # 第三期 · 关口 2：人物关系候选数据 diff
 
-由 `npx tsx scripts/relations/merge.ts diff` 生成，请勿手改。候选只写进预览文件，**`public/conan-data.json` 尚未改动**。
+由 `npx tsx scripts/relations/merge.ts diff` 生成，请勿手改。关口 2 验收通过后已用 `merge.ts apply` 合进 `public/conan-data.json`（diff 以合并前的 main 为基准：`--base`）。
 
 来源：Detective Conan World wiki，经第一期 MediaWiki 客户端（`scripts/bo-timeline/mw-client.ts`：同一 User-Agent、≤1 请求/秒、`scripts/cache/` 缓存）读取。每条关系都附页面和 revid；label 是自己写的中文概括，不是 wiki 原文。
 
 ## 总览
 
-- 关系：现有 52 条 + 新增 252 条 = **304 条**（high 208 / medium 40 / low 4）
-- 新增关系按类型：family 63，superior_subordinate 24，colleague 21，friendship 78，master_apprentice 15，classmate 10，romantic 20，rivalry 21（classmate 为本期新增类型）
+- 关系：现有 52 条 + 新增 252 条 = **304 条**（high 208 / medium 42 / low 2）
+- 新增关系按类型：family 63，superior_subordinate 24，colleague 20，friendship 78，master_apprentice 15，classmate 10，romantic 20，rivalry 21，other 1（classmate 为本期新增类型）
 - 主要人物 85 人，至少一条关系：**85 / 85**
-- 实体：147 → 151（合并 2，新增 6）；结构性修复 50 项
+- 实体：147 → 151（合并 2，新增 6）；结构性修复 81 项
 - 预览校验（`node scripts/validate-data.cjs scripts/cache/phase3-preview.json`）：**通过**
 
 ```
@@ -22,7 +22,7 @@ Total Personas: 163
 All checks passed!
 ```
 
-## 低置信度条目（5）
+## 低置信度条目（3）
 
 | 置信度 | 操作 | 内容 | ID |
 |---|---|---|---|
@@ -30,10 +30,8 @@ All checks passed!
 
 | 置信度 | 两端 | 类型 | 中文 label | revealedAt | 来源 (revid) | 说明 | ID |
 |---|---|---|---|---|---|---|---|
-| **low** | 诸伏景光 ↔ 风见裕也<br>`p_hiromitsu_morofushi` ↔ `p_yuya_kazami` | colleague | 公安同僚 | ep984 / ch1021<br>*两人中较晚的首次登场（wiki infobox）；不早于 p_hiromitsu_morofushi 的揭晓点* | [Yuya Kazami](https://www.detectiveconanworld.com/wiki/Yuya_Kazami?oldid=412557) 412557 | wiki 只写"Yuya Kazami was his comrade"，没有写在哪一话揭晓；暂取两人中较晚的首次登场，实际可能更晚。 | `psa-20` |
-| **low** | 小泉红子 ↔ 黑羽快斗<br>`p_akako_koizumi` ↔ `p_kaito_kuroba` | romantic | 想让他拜倒的魔女（一厢情愿） | ep76 / ch159<br>*不设（默认显示）；不早于 p_kaito_kuroba 的揭晓点* | [Akako Koizumi](https://www.detectiveconanworld.com/wiki/Akako_Koizumi?oldid=408798) 408798 | wiki Akako Koizumi：状态写着"Non-existing (Detective Conan)"，首次登场只有《魔术快斗》第6话和 OVA 1，正篇没有集数/话数可用。暂不设 revealedAt（默认显示），请验收人决定是否另设处理。 | `kudo-21` |
-| **low** | 小泉红子 ↔ 中森青子<br>`p_akako_koizumi` ↔ `p_aoko_nakamori` | rivalry | 情敌 | —<br>*不设（默认显示）* | [Akako Koizumi](https://www.detectiveconanworld.com/wiki/Akako_Koizumi?oldid=408798) 408798 | 同上。 | `kudo-22` |
-| **low** | 黑田兵卫 ↔ 羽田浩司<br>`p_hyoue_kuroda` ↔ `p_kohji_haneda` | colleague | 十七年前的案件中没能救下他 | ep910 / ch989<br>*wiki 正文写明的揭晓篇* | [Kohji Haneda](https://www.detectiveconanworld.com/wiki/Kohji_Haneda?oldid=407688) 407688 | wiki 说黑田本应与阿曼达见面、没能救下两人；揭晓话数没写明，取 wiki 记载黑田翻阅17年前案卷的「燃烧帐篷」篇。类型用 colleague 较勉强。 | `rum-08` |
+| **low** | 诸伏景光 ↔ 风见裕也<br>`p_hiromitsu_morofushi` ↔ `p_yuya_kazami` | colleague | 公安同僚 | ch1021<br>*两人中较晚的首次登场（wiki infobox）；不早于 p_hiromitsu_morofushi 的揭晓点* | [Yuya Kazami](https://www.detectiveconanworld.com/wiki/Yuya_Kazami?oldid=412557) 412557 | wiki 只写"Yuya Kazami was his comrade"，没有写在哪一话揭晓；暂取两人中较晚的首次登场，实际可能更晚。 | `psa-20` |
+| **low** | 黑田兵卫 ↔ 羽田浩司<br>`p_hyoue_kuroda` ↔ `p_kohji_haneda` | other | 十七年前的案件：没能救下他 | ep910 / ch989<br>*wiki 正文写明的揭晓篇* | [Kohji Haneda](https://www.detectiveconanworld.com/wiki/Kohji_Haneda?oldid=407688) 407688 | wiki 说黑田本应与阿曼达见面、没能救下两人；揭晓话数没写明，取 wiki 记载黑田翻阅17年前案卷的「燃烧帐篷」篇。类型按验收意见改为通用的 other。 | `rum-08` |
 
 ## 结构性修复（fixes.json）
 
@@ -58,6 +56,42 @@ All checks passed!
 | high | patchLink | 已有关系 p_akai_bo ↔ p_akemi [romantic] 补 revealedAt ep497/ch599（= 诸星大身份的揭晓点）<br>*p_akai_bo 是 hiddenUntilRevealed 身份，UI 本来就不会提前显示；补上是为了通过新增的「关系不能早于隐藏身份揭晓」检查。* | `fix-link-rye-akemi` |
 | high | note | 爱尔兰、库拉索的 entity 带 canon: "movie"（类型定义、schema、validate-data 同步）；它们的关系不设 revealedAt | `fix-canon-irish-curacao` |
 | high | groups | 新增 groups 19 个（快捷入口 10 个）：赤井一家(5)、警校组(6)、工藤家(3)、毛利家(3)、服部家·远山家(5)、黑羽家·怪盗基德(11)、少年侦探团(8)、FBI(4)、公安(4)、黑衣组织核心(11)、铃木家(6)、宫野家(4)、CIA·本堂家(3)、朗姆相关·17年前的案件(7)、黑衣组织全员(27)、警视厅(52)、各地警察(12)、身份未明的神秘人物(4)、亲友与其他(11) | `groups` |
+
+## 阵营 / canon 修正（fixes.json）
+
+| 置信度 | 操作 | 内容 | ID |
+|---|---|---|---|
+| high | faction | p_hiromitsu_morofushi（诸伏景光）：RED / DETECTIVE → RED / PSB | `fix-factions:p_hiromitsu_morofushi` |
+| high | faction | p_yuya_kazami（风见裕也）：RED / TOKYO_MPD → RED / PSB | `fix-factions:p_yuya_kazami` |
+| high | faction | p_ethan_hondou（本堂伊森）：RED / DETECTIVE → RED / CIA | `fix-factions:p_ethan_hondou` |
+| high | faction | p_tsutomu_akai（赤井务武）：RED / FBI → RED / MI6 | `fix-factions:p_tsutomu_akai` |
+| high | faction | p_mary_sera（世良玛丽）：RED / DETECTIVE → RED / MI6 | `fix-factions:p_mary_sera` |
+| high | faction | p_amanda_hughes（阿曼达·休斯）：RED / FBI → OTHER | `fix-factions:p_amanda_hughes` |
+| high | faction | p_kaito_kuroba（黑羽快斗）：RED / DETECTIVE → OTHER / MAGIC_KAITO | `fix-factions:p_kaito_kuroba` |
+| high | faction | p_toichi_kuroba（黑羽盗一）：OTHER / KAITOU_KID → OTHER | `fix-factions:p_toichi_kuroba` |
+| high | faction | p_kanenori_wakita（胁田兼则）：BLACK / BO_CORE → OTHER | `fix-factions:p_kanenori_wakita` |
+| high | faction | p_atsushi_miyano（宫野厚司）：RED / DETECTIVE → OTHER / BO_RESEARCHER | `fix-factions:p_atsushi_miyano` |
+| high | faction | p_elena_miyano（宫野艾莲娜）：RED / DETECTIVE → OTHER / BO_RESEARCHER | `fix-factions:p_elena_miyano` |
+| high | faction | p_heizo_hattori（服部平藏）：RED / TOKYO_MPD → RED / OSAKA_PD | `fix-factions:p_heizo_hattori` |
+| high | faction | p_ginshiro_toyama（远山银司郎）：RED / TOKYO_MPD → RED / OSAKA_PD | `fix-factions:p_ginshiro_toyama` |
+| high | faction | p_goro_otaki（大泷悟郎）：RED / TOKYO_MPD → RED / OSAKA_PD | `fix-factions:p_goro_otaki` |
+| high | faction | p_kansuke_yamato（大和敢助）：RED / TOKYO_MPD → RED / NAGANO_PD | `fix-factions:p_kansuke_yamato` |
+| high | faction | p_yui_uehara（上原由衣）：RED / TOKYO_MPD → RED / NAGANO_PD | `fix-factions:p_yui_uehara` |
+| high | faction | p_taka_aki_morofushi（诸伏高明）：RED / TOKYO_MPD → RED / NAGANO_PD | `fix-factions:p_taka_aki_morofushi` |
+| high | faction | p_jugo_yokomizo（横沟重悟）：RED / TOKYO_MPD → RED / OTHER_PD | `fix-factions:p_jugo_yokomizo` |
+| high | faction | p_chihaya_hagiwara（萩原千速）：RED / TOKYO_MPD → RED / OTHER_PD | `fix-factions:p_chihaya_hagiwara` |
+| high | faction | p_sango_yokomizo（横沟参悟）：RED / TOKYO_MPD → RED / OTHER_PD | `fix-factions:p_sango_yokomizo` |
+| high | faction | p_misao_yamamura（山村操）：RED / TOKYO_MPD → RED / OTHER_PD | `fix-factions:p_misao_yamamura` |
+| high | faction | p_tsuyoshi_shikatsuno（鹿角刚士）：RED / TOKYO_MPD → RED / OTHER_PD | `fix-factions:p_tsuyoshi_shikatsuno` |
+| high | faction | p_fumimaro_ayanokoji（绫小路文麿）：RED / TOKYO_MPD → RED / OTHER_PD | `fix-factions:p_fumimaro_ayanokoji` |
+| high | faction | p_scotch（苏格兰威士忌）：BLACK / BO_INFILTRATOR → BLACK / BO_OUTER | `fix-factions:p_scotch` |
+| high | canon | e_riesling（雷司令）：{"canon":"movie"} | `fix-canon:e_riesling` |
+| high | canon | e_masaaki_okakura（冈仓政明）：{"canon":"movie"} | `fix-canon:e_masaaki_okakura` |
+| high | canon | e_yoshiaki_hara（原佳明）：{"canon":"movie"} | `fix-canon:e_yoshiaki_hara` |
+| high | canon | e_tsuyoshi_shikatsuno（鹿角刚士）：{"canon":"movie"} | `fix-canon:e_tsuyoshi_shikatsuno` |
+| high | canon | e_tadayoshi_uno（宇野忠义）：{"canon":"movie"} | `fix-canon:e_tadayoshi_uno` |
+| high | canon | e_toshio_moroboshi（诸星登志夫）：{"canon":"movie"} | `fix-canon:e_toshio_moroboshi` |
+| high | canon | e_akako_koizumi（小泉红子）：{"canon":"magic_kaito"} | `fix-canon:e_akako_koizumi` |
 
 ## 中文名 / 日文名修正
 
@@ -97,7 +131,7 @@ All checks passed!
 
 validate-data 新增检查：中文名里不能有假名或日文/繁体字形（附对照表）；日文名不能残留 undefined、括号罗马字或脚注；关系不能早于两端被隐藏身份的揭晓点；每个 entity 至少一条关系或属于一个 group（UI 可找到）。
 
-## 待验收的修正建议（proposals.json，**未应用**）
+## 修正建议（proposals.json；关口 2 验收已全部批准，由 fix-factions / fix-canon 应用）
 
 | 对象 | 现状 | 建议 | wiki 依据 |
 |---|---|---|---|
@@ -174,7 +208,7 @@ validate-data 新增检查：中文名里不能有假名或日文/繁体字形�
 
 | 置信度 | 两端 | 类型 | 中文 label | revealedAt | 来源 (revid) | 说明 | ID |
 |---|---|---|---|---|---|---|---|
-| **low** | 诸伏景光 ↔ 风见裕也<br>`p_hiromitsu_morofushi` ↔ `p_yuya_kazami` | colleague | 公安同僚 | ep984 / ch1021<br>*两人中较晚的首次登场（wiki infobox）；不早于 p_hiromitsu_morofushi 的揭晓点* | [Yuya Kazami](https://www.detectiveconanworld.com/wiki/Yuya_Kazami?oldid=412557) 412557 | wiki 只写"Yuya Kazami was his comrade"，没有写在哪一话揭晓；暂取两人中较晚的首次登场，实际可能更晚。 | `psa-20` |
+| **low** | 诸伏景光 ↔ 风见裕也<br>`p_hiromitsu_morofushi` ↔ `p_yuya_kazami` | colleague | 公安同僚 | ch1021<br>*两人中较晚的首次登场（wiki infobox）；不早于 p_hiromitsu_morofushi 的揭晓点* | [Yuya Kazami](https://www.detectiveconanworld.com/wiki/Yuya_Kazami?oldid=412557) 412557 | wiki 只写"Yuya Kazami was his comrade"，没有写在哪一话揭晓；暂取两人中较晚的首次登场，实际可能更晚。 | `psa-20` |
 | **medium** | 鬼冢八藏 ↔ 降谷零<br>`p_hachizo_onizuka` ↔ `p_furuya_psb` | master_apprentice | 警校教官与学员 | ep1029 / ch1135<br>*wiki 正文写明的揭晓篇* | [Hachizo Onizuka](https://www.detectiveconanworld.com/wiki/Hachizo_Onizuka?oldid=404402) 404402 | 鬼冢在正篇 File 1135 首次登场（萩原称他"鬼冢教官"）；动画取 wiki infobox 的首次登场 Episode 1029，wiki 未写明该集是否交代师生关系。 | `psa-13` |
 | **medium** | 鬼冢八藏 ↔ 诸伏景光<br>`p_hachizo_onizuka` ↔ `p_hiromitsu_morofushi` | master_apprentice | 警校教官与学员 | ep1029 / ch1135<br>*wiki 正文写明的揭晓篇* | [Hachizo Onizuka](https://www.detectiveconanworld.com/wiki/Hachizo_Onizuka?oldid=404402) 404402 | 同上。 | `psa-14` |
 | **medium** | 鬼冢八藏 ↔ 松田阵平<br>`p_hachizo_onizuka` ↔ `p_jinpei_matsuda` | master_apprentice | 警校教官与学员（松田叫他"鬼公"） | ep1029 / ch1135<br>*wiki 正文写明的揭晓篇* | [Hachizo Onizuka](https://www.detectiveconanworld.com/wiki/Hachizo_Onizuka?oldid=404402) 404402 | 同上。 | `psa-15` |
@@ -213,7 +247,7 @@ validate-data 新增检查：中文名里不能有假名或日文/繁体字形�
 | 置信度 | 两端 | 类型 | 中文 label | revealedAt | 来源 (revid) | 说明 | ID |
 |---|---|---|---|---|---|---|---|
 | **medium** | 波本 ↔ 世良真纯<br>`p_furuya_bourbon` ↔ `p_masumi_sera` | friendship | 四年前在车站见过她，后来重逢 | ep837 / ch938<br>*wiki 正文写明的揭晓篇* | [Rei Furuya](https://www.detectiveconanworld.com/wiki/Rei_Furuya?oldid=416084) 416084 | wiki：「不和的少女乐队」篇世良回忆四年前的车站；两人关系谈不上友情，类型较勉强。 | `rei-09` |
-| **medium** | 降谷零 ↔ 风见裕也<br>`p_furuya_psb` ↔ `p_yuya_kazami` | superior_subordinate | 公安上司与直属部下 | ep783 / ch998<br>*两人中较晚的首次登场（wiki infobox）；不早于 p_furuya_psb 的揭晓点* | [Yuya Kazami](https://www.detectiveconanworld.com/wiki/Yuya_Kazami?oldid=412557) 412557 | 风见首次登场是剧场版第20部，正篇 File 998；动画首次登场 wiki 只写剧场版，揭晓点只给漫画话数，动画模式按映射换算。 | `rei-03` |
+| **medium** | 降谷零 ↔ 风见裕也<br>`p_furuya_psb` ↔ `p_yuya_kazami` | superior_subordinate | 公安上司与直属部下 | ch998<br>*两人中较晚的首次登场（wiki infobox）* | [Yuya Kazami](https://www.detectiveconanworld.com/wiki/Yuya_Kazami?oldid=412557) 412557 | 风见首次登场是剧场版第20部，正篇 File 998；动画首次登场 wiki 只写剧场版，揭晓点只给漫画话数，动画模式按映射换算。 | `rei-03` |
 | **medium** | 安室透 ↔ 江户川柯南<br>`p_furuya_amuro` ↔ `p_conan` | friendship | 亦敌亦友，互相试探又互相保护 | ep667 / ch793<br>*两人中较晚的首次登场（wiki infobox）* | [Rei Furuya](https://www.detectiveconanworld.com/wiki/Rei_Furuya?oldid=416084) 416084 | wiki 描述关系逐渐变化，没有单一揭晓点；取安室首次登场。 | `rei-07` |
 | high | 安室透 ↔ 宫野艾莲娜<br>`p_furuya_amuro` ↔ `p_elena_miyano` | friendship | 童年时常替他包扎伤口的"艾莲娜老师" | ep704 / ch824<br>*wiki 正文写明的揭晓篇* | [Elena Miyano](https://www.detectiveconanworld.com/wiki/Elena_Miyano?oldid=411943) 411943 | wiki Elena Miyano：神秘列车篇（Manga 821/823–824，动画 702/704）安室的回忆里艾莲娜叫他"零君"；取 824/704。 | `rei-01` |
 | high | 降谷零 ↔ 宫野明美<br>`p_furuya_psb` ↔ `p_akemi` | friendship | 儿时相识（明美带他去母亲的诊所） | ep953 / ch1011<br>*wiki 正文写明的揭晓篇* | [Akemi Miyano](https://www.detectiveconanworld.com/wiki/Akemi_Miyano?oldid=407671) 407671 | wiki：黑兔俱乐部篇（Manga 1011，动画 953「未解决的鸡尾酒」）回忆。 | `rei-02` |
@@ -226,15 +260,15 @@ validate-data 新增检查：中文名里不能有假名或日文/繁体字形�
 
 | 置信度 | 两端 | 类型 | 中文 label | revealedAt | 来源 (revid) | 说明 | ID |
 |---|---|---|---|---|---|---|---|
-| **low** | 小泉红子 ↔ 黑羽快斗<br>`p_akako_koizumi` ↔ `p_kaito_kuroba` | romantic | 想让他拜倒的魔女（一厢情愿） | ep76 / ch159<br>*不设（默认显示）；不早于 p_kaito_kuroba 的揭晓点* | [Akako Koizumi](https://www.detectiveconanworld.com/wiki/Akako_Koizumi?oldid=408798) 408798 | wiki Akako Koizumi：状态写着"Non-existing (Detective Conan)"，首次登场只有《魔术快斗》第6话和 OVA 1，正篇没有集数/话数可用。暂不设 revealedAt（默认显示），请验收人决定是否另设处理。 | `kudo-21` |
-| **low** | 小泉红子 ↔ 中森青子<br>`p_akako_koizumi` ↔ `p_aoko_nakamori` | rivalry | 情敌 | —<br>*不设（默认显示）* | [Akako Koizumi](https://www.detectiveconanworld.com/wiki/Akako_Koizumi?oldid=408798) 408798 | 同上。 | `kudo-22` |
-| **medium** | 黑羽盗一 ↔ 工藤优作<br>`p_toichi_kuroba` ↔ `p_yusaku_kudo` | family | 双胞胎兄弟（盗一是哥哥） | ep1120 / ch1126<br>*wiki 正文写明的揭晓篇* | [Toichi Kuroba](https://www.detectiveconanworld.com/wiki/Toichi_Kuroba?oldid=402378) 402378 | wiki Toichi Kuroba：「It is later revealed in movie 27 that Toichi and Yusaku are indeed twin brothers」。**来自剧场版第27部（2024-04-12 上映），不是正篇**；revealedAt 取上映后正篇的第一话/集：File 1126（2024-06-12）、Episode 1120（2024-04-13）。注意：wiki 引用的 2019 年长崎采访（Q39）挂在盗一"仍然活着"那一条上，不是双胞胎这条。 | `kudo-04` |
+| **medium** | 黑羽盗一 ↔ 工藤优作<br>`p_toichi_kuroba` ↔ `p_yusaku_kudo` | family | 双胞胎兄弟（盗一是哥哥） | ep1120 / ch1126<br>*wiki 正文写明的揭晓篇* | [Toichi Kuroba](https://www.detectiveconanworld.com/wiki/Toichi_Kuroba?oldid=402378) 402378 | 来源是剧场版第27部，不是正篇。wiki Toichi Kuroba：「It is later revealed in movie 27 that Toichi and Yusaku are indeed twin brothers」。**来自剧场版第27部（2024-04-12 上映），不是正篇**；revealedAt 取上映后正篇的第一话/集：File 1126（2024-06-12）、Episode 1120（2024-04-13）。注意：wiki 引用的 2019 年长崎采访（Q39）挂在盗一"仍然活着"那一条上，不是双胞胎这条。 | `kudo-04` |
 | **medium** | 工藤新一 ↔ 黑羽快斗<br>`p_shinichi` ↔ `p_kaito_kuroba` | family | 堂兄弟 | ep1120 / ch1126<br>*wiki 正文写明的揭晓篇* | [Shinichi Kudo](https://www.detectiveconanworld.com/wiki/Shinichi_Kudo?oldid=411085) 411085 | 由 kudo-04 推出，wiki 两人页面 relatives 均列 cousin；来源与揭晓点同 kudo-04（剧场版第27部，不是正篇）。 | `kudo-05` |
 | **medium** | 黑羽盗一 ↔ 黑羽快斗<br>`p_toichi_kuroba` ↔ `p_kaito_kuroba` | family | 父子 | ep473 / ch573<br>*wiki 正文写明的揭晓篇* | [Toichi Kuroba](https://www.detectiveconanworld.com/wiki/Toichi_Kuroba?oldid=402378) 402378 | 正篇里盗一的身份在「新一的童年冒险」篇交代（动画472–473有盗一与幼年快斗的回忆）；父子关系出自《魔术快斗》，正篇没有更早的明确揭晓点。 | `kudo-08` |
 | **medium** | 怪盗基德（初代） ↔ 怪盗基德<br>`p_toichi_kid` ↔ `p_kaitou_kid` | master_apprentice | 父亲与继承者（初代与第二代基德） | ep473 / ch573<br>*wiki 正文写明的揭晓篇* | [Kaitou Kid](https://www.detectiveconanworld.com/wiki/Kaitou_Kid?oldid=416129) 416129 | wiki Kaitou Kid：盗一是 original Kaitou Kid，快斗是第二代。正篇里"基德有前后两代"的揭晓点取 kudo-06 同篇。 | `kudo-09` |
 | **medium** | 黑羽盗一 ↔ 黑羽千影<br>`p_toichi_kuroba` ↔ `p_chikage_kuroba` | family | 夫妻 | ep627<br>*两人中较晚的首次登场（wiki infobox）* | [Toichi Kuroba](https://www.detectiveconanworld.com/wiki/Toichi_Kuroba?oldid=402378) 402378 | 千影只在动画 Episode 627 出场（《魔术快斗》角色），正篇漫画没有出场，章节模式按映射换算。 | `kudo-10` |
-| **medium** | 黑羽千影 ↔ 黑羽快斗<br>`p_chikage_kuroba` ↔ `p_kaito_kuroba` | family | 母子 | ep627 / ch159<br>*两人中较晚的首次登场（wiki infobox）；不早于 p_kaito_kuroba 的揭晓点* | [Chikage Kuroba](https://www.detectiveconanworld.com/wiki/Chikage_Kuroba?oldid=402027) 402027 | 同上。 | `kudo-11` |
+| **medium** | 黑羽千影 ↔ 黑羽快斗<br>`p_chikage_kuroba` ↔ `p_kaito_kuroba` | family | 母子 | ep627<br>*两人中较晚的首次登场（wiki infobox）* | [Chikage Kuroba](https://www.detectiveconanworld.com/wiki/Chikage_Kuroba?oldid=402027) 402027 | 同上。 | `kudo-11` |
 | **medium** | 中森银三 ↔ 黑羽快斗<br>`p_ginzo_nakamori` ↔ `p_kaito_kuroba` | friendship | 看着长大的邻家孩子 | ep76 / ch159<br>*两人中较晚的首次登场（wiki infobox）* | [Ginzo Nakamori](https://www.detectiveconanworld.com/wiki/Ginzo_Nakamori?oldid=407657) 407657 | 该关系主要出自《魔术快斗》；取两人在正篇的较晚首次登场。 | `kudo-17` |
+| **medium** | 小泉红子 ↔ 怪盗基德<br>`p_akako_koizumi` ↔ `p_kaitou_kid` | romantic | 想让基德拜倒的魔女（一厢情愿） | —<br>*不设（默认显示）* | [Akako Koizumi](https://www.detectiveconanworld.com/wiki/Akako_Koizumi?oldid=408798) 408798 | wiki Akako Koizumi：状态写着"Non-existing (Detective Conan)"，只在《魔术快斗》出场 → entity 标 canon: magic_kaito，默认显示，不设 revealedAt（验收意见）。连到基德身份而不是快斗本人：快斗本人身份在 File 159 前隐藏，而红子的执念本来就源于基德（wiki：stems from Kaitou Kid）。 | `kudo-21` |
+| **medium** | 小泉红子 ↔ 中森青子<br>`p_akako_koizumi` ↔ `p_aoko_nakamori` | rivalry | 情敌 | —<br>*不设（默认显示）* | [Akako Koizumi](https://www.detectiveconanworld.com/wiki/Akako_Koizumi?oldid=408798) 408798 | canon: magic_kaito，不设 revealedAt（验收意见）。 | `kudo-22` |
 | **medium** | 白马探 ↔ 中森青子<br>`p_saguru_hakuba` ↔ `p_aoko_nakamori` | friendship | 同班同学（曾以她为赌注与快斗打赌） | ep219 / ch299<br>*两人中较晚的首次登场（wiki infobox）* | [Saguru Hakuba](https://www.detectiveconanworld.com/wiki/Saguru_Hakuba?oldid=407660) 407660 | 主要出自《魔术快斗》。 | `kudo-23` |
 | **medium** | 白马探 ↔ 中森银三<br>`p_saguru_hakuba` ↔ `p_ginzo_nakamori` | colleague | 互不服气的搜查搭档 | ep219 / ch299<br>*两人中较晚的首次登场（wiki infobox）* | [Saguru Hakuba](https://www.detectiveconanworld.com/wiki/Saguru_Hakuba?oldid=407660) 407660 | 主要出自《魔术快斗》。 | `kudo-24` |
 | **medium** | 白马 ↔ 白马探<br>`p_superintendent_general_hakuba` ↔ `p_saguru_hakuba` | family | 父子（警视总监与儿子） | ep219 / ch299<br>*只有一方在正篇有首次登场记录，取该方的首次登场（wiki infobox）* | [Saguru Hakuba](https://www.detectiveconanworld.com/wiki/Saguru_Hakuba?oldid=407660) 407660 | 白马总监只在《魔术快斗》有首次登场记录，取白马探在正篇的首次登场。 | `kudo-25` |
@@ -261,7 +295,7 @@ validate-data 新增检查：中文名里不能有假名或日文/繁体字形�
 | high | 工藤有希子 ↔ 毛利兰<br>`p_yukiko_kudo` ↔ `p_ran` | friendship | 把兰当成未来儿媳 | ep43 / ch51<br>*两人中较晚的首次登场（wiki infobox）* | [Yukiko Kudo](https://www.detectiveconanworld.com/wiki/Yukiko_Kudo?oldid=407606) 407606 |  | `kudo-33` |
 | high | 目暮十三 ↔ 工藤优作<br>`p_juzo_megure` ↔ `p_yusaku_kudo` | friendship | 遇到难案会请教他的老朋友 | ep43 / ch51<br>*两人中较晚的首次登场（wiki infobox）* | [Juzo Megure](https://www.detectiveconanworld.com/wiki/Juzo_Megure?oldid=409034) 409034 |  | `kudo-34` |
 | high | 目暮十三 ↔ 工藤新一<br>`p_juzo_megure` ↔ `p_shinichi` | friendship | 信赖的高中生侦探 | ep1 / ch1<br>*两人中较晚的首次登场（wiki infobox）* | [Juzo Megure](https://www.detectiveconanworld.com/wiki/Juzo_Megure?oldid=409034) 409034 |  | `kudo-35` |
-| high | 贝尔摩德 ↔ 工藤优作<br>`p_vermouth` ↔ `p_yusaku_kudo` | rivalry | 受朗姆之命调查优作 | ep1072 / ch1060<br>*wiki 正文写明的揭晓篇* | [Vermouth](https://www.detectiveconanworld.com/wiki/Vermouth?oldid=413125) 413125 | wiki：「工藤优作的电视节目」篇（Manga 1058–1060，动画 1071–1072）结尾柯南发现假优作是贝尔摩德。 | `kudo-36` |
+| high | 贝尔摩德 ↔ 工藤优作<br>`p_vermouth` ↔ `p_yusaku_kudo` | rivalry | 受朗姆之命调查优作 | ep1072 / ch1060<br>*wiki 正文写明的揭晓篇* | [Vermouth](https://www.detectiveconanworld.com/wiki/Vermouth?oldid=413125) 413125 | wiki：「工藤优作的电视节目」篇（Manga 1058–1060，动画 1071–1072）结尾柯南发现假优作是贝尔摩德。"朗姆下令"的出处是 Vermouth 页面（revid 413125）Relationships › Yusaku Kudo：「Vermouth once investigated him after being tasked by Rum to monitor the individual, considering him a threat to the Black Organization.」Yusaku Kudo 页面本身没有写朗姆。 | `kudo-36` |
 
 ## 新增关系 · 毛利家（20）
 
@@ -442,7 +476,7 @@ validate-data 新增检查：中文名里不能有假名或日文/繁体字形�
 
 | 置信度 | 两端 | 类型 | 中文 label | revealedAt | 来源 (revid) | 说明 | ID |
 |---|---|---|---|---|---|---|---|
-| **low** | 黑田兵卫 ↔ 羽田浩司<br>`p_hyoue_kuroda` ↔ `p_kohji_haneda` | colleague | 十七年前的案件中没能救下他 | ep910 / ch989<br>*wiki 正文写明的揭晓篇* | [Kohji Haneda](https://www.detectiveconanworld.com/wiki/Kohji_Haneda?oldid=407688) 407688 | wiki 说黑田本应与阿曼达见面、没能救下两人；揭晓话数没写明，取 wiki 记载黑田翻阅17年前案卷的「燃烧帐篷」篇。类型用 colleague 较勉强。 | `rum-08` |
+| **low** | 黑田兵卫 ↔ 羽田浩司<br>`p_hyoue_kuroda` ↔ `p_kohji_haneda` | other | 十七年前的案件：没能救下他 | ep910 / ch989<br>*wiki 正文写明的揭晓篇* | [Kohji Haneda](https://www.detectiveconanworld.com/wiki/Kohji_Haneda?oldid=407688) 407688 | wiki 说黑田本应与阿曼达见面、没能救下两人；揭晓话数没写明，取 wiki 记载黑田翻阅17年前案卷的「燃烧帐篷」篇。类型按验收意见改为通用的 other。 | `rum-08` |
 | **medium** | 若狭留美 ↔ 朗姆<br>`p_rumi_wakasa` ↔ `p_rum` | rivalry | 复仇对象 | ep1167 / ch1109<br>*wiki 正文写明的揭晓篇* | [Rumi Wakasa](https://www.detectiveconanworld.com/wiki/Rumi_Wakasa?oldid=410486) 410486 | 若狭对朗姆的敌意随浅香身份一起揭晓；连到 p_rum，胁田=朗姆仍按 p_rum.revealedAt 处理。 | `rum-03` |
 | **medium** | 若狭留美 ↔ 黑田兵卫<br>`p_rumi_wakasa` ↔ `p_hyoue_kuroda` | rivalry | 彼此提防 | ep910 / ch989<br>*wiki 正文写明的揭晓篇* | [Rumi Wakasa](https://www.detectiveconanworld.com/wiki/Rumi_Wakasa?oldid=410486) 410486 | wiki：「燃烧帐篷杀人事件」（Manga 987–989，动画 909–910）黑田察觉她眼中的敌意；wiki 自己也说关系不明。 | `rum-04` |
 | **medium** | 赤井务武 ↔ 若狭留美<br>`p_tsutomu_akai` ↔ `p_rumi_wakasa` | friendship | 十七年前曾挺身保护她 | ep1149 / ch1099<br>*wiki 正文写明的揭晓篇* | [Tsutomu Akai](https://www.detectiveconanworld.com/wiki/Tsutomu_Akai?oldid=407643) 407643 | wiki：海边小屋杀人事件（Manga 1097–1099，动画 1148–1149）若狭的回忆；wiki 写"关系仍不明"。 | `rum-05` |

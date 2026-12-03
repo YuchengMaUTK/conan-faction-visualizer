@@ -2,7 +2,7 @@
   "$schema": "./conan-data-schema.json",
   "metadata": {
     "version": "2.2.0",
-    "lastUpdated": "2026-12-02",
+    "lastUpdated": "2026-12-03",
     "totalEpisodes": 1221,
     "totalChapters": 1169
   },
@@ -996,7 +996,7 @@
             "zh": "本堂伊森"
           },
           "faction": "RED",
-          "sub_faction": "DETECTIVE",
+          "sub_faction": "CIA",
           "avatar": "avatars/p_ethan_hondou.jpg",
           "is_default_display": true
         }
@@ -1033,8 +1033,8 @@
       "entity_id": "e_kanenori_wakita",
       "true_name": {
         "en": "Kanenori Wakita",
-        "ja": "ラム",
-        "ja_romaji": "Ramu",
+        "ja": "脇田 兼則",
+        "ja_romaji": "Wakita Kanenori",
         "zh": "胁田兼则"
       },
       "status": "alive",
@@ -1045,14 +1045,41 @@
           "persona_id": "p_kanenori_wakita",
           "name": {
             "en": "Kanenori Wakita",
+            "ja": "脇田 兼則",
+            "ja_romaji": "Wakita Kanenori",
+            "zh": "胁田兼则"
+          },
+          "faction": "OTHER",
+          "avatar": "avatars/p_kanenori_wakita.png",
+          "is_default_display": true,
+          "description": {
+            "en": "Sushi chef at Iroha Sushi",
+            "zh": "伊吕波寿司的厨师",
+            "ja": "いろは寿司の板前"
+          }
+        },
+        {
+          "persona_id": "p_rum",
+          "name": {
+            "en": "Rum",
             "ja": "ラム",
             "ja_romaji": "Ramu",
-            "zh": "胁田兼则"
+            "zh": "朗姆"
           },
           "faction": "BLACK",
           "sub_faction": "BO_CORE",
           "avatar": "avatars/p_kanenori_wakita.png",
-          "is_default_display": true
+          "codename": "Rum",
+          "is_default_display": false,
+          "description": {
+            "en": "BO second-in-command",
+            "zh": "组织二号人物",
+            "ja": "組織のナンバー2"
+          },
+          "revealedAt": {
+            "episodeIndex": 1079,
+            "chapterIndex": 1066
+          }
         }
       ]
     },
@@ -1108,7 +1135,8 @@
           "avatar": "avatars/p_yoshiaki_hara.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "canon": "movie"
     },
     {
       "entity_id": "e_masaaki_okakura",
@@ -1116,7 +1144,7 @@
         "en": "Masaaki Okakura",
         "ja": "岡倉 政明",
         "ja_romaji": "Okakura Masaaki",
-        "zh": "岡倉政明"
+        "zh": "冈仓政明"
       },
       "status": "alive",
       "base_appearances": 0,
@@ -1128,14 +1156,15 @@
             "en": "Masaaki Okakura",
             "ja": "岡倉 政明",
             "ja_romaji": "Okakura Masaaki",
-            "zh": "岡倉政明"
+            "zh": "冈仓政明"
           },
           "faction": "BLACK",
           "sub_faction": "BO_CORE",
           "avatar": "avatars/p_masaaki_okakura.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "canon": "movie"
     },
     {
       "entity_id": "e_kate_lauren",
@@ -1238,8 +1267,8 @@
             "ja_romaji": "Miyano Atsushi",
             "zh": "宫野厚司"
           },
-          "faction": "RED",
-          "sub_faction": "DETECTIVE",
+          "faction": "OTHER",
+          "sub_faction": "BO_RESEARCHER",
           "avatar": "avatars/p_atsushi_miyano.png",
           "is_default_display": true
         }
@@ -1278,7 +1307,7 @@
         "en": "Toichi Kuroba",
         "ja": "黒羽 盗一",
         "ja_romaji": "Kuroba Tōichi",
-        "zh": "黒羽盗一"
+        "zh": "黑羽盗一"
       },
       "status": "alive",
       "base_appearances": 4,
@@ -1290,39 +1319,34 @@
             "en": "Toichi Kuroba",
             "ja": "黒羽 盗一",
             "ja_romaji": "Kuroba Tōichi",
-            "zh": "黒羽盗一"
+            "zh": "黑羽盗一"
+          },
+          "faction": "OTHER",
+          "avatar": "avatars/p_toichi_kuroba.jpg",
+          "is_default_display": true
+        },
+        {
+          "persona_id": "p_toichi_kid",
+          "name": {
+            "en": "Kaitou Kid (first)",
+            "ja": "怪盗キッド（初代）",
+            "ja_romaji": "Kaitō Kiddo",
+            "zh": "怪盗基德（初代）"
           },
           "faction": "OTHER",
           "sub_faction": "KAITOU_KID",
           "avatar": "avatars/p_toichi_kuroba.jpg",
-          "is_default_display": true
-        }
-      ]
-    },
-    {
-      "entity_id": "e_kaitou_kid",
-      "true_name": {
-        "en": "Kaitou Kid",
-        "ja": "怪盗キッド",
-        "ja_romaji": "Kaitō Kiddo",
-        "zh": "怪盗基德"
-      },
-      "status": "alive",
-      "base_appearances": 24,
-      "wiki_url": "https://www.detectiveconanworld.com/wiki/Kaitou_Kid",
-      "personas": [
-        {
-          "persona_id": "p_kaitou_kid",
-          "name": {
-            "en": "Kaitou Kid",
-            "ja": "怪盗キッド",
-            "ja_romaji": "Kaitō Kiddo",
-            "zh": "怪盗基德"
+          "codename": null,
+          "is_default_display": false,
+          "description": {
+            "en": "The original Kaitou Kid",
+            "zh": "初代怪盗基德",
+            "ja": "初代怪盗キッド"
           },
-          "faction": "OTHER",
-          "sub_faction": "KAITOU_KID",
-          "avatar": "avatars/p_kaitou_kid.png",
-          "is_default_display": true
+          "revealedAt": {
+            "episodeIndex": 473,
+            "chapterIndex": 573
+          }
         }
       ]
     },
@@ -1332,7 +1356,7 @@
         "en": "Suguru Itakura",
         "ja": "板倉 卓",
         "ja_romaji": "Itakura Suguru",
-        "zh": "板倉卓"
+        "zh": "板仓卓"
       },
       "status": "dead",
       "base_appearances": 5,
@@ -1344,7 +1368,7 @@
             "en": "Suguru Itakura",
             "ja": "板倉 卓",
             "ja_romaji": "Itakura Suguru",
-            "zh": "板倉卓"
+            "zh": "板仓卓"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -1388,7 +1412,7 @@
         "ja_romaji": "Morofushi Hiromitsu",
         "zh": "诸伏景光"
       },
-      "status": "alive",
+      "status": "dead",
       "base_appearances": 12,
       "wiki_url": "https://www.detectiveconanworld.com/wiki/Hiromitsu_Morofushi",
       "personas": [
@@ -1401,18 +1425,50 @@
             "zh": "诸伏景光"
           },
           "faction": "RED",
-          "sub_faction": "DETECTIVE",
+          "sub_faction": "PSB",
           "avatar": "avatars/p_hiromitsu_morofushi.jpg",
-          "is_default_display": true
+          "is_default_display": true,
+          "revealedAt": {
+            "episodeIndex": 984,
+            "chapterIndex": 1021
+          },
+          "hiddenUntilRevealed": true,
+          "description": {
+            "en": "PSB agent (undercover in the BO)",
+            "zh": "公安警察（潜入组织）",
+            "ja": "公安警察（組織に潜入）"
+          }
+        },
+        {
+          "persona_id": "p_scotch",
+          "name": {
+            "en": "Scotch",
+            "ja": "スコッチ",
+            "zh": "苏格兰威士忌"
+          },
+          "faction": "BLACK",
+          "sub_faction": "BO_OUTER",
+          "avatar": "avatars/p_scotch.jpg",
+          "codename": "Scotch",
+          "is_default_display": false,
+          "description": {
+            "en": "Undercover PSB agent in the BO",
+            "zh": "潜入组织的公安警察",
+            "ja": "組織に潜入した公安警察"
+          }
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 937,
+        "anime_episode": 836
+      }
     },
     {
       "entity_id": "e_riesling",
       "true_name": {
         "en": "Riesling",
-        "ja": "リースリング (Rīsuringu)  レオナ・ブッフホルツ",
-        "ja_romaji": "Reona Buffuhorutsu",
+        "ja": "リースリング",
+        "ja_romaji": "Rīsuringu",
         "zh": "雷司令"
       },
       "status": "alive",
@@ -1423,8 +1479,8 @@
           "persona_id": "p_riesling",
           "name": {
             "en": "Riesling",
-            "ja": "リースリング (Rīsuringu)  レオナ・ブッフホルツ",
-            "ja_romaji": "Reona Buffuhorutsu",
+            "ja": "リースリング",
+            "ja_romaji": "Rīsuringu",
             "zh": "雷司令"
           },
           "faction": "BLACK",
@@ -1432,7 +1488,14 @@
           "avatar": "avatars/p_riesling.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "nicknames": [
+        {
+          "en": "Leona Buchholz",
+          "ja": "レオナ・ブッフホルツ"
+        }
+      ],
+      "canon": "movie"
     },
     {
       "entity_id": "e_juzo_megure",
@@ -1548,7 +1611,7 @@
         "en": "Hyoue Kuroda",
         "ja": "黒田 兵衛",
         "ja_romaji": "Kuroda Hyōe",
-        "zh": "黒田兵卫"
+        "zh": "黑田兵卫"
       },
       "status": "alive",
       "base_appearances": 21,
@@ -1560,7 +1623,7 @@
             "en": "Hyoue Kuroda",
             "ja": "黒田 兵衛",
             "ja_romaji": "Kuroda Hyōe",
-            "zh": "黒田兵卫"
+            "zh": "黑田兵卫"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -1602,7 +1665,7 @@
         "en": "Manabu Fujimaki",
         "ja": "藤巻 学",
         "ja_romaji": "Fujimaki Manabu",
-        "zh": "藤巻学"
+        "zh": "藤卷学"
       },
       "status": "alive",
       "base_appearances": 10,
@@ -1614,7 +1677,7 @@
             "en": "Manabu Fujimaki",
             "ja": "藤巻 学",
             "ja_romaji": "Fujimaki Manabu",
-            "zh": "藤巻学"
+            "zh": "藤卷学"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -1675,7 +1738,8 @@
           "avatar": "avatars/p_tadayoshi_uno.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "canon": "movie"
     },
     {
       "entity_id": "e_ginzo_nakamori",
@@ -1845,7 +1909,7 @@
         "en": "Hachizo Onizuka",
         "ja": "鬼塚 八蔵",
         "ja_romaji": "Onidzuka Hachizō",
-        "zh": "鬼冢八蔵"
+        "zh": "鬼冢八藏"
       },
       "status": "alive",
       "base_appearances": 4,
@@ -1857,7 +1921,7 @@
             "en": "Hachizo Onizuka",
             "ja": "鬼塚 八蔵",
             "ja_romaji": "Onidzuka Hachizō",
-            "zh": "鬼冢八蔵"
+            "zh": "鬼冢八藏"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -1899,7 +1963,7 @@
         "en": "Female forensics member",
         "ja": "女性 鑑識員",
         "ja_romaji": "Josei kanshiki-in",
-        "zh": "女性鑑識員"
+        "zh": "女性鉴识员"
       },
       "status": "alive",
       "base_appearances": 18,
@@ -1911,7 +1975,7 @@
             "en": "Female forensics member",
             "ja": "女性 鑑識員",
             "ja_romaji": "Josei kanshiki-in",
-            "zh": "女性鑑識員"
+            "zh": "女性鉴识员"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -1926,7 +1990,7 @@
         "en": "Toshio Moroboshi",
         "ja": "諸星 登志夫",
         "ja_romaji": "Moroboshi Toshio",
-        "zh": "諸星登志夫"
+        "zh": "诸星登志夫"
       },
       "status": "alive",
       "base_appearances": 0,
@@ -1938,14 +2002,15 @@
             "en": "Toshio Moroboshi",
             "ja": "諸星 登志夫",
             "ja_romaji": "Moroboshi Toshio",
-            "zh": "諸星登志夫"
+            "zh": "诸星登志夫"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
           "avatar": "avatars/p_toshio_moroboshi.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "canon": "movie"
     },
     {
       "entity_id": "e_detective_kobayashi",
@@ -2007,7 +2072,7 @@
         "en": "Detective Takikawa",
         "ja": "滝川",
         "ja_romaji": "Takikawa",
-        "zh": "滝川"
+        "zh": "泷川"
       },
       "status": "alive",
       "base_appearances": 18,
@@ -2019,7 +2084,7 @@
             "en": "Detective Takikawa",
             "ja": "滝川",
             "ja_romaji": "Takikawa",
-            "zh": "滝川"
+            "zh": "泷川"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -2115,7 +2180,7 @@
         "en": "Detective Saitoh",
         "ja": "斉藤",
         "ja_romaji": "Saitō",
-        "zh": "斉藤"
+        "zh": "齐藤"
       },
       "status": "alive",
       "base_appearances": 17,
@@ -2127,7 +2192,7 @@
             "en": "Detective Saitoh",
             "ja": "斉藤",
             "ja_romaji": "Saitō",
-            "zh": "斉藤"
+            "zh": "齐藤"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -2277,7 +2342,7 @@
         "en": "Detective Hirota",
         "ja": "広田",
         "ja_romaji": "Hirota",
-        "zh": "広田"
+        "zh": "广田"
       },
       "status": "alive",
       "base_appearances": 16,
@@ -2289,7 +2354,7 @@
             "en": "Detective Hirota",
             "ja": "広田",
             "ja_romaji": "Hirota",
-            "zh": "広田"
+            "zh": "广田"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -2493,7 +2558,7 @@
         "en": "Yuya Kazami",
         "ja": "風見 裕也",
         "ja_romaji": "Kazami Yūya",
-        "zh": "风見裕也"
+        "zh": "风见裕也"
       },
       "status": "alive",
       "base_appearances": 7,
@@ -2505,10 +2570,10 @@
             "en": "Yuya Kazami",
             "ja": "風見 裕也",
             "ja_romaji": "Kazami Yūya",
-            "zh": "风見裕也"
+            "zh": "风见裕也"
           },
           "faction": "RED",
-          "sub_faction": "TOKYO_MPD",
+          "sub_faction": "PSB",
           "avatar": "avatars/p_yuya_kazami.png",
           "is_default_display": true
         }
@@ -2655,7 +2720,7 @@
         "en": "Inspector Yuminaga's assistant",
         "ja": "弓長警部の副",
         "ja_romaji": "Yuminaga Keibu no Fuku",
-        "zh": "弓长警部の副"
+        "zh": "弓长警部的助手"
       },
       "status": "alive",
       "base_appearances": 4,
@@ -2667,7 +2732,7 @@
             "en": "Inspector Yuminaga's assistant",
             "ja": "弓長警部の副",
             "ja_romaji": "Yuminaga Keibu no Fuku",
-            "zh": "弓长警部の副"
+            "zh": "弓长警部的助手"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -2682,7 +2747,7 @@
         "en": "Heizo Hattori",
         "ja": "服部 平蔵",
         "ja_romaji": "Hattori Heizō",
-        "zh": "服部平蔵"
+        "zh": "服部平藏"
       },
       "status": "alive",
       "base_appearances": 10,
@@ -2694,10 +2759,10 @@
             "en": "Heizo Hattori",
             "ja": "服部 平蔵",
             "ja_romaji": "Hattori Heizō",
-            "zh": "服部平蔵"
+            "zh": "服部平藏"
           },
           "faction": "RED",
-          "sub_faction": "TOKYO_MPD",
+          "sub_faction": "OSAKA_PD",
           "avatar": "avatars/p_heizo_hattori.jpg",
           "is_default_display": true
         }
@@ -2707,8 +2772,9 @@
       "entity_id": "e_ginshiro_toyama",
       "true_name": {
         "en": "Ginshiro Toyama",
-        "ja": "遠山 銀司郎  (Tōyama Ginshirō)[1]",
-        "zh": "远山银司郎"
+        "ja": "遠山 銀司郎",
+        "zh": "远山银司郎",
+        "ja_romaji": "Tōyama Ginshirō"
       },
       "status": "alive",
       "base_appearances": 6,
@@ -2718,11 +2784,12 @@
           "persona_id": "p_ginshiro_toyama",
           "name": {
             "en": "Ginshiro Toyama",
-            "ja": "遠山 銀司郎  (Tōyama Ginshirō)[1]",
-            "zh": "远山银司郎"
+            "ja": "遠山 銀司郎",
+            "zh": "远山银司郎",
+            "ja_romaji": "Tōyama Ginshirō"
           },
           "faction": "RED",
-          "sub_faction": "TOKYO_MPD",
+          "sub_faction": "OSAKA_PD",
           "avatar": "avatars/p_ginshiro_toyama.jpg",
           "is_default_display": true
         }
@@ -2749,7 +2816,7 @@
             "zh": "大泷悟郎"
           },
           "faction": "RED",
-          "sub_faction": "TOKYO_MPD",
+          "sub_faction": "OSAKA_PD",
           "avatar": "avatars/p_goro_otaki.jpg",
           "is_default_display": true
         }
@@ -2776,7 +2843,7 @@
             "zh": "大和敢助"
           },
           "faction": "RED",
-          "sub_faction": "TOKYO_MPD",
+          "sub_faction": "NAGANO_PD",
           "avatar": "avatars/p_kansuke_yamato.jpg",
           "is_default_display": true
         }
@@ -2803,7 +2870,7 @@
             "zh": "上原由衣"
           },
           "faction": "RED",
-          "sub_faction": "TOKYO_MPD",
+          "sub_faction": "NAGANO_PD",
           "avatar": "avatars/p_yui_uehara.jpg",
           "is_default_display": true
         }
@@ -2830,7 +2897,7 @@
             "zh": "诸伏高明"
           },
           "faction": "RED",
-          "sub_faction": "TOKYO_MPD",
+          "sub_faction": "NAGANO_PD",
           "avatar": "avatars/p_taka_aki_morofushi.png",
           "is_default_display": true
         }
@@ -2842,7 +2909,7 @@
         "en": "Jugo Yokomizo",
         "ja": "横溝 重悟",
         "ja_romaji": "Yokomizo Jūgo",
-        "zh": "横溝重悟"
+        "zh": "横沟重悟"
       },
       "status": "alive",
       "base_appearances": 24,
@@ -2854,10 +2921,10 @@
             "en": "Jugo Yokomizo",
             "ja": "横溝 重悟",
             "ja_romaji": "Yokomizo Jūgo",
-            "zh": "横溝重悟"
+            "zh": "横沟重悟"
           },
           "faction": "RED",
-          "sub_faction": "TOKYO_MPD",
+          "sub_faction": "OTHER_PD",
           "avatar": "avatars/p_jugo_yokomizo.jpg",
           "is_default_display": true
         }
@@ -2884,7 +2951,7 @@
             "zh": "萩原千速"
           },
           "faction": "RED",
-          "sub_faction": "TOKYO_MPD",
+          "sub_faction": "OTHER_PD",
           "avatar": "avatars/p_chihaya_hagiwara.jpg",
           "is_default_display": true
         }
@@ -2950,7 +3017,7 @@
         "en": "Fumimaro Ayanokoji",
         "ja": "綾小路 文麿",
         "ja_romaji": "Ayanokōji Fumimaro",
-        "zh": "綾小路文麿"
+        "zh": "绫小路文麿"
       },
       "status": "alive",
       "base_appearances": 13,
@@ -2962,10 +3029,10 @@
             "en": "Fumimaro Ayanokoji",
             "ja": "綾小路 文麿",
             "ja_romaji": "Ayanokōji Fumimaro",
-            "zh": "綾小路文麿"
+            "zh": "绫小路文麿"
           },
           "faction": "RED",
-          "sub_faction": "TOKYO_MPD",
+          "sub_faction": "OTHER_PD",
           "avatar": "avatars/p_fumimaro_ayanokoji.jpg",
           "is_default_display": true
         }
@@ -3019,7 +3086,7 @@
             "zh": "横沟参悟"
           },
           "faction": "RED",
-          "sub_faction": "TOKYO_MPD",
+          "sub_faction": "OTHER_PD",
           "avatar": "avatars/p_sango_yokomizo.jpg",
           "is_default_display": true
         }
@@ -3031,7 +3098,7 @@
         "en": "Tomonori Ogawara",
         "ja": "大河原 倫徳",
         "ja_romaji": "Ōgawara Tomonori",
-        "zh": "大河原倫徳"
+        "zh": "大河原伦德"
       },
       "status": "alive",
       "base_appearances": 1,
@@ -3043,7 +3110,7 @@
             "en": "Tomonori Ogawara",
             "ja": "大河原 倫徳",
             "ja_romaji": "Ōgawara Tomonori",
-            "zh": "大河原倫徳"
+            "zh": "大河原伦德"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -3100,7 +3167,7 @@
             "zh": "山村操"
           },
           "faction": "RED",
-          "sub_faction": "TOKYO_MPD",
+          "sub_faction": "OTHER_PD",
           "avatar": "avatars/p_misao_yamamura.jpg",
           "is_default_display": true
         }
@@ -3110,7 +3177,9 @@
       "entity_id": "e_tsuyoshi_shikatsuno",
       "true_name": {
         "en": "Tsuyoshi Shikatsuno",
-        "zh": "鹿角刚士"
+        "zh": "鹿角刚士",
+        "ja": "鹿角 剛士",
+        "ja_romaji": "Shikatsuno Tsuyoshi"
       },
       "status": "alive",
       "base_appearances": 0,
@@ -3120,14 +3189,17 @@
           "persona_id": "p_tsuyoshi_shikatsuno",
           "name": {
             "en": "Tsuyoshi Shikatsuno",
-            "zh": "鹿角刚士"
+            "zh": "鹿角刚士",
+            "ja": "鹿角 剛士",
+            "ja_romaji": "Shikatsuno Tsuyoshi"
           },
           "faction": "RED",
-          "sub_faction": "TOKYO_MPD",
+          "sub_faction": "OTHER_PD",
           "avatar": "avatars/p_tsuyoshi_shikatsuno.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "canon": "movie"
     },
     {
       "entity_id": "e_tamekichi_matsushiro",
@@ -3135,7 +3207,7 @@
         "en": "Tamekichi Matsushiro",
         "ja": "松代 為吉",
         "ja_romaji": "Matsushiro Tamekichi",
-        "zh": "松代為吉"
+        "zh": "松代为吉"
       },
       "status": "alive",
       "base_appearances": 2,
@@ -3147,7 +3219,7 @@
             "en": "Tamekichi Matsushiro",
             "ja": "松代 為吉",
             "ja_romaji": "Matsushiro Tamekichi",
-            "zh": "松代為吉"
+            "zh": "松代为吉"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -3189,7 +3261,7 @@
         "en": "James Black",
         "ja": "ジェイムズ・ブラック",
         "ja_romaji": "Jeimuzu Burakku",
-        "zh": "布莱克詹姆斯"
+        "zh": "詹姆斯·布莱克"
       },
       "status": "alive",
       "base_appearances": 31,
@@ -3201,7 +3273,7 @@
             "en": "James Black",
             "ja": "ジェイムズ・ブラック",
             "ja_romaji": "Jeimuzu Burakku",
-            "zh": "布莱克詹姆斯"
+            "zh": "詹姆斯·布莱克"
           },
           "faction": "RED",
           "sub_faction": "FBI",
@@ -3257,8 +3329,7 @@
             "ja_romaji": "Amanda Hyūzu",
             "zh": "阿曼达·休斯"
           },
-          "faction": "RED",
-          "sub_faction": "FBI",
+          "faction": "OTHER",
           "avatar": "avatars/p_amanda_hughes.png",
           "is_default_display": true
         }
@@ -3285,7 +3356,7 @@
             "zh": "赤井务武"
           },
           "faction": "RED",
-          "sub_faction": "FBI",
+          "sub_faction": "MI6",
           "avatar": "avatars/p_tsutomu_akai.jpg",
           "is_default_display": true
         }
@@ -3311,10 +3382,33 @@
             "ja_romaji": "Kuroba Kaito",
             "zh": "黑羽快斗"
           },
-          "faction": "RED",
-          "sub_faction": "DETECTIVE",
+          "faction": "OTHER",
+          "sub_faction": "MAGIC_KAITO",
           "avatar": "avatars/p_kaito_kuroba.jpg",
-          "is_default_display": true
+          "is_default_display": true,
+          "revealedAt": {
+            "episodeIndex": 76,
+            "chapterIndex": 159
+          },
+          "hiddenUntilRevealed": true
+        },
+        {
+          "persona_id": "p_kaitou_kid",
+          "name": {
+            "en": "Kaitou Kid",
+            "ja": "怪盗キッド",
+            "ja_romaji": "Kaitō Kiddo",
+            "zh": "怪盗基德"
+          },
+          "faction": "OTHER",
+          "sub_faction": "KAITOU_KID",
+          "avatar": "avatars/p_kaitou_kid.png",
+          "is_default_display": false,
+          "description": {
+            "en": "Second-generation Kaitou Kid",
+            "zh": "第二代怪盗基德",
+            "ja": "二代目怪盗キッド"
+          }
         }
       ]
     },
@@ -3648,7 +3742,7 @@
         "en": "Jirokichi Suzuki",
         "ja": "鈴木 次郎吉",
         "ja_romaji": "Suzuki Jirokichi",
-        "zh": "鈴木次郎吉"
+        "zh": "铃木次郎吉"
       },
       "status": "alive",
       "base_appearances": 28,
@@ -3660,7 +3754,7 @@
             "en": "Jirokichi Suzuki",
             "ja": "鈴木 次郎吉",
             "ja_romaji": "Suzuki Jirokichi",
-            "zh": "鈴木次郎吉"
+            "zh": "铃木次郎吉"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -3702,7 +3796,7 @@
         "en": "Shukichi Haneda",
         "ja": "羽田 秀𠮷",
         "ja_romaji": "Haneda Shūkichi",
-        "zh": "羽田秀𠮷"
+        "zh": "羽田秀吉"
       },
       "status": "alive",
       "base_appearances": 23,
@@ -3714,7 +3808,7 @@
             "en": "Shukichi Haneda",
             "ja": "羽田 秀𠮷",
             "ja_romaji": "Haneda Shūkichi",
-            "zh": "羽田秀𠮷"
+            "zh": "羽田秀吉"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -3729,7 +3823,7 @@
         "en": "Momiji Ooka",
         "ja": "大岡 紅葉",
         "ja_romaji": "Ōoka Momiji",
-        "zh": "大岡红叶"
+        "zh": "大冈红叶"
       },
       "status": "alive",
       "base_appearances": 15,
@@ -3741,7 +3835,7 @@
             "en": "Momiji Ooka",
             "ja": "大岡 紅葉",
             "ja_romaji": "Ōoka Momiji",
-            "zh": "大岡红叶"
+            "zh": "大冈红叶"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -3756,7 +3850,7 @@
         "en": "Muga Iori",
         "ja": "伊織 無我",
         "ja_romaji": "Iori Muga",
-        "zh": "伊織無我"
+        "zh": "伊织无我"
       },
       "status": "alive",
       "base_appearances": 14,
@@ -3768,7 +3862,7 @@
             "en": "Muga Iori",
             "ja": "伊織 無我",
             "ja_romaji": "Iori Muga",
-            "zh": "伊織無我"
+            "zh": "伊织无我"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -3810,7 +3904,7 @@
         "en": "Sakurako Yonehara",
         "ja": "米原 桜子",
         "ja_romaji": "Yonehara Sakurako",
-        "zh": "米原桜子"
+        "zh": "米原樱子"
       },
       "status": "alive",
       "base_appearances": 8,
@@ -3822,7 +3916,7 @@
             "en": "Sakurako Yonehara",
             "ja": "米原 桜子",
             "ja_romaji": "Yonehara Sakurako",
-            "zh": "米原桜子"
+            "zh": "米原樱子"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -3879,7 +3973,7 @@
             "zh": "世良玛丽"
           },
           "faction": "RED",
-          "sub_faction": "DETECTIVE",
+          "sub_faction": "MI6",
           "avatar": "avatars/p_mary_sera.jpg",
           "is_default_display": true
         }
@@ -3905,8 +3999,8 @@
             "ja_romaji": "Miyano Erēna",
             "zh": "宫野艾莲娜"
           },
-          "faction": "RED",
-          "sub_faction": "DETECTIVE",
+          "faction": "OTHER",
+          "sub_faction": "BO_RESEARCHER",
           "avatar": "avatars/p_elena_miyano.png",
           "is_default_display": true
         }
@@ -3945,7 +4039,7 @@
         "en": "Mysterious Old Man with Bird",
         "ja": "鷹を持つ老人",
         "ja_romaji": "Taka o motsu Rōjin",
-        "zh": "鷹を持つ老人"
+        "zh": "带鹰的神秘老人"
       },
       "status": "alive",
       "base_appearances": 2,
@@ -3957,7 +4051,7 @@
             "en": "Mysterious Old Man with Bird",
             "ja": "鷹を持つ老人",
             "ja_romaji": "Taka o motsu Rōjin",
-            "zh": "鷹を持つ老人"
+            "zh": "带鹰的神秘老人"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -4134,7 +4228,7 @@
         "en": "Chikage Kuroba",
         "ja": "黒羽 千影",
         "ja_romaji": "Kuroba Chikage",
-        "zh": "黒羽千影"
+        "zh": "黑羽千影"
       },
       "status": "alive",
       "base_appearances": 1,
@@ -4146,7 +4240,7 @@
             "en": "Chikage Kuroba",
             "ja": "黒羽 千影",
             "ja_romaji": "Kuroba Chikage",
-            "zh": "黒羽千影"
+            "zh": "黑羽千影"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -4261,7 +4355,8 @@
           "avatar": "avatars/p_akako_koizumi.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "canon": "magic_kaito"
     },
     {
       "entity_id": "e_saguru_hakuba",
@@ -4296,7 +4391,7 @@
         "en": "Keiko Momoi",
         "ja": "桃井 恵子",
         "ja_romaji": "Momoi Keiko",
-        "zh": "桃井恵子"
+        "zh": "桃井惠子"
       },
       "status": "alive",
       "base_appearances": 11,
@@ -4308,7 +4403,7 @@
             "en": "Keiko Momoi",
             "ja": "桃井 恵子",
             "ja_romaji": "Momoi Keiko",
-            "zh": "桃井恵子"
+            "zh": "桃井惠子"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -4323,7 +4418,7 @@
         "en": "Takahiro Sanada",
         "ja": "真田 貴大",
         "ja_romaji": "Sanada Takahiro",
-        "zh": "真田貴大"
+        "zh": "真田贵大"
       },
       "status": "alive",
       "base_appearances": 6,
@@ -4335,7 +4430,7 @@
             "en": "Takahiro Sanada",
             "ja": "真田 貴大",
             "ja_romaji": "Sanada Takahiro",
-            "zh": "真田貴大"
+            "zh": "真田贵大"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -4501,41 +4596,219 @@
       ]
     },
     {
-      "entity_id": "e_scotch",
-      "true_name": {
-        "en": "Hiromitsu Morofushi",
-        "ja": "諸伏景光",
-        "zh": "诸伏景光"
-      },
+      "entity_id": "e_irish",
+      "canon": "movie",
       "status": "dead",
-      "base_appearances": 10,
-      "wiki_url": "https://www.detectiveconanworld.com/wiki/Scotch",
-      "first_appearance": {
-        "manga_file": 937,
-        "anime_episode": 836
-      },
-      "voice_actors": {
-        "ja": "緑川光",
-        "en": "Chris Flores"
-      },
+      "base_appearances": 0,
       "gender": "male",
+      "true_name": {
+        "en": "Irish",
+        "ja": "アイリッシュ",
+        "ja_romaji": "Airisshu",
+        "zh": "爱尔兰"
+      },
+      "wiki_url": "https://www.detectiveconanworld.com/wiki/Irish",
       "personas": [
         {
-          "persona_id": "p_scotch",
+          "persona_id": "p_irish",
           "name": {
-            "en": "Scotch",
-            "ja": "スコッチ",
-            "zh": "苏格兰威士忌"
+            "en": "Irish",
+            "ja": "アイリッシュ",
+            "ja_romaji": "Airisshu",
+            "zh": "爱尔兰"
           },
           "faction": "BLACK",
-          "sub_faction": "BO_INFILTRATOR",
-          "avatar": "avatars/p_scotch.jpg",
-          "codename": "Scotch",
+          "sub_faction": "BO_CORE",
+          "avatar": "avatars/p_irish.jpg",
+          "codename": "Irish",
           "is_default_display": true,
           "description": {
-            "en": "Undercover PSB agent in the BO",
-            "zh": "潜入组织的公安警察",
-            "ja": "組織に潜入した公安警察"
+            "en": "BO member (Movie 13)",
+            "zh": "组织成员（剧场版第13部）",
+            "ja": "組織のメンバー（劇場版13）"
+          }
+        }
+      ]
+    },
+    {
+      "entity_id": "e_curacao",
+      "canon": "movie",
+      "status": "dead",
+      "base_appearances": 0,
+      "gender": "female",
+      "true_name": {
+        "en": "Curaçao",
+        "ja": "キュラソー",
+        "ja_romaji": "Kyurasō",
+        "zh": "库拉索"
+      },
+      "wiki_url": "https://www.detectiveconanworld.com/wiki/Cura%C3%A7ao",
+      "personas": [
+        {
+          "persona_id": "p_curacao",
+          "name": {
+            "en": "Curaçao",
+            "ja": "キュラソー",
+            "ja_romaji": "Kyurasō",
+            "zh": "库拉索"
+          },
+          "faction": "BLACK",
+          "sub_faction": "BO_CORE",
+          "avatar": "avatars/p_curacao.jpg",
+          "codename": "Curaçao",
+          "is_default_display": true,
+          "description": {
+            "en": "Rum's right hand (Movie 20)",
+            "zh": "朗姆的心腹（剧场版第20部）",
+            "ja": "ラムの側近（劇場版20）"
+          }
+        }
+      ]
+    },
+    {
+      "entity_id": "e_shiro_suzuki",
+      "status": "alive",
+      "base_appearances": 0,
+      "gender": "male",
+      "first_appearance": {
+        "manga_file": 156,
+        "anime_episode": 76
+      },
+      "true_name": {
+        "en": "Shiro Suzuki",
+        "ja": "鈴木 史郎",
+        "ja_romaji": "Suzuki Shirō",
+        "zh": "铃木史郎"
+      },
+      "wiki_url": "https://www.detectiveconanworld.com/wiki/Shiro_Suzuki",
+      "personas": [
+        {
+          "persona_id": "p_shiro_suzuki",
+          "name": {
+            "en": "Shiro Suzuki",
+            "ja": "鈴木 史郎",
+            "ja_romaji": "Suzuki Shirō",
+            "zh": "铃木史郎"
+          },
+          "faction": "RED",
+          "sub_faction": "DETECTIVE",
+          "avatar": "avatars/p_shiro_suzuki.jpg",
+          "is_default_display": true,
+          "description": {
+            "en": "Suzuki Group chairman",
+            "zh": "铃木财团会长",
+            "ja": "鈴木財閥会長"
+          }
+        }
+      ]
+    },
+    {
+      "entity_id": "e_tomoko_suzuki",
+      "status": "alive",
+      "base_appearances": 0,
+      "gender": "female",
+      "first_appearance": {
+        "manga_file": 157,
+        "anime_episode": 76
+      },
+      "true_name": {
+        "en": "Tomoko Suzuki",
+        "ja": "鈴木 朋子",
+        "ja_romaji": "Suzuki Tomoko",
+        "zh": "铃木朋子"
+      },
+      "wiki_url": "https://www.detectiveconanworld.com/wiki/Tomoko_Suzuki",
+      "personas": [
+        {
+          "persona_id": "p_tomoko_suzuki",
+          "name": {
+            "en": "Tomoko Suzuki",
+            "ja": "鈴木 朋子",
+            "ja_romaji": "Suzuki Tomoko",
+            "zh": "铃木朋子"
+          },
+          "faction": "RED",
+          "sub_faction": "DETECTIVE",
+          "avatar": "avatars/p_tomoko_suzuki.jpg",
+          "is_default_display": true,
+          "description": {
+            "en": "Wife of the Suzuki chairman",
+            "zh": "铃木财团会长夫人",
+            "ja": "鈴木財閥会長夫人"
+          }
+        }
+      ]
+    },
+    {
+      "entity_id": "e_ayako_suzuki",
+      "status": "alive",
+      "base_appearances": 0,
+      "gender": "female",
+      "first_appearance": {
+        "manga_file": 40,
+        "anime_episode": 34
+      },
+      "true_name": {
+        "en": "Ayako Suzuki",
+        "ja": "鈴木 綾子",
+        "ja_romaji": "Suzuki Ayako",
+        "zh": "铃木绫子"
+      },
+      "wiki_url": "https://www.detectiveconanworld.com/wiki/Ayako_Suzuki",
+      "personas": [
+        {
+          "persona_id": "p_ayako_suzuki",
+          "name": {
+            "en": "Ayako Suzuki",
+            "ja": "鈴木 綾子",
+            "ja_romaji": "Suzuki Ayako",
+            "zh": "铃木绫子"
+          },
+          "faction": "RED",
+          "sub_faction": "DETECTIVE",
+          "avatar": "avatars/p_ayako_suzuki.jpg",
+          "is_default_display": true,
+          "description": {
+            "en": "Sonoko's older sister",
+            "zh": "园子的姐姐",
+            "ja": "園子の姉"
+          }
+        }
+      ]
+    },
+    {
+      "entity_id": "e_natalie_kuruma",
+      "status": "dead",
+      "base_appearances": 0,
+      "gender": "female",
+      "first_appearance": {
+        "manga_file": 804,
+        "anime_episode": 681
+      },
+      "true_name": {
+        "en": "Natalie Kuruma",
+        "ja": "ナタリー・来間",
+        "ja_romaji": "Natarī Kuruma",
+        "zh": "娜塔莉·来间"
+      },
+      "wiki_url": "https://www.detectiveconanworld.com/wiki/List_of_notable_case_characters#Natalie_Kuruma",
+      "personas": [
+        {
+          "persona_id": "p_natalie_kuruma",
+          "name": {
+            "en": "Natalie Kuruma",
+            "ja": "ナタリー・来間",
+            "ja_romaji": "Natarī Kuruma",
+            "zh": "娜塔莉·来间"
+          },
+          "faction": "RED",
+          "sub_faction": "DETECTIVE",
+          "avatar": "avatars/p_natalie_kuruma.jpg",
+          "is_default_display": true,
+          "description": {
+            "en": "Wataru Date's girlfriend",
+            "zh": "伊达航的女友",
+            "ja": "伊達航の恋人"
           }
         }
       ]
@@ -4804,11 +5077,12 @@
     },
     {
       "id": "evt-auto-e_kaitou_kid",
-      "entity_id": "e_kaitou_kid",
+      "entity_id": "e_kaito_kuroba",
       "type": "JOIN",
       "episodeIndex": 76,
       "chapterIndex": 156,
-      "description": "怪盗基德首次登场"
+      "description": "怪盗基德首次登场",
+      "persona_id": "p_kaitou_kid"
     },
     {
       "id": "evt-auto-e_suguru_itakura",
@@ -4829,10 +5103,11 @@
     {
       "id": "evt-auto-e_hiromitsu_morofushi",
       "entity_id": "e_hiromitsu_morofushi",
-      "type": "JOIN",
-      "episodeIndex": 836,
-      "chapterIndex": 937,
-      "description": "诸伏景光首次登场"
+      "type": "PLOT",
+      "episodeIndex": 984,
+      "chapterIndex": 1021,
+      "description": "苏格兰的本名揭晓：他是长野县警诸伏高明的弟弟诸伏景光，生前是潜入组织的公安警察。",
+      "persona_id": "p_hiromitsu_morofushi"
     },
     {
       "id": "evt-auto-e_riesling",
@@ -5749,15 +6024,16 @@
     },
     {
       "id": "evt-auto-e_scotch",
-      "entity_id": "e_scotch",
+      "entity_id": "e_hiromitsu_morofushi",
       "type": "JOIN",
       "episodeIndex": 836,
       "chapterIndex": 937,
-      "description": "苏格兰威士忌首次登场，公安卧底"
+      "description": "苏格兰威士忌首次登场，公安卧底",
+      "persona_id": "p_scotch"
     },
     {
       "id": "evt-bo-scotch-death",
-      "entity_id": "e_scotch",
+      "entity_id": "e_hiromitsu_morofushi",
       "persona_id": "p_scotch",
       "type": "DEATH",
       "episodeIndex": 836,
@@ -6096,6 +6372,29 @@
       "episodeIndex": 425,
       "chapterIndex": 504,
       "description": "基尔执行任务时遭遇FBI，逃跑时撞车昏迷，被FBI带走。"
+    },
+    {
+      "id": "evt-p3-irish-death",
+      "entity_id": "e_irish",
+      "persona_id": "p_irish",
+      "type": "DEATH",
+      "description": "爱尔兰在剧场版《漆黑的追踪者》结尾被组织灭口。"
+    },
+    {
+      "id": "evt-p3-curacao-death",
+      "entity_id": "e_curacao",
+      "persona_id": "p_curacao",
+      "type": "DEATH",
+      "description": "库拉索在剧场版《纯黑的噩梦》结尾为救少年侦探团牺牲。"
+    },
+    {
+      "id": "evt-p3-natalie-death",
+      "entity_id": "e_natalie_kuruma",
+      "persona_id": "p_natalie_kuruma",
+      "type": "DEATH",
+      "episodeIndex": 683,
+      "chapterIndex": 808,
+      "description": "伊达航殉职后，娜塔莉以为自己被抛弃而轻生（在「拼命的爱之广播」篇中揭晓）。"
     }
   ],
   "links": [
@@ -6128,7 +6427,11 @@
         "zh": "恋人（已分离）",
         "ja": "恋人（離別）"
       },
-      "status": "SEPARATED"
+      "status": "SEPARATED",
+      "revealedAt": {
+        "episodeIndex": 497,
+        "chapterIndex": 599
+      }
     },
     {
       "source_persona_id": "p_akai_fbi",
@@ -6168,6 +6471,10 @@
         "en": "Arch-enemies",
         "zh": "宿敌",
         "ja": "宿敵"
+      },
+      "revealedAt": {
+        "episodeIndex": 497,
+        "chapterIndex": 599
       }
     },
     {
@@ -6185,9 +6492,13 @@
       "target_persona_id": "p_akai_fbi",
       "type": "rivalry",
       "label": {
-        "en": "Rivals",
-        "zh": "对手",
-        "ja": "ライバル"
+        "en": "Feud over Scotch's death",
+        "zh": "因苏格兰之死结怨（降谷认定是赤井害死了景光）",
+        "ja": "スコッチの死をめぐる因縁"
+      },
+      "revealedAt": {
+        "episodeIndex": 837,
+        "chapterIndex": 938
       }
     },
     {
@@ -6627,6 +6938,3251 @@
         "zh": "朋友",
         "ja": "友人"
       }
+    },
+    {
+      "source_persona_id": "p_akai_fbi",
+      "target_persona_id": "p_masumi_sera",
+      "type": "family",
+      "label": {
+        "en": "Siblings (eldest brother)",
+        "zh": "兄妹（秀一是长兄）"
+      },
+      "revealedAt": {
+        "chapterIndex": 821,
+        "episodeIndex": 704
+      }
+    },
+    {
+      "source_persona_id": "p_akai_fbi",
+      "target_persona_id": "p_shukichi_haneda",
+      "type": "family",
+      "label": {
+        "en": "Brothers",
+        "zh": "兄弟（秀吉是二哥）"
+      },
+      "revealedAt": {
+        "chapterIndex": 974,
+        "episodeIndex": 882
+      }
+    },
+    {
+      "source_persona_id": "p_masumi_sera",
+      "target_persona_id": "p_shukichi_haneda",
+      "type": "family",
+      "label": {
+        "en": "Siblings",
+        "zh": "兄妹（秀吉是二哥）"
+      },
+      "revealedAt": {
+        "chapterIndex": 974,
+        "episodeIndex": 882
+      }
+    },
+    {
+      "source_persona_id": "p_mary_sera",
+      "target_persona_id": "p_akai_fbi",
+      "type": "family",
+      "label": {
+        "en": "Mother and eldest son",
+        "zh": "母子（长子）"
+      },
+      "revealedAt": {
+        "chapterIndex": 972,
+        "episodeIndex": 882
+      }
+    },
+    {
+      "source_persona_id": "p_mary_sera",
+      "target_persona_id": "p_shukichi_haneda",
+      "type": "family",
+      "label": {
+        "en": "Mother and second son",
+        "zh": "母子（次子）"
+      },
+      "revealedAt": {
+        "chapterIndex": 974,
+        "episodeIndex": 882
+      }
+    },
+    {
+      "source_persona_id": "p_mary_sera",
+      "target_persona_id": "p_masumi_sera",
+      "type": "family",
+      "label": {
+        "en": "Mother and daughter",
+        "zh": "母女"
+      },
+      "revealedAt": {
+        "chapterIndex": 972,
+        "episodeIndex": 882
+      }
+    },
+    {
+      "source_persona_id": "p_tsutomu_akai",
+      "target_persona_id": "p_mary_sera",
+      "type": "family",
+      "label": {
+        "en": "Husband and wife",
+        "zh": "夫妻"
+      },
+      "revealedAt": {
+        "chapterIndex": 974,
+        "episodeIndex": 882
+      }
+    },
+    {
+      "source_persona_id": "p_tsutomu_akai",
+      "target_persona_id": "p_akai_fbi",
+      "type": "family",
+      "label": {
+        "en": "Father and eldest son",
+        "zh": "父子（长子，父亲失踪成为他加入FBI的动机）"
+      },
+      "revealedAt": {
+        "chapterIndex": 974,
+        "episodeIndex": 882
+      }
+    },
+    {
+      "source_persona_id": "p_tsutomu_akai",
+      "target_persona_id": "p_shukichi_haneda",
+      "type": "family",
+      "label": {
+        "en": "Father and second son",
+        "zh": "父子（次子）"
+      },
+      "revealedAt": {
+        "chapterIndex": 974,
+        "episodeIndex": 882
+      }
+    },
+    {
+      "source_persona_id": "p_tsutomu_akai",
+      "target_persona_id": "p_masumi_sera",
+      "type": "family",
+      "label": {
+        "en": "Father and daughter",
+        "zh": "父女（真纯出生前父亲已失踪）"
+      },
+      "revealedAt": {
+        "chapterIndex": 974,
+        "episodeIndex": 882
+      }
+    },
+    {
+      "source_persona_id": "p_mary_sera",
+      "target_persona_id": "p_elena_miyano",
+      "type": "family",
+      "label": {
+        "en": "Sisters",
+        "zh": "姐妹（玛丽是姐姐）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_akai_fbi",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "family",
+      "label": {
+        "en": "Cousins",
+        "zh": "表兄妹"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_akai_fbi",
+      "target_persona_id": "p_akemi",
+      "type": "family",
+      "label": {
+        "en": "Cousins",
+        "zh": "表兄妹"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_masumi_sera",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "family",
+      "label": {
+        "en": "Cousins",
+        "zh": "表姐妹"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_masumi_sera",
+      "target_persona_id": "p_akemi",
+      "type": "family",
+      "label": {
+        "en": "Cousins",
+        "zh": "表姐妹"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_shukichi_haneda",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "family",
+      "label": {
+        "en": "Cousins",
+        "zh": "表兄妹"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_shukichi_haneda",
+      "target_persona_id": "p_akemi",
+      "type": "family",
+      "label": {
+        "en": "Cousins",
+        "zh": "表兄妹"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_mary_sera",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "family",
+      "label": {
+        "en": "Aunt and niece",
+        "zh": "姨妈与外甥女"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_mary_sera",
+      "target_persona_id": "p_akemi",
+      "type": "family",
+      "label": {
+        "en": "Aunt and niece",
+        "zh": "姨妈与外甥女"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_elena_miyano",
+      "target_persona_id": "p_akai_fbi",
+      "type": "family",
+      "label": {
+        "en": "Aunt and nephew",
+        "zh": "姨妈与外甥"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_elena_miyano",
+      "target_persona_id": "p_masumi_sera",
+      "type": "family",
+      "label": {
+        "en": "Aunt and niece",
+        "zh": "姨妈与外甥女"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_elena_miyano",
+      "target_persona_id": "p_shukichi_haneda",
+      "type": "family",
+      "label": {
+        "en": "Aunt and nephew",
+        "zh": "姨妈与外甥"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_shukichi_haneda",
+      "target_persona_id": "p_kohji_haneda",
+      "type": "family",
+      "label": {
+        "en": "Brothers, not by blood",
+        "zh": "没有血缘的兄弟（秀吉敬重的棋士）"
+      },
+      "revealedAt": {
+        "chapterIndex": 947,
+        "episodeIndex": 850
+      }
+    },
+    {
+      "source_persona_id": "p_akai_fbi",
+      "target_persona_id": "p_james_black",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "FBI boss and agent",
+        "zh": "FBI 上司与部下"
+      },
+      "revealedAt": {
+        "episodeIndex": 258,
+        "chapterIndex": 325
+      }
+    },
+    {
+      "source_persona_id": "p_akai_fbi",
+      "target_persona_id": "p_andre_camel",
+      "type": "colleague",
+      "label": {
+        "en": "FBI colleagues",
+        "zh": "FBI 同事（卡迈尔因当年失误对赤井心怀愧疚）"
+      },
+      "revealedAt": {
+        "episodeIndex": 497,
+        "chapterIndex": 599
+      }
+    },
+    {
+      "source_persona_id": "p_akai_fbi",
+      "target_persona_id": "p_kir",
+      "type": "colleague",
+      "label": {
+        "en": "Secret cooperation with the FBI",
+        "zh": "与 FBI 秘密合作的卧底"
+      },
+      "revealedAt": {
+        "chapterIndex": 604,
+        "episodeIndex": 500
+      }
+    },
+    {
+      "source_persona_id": "p_akai_okiya",
+      "target_persona_id": "p_hiroshi_agasa",
+      "type": "friendship",
+      "label": {
+        "en": "Neighbour and helper",
+        "zh": "邻居兼协助者（博士帮他变装成冲矢昴）"
+      },
+      "revealedAt": {
+        "chapterIndex": 897,
+        "episodeIndex": 783
+      }
+    },
+    {
+      "source_persona_id": "p_yukiko_kudo",
+      "target_persona_id": "p_akai_okiya",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Taught him disguise and cooking",
+        "zh": "教他易容和做菜"
+      },
+      "revealedAt": {
+        "chapterIndex": 897,
+        "episodeIndex": 783
+      }
+    },
+    {
+      "source_persona_id": "p_akai_bo",
+      "target_persona_id": "p_scotch",
+      "type": "colleague",
+      "label": {
+        "en": "Missions together in the Organization",
+        "zh": "组织时期一同执行狙击任务"
+      },
+      "revealedAt": {
+        "chapterIndex": 938,
+        "episodeIndex": 837
+      }
+    },
+    {
+      "source_persona_id": "p_akai_bo",
+      "target_persona_id": "p_furuya_bourbon",
+      "type": "colleague",
+      "label": {
+        "en": "Fellow members in the Organization",
+        "zh": "组织时期的同僚（莱伊、波本、苏格兰同组）"
+      },
+      "revealedAt": {
+        "chapterIndex": 938,
+        "episodeIndex": 837
+      }
+    },
+    {
+      "source_persona_id": "p_furuya_psb",
+      "target_persona_id": "p_hiromitsu_morofushi",
+      "type": "classmate",
+      "label": {
+        "en": "Police Academy classmates",
+        "zh": "警校同期"
+      },
+      "revealedAt": {
+        "chapterIndex": 1021,
+        "episodeIndex": 984
+      }
+    },
+    {
+      "source_persona_id": "p_furuya_psb",
+      "target_persona_id": "p_jinpei_matsuda",
+      "type": "classmate",
+      "label": {
+        "en": "Police Academy classmates",
+        "zh": "警校同期（松田教过他拆弹）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1021,
+        "episodeIndex": 984
+      }
+    },
+    {
+      "source_persona_id": "p_furuya_psb",
+      "target_persona_id": "p_kenji_hagiwara",
+      "type": "classmate",
+      "label": {
+        "en": "Police Academy classmates",
+        "zh": "警校同期（萩原教过他开车）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1021,
+        "episodeIndex": 984
+      }
+    },
+    {
+      "source_persona_id": "p_furuya_psb",
+      "target_persona_id": "p_wataru_date",
+      "type": "classmate",
+      "label": {
+        "en": "Police Academy classmates",
+        "zh": "警校同期（降谷第一，伊达第二）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1021,
+        "episodeIndex": 984
+      }
+    },
+    {
+      "source_persona_id": "p_hiromitsu_morofushi",
+      "target_persona_id": "p_jinpei_matsuda",
+      "type": "classmate",
+      "label": {
+        "en": "Police Academy classmates",
+        "zh": "警校同期"
+      },
+      "revealedAt": {
+        "chapterIndex": 1021,
+        "episodeIndex": 984
+      }
+    },
+    {
+      "source_persona_id": "p_hiromitsu_morofushi",
+      "target_persona_id": "p_kenji_hagiwara",
+      "type": "classmate",
+      "label": {
+        "en": "Police Academy classmates",
+        "zh": "警校同期"
+      },
+      "revealedAt": {
+        "chapterIndex": 1021,
+        "episodeIndex": 984
+      }
+    },
+    {
+      "source_persona_id": "p_hiromitsu_morofushi",
+      "target_persona_id": "p_wataru_date",
+      "type": "classmate",
+      "label": {
+        "en": "Police Academy classmates",
+        "zh": "警校同期"
+      },
+      "revealedAt": {
+        "chapterIndex": 1021,
+        "episodeIndex": 984
+      }
+    },
+    {
+      "source_persona_id": "p_jinpei_matsuda",
+      "target_persona_id": "p_kenji_hagiwara",
+      "type": "classmate",
+      "label": {
+        "en": "Police Academy classmates",
+        "zh": "警校同期"
+      },
+      "revealedAt": {
+        "chapterIndex": 1021,
+        "episodeIndex": 984
+      }
+    },
+    {
+      "source_persona_id": "p_jinpei_matsuda",
+      "target_persona_id": "p_wataru_date",
+      "type": "classmate",
+      "label": {
+        "en": "Police Academy classmates",
+        "zh": "警校同期"
+      },
+      "revealedAt": {
+        "chapterIndex": 1021,
+        "episodeIndex": 984
+      }
+    },
+    {
+      "source_persona_id": "p_kenji_hagiwara",
+      "target_persona_id": "p_wataru_date",
+      "type": "classmate",
+      "label": {
+        "en": "Police Academy classmates",
+        "zh": "警校同期"
+      },
+      "revealedAt": {
+        "chapterIndex": 1021,
+        "episodeIndex": 984
+      }
+    },
+    {
+      "source_persona_id": "p_furuya_psb",
+      "target_persona_id": "p_hiromitsu_morofushi",
+      "type": "friendship",
+      "label": {
+        "en": "Childhood best friends",
+        "zh": "发小，\"Zero\"与\"Hiro\""
+      },
+      "revealedAt": {
+        "chapterIndex": 1021,
+        "episodeIndex": 984
+      }
+    },
+    {
+      "source_persona_id": "p_jinpei_matsuda",
+      "target_persona_id": "p_kenji_hagiwara",
+      "type": "friendship",
+      "label": {
+        "en": "Bomb squad partners and best friends",
+        "zh": "拆弹组搭档、挚友（萩原殉职）"
+      },
+      "revealedAt": {
+        "chapterIndex": 373,
+        "episodeIndex": 304
+      }
+    },
+    {
+      "source_persona_id": "p_hachizo_onizuka",
+      "target_persona_id": "p_furuya_psb",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Academy instructor and student",
+        "zh": "警校教官与学员"
+      },
+      "revealedAt": {
+        "chapterIndex": 1135,
+        "episodeIndex": 1029
+      }
+    },
+    {
+      "source_persona_id": "p_hachizo_onizuka",
+      "target_persona_id": "p_hiromitsu_morofushi",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Academy instructor and student",
+        "zh": "警校教官与学员"
+      },
+      "revealedAt": {
+        "chapterIndex": 1135,
+        "episodeIndex": 1029
+      }
+    },
+    {
+      "source_persona_id": "p_hachizo_onizuka",
+      "target_persona_id": "p_jinpei_matsuda",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Academy instructor and student",
+        "zh": "警校教官与学员（松田叫他\"鬼公\"）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1135,
+        "episodeIndex": 1029
+      }
+    },
+    {
+      "source_persona_id": "p_hachizo_onizuka",
+      "target_persona_id": "p_kenji_hagiwara",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Academy instructor and student",
+        "zh": "警校教官与学员"
+      },
+      "revealedAt": {
+        "chapterIndex": 1135,
+        "episodeIndex": 1029
+      }
+    },
+    {
+      "source_persona_id": "p_hachizo_onizuka",
+      "target_persona_id": "p_wataru_date",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Academy instructor and student",
+        "zh": "警校教官与学员"
+      },
+      "revealedAt": {
+        "chapterIndex": 1135,
+        "episodeIndex": 1029
+      }
+    },
+    {
+      "source_persona_id": "p_taka_aki_morofushi",
+      "target_persona_id": "p_hiromitsu_morofushi",
+      "type": "family",
+      "label": {
+        "en": "Brothers",
+        "zh": "兄弟（高明是哥哥）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1021,
+        "episodeIndex": 984
+      }
+    },
+    {
+      "source_persona_id": "p_scotch",
+      "target_persona_id": "p_masumi_sera",
+      "type": "friendship",
+      "label": {
+        "en": "Taught her bass at a station",
+        "zh": "四年前在车站教她弹贝斯"
+      },
+      "revealedAt": {
+        "chapterIndex": 938,
+        "episodeIndex": 837
+      }
+    },
+    {
+      "source_persona_id": "p_hiromitsu_morofushi",
+      "target_persona_id": "p_yuya_kazami",
+      "type": "colleague",
+      "label": {
+        "en": "Public Security comrades",
+        "zh": "公安同僚"
+      },
+      "revealedAt": {
+        "chapterIndex": 1021
+      }
+    },
+    {
+      "source_persona_id": "p_hiromitsu_morofushi",
+      "target_persona_id": "p_misao_yamamura",
+      "type": "friendship",
+      "label": {
+        "en": "Childhood friends",
+        "zh": "儿时玩伴（叫他\"Hiro酱\"）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1084,
+        "episodeIndex": 1124
+      }
+    },
+    {
+      "source_persona_id": "p_wataru_date",
+      "target_persona_id": "p_natalie_kuruma",
+      "type": "romantic",
+      "label": {
+        "en": "Lovers",
+        "zh": "恋人（伊达殉职后她轻生）"
+      },
+      "revealedAt": {
+        "chapterIndex": 808,
+        "episodeIndex": 683
+      }
+    },
+    {
+      "source_persona_id": "p_wataru_date",
+      "target_persona_id": "p_takagi",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Mentor and junior",
+        "zh": "带教前辈与后辈（\"渉兄弟\"）"
+      },
+      "revealedAt": {
+        "episodeIndex": 681,
+        "chapterIndex": 804
+      }
+    },
+    {
+      "source_persona_id": "p_jinpei_matsuda",
+      "target_persona_id": "p_sato",
+      "type": "romantic",
+      "label": {
+        "en": "Mutual feelings",
+        "zh": "互有好感（松田殉职前留言）"
+      },
+      "revealedAt": {
+        "chapterIndex": 373,
+        "episodeIndex": 304
+      }
+    },
+    {
+      "source_persona_id": "p_jinpei_matsuda",
+      "target_persona_id": "p_chihaya_hagiwara",
+      "type": "romantic",
+      "label": {
+        "en": "Matsuda's first love (one-sided)",
+        "zh": "松田的初恋（单恋）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1085,
+        "episodeIndex": 1116
+      }
+    },
+    {
+      "source_persona_id": "p_kenji_hagiwara",
+      "target_persona_id": "p_chihaya_hagiwara",
+      "type": "family",
+      "label": {
+        "en": "Sister and younger brother",
+        "zh": "姐弟（千速是姐姐）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1073,
+        "episodeIndex": 1098
+      }
+    },
+    {
+      "source_persona_id": "p_atsushi_miyano",
+      "target_persona_id": "p_mary_sera",
+      "type": "family",
+      "label": {
+        "en": "In-laws",
+        "zh": "姻亲（厚司是玛丽的妹夫）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_tsutomu_akai",
+      "target_persona_id": "p_elena_miyano",
+      "type": "family",
+      "label": {
+        "en": "In-laws",
+        "zh": "姻亲（务武是艾莲娜的姐夫）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_atsushi_miyano",
+      "target_persona_id": "p_akai_fbi",
+      "type": "family",
+      "label": {
+        "en": "Uncle by marriage and nephew",
+        "zh": "姨父与外甥"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_atsushi_miyano",
+      "target_persona_id": "p_masumi_sera",
+      "type": "family",
+      "label": {
+        "en": "Uncle by marriage and niece",
+        "zh": "姨父与外甥女"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_atsushi_miyano",
+      "target_persona_id": "p_shukichi_haneda",
+      "type": "family",
+      "label": {
+        "en": "Uncle by marriage and nephew",
+        "zh": "姨父与外甥"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_masumi_sera",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Suspects he is Shinichi",
+        "zh": "认定柯南就是新一，暗中留意他"
+      },
+      "revealedAt": {
+        "episodeIndex": 646,
+        "chapterIndex": 768
+      }
+    },
+    {
+      "source_persona_id": "p_shukichi_haneda",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Trusted his deductions at once",
+        "zh": "初次见面就信任柯南的推理"
+      },
+      "revealedAt": {
+        "episodeIndex": 731,
+        "chapterIndex": 847
+      }
+    },
+    {
+      "source_persona_id": "p_furuya_bourbon",
+      "target_persona_id": "p_masumi_sera",
+      "type": "friendship",
+      "label": {
+        "en": "Saw her at a station four years ago",
+        "zh": "四年前在车站见过她，后来重逢"
+      },
+      "revealedAt": {
+        "chapterIndex": 938,
+        "episodeIndex": 837
+      }
+    },
+    {
+      "source_persona_id": "p_furuya_amuro",
+      "target_persona_id": "p_elena_miyano",
+      "type": "friendship",
+      "label": {
+        "en": "Elena, who patched him up as a child",
+        "zh": "童年时常替他包扎伤口的\"艾莲娜老师\""
+      },
+      "revealedAt": {
+        "chapterIndex": 824,
+        "episodeIndex": 704
+      }
+    },
+    {
+      "source_persona_id": "p_furuya_psb",
+      "target_persona_id": "p_akemi",
+      "type": "friendship",
+      "label": {
+        "en": "Knew each other as children",
+        "zh": "儿时相识（明美带他去母亲的诊所）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1011,
+        "episodeIndex": 953
+      }
+    },
+    {
+      "source_persona_id": "p_furuya_psb",
+      "target_persona_id": "p_yuya_kazami",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "PSB superior and subordinate",
+        "zh": "公安上司与直属部下"
+      },
+      "revealedAt": {
+        "chapterIndex": 998
+      }
+    },
+    {
+      "source_persona_id": "p_hyoue_kuroda",
+      "target_persona_id": "p_furuya_psb",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "PSB superior",
+        "zh": "公安上司（叫他\"波本\"）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1017,
+        "episodeIndex": 974
+      }
+    },
+    {
+      "source_persona_id": "p_furuya_amuro",
+      "target_persona_id": "p_azusa_enomoto",
+      "type": "colleague",
+      "label": {
+        "en": "Café Poirot co-workers",
+        "zh": "波洛咖啡店同事"
+      },
+      "revealedAt": {
+        "episodeIndex": 667,
+        "chapterIndex": 793
+      }
+    },
+    {
+      "source_persona_id": "p_furuya_bourbon",
+      "target_persona_id": "p_vermouth",
+      "type": "colleague",
+      "label": {
+        "en": "Intelligence partners",
+        "zh": "情报搭档（贝尔摩德替他做赤井面具）"
+      },
+      "revealedAt": {
+        "chapterIndex": 824,
+        "episodeIndex": 704
+      }
+    },
+    {
+      "source_persona_id": "p_furuya_amuro",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Wary allies",
+        "zh": "亦敌亦友，互相试探又互相保护"
+      },
+      "revealedAt": {
+        "episodeIndex": 667,
+        "chapterIndex": 793
+      }
+    },
+    {
+      "source_persona_id": "p_furuya_bourbon",
+      "target_persona_id": "p_renya_karasuma",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Sent by the boss to find Sherry",
+        "zh": "受 BOSS 之命搜寻雪莉"
+      },
+      "revealedAt": {
+        "chapterIndex": 1008,
+        "episodeIndex": 942
+      }
+    },
+    {
+      "source_persona_id": "p_yusaku_kudo",
+      "target_persona_id": "p_yukiko_kudo",
+      "type": "family",
+      "label": {
+        "en": "Husband and wife",
+        "zh": "夫妻"
+      },
+      "revealedAt": {
+        "episodeIndex": 43,
+        "chapterIndex": 51
+      }
+    },
+    {
+      "source_persona_id": "p_yusaku_kudo",
+      "target_persona_id": "p_shinichi",
+      "type": "family",
+      "label": {
+        "en": "Father and son",
+        "zh": "父子"
+      },
+      "revealedAt": {
+        "episodeIndex": 43,
+        "chapterIndex": 51
+      }
+    },
+    {
+      "source_persona_id": "p_yukiko_kudo",
+      "target_persona_id": "p_shinichi",
+      "type": "family",
+      "label": {
+        "en": "Mother and son",
+        "zh": "母子"
+      },
+      "revealedAt": {
+        "episodeIndex": 43,
+        "chapterIndex": 51
+      }
+    },
+    {
+      "source_persona_id": "p_toichi_kuroba",
+      "target_persona_id": "p_yusaku_kudo",
+      "type": "family",
+      "label": {
+        "en": "Twin brothers (Toichi is older)",
+        "zh": "双胞胎兄弟（盗一是哥哥）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1126,
+        "episodeIndex": 1120
+      }
+    },
+    {
+      "source_persona_id": "p_shinichi",
+      "target_persona_id": "p_kaito_kuroba",
+      "type": "family",
+      "label": {
+        "en": "Cousins",
+        "zh": "堂兄弟"
+      },
+      "revealedAt": {
+        "chapterIndex": 1126,
+        "episodeIndex": 1120
+      }
+    },
+    {
+      "source_persona_id": "p_yusaku_kudo",
+      "target_persona_id": "p_toichi_kid",
+      "type": "rivalry",
+      "label": {
+        "en": "Friendly rivals; Yusaku named him Kaitou Kid",
+        "zh": "亦敌亦友，\"怪盗基德\"之名由优作所起"
+      },
+      "revealedAt": {
+        "chapterIndex": 573,
+        "episodeIndex": 473
+      }
+    },
+    {
+      "source_persona_id": "p_shinichi",
+      "target_persona_id": "p_toichi_kid",
+      "type": "friendship",
+      "label": {
+        "en": "Treasure-hunt challenge in childhood",
+        "zh": "儿时被他邀去寻宝（自称\"弟弟\"）"
+      },
+      "revealedAt": {
+        "chapterIndex": 573,
+        "episodeIndex": 473
+      }
+    },
+    {
+      "source_persona_id": "p_toichi_kuroba",
+      "target_persona_id": "p_kaito_kuroba",
+      "type": "family",
+      "label": {
+        "en": "Father and son",
+        "zh": "父子"
+      },
+      "revealedAt": {
+        "chapterIndex": 573,
+        "episodeIndex": 473
+      }
+    },
+    {
+      "source_persona_id": "p_toichi_kid",
+      "target_persona_id": "p_kaitou_kid",
+      "type": "master_apprentice",
+      "label": {
+        "en": "First and second Kaitou Kid",
+        "zh": "父亲与继承者（初代与第二代基德）"
+      },
+      "revealedAt": {
+        "chapterIndex": 573,
+        "episodeIndex": 473
+      }
+    },
+    {
+      "source_persona_id": "p_toichi_kuroba",
+      "target_persona_id": "p_chikage_kuroba",
+      "type": "family",
+      "label": {
+        "en": "Husband and wife",
+        "zh": "夫妻"
+      },
+      "revealedAt": {
+        "episodeIndex": 627
+      }
+    },
+    {
+      "source_persona_id": "p_chikage_kuroba",
+      "target_persona_id": "p_kaito_kuroba",
+      "type": "family",
+      "label": {
+        "en": "Mother and son",
+        "zh": "母子"
+      },
+      "revealedAt": {
+        "episodeIndex": 627
+      }
+    },
+    {
+      "source_persona_id": "p_toichi_kuroba",
+      "target_persona_id": "p_konosuke_jii",
+      "type": "friendship",
+      "label": {
+        "en": "Loyal assistant and friend",
+        "zh": "忠实的助手兼老友"
+      },
+      "revealedAt": {
+        "episodeIndex": 219,
+        "chapterIndex": 573
+      }
+    },
+    {
+      "source_persona_id": "p_konosuke_jii",
+      "target_persona_id": "p_kaitou_kid",
+      "type": "colleague",
+      "label": {
+        "en": "Kid's assistant",
+        "zh": "基德的幕后助手"
+      },
+      "revealedAt": {
+        "episodeIndex": 219,
+        "chapterIndex": 456
+      }
+    },
+    {
+      "source_persona_id": "p_kaito_kuroba",
+      "target_persona_id": "p_aoko_nakamori",
+      "type": "romantic",
+      "label": {
+        "en": "Childhood sweethearts",
+        "zh": "青梅竹马"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 159
+      }
+    },
+    {
+      "source_persona_id": "p_ginzo_nakamori",
+      "target_persona_id": "p_aoko_nakamori",
+      "type": "family",
+      "label": {
+        "en": "Father and daughter",
+        "zh": "父女"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 159
+      }
+    },
+    {
+      "source_persona_id": "p_ginzo_nakamori",
+      "target_persona_id": "p_kaitou_kid",
+      "type": "rivalry",
+      "label": {
+        "en": "The inspector chasing Kid",
+        "zh": "专门追捕基德的警部"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 159
+      }
+    },
+    {
+      "source_persona_id": "p_ginzo_nakamori",
+      "target_persona_id": "p_kaito_kuroba",
+      "type": "friendship",
+      "label": {
+        "en": "Like a family friend",
+        "zh": "看着长大的邻家孩子"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 159
+      }
+    },
+    {
+      "source_persona_id": "p_kaitou_kid",
+      "target_persona_id": "p_conan",
+      "type": "rivalry",
+      "label": {
+        "en": "Detective vs. thief",
+        "zh": "宿敌（侦探与怪盗）"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 159
+      }
+    },
+    {
+      "source_persona_id": "p_jirokichi_suzuki",
+      "target_persona_id": "p_kaitou_kid",
+      "type": "rivalry",
+      "label": {
+        "en": "The tycoon obsessed with catching Kid",
+        "zh": "一心要抓住基德的财阀顾问"
+      },
+      "revealedAt": {
+        "episodeIndex": 356,
+        "chapterIndex": 453
+      }
+    },
+    {
+      "source_persona_id": "p_saguru_hakuba",
+      "target_persona_id": "p_kaito_kuroba",
+      "type": "rivalry",
+      "label": {
+        "en": "Classmate detective who suspects him",
+        "zh": "怀疑他就是基德的同班侦探"
+      },
+      "revealedAt": {
+        "episodeIndex": 219,
+        "chapterIndex": 299
+      }
+    },
+    {
+      "source_persona_id": "p_akako_koizumi",
+      "target_persona_id": "p_kaitou_kid",
+      "type": "romantic",
+      "label": {
+        "en": "The witch who wants Kid to fall for her",
+        "zh": "想让基德拜倒的魔女（一厢情愿）"
+      }
+    },
+    {
+      "source_persona_id": "p_akako_koizumi",
+      "target_persona_id": "p_aoko_nakamori",
+      "type": "rivalry",
+      "label": {
+        "en": "Love rivals",
+        "zh": "情敌"
+      }
+    },
+    {
+      "source_persona_id": "p_saguru_hakuba",
+      "target_persona_id": "p_aoko_nakamori",
+      "type": "friendship",
+      "label": {
+        "en": "Classmates",
+        "zh": "同班同学（曾以她为赌注与快斗打赌）"
+      },
+      "revealedAt": {
+        "episodeIndex": 219,
+        "chapterIndex": 299
+      }
+    },
+    {
+      "source_persona_id": "p_saguru_hakuba",
+      "target_persona_id": "p_ginzo_nakamori",
+      "type": "colleague",
+      "label": {
+        "en": "Reluctant partners against Kid",
+        "zh": "互不服气的搜查搭档"
+      },
+      "revealedAt": {
+        "episodeIndex": 219,
+        "chapterIndex": 299
+      }
+    },
+    {
+      "source_persona_id": "p_superintendent_general_hakuba",
+      "target_persona_id": "p_saguru_hakuba",
+      "type": "family",
+      "label": {
+        "en": "Father and son",
+        "zh": "父子（警视总监与儿子）"
+      },
+      "revealedAt": {
+        "episodeIndex": 219,
+        "chapterIndex": 299
+      }
+    },
+    {
+      "source_persona_id": "p_ginzo_nakamori",
+      "target_persona_id": "p_midoriko_nakamori",
+      "type": "family",
+      "label": {
+        "en": "Husband and wife",
+        "zh": "夫妻"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 156
+      }
+    },
+    {
+      "source_persona_id": "p_midoriko_nakamori",
+      "target_persona_id": "p_aoko_nakamori",
+      "type": "family",
+      "label": {
+        "en": "Mother and daughter",
+        "zh": "母女"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 159
+      }
+    },
+    {
+      "source_persona_id": "p_ginzo_nakamori",
+      "target_persona_id": "p_shintaro_chaki",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Superior and subordinate",
+        "zh": "上司与部下"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 156
+      }
+    },
+    {
+      "source_persona_id": "p_yusaku_kudo",
+      "target_persona_id": "p_hiroshi_agasa",
+      "type": "friendship",
+      "label": {
+        "en": "Old friends and neighbours",
+        "zh": "老友兼邻居"
+      },
+      "revealedAt": {
+        "episodeIndex": 43,
+        "chapterIndex": 51
+      }
+    },
+    {
+      "source_persona_id": "p_yukiko_kudo",
+      "target_persona_id": "p_hiroshi_agasa",
+      "type": "friendship",
+      "label": {
+        "en": "Neighbour who looks after Conan",
+        "zh": "邻居，托他照看柯南"
+      },
+      "revealedAt": {
+        "episodeIndex": 43,
+        "chapterIndex": 51
+      }
+    },
+    {
+      "source_persona_id": "p_shinichi",
+      "target_persona_id": "p_hiroshi_agasa",
+      "type": "friendship",
+      "label": {
+        "en": "Like an uncle; first to know his secret",
+        "zh": "情同叔侄，最早知道他变小的人"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 2
+      }
+    },
+    {
+      "source_persona_id": "p_yukiko_kudo",
+      "target_persona_id": "p_eri_kisaki",
+      "type": "friendship",
+      "label": {
+        "en": "Old friends and pageant rivals",
+        "zh": "多年好友兼\"帝丹小姐\"选美对手"
+      },
+      "revealedAt": {
+        "episodeIndex": 43,
+        "chapterIndex": 105
+      }
+    },
+    {
+      "source_persona_id": "p_yukiko_kudo",
+      "target_persona_id": "p_ran",
+      "type": "friendship",
+      "label": {
+        "en": "Treats Ran like a future daughter-in-law",
+        "zh": "把兰当成未来儿媳"
+      },
+      "revealedAt": {
+        "episodeIndex": 43,
+        "chapterIndex": 51
+      }
+    },
+    {
+      "source_persona_id": "p_juzo_megure",
+      "target_persona_id": "p_yusaku_kudo",
+      "type": "friendship",
+      "label": {
+        "en": "Friend he consults on hard cases",
+        "zh": "遇到难案会请教他的老朋友"
+      },
+      "revealedAt": {
+        "episodeIndex": 43,
+        "chapterIndex": 51
+      }
+    },
+    {
+      "source_persona_id": "p_juzo_megure",
+      "target_persona_id": "p_shinichi",
+      "type": "friendship",
+      "label": {
+        "en": "Trusted high-school detective",
+        "zh": "信赖的高中生侦探"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 1
+      }
+    },
+    {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_yusaku_kudo",
+      "type": "rivalry",
+      "label": {
+        "en": "Investigated him on Rum's orders",
+        "zh": "受朗姆之命调查优作"
+      },
+      "revealedAt": {
+        "chapterIndex": 1060,
+        "episodeIndex": 1072
+      }
+    },
+    {
+      "source_persona_id": "p_eri_kisaki",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Finds him a big help",
+        "zh": "觉得柯南在案件里帮了大忙"
+      },
+      "revealedAt": {
+        "episodeIndex": 32,
+        "chapterIndex": 105
+      }
+    },
+    {
+      "source_persona_id": "p_yukiko_kudo",
+      "target_persona_id": "p_kogoro",
+      "type": "friendship",
+      "label": {
+        "en": "Old high-school friends",
+        "zh": "帝丹高中的老同学"
+      },
+      "revealedAt": {
+        "episodeIndex": 43,
+        "chapterIndex": 51
+      }
+    },
+    {
+      "source_persona_id": "p_ran",
+      "target_persona_id": "p_momiji_ooka",
+      "type": "friendship",
+      "label": {
+        "en": "Polite acquaintances",
+        "zh": "互留联系方式、客客气气的熟人"
+      },
+      "revealedAt": {
+        "chapterIndex": 962
+      }
+    },
+    {
+      "source_persona_id": "p_juzo_megure",
+      "target_persona_id": "p_sonoko_suzuki",
+      "type": "friendship",
+      "label": {
+        "en": "Shielded her from a killer",
+        "zh": "曾以身挡下凶手救了园子"
+      },
+      "revealedAt": {
+        "episodeIndex": 6,
+        "chapterIndex": 40
+      }
+    },
+    {
+      "source_persona_id": "p_kogoro",
+      "target_persona_id": "p_eri_kisaki",
+      "type": "family",
+      "label": {
+        "en": "Husband and wife (separated)",
+        "zh": "夫妻（分居十年）"
+      },
+      "revealedAt": {
+        "episodeIndex": 32,
+        "chapterIndex": 105
+      }
+    },
+    {
+      "source_persona_id": "p_kogoro",
+      "target_persona_id": "p_ran",
+      "type": "family",
+      "label": {
+        "en": "Father and daughter",
+        "zh": "父女"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 2
+      }
+    },
+    {
+      "source_persona_id": "p_eri_kisaki",
+      "target_persona_id": "p_ran",
+      "type": "family",
+      "label": {
+        "en": "Mother and daughter",
+        "zh": "母女"
+      },
+      "revealedAt": {
+        "episodeIndex": 32,
+        "chapterIndex": 105
+      }
+    },
+    {
+      "source_persona_id": "p_kogoro",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Took Conan in",
+        "zh": "收留柯南的\"监护人\""
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 2
+      }
+    },
+    {
+      "source_persona_id": "p_kogoro",
+      "target_persona_id": "p_juzo_megure",
+      "type": "colleague",
+      "label": {
+        "en": "Former colleagues in the police",
+        "zh": "当年在搜查一课的前辈与部下"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 2
+      }
+    },
+    {
+      "source_persona_id": "p_kogoro",
+      "target_persona_id": "p_inspector_yuminaga",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Briefly his subordinate in arson",
+        "zh": "曾在火灾调查科当他的部下"
+      },
+      "revealedAt": {
+        "episodeIndex": 325,
+        "chapterIndex": 394
+      }
+    },
+    {
+      "source_persona_id": "p_kogoro",
+      "target_persona_id": "p_yoko_okino",
+      "type": "friendship",
+      "label": {
+        "en": "His idol",
+        "zh": "小五郎追捧的偶像"
+      },
+      "revealedAt": {
+        "episodeIndex": 3,
+        "chapterIndex": 6
+      }
+    },
+    {
+      "source_persona_id": "p_kogoro",
+      "target_persona_id": "p_shinichi",
+      "type": "rivalry",
+      "label": {
+        "en": "The detective brat he resents",
+        "zh": "看不惯的\"侦探小子\""
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 2
+      }
+    },
+    {
+      "source_persona_id": "p_ran",
+      "target_persona_id": "p_sonoko_suzuki",
+      "type": "friendship",
+      "label": {
+        "en": "Best friends since childhood",
+        "zh": "从小一起长大的挚友"
+      },
+      "revealedAt": {
+        "episodeIndex": 6,
+        "chapterIndex": 40
+      }
+    },
+    {
+      "source_persona_id": "p_ran",
+      "target_persona_id": "p_kazuha_toyama",
+      "type": "friendship",
+      "label": {
+        "en": "Friends",
+        "zh": "好友（起初误会她喜欢平次）"
+      },
+      "revealedAt": {
+        "episodeIndex": 118,
+        "chapterIndex": 185
+      }
+    },
+    {
+      "source_persona_id": "p_ran",
+      "target_persona_id": "p_heiji",
+      "type": "friendship",
+      "label": {
+        "en": "Good friends",
+        "zh": "好朋友"
+      },
+      "revealedAt": {
+        "episodeIndex": 48,
+        "chapterIndex": 92
+      }
+    },
+    {
+      "source_persona_id": "p_ran",
+      "target_persona_id": "p_masumi_sera",
+      "type": "friendship",
+      "label": {
+        "en": "Classmates and friends",
+        "zh": "同班好友（似乎小时候见过）"
+      },
+      "revealedAt": {
+        "episodeIndex": 646,
+        "chapterIndex": 768
+      }
+    },
+    {
+      "source_persona_id": "p_ran",
+      "target_persona_id": "p_jodie",
+      "type": "friendship",
+      "label": {
+        "en": "English teacher she grew to like",
+        "zh": "英语老师（后来很喜欢她）"
+      },
+      "revealedAt": {
+        "episodeIndex": 226,
+        "chapterIndex": 270
+      }
+    },
+    {
+      "source_persona_id": "p_eisuke_hondou",
+      "target_persona_id": "p_ran",
+      "type": "romantic",
+      "label": {
+        "en": "One-sided crush",
+        "zh": "单恋兰"
+      },
+      "revealedAt": {
+        "episodeIndex": 429,
+        "chapterIndex": 508
+      }
+    },
+    {
+      "source_persona_id": "p_ran",
+      "target_persona_id": "p_tomoaki_araide",
+      "type": "friendship",
+      "label": {
+        "en": "Friendly; he coached her club",
+        "zh": "篮球部临时教练，关系友好"
+      },
+      "revealedAt": {
+        "episodeIndex": 170,
+        "chapterIndex": 234
+      }
+    },
+    {
+      "source_persona_id": "p_ran",
+      "target_persona_id": "p_hiroshi_agasa",
+      "type": "friendship",
+      "label": {
+        "en": "Like an uncle since childhood",
+        "zh": "从小常去玩的博士家"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 2
+      }
+    },
+    {
+      "source_persona_id": "p_juzo_megure",
+      "target_persona_id": "p_heiji",
+      "type": "friendship",
+      "label": {
+        "en": "Annoyed but respects him",
+        "zh": "嫌他插手，又认可他的推理"
+      },
+      "revealedAt": {
+        "episodeIndex": 48,
+        "chapterIndex": 92
+      }
+    },
+    {
+      "source_persona_id": "p_sonoko_suzuki",
+      "target_persona_id": "p_kazuha_toyama",
+      "type": "friendship",
+      "label": {
+        "en": "Friendly",
+        "zh": "见面不多但很友好"
+      },
+      "revealedAt": {
+        "episodeIndex": 118,
+        "chapterIndex": 185
+      }
+    },
+    {
+      "source_persona_id": "p_heizo_hattori",
+      "target_persona_id": "p_heiji",
+      "type": "family",
+      "label": {
+        "en": "Father and son",
+        "zh": "父子"
+      },
+      "revealedAt": {
+        "episodeIndex": 48,
+        "chapterIndex": 93
+      }
+    },
+    {
+      "source_persona_id": "p_shizuka_hattori",
+      "target_persona_id": "p_heiji",
+      "type": "family",
+      "label": {
+        "en": "Mother and son",
+        "zh": "母子"
+      },
+      "revealedAt": {
+        "episodeIndex": 220,
+        "chapterIndex": 276
+      }
+    },
+    {
+      "source_persona_id": "p_heizo_hattori",
+      "target_persona_id": "p_shizuka_hattori",
+      "type": "family",
+      "label": {
+        "en": "Husband and wife",
+        "zh": "夫妻"
+      },
+      "revealedAt": {
+        "episodeIndex": 220,
+        "chapterIndex": 276
+      }
+    },
+    {
+      "source_persona_id": "p_heiji",
+      "target_persona_id": "p_kazuha_toyama",
+      "type": "romantic",
+      "label": {
+        "en": "Childhood sweethearts",
+        "zh": "青梅竹马"
+      },
+      "revealedAt": {
+        "episodeIndex": 118,
+        "chapterIndex": 185
+      }
+    },
+    {
+      "source_persona_id": "p_ginshiro_toyama",
+      "target_persona_id": "p_kazuha_toyama",
+      "type": "family",
+      "label": {
+        "en": "Father and daughter",
+        "zh": "父女"
+      },
+      "revealedAt": {
+        "episodeIndex": 118,
+        "chapterIndex": 185
+      }
+    },
+    {
+      "source_persona_id": "p_ginshiro_toyama",
+      "target_persona_id": "p_heizo_hattori",
+      "type": "friendship",
+      "label": {
+        "en": "Close friends",
+        "zh": "多年挚友"
+      },
+      "revealedAt": {
+        "episodeIndex": 118,
+        "chapterIndex": 185
+      }
+    },
+    {
+      "source_persona_id": "p_shizuka_hattori",
+      "target_persona_id": "p_kazuha_toyama",
+      "type": "friendship",
+      "label": {
+        "en": "Close, talk on the phone often",
+        "zh": "常通电话的准婆媳"
+      },
+      "revealedAt": {
+        "episodeIndex": 220,
+        "chapterIndex": 276
+      }
+    },
+    {
+      "source_persona_id": "p_heiji",
+      "target_persona_id": "p_goro_otaki",
+      "type": "friendship",
+      "label": {
+        "en": "Good friends",
+        "zh": "很要好的大阪警官"
+      },
+      "revealedAt": {
+        "episodeIndex": 118,
+        "chapterIndex": 187
+      }
+    },
+    {
+      "source_persona_id": "p_heizo_hattori",
+      "target_persona_id": "p_goro_otaki",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Osaka police chief and officer",
+        "zh": "大阪府警本部长与部下"
+      },
+      "revealedAt": {
+        "episodeIndex": 118,
+        "chapterIndex": 187
+      }
+    },
+    {
+      "source_persona_id": "p_momiji_ooka",
+      "target_persona_id": "p_heiji",
+      "type": "romantic",
+      "label": {
+        "en": "Calls herself his fiancée",
+        "zh": "自称他的\"未婚妻\"（一厢情愿）"
+      },
+      "revealedAt": {
+        "chapterIndex": 962
+      }
+    },
+    {
+      "source_persona_id": "p_momiji_ooka",
+      "target_persona_id": "p_kazuha_toyama",
+      "type": "rivalry",
+      "label": {
+        "en": "Love rivals",
+        "zh": "情敌"
+      },
+      "revealedAt": {
+        "chapterIndex": 962
+      }
+    },
+    {
+      "source_persona_id": "p_muga_iori",
+      "target_persona_id": "p_momiji_ooka",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Her loyal butler",
+        "zh": "大冈家管家，对红叶忠心耿耿"
+      },
+      "revealedAt": {
+        "chapterIndex": 983
+      }
+    },
+    {
+      "source_persona_id": "p_shiro_suzuki",
+      "target_persona_id": "p_tomoko_suzuki",
+      "type": "family",
+      "label": {
+        "en": "Husband and wife",
+        "zh": "夫妻"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 157
+      }
+    },
+    {
+      "source_persona_id": "p_shiro_suzuki",
+      "target_persona_id": "p_sonoko_suzuki",
+      "type": "family",
+      "label": {
+        "en": "Father and daughter",
+        "zh": "父女"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 156
+      }
+    },
+    {
+      "source_persona_id": "p_tomoko_suzuki",
+      "target_persona_id": "p_sonoko_suzuki",
+      "type": "family",
+      "label": {
+        "en": "Mother and daughter",
+        "zh": "母女"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 157
+      }
+    },
+    {
+      "source_persona_id": "p_shiro_suzuki",
+      "target_persona_id": "p_ayako_suzuki",
+      "type": "family",
+      "label": {
+        "en": "Father and daughter",
+        "zh": "父女"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 156
+      }
+    },
+    {
+      "source_persona_id": "p_tomoko_suzuki",
+      "target_persona_id": "p_ayako_suzuki",
+      "type": "family",
+      "label": {
+        "en": "Mother and daughter",
+        "zh": "母女"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 157
+      }
+    },
+    {
+      "source_persona_id": "p_ayako_suzuki",
+      "target_persona_id": "p_sonoko_suzuki",
+      "type": "family",
+      "label": {
+        "en": "Sisters",
+        "zh": "姐妹（绫子是姐姐）"
+      },
+      "revealedAt": {
+        "episodeIndex": 34,
+        "chapterIndex": 40
+      }
+    },
+    {
+      "source_persona_id": "p_jirokichi_suzuki",
+      "target_persona_id": "p_sonoko_suzuki",
+      "type": "family",
+      "label": {
+        "en": "Relatives (her father's cousin)",
+        "zh": "亲戚（次郎吉是父亲的堂兄）"
+      },
+      "revealedAt": {
+        "episodeIndex": 356,
+        "chapterIndex": 453
+      }
+    },
+    {
+      "source_persona_id": "p_jirokichi_suzuki",
+      "target_persona_id": "p_shiro_suzuki",
+      "type": "family",
+      "label": {
+        "en": "Cousins",
+        "zh": "堂兄弟"
+      },
+      "revealedAt": {
+        "episodeIndex": 356,
+        "chapterIndex": 453
+      }
+    },
+    {
+      "source_persona_id": "p_sonoko_suzuki",
+      "target_persona_id": "p_makoto_kyogoku",
+      "type": "romantic",
+      "label": {
+        "en": "Lovers (long-distance)",
+        "zh": "恋人（异地恋）"
+      },
+      "revealedAt": {
+        "episodeIndex": 153,
+        "chapterIndex": 219
+      }
+    },
+    {
+      "source_persona_id": "p_tomoko_suzuki",
+      "target_persona_id": "p_makoto_kyogoku",
+      "type": "friendship",
+      "label": {
+        "en": "Came to approve of him",
+        "zh": "起初反对，后来认可这个\"女婿\""
+      },
+      "revealedAt": {
+        "episodeIndex": 153,
+        "chapterIndex": 219
+      }
+    },
+    {
+      "source_persona_id": "p_sonoko_suzuki",
+      "target_persona_id": "p_shinichi",
+      "type": "friendship",
+      "label": {
+        "en": "Childhood friends",
+        "zh": "儿时玩伴，爱拿他和兰开玩笑"
+      },
+      "revealedAt": {
+        "episodeIndex": 6,
+        "chapterIndex": 40
+      }
+    },
+    {
+      "source_persona_id": "p_sonoko_suzuki",
+      "target_persona_id": "p_masumi_sera",
+      "type": "friendship",
+      "label": {
+        "en": "Classmates and friends",
+        "zh": "同班好友"
+      },
+      "revealedAt": {
+        "episodeIndex": 646,
+        "chapterIndex": 768
+      }
+    },
+    {
+      "source_persona_id": "p_jirokichi_suzuki",
+      "target_persona_id": "p_ginzo_nakamori",
+      "type": "colleague",
+      "label": {
+        "en": "Uneasy allies against Kid",
+        "zh": "联手抓基德（彼此看不顺眼）"
+      },
+      "revealedAt": {
+        "episodeIndex": 356,
+        "chapterIndex": 453
+      }
+    },
+    {
+      "source_persona_id": "p_atsushi_miyano",
+      "target_persona_id": "p_akemi",
+      "type": "family",
+      "label": {
+        "en": "Father and daughter",
+        "zh": "父女"
+      },
+      "revealedAt": {
+        "episodeIndex": 340,
+        "chapterIndex": 1011
+      }
+    },
+    {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_mary_sera",
+      "type": "rivalry",
+      "label": {
+        "en": "Forced APTX 4869 on her",
+        "zh": "逼她服下 APTX4869"
+      },
+      "revealedAt": {
+        "chapterIndex": 1049,
+        "episodeIndex": 1046
+      }
+    },
+    {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_elena_miyano",
+      "type": "rivalry",
+      "label": {
+        "en": "Resents the Miyanos' research",
+        "zh": "怨恨宫野夫妇的研究"
+      },
+      "revealedAt": {
+        "episodeIndex": 329,
+        "chapterIndex": 398
+      }
+    },
+    {
+      "source_persona_id": "p_jodie",
+      "target_persona_id": "p_heiji",
+      "type": "friendship",
+      "label": {
+        "en": "Mutual respect",
+        "zh": "\"英语老师对西部侦探\"后互相欣赏"
+      },
+      "revealedAt": {
+        "episodeIndex": 226,
+        "chapterIndex": 270
+      }
+    },
+    {
+      "source_persona_id": "p_james_black",
+      "target_persona_id": "p_jodie",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Boss and agent",
+        "zh": "在日 FBI 小组的上司与部下"
+      },
+      "revealedAt": {
+        "episodeIndex": 258,
+        "chapterIndex": 325
+      }
+    },
+    {
+      "source_persona_id": "p_james_black",
+      "target_persona_id": "p_andre_camel",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Boss and agent",
+        "zh": "上司与部下"
+      },
+      "revealedAt": {
+        "episodeIndex": 497,
+        "chapterIndex": 599
+      }
+    },
+    {
+      "source_persona_id": "p_jodie",
+      "target_persona_id": "p_andre_camel",
+      "type": "colleague",
+      "label": {
+        "en": "FBI colleagues",
+        "zh": "FBI 同事（曾假扮情侣脱身）"
+      },
+      "revealedAt": {
+        "episodeIndex": 497,
+        "chapterIndex": 599
+      }
+    },
+    {
+      "source_persona_id": "p_james_black",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Treats him as an equal",
+        "zh": "视他为平等的伙伴，叫他\"酷小子\""
+      },
+      "revealedAt": {
+        "episodeIndex": 258,
+        "chapterIndex": 325
+      }
+    },
+    {
+      "source_persona_id": "p_jodie",
+      "target_persona_id": "p_haibara",
+      "type": "friendship",
+      "label": {
+        "en": "Wanted to protect her",
+        "zh": "想把她纳入证人保护"
+      },
+      "revealedAt": {
+        "episodeIndex": 226,
+        "chapterIndex": 270
+      }
+    },
+    {
+      "source_persona_id": "p_jodie",
+      "target_persona_id": "p_tomoaki_araide",
+      "type": "friendship",
+      "label": {
+        "en": "Protected by the FBI",
+        "zh": "FBI 保护对象"
+      },
+      "revealedAt": {
+        "chapterIndex": 434,
+        "episodeIndex": 345
+      }
+    },
+    {
+      "source_persona_id": "p_vermouth",
+      "target_persona_id": "p_tomoaki_araide",
+      "type": "rivalry",
+      "label": {
+        "en": "Impersonated him",
+        "zh": "冒充他的身份接近柯南和灰原"
+      },
+      "revealedAt": {
+        "chapterIndex": 434,
+        "episodeIndex": 345
+      }
+    },
+    {
+      "source_persona_id": "p_hondou",
+      "target_persona_id": "p_eisuke_hondou",
+      "type": "family",
+      "label": {
+        "en": "Sister and younger brother",
+        "zh": "姐弟（瑛海是姐姐）"
+      },
+      "revealedAt": {
+        "chapterIndex": 604,
+        "episodeIndex": 500
+      }
+    },
+    {
+      "source_persona_id": "p_ethan_hondou",
+      "target_persona_id": "p_hondou",
+      "type": "family",
+      "label": {
+        "en": "Father and daughter",
+        "zh": "父女（同为 CIA 卧底，父亲为保护她而死）"
+      },
+      "revealedAt": {
+        "chapterIndex": 604,
+        "episodeIndex": 500
+      }
+    },
+    {
+      "source_persona_id": "p_ethan_hondou",
+      "target_persona_id": "p_eisuke_hondou",
+      "type": "family",
+      "label": {
+        "en": "Father and son",
+        "zh": "父子"
+      },
+      "revealedAt": {
+        "chapterIndex": 604,
+        "episodeIndex": 500
+      }
+    },
+    {
+      "source_persona_id": "p_eisuke_hondou",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Saw through Conan",
+        "zh": "看穿柯南身份后道别"
+      },
+      "revealedAt": {
+        "episodeIndex": 429,
+        "chapterIndex": 508
+      }
+    },
+    {
+      "source_persona_id": "p_juzo_megure",
+      "target_persona_id": "p_takagi",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Superior and subordinate",
+        "zh": "上司与部下"
+      },
+      "revealedAt": {
+        "episodeIndex": 66,
+        "chapterIndex": 171
+      }
+    },
+    {
+      "source_persona_id": "p_juzo_megure",
+      "target_persona_id": "p_sato",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Superior; a father figure to her",
+        "zh": "上司与部下（佐藤视他如父）"
+      },
+      "revealedAt": {
+        "episodeIndex": 130,
+        "chapterIndex": 190
+      }
+    },
+    {
+      "source_persona_id": "p_juzo_megure",
+      "target_persona_id": "p_ninzaburo_shiratori",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Superior and subordinate",
+        "zh": "常一起办案的上司与部下"
+      },
+      "revealedAt": {
+        "chapterIndex": 209
+      }
+    },
+    {
+      "source_persona_id": "p_juzo_megure",
+      "target_persona_id": "p_kazunobu_chiba",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Superior and subordinate",
+        "zh": "上司与部下"
+      },
+      "revealedAt": {
+        "episodeIndex": 138,
+        "chapterIndex": 269
+      }
+    },
+    {
+      "source_persona_id": "p_kiyonaga_matsumoto",
+      "target_persona_id": "p_juzo_megure",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Superior and subordinate",
+        "zh": "管理官与部下"
+      },
+      "revealedAt": {
+        "episodeIndex": 18,
+        "chapterIndex": 78
+      }
+    },
+    {
+      "source_persona_id": "p_takagi",
+      "target_persona_id": "p_kazunobu_chiba",
+      "type": "friendship",
+      "label": {
+        "en": "Partners and friends",
+        "zh": "搭档兼好友"
+      },
+      "revealedAt": {
+        "episodeIndex": 138,
+        "chapterIndex": 269
+      }
+    },
+    {
+      "source_persona_id": "p_takagi",
+      "target_persona_id": "p_ninzaburo_shiratori",
+      "type": "rivalry",
+      "label": {
+        "en": "Former love rivals",
+        "zh": "曾经的情敌，后来是同事"
+      },
+      "revealedAt": {
+        "chapterIndex": 209
+      }
+    },
+    {
+      "source_persona_id": "p_sato",
+      "target_persona_id": "p_yumi_miyamoto",
+      "type": "friendship",
+      "label": {
+        "en": "Best friends",
+        "zh": "十多年的闺蜜"
+      },
+      "revealedAt": {
+        "episodeIndex": 146,
+        "chapterIndex": 208
+      }
+    },
+    {
+      "source_persona_id": "p_takagi",
+      "target_persona_id": "p_yumi_miyamoto",
+      "type": "friendship",
+      "label": {
+        "en": "Friends",
+        "zh": "朋友（常被她调侃）"
+      },
+      "revealedAt": {
+        "episodeIndex": 146,
+        "chapterIndex": 208
+      }
+    },
+    {
+      "source_persona_id": "p_kazunobu_chiba",
+      "target_persona_id": "p_naeko_miike",
+      "type": "romantic",
+      "label": {
+        "en": "Childhood mutual crush",
+        "zh": "儿时互相喜欢的同学"
+      },
+      "revealedAt": {
+        "episodeIndex": 624,
+        "chapterIndex": 741
+      }
+    },
+    {
+      "source_persona_id": "p_yumi_miyamoto",
+      "target_persona_id": "p_naeko_miike",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Senior and junior",
+        "zh": "交通课的前辈与后辈"
+      },
+      "revealedAt": {
+        "episodeIndex": 624,
+        "chapterIndex": 741
+      }
+    },
+    {
+      "source_persona_id": "p_naeko_miike",
+      "target_persona_id": "p_sakurako_yonehara",
+      "type": "friendship",
+      "label": {
+        "en": "Childhood friends",
+        "zh": "儿时的邻居和好友"
+      },
+      "revealedAt": {
+        "episodeIndex": 652,
+        "chapterIndex": 781
+      }
+    },
+    {
+      "source_persona_id": "p_ninzaburo_shiratori",
+      "target_persona_id": "p_sumiko_kobayashi",
+      "type": "romantic",
+      "label": {
+        "en": "Shiratori's first love",
+        "zh": "白鸟的初恋"
+      },
+      "revealedAt": {
+        "chapterIndex": 406,
+        "episodeIndex": 359
+      }
+    },
+    {
+      "source_persona_id": "p_ninzaburo_shiratori",
+      "target_persona_id": "p_sato",
+      "type": "romantic",
+      "label": {
+        "en": "He once pursued her",
+        "zh": "白鸟曾追求佐藤（佐藤只当他是朋友）"
+      },
+      "revealedAt": {
+        "chapterIndex": 209
+      }
+    },
+    {
+      "source_persona_id": "p_masayoshi_sato",
+      "target_persona_id": "p_sato",
+      "type": "family",
+      "label": {
+        "en": "Father and daughter",
+        "zh": "父女（父亲殉职）"
+      },
+      "revealedAt": {
+        "episodeIndex": 205,
+        "chapterIndex": 267
+      }
+    },
+    {
+      "source_persona_id": "p_yumi_miyamoto",
+      "target_persona_id": "p_shukichi_haneda",
+      "type": "romantic",
+      "label": {
+        "en": "College boyfriend",
+        "zh": "大学时代的男友（分手后复合）"
+      },
+      "revealedAt": {
+        "episodeIndex": 731,
+        "chapterIndex": 847
+      }
+    },
+    {
+      "source_persona_id": "p_sato",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Treats him as an equal",
+        "zh": "把他当平等的伙伴"
+      },
+      "revealedAt": {
+        "episodeIndex": 130,
+        "chapterIndex": 190
+      }
+    },
+    {
+      "source_persona_id": "p_takagi",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "The officer closest to his secret",
+        "zh": "最接近看穿柯南身份的警察"
+      },
+      "revealedAt": {
+        "episodeIndex": 66,
+        "chapterIndex": 171
+      }
+    },
+    {
+      "source_persona_id": "p_hyoue_kuroda",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Trusts the brains behind Kogoro",
+        "zh": "看重\"沉睡的小五郎\"背后的大脑"
+      },
+      "revealedAt": {
+        "episodeIndex": 810,
+        "chapterIndex": 913
+      }
+    },
+    {
+      "source_persona_id": "p_chihaya_hagiwara",
+      "target_persona_id": "p_jugo_yokomizo",
+      "type": "romantic",
+      "label": {
+        "en": "Mutual attraction",
+        "zh": "互有好感"
+      },
+      "revealedAt": {
+        "episodeIndex": 1098,
+        "chapterIndex": 1073
+      }
+    },
+    {
+      "source_persona_id": "p_chihaya_hagiwara",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Sees her brother in him",
+        "zh": "把柯南看作和弟弟一样不服输的孩子"
+      },
+      "revealedAt": {
+        "episodeIndex": 1098,
+        "chapterIndex": 1073
+      }
+    },
+    {
+      "source_persona_id": "p_hiroshi_agasa",
+      "target_persona_id": "p_takagi",
+      "type": "friendship",
+      "label": {
+        "en": "On good terms",
+        "zh": "常在案发现场碰面，关系不错"
+      },
+      "revealedAt": {
+        "episodeIndex": 66,
+        "chapterIndex": 171
+      }
+    },
+    {
+      "source_persona_id": "p_hiroshi_agasa",
+      "target_persona_id": "p_juzo_megure",
+      "type": "friendship",
+      "label": {
+        "en": "Megure trusts his deductions",
+        "zh": "常在案发现场碰面，警部信任他的推理"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 2
+      }
+    },
+    {
+      "source_persona_id": "p_ginzo_nakamori",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Likes the boy who foils Kid",
+        "zh": "欣赏这个总能坏基德好事的小孩"
+      },
+      "revealedAt": {
+        "episodeIndex": 76,
+        "chapterIndex": 156
+      }
+    },
+    {
+      "source_persona_id": "p_ayumi_yoshida",
+      "target_persona_id": "p_conan",
+      "type": "romantic",
+      "label": {
+        "en": "Has a crush on Conan",
+        "zh": "喜欢柯南"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 17
+      }
+    },
+    {
+      "source_persona_id": "p_mitsuhiko_tsuburaya",
+      "target_persona_id": "p_ayumi_yoshida",
+      "type": "romantic",
+      "label": {
+        "en": "Has a crush on Ayumi",
+        "zh": "暗恋步美"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 17
+      }
+    },
+    {
+      "source_persona_id": "p_genta_kojima",
+      "target_persona_id": "p_ayumi_yoshida",
+      "type": "romantic",
+      "label": {
+        "en": "Has a crush on Ayumi",
+        "zh": "暗恋步美"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 17
+      }
+    },
+    {
+      "source_persona_id": "p_mitsuhiko_tsuburaya",
+      "target_persona_id": "p_genta_kojima",
+      "type": "friendship",
+      "label": {
+        "en": "Detective Boys teammates",
+        "zh": "少年侦探团伙伴"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 17
+      }
+    },
+    {
+      "source_persona_id": "p_genta_kojima",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Detective Boys teammates",
+        "zh": "少年侦探团伙伴（总想当团长）"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 17
+      }
+    },
+    {
+      "source_persona_id": "p_mitsuhiko_tsuburaya",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Detective Boys teammates",
+        "zh": "少年侦探团伙伴"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 17
+      }
+    },
+    {
+      "source_persona_id": "p_ayumi_yoshida",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Detective Boys teammates",
+        "zh": "少年侦探团伙伴"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 17
+      }
+    },
+    {
+      "source_persona_id": "p_genta_kojima",
+      "target_persona_id": "p_haibara",
+      "type": "friendship",
+      "label": {
+        "en": "Detective Boys teammates",
+        "zh": "少年侦探团伙伴"
+      },
+      "revealedAt": {
+        "episodeIndex": 129,
+        "chapterIndex": 178
+      }
+    },
+    {
+      "source_persona_id": "p_mitsuhiko_tsuburaya",
+      "target_persona_id": "p_haibara",
+      "type": "romantic",
+      "label": {
+        "en": "Has a crush on Ai",
+        "zh": "暗恋灰原"
+      },
+      "revealedAt": {
+        "episodeIndex": 129,
+        "chapterIndex": 178
+      }
+    },
+    {
+      "source_persona_id": "p_hiroshi_agasa",
+      "target_persona_id": "p_ayumi_yoshida",
+      "type": "friendship",
+      "label": {
+        "en": "Takes the kids on trips",
+        "zh": "常带侦探团出游的博士"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 17
+      }
+    },
+    {
+      "source_persona_id": "p_hiroshi_agasa",
+      "target_persona_id": "p_genta_kojima",
+      "type": "friendship",
+      "label": {
+        "en": "Takes the kids on trips",
+        "zh": "常带侦探团出游的博士"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 17
+      }
+    },
+    {
+      "source_persona_id": "p_hiroshi_agasa",
+      "target_persona_id": "p_mitsuhiko_tsuburaya",
+      "type": "friendship",
+      "label": {
+        "en": "Takes the kids on trips",
+        "zh": "常带侦探团出游的博士"
+      },
+      "revealedAt": {
+        "episodeIndex": 1,
+        "chapterIndex": 17
+      }
+    },
+    {
+      "source_persona_id": "p_sumiko_kobayashi",
+      "target_persona_id": "p_conan",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Homeroom teacher and pupil",
+        "zh": "1年B班班主任与学生"
+      },
+      "revealedAt": {
+        "episodeIndex": 112,
+        "chapterIndex": 154
+      }
+    },
+    {
+      "source_persona_id": "p_sumiko_kobayashi",
+      "target_persona_id": "p_haibara",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Homeroom teacher and pupil",
+        "zh": "1年B班班主任与学生"
+      },
+      "revealedAt": {
+        "episodeIndex": 129,
+        "chapterIndex": 178
+      }
+    },
+    {
+      "source_persona_id": "p_sumiko_kobayashi",
+      "target_persona_id": "p_ayumi_yoshida",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Homeroom teacher and pupil",
+        "zh": "1年B班班主任与学生"
+      },
+      "revealedAt": {
+        "episodeIndex": 112,
+        "chapterIndex": 154
+      }
+    },
+    {
+      "source_persona_id": "p_sumiko_kobayashi",
+      "target_persona_id": "p_mitsuhiko_tsuburaya",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Homeroom teacher and pupil",
+        "zh": "1年B班班主任与学生"
+      },
+      "revealedAt": {
+        "episodeIndex": 112,
+        "chapterIndex": 154
+      }
+    },
+    {
+      "source_persona_id": "p_sumiko_kobayashi",
+      "target_persona_id": "p_genta_kojima",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Homeroom teacher and pupil",
+        "zh": "1年B班班主任与学生"
+      },
+      "revealedAt": {
+        "episodeIndex": 112,
+        "chapterIndex": 154
+      }
+    },
+    {
+      "source_persona_id": "p_rumi_wakasa",
+      "target_persona_id": "p_sumiko_kobayashi",
+      "type": "colleague",
+      "label": {
+        "en": "Deputy and homeroom teacher",
+        "zh": "副班主任与班主任"
+      },
+      "revealedAt": {
+        "episodeIndex": 889,
+        "chapterIndex": 966
+      }
+    },
+    {
+      "source_persona_id": "p_rumi_wakasa",
+      "target_persona_id": "p_conan",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Deputy teacher watching Conan",
+        "zh": "副班主任，对柯南格外留意"
+      },
+      "revealedAt": {
+        "episodeIndex": 889,
+        "chapterIndex": 966
+      }
+    },
+    {
+      "source_persona_id": "p_rumi_wakasa",
+      "target_persona_id": "p_haibara",
+      "type": "friendship",
+      "label": {
+        "en": "Ai came to like her",
+        "zh": "灰原起初警惕，后来喜欢她"
+      },
+      "revealedAt": {
+        "episodeIndex": 889,
+        "chapterIndex": 966
+      }
+    },
+    {
+      "source_persona_id": "p_ayumi_yoshida",
+      "target_persona_id": "p_hideo_akagi",
+      "type": "friendship",
+      "label": {
+        "en": "Ayumi is his fan",
+        "zh": "步美是他的球迷"
+      },
+      "revealedAt": {
+        "episodeIndex": 10,
+        "chapterIndex": 68
+      }
+    },
+    {
+      "source_persona_id": "p_gin",
+      "target_persona_id": "p_tequila",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Gin's subordinate",
+        "zh": "琴酒手下（不用敬称）"
+      },
+      "revealedAt": {
+        "episodeIndex": 54,
+        "chapterIndex": 114
+      }
+    },
+    {
+      "source_persona_id": "p_vodka",
+      "target_persona_id": "p_tequila",
+      "type": "colleague",
+      "label": {
+        "en": "Fellow subordinates of Gin",
+        "zh": "同为琴酒手下"
+      },
+      "revealedAt": {
+        "episodeIndex": 54,
+        "chapterIndex": 114
+      }
+    },
+    {
+      "source_persona_id": "p_vodka",
+      "target_persona_id": "p_chianti",
+      "type": "colleague",
+      "label": {
+        "en": "Fellow subordinates of Gin",
+        "zh": "同为琴酒手下"
+      },
+      "revealedAt": {
+        "episodeIndex": 425,
+        "chapterIndex": 500
+      }
+    },
+    {
+      "source_persona_id": "p_vodka",
+      "target_persona_id": "p_korn",
+      "type": "colleague",
+      "label": {
+        "en": "Fellow subordinates of Gin",
+        "zh": "同为琴酒手下"
+      },
+      "revealedAt": {
+        "episodeIndex": 425,
+        "chapterIndex": 500
+      }
+    },
+    {
+      "source_persona_id": "p_vodka",
+      "target_persona_id": "p_vermouth",
+      "type": "colleague",
+      "label": {
+        "en": "Occasional mission partners",
+        "zh": "偶尔同行任务"
+      },
+      "revealedAt": {
+        "episodeIndex": 176,
+        "chapterIndex": 239
+      }
+    },
+    {
+      "source_persona_id": "p_chianti",
+      "target_persona_id": "p_vermouth",
+      "type": "rivalry",
+      "label": {
+        "en": "Blames her for Calvados' death",
+        "zh": "认定她害死卡尔瓦多斯，扬言要杀她"
+      },
+      "revealedAt": {
+        "episodeIndex": 425,
+        "chapterIndex": 500
+      }
+    },
+    {
+      "source_persona_id": "p_korn",
+      "target_persona_id": "p_vermouth",
+      "type": "rivalry",
+      "label": {
+        "en": "Also blames her for Calvados",
+        "zh": "同样记恨她害死卡尔瓦多斯"
+      },
+      "revealedAt": {
+        "episodeIndex": 425,
+        "chapterIndex": 500
+      }
+    },
+    {
+      "source_persona_id": "p_chianti",
+      "target_persona_id": "p_calvados",
+      "type": "friendship",
+      "label": {
+        "en": "Sniper comrades",
+        "zh": "狙击手同伴，为他的死记恨贝尔摩德"
+      },
+      "revealedAt": {
+        "episodeIndex": 425,
+        "chapterIndex": 500
+      }
+    },
+    {
+      "source_persona_id": "p_korn",
+      "target_persona_id": "p_calvados",
+      "type": "friendship",
+      "label": {
+        "en": "Sniper comrades",
+        "zh": "狙击手同伴"
+      },
+      "revealedAt": {
+        "episodeIndex": 425,
+        "chapterIndex": 500
+      }
+    },
+    {
+      "source_persona_id": "p_calvados",
+      "target_persona_id": "p_vermouth",
+      "type": "romantic",
+      "label": {
+        "en": "In love with her, used by her",
+        "zh": "单恋贝尔摩德，被她利用"
+      },
+      "revealedAt": {
+        "episodeIndex": 345,
+        "chapterIndex": 433
+      }
+    },
+    {
+      "source_persona_id": "p_pisco",
+      "target_persona_id": "p_irish",
+      "type": "master_apprentice",
+      "label": {
+        "en": "Mentor and father figure",
+        "zh": "提携他、像父亲一样的前辈"
+      }
+    },
+    {
+      "source_persona_id": "p_gin",
+      "target_persona_id": "p_irish",
+      "type": "rivalry",
+      "label": {
+        "en": "Gin did not care if he died",
+        "zh": "琴酒对他的死毫不在意"
+      }
+    },
+    {
+      "source_persona_id": "p_rum",
+      "target_persona_id": "p_curacao",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Rum's right hand",
+        "zh": "朗姆的心腹"
+      }
+    },
+    {
+      "source_persona_id": "p_renya_karasuma",
+      "target_persona_id": "p_gin",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "The boss's most trusted enforcer",
+        "zh": "BOSS 最信任的执行者"
+      },
+      "revealedAt": {
+        "chapterIndex": 1008,
+        "episodeIndex": 942
+      }
+    },
+    {
+      "source_persona_id": "p_renya_karasuma",
+      "target_persona_id": "p_pisco",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Long-serving executive",
+        "zh": "追随 BOSS 多年的老干部"
+      },
+      "revealedAt": {
+        "chapterIndex": 1008,
+        "episodeIndex": 942
+      }
+    },
+    {
+      "source_persona_id": "p_renya_karasuma",
+      "target_persona_id": "p_rum",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "The boss's second-in-command",
+        "zh": "BOSS 的左右手"
+      },
+      "revealedAt": {
+        "chapterIndex": 1008,
+        "episodeIndex": 942
+      }
+    },
+    {
+      "source_persona_id": "p_rum",
+      "target_persona_id": "p_gin",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Gin follows his orders",
+        "zh": "琴酒对朗姆的命令照办"
+      },
+      "revealedAt": {
+        "episodeIndex": 502,
+        "chapterIndex": 607
+      }
+    },
+    {
+      "source_persona_id": "p_rum",
+      "target_persona_id": "p_kohji_haneda",
+      "type": "rivalry",
+      "label": {
+        "en": "Killed him 17 years ago",
+        "zh": "十七年前杀害他的凶手"
+      },
+      "revealedAt": {
+        "chapterIndex": 953,
+        "episodeIndex": 864
+      }
+    },
+    {
+      "source_persona_id": "p_rum",
+      "target_persona_id": "p_amanda_hughes",
+      "type": "rivalry",
+      "label": {
+        "en": "Caused her death 17 years ago",
+        "zh": "十七年前害死她"
+      },
+      "revealedAt": {
+        "chapterIndex": 953,
+        "episodeIndex": 864
+      }
+    },
+    {
+      "source_persona_id": "p_kanenori_wakita",
+      "target_persona_id": "p_kogoro",
+      "type": "friendship",
+      "label": {
+        "en": "Calls himself Kogoro's apprentice",
+        "zh": "自称毛利的\"弟子\"，在波洛隔壁的寿司店打工"
+      },
+      "revealedAt": {
+        "episodeIndex": 502,
+        "chapterIndex": 607
+      }
+    },
+    {
+      "source_persona_id": "p_vodka",
+      "target_persona_id": "p_miyano_shiho",
+      "type": "colleague",
+      "label": {
+        "en": "Acquaintances in the Organization",
+        "zh": "组织里相识"
+      },
+      "revealedAt": {
+        "episodeIndex": 129,
+        "chapterIndex": 178
+      }
+    },
+    {
+      "source_persona_id": "p_renya_karasuma",
+      "target_persona_id": "p_chianti",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "She fears the boss more than Gin",
+        "zh": "基安蒂比怕琴酒更怕 BOSS"
+      },
+      "revealedAt": {
+        "chapterIndex": 1008,
+        "episodeIndex": 942
+      }
+    },
+    {
+      "source_persona_id": "p_rum",
+      "target_persona_id": "p_vermouth",
+      "type": "colleague",
+      "label": {
+        "en": "Trusts her judgement",
+        "zh": "信任她的判断"
+      },
+      "revealedAt": {
+        "episodeIndex": 502,
+        "chapterIndex": 607
+      }
+    },
+    {
+      "source_persona_id": "p_rumi_wakasa",
+      "target_persona_id": "p_amanda_hughes",
+      "type": "family",
+      "label": {
+        "en": "Adoptive mother and daughter",
+        "zh": "养母与养女（若狭本名浅香）"
+      },
+      "revealedAt": {
+        "chapterIndex": 1109,
+        "episodeIndex": 1167
+      }
+    },
+    {
+      "source_persona_id": "p_rumi_wakasa",
+      "target_persona_id": "p_kohji_haneda",
+      "type": "friendship",
+      "label": {
+        "en": "He hid and saved her 17 years ago",
+        "zh": "十七年前把她藏在书柜里救了她"
+      },
+      "revealedAt": {
+        "chapterIndex": 1109,
+        "episodeIndex": 1167
+      }
+    },
+    {
+      "source_persona_id": "p_rumi_wakasa",
+      "target_persona_id": "p_rum",
+      "type": "rivalry",
+      "label": {
+        "en": "Her target for revenge",
+        "zh": "复仇对象"
+      },
+      "revealedAt": {
+        "chapterIndex": 1109,
+        "episodeIndex": 1167
+      }
+    },
+    {
+      "source_persona_id": "p_rumi_wakasa",
+      "target_persona_id": "p_hyoue_kuroda",
+      "type": "rivalry",
+      "label": {
+        "en": "Wary of each other",
+        "zh": "彼此提防"
+      },
+      "revealedAt": {
+        "chapterIndex": 989,
+        "episodeIndex": 910
+      }
+    },
+    {
+      "source_persona_id": "p_tsutomu_akai",
+      "target_persona_id": "p_rumi_wakasa",
+      "type": "friendship",
+      "label": {
+        "en": "Protected her 17 years ago",
+        "zh": "十七年前曾挺身保护她"
+      },
+      "revealedAt": {
+        "chapterIndex": 1099,
+        "episodeIndex": 1149
+      }
+    },
+    {
+      "source_persona_id": "p_tsutomu_akai",
+      "target_persona_id": "p_kohji_haneda",
+      "type": "friendship",
+      "label": {
+        "en": "Investigated his death for his father",
+        "zh": "受羽田之父所托调查他的死"
+      },
+      "revealedAt": {
+        "chapterIndex": 1038,
+        "episodeIndex": 1020
+      }
+    },
+    {
+      "source_persona_id": "p_kohji_haneda",
+      "target_persona_id": "p_amanda_hughes",
+      "type": "friendship",
+      "label": {
+        "en": "Fan and shogi player",
+        "zh": "棋迷与棋士，同日遇害"
+      },
+      "revealedAt": {
+        "chapterIndex": 950,
+        "episodeIndex": 862
+      }
+    },
+    {
+      "source_persona_id": "p_hyoue_kuroda",
+      "target_persona_id": "p_kohji_haneda",
+      "type": "other",
+      "label": {
+        "en": "The case 17 years ago: failed to save him",
+        "zh": "十七年前的案件：没能救下他"
+      },
+      "revealedAt": {
+        "chapterIndex": 989,
+        "episodeIndex": 910
+      }
+    },
+    {
+      "source_persona_id": "p_kansuke_yamato",
+      "target_persona_id": "p_conan",
+      "type": "friendship",
+      "label": {
+        "en": "Suspects Conan leads the cases",
+        "zh": "一眼看出案件背后是柯南在主导"
+      },
+      "revealedAt": {
+        "episodeIndex": 516,
+        "chapterIndex": 613
+      }
+    },
+    {
+      "source_persona_id": "p_taka_aki_morofushi",
+      "target_persona_id": "p_kansuke_yamato",
+      "type": "rivalry",
+      "label": {
+        "en": "Childhood friends and rivals",
+        "zh": "发小兼较劲的搭档"
+      },
+      "revealedAt": {
+        "episodeIndex": 558,
+        "chapterIndex": 682
+      }
+    },
+    {
+      "source_persona_id": "p_kansuke_yamato",
+      "target_persona_id": "p_yui_uehara",
+      "type": "romantic",
+      "label": {
+        "en": "Childhood friends with feelings",
+        "zh": "青梅竹马，互有好感"
+      },
+      "revealedAt": {
+        "episodeIndex": 516,
+        "chapterIndex": 613
+      }
+    },
+    {
+      "source_persona_id": "p_kansuke_yamato",
+      "target_persona_id": "p_yui_uehara",
+      "type": "superior_subordinate",
+      "label": {
+        "en": "Superior and subordinate",
+        "zh": "上司与部下"
+      },
+      "revealedAt": {
+        "episodeIndex": 516,
+        "chapterIndex": 613
+      }
+    },
+    {
+      "source_persona_id": "p_taka_aki_morofushi",
+      "target_persona_id": "p_yui_uehara",
+      "type": "colleague",
+      "label": {
+        "en": "Nagano police colleagues",
+        "zh": "长野县警同僚"
+      },
+      "revealedAt": {
+        "episodeIndex": 558,
+        "chapterIndex": 682
+      }
+    },
+    {
+      "source_persona_id": "p_taka_aki_morofushi",
+      "target_persona_id": "p_misao_yamamura",
+      "type": "friendship",
+      "label": {
+        "en": "Friends; Yamamura knew his brother",
+        "zh": "相识后得知他是弟弟的儿时玩伴"
+      },
+      "revealedAt": {
+        "chapterIndex": 1084,
+        "episodeIndex": 1124
+      }
     }
   ],
   "relationshipEvents": [
@@ -6940,6 +10496,375 @@
       "description": "朗姆身份最终揭露，组织与正义方的决战序幕",
       "startEpisodeIndex": 1144,
       "startChapterIndex": 1144
+    }
+  ],
+  "groups": [
+    {
+      "id": "g_akai_family",
+      "quick": true,
+      "name": {
+        "en": "Akai family",
+        "zh": "赤井一家"
+      },
+      "members": [
+        "e_akai",
+        "e_masumi_sera",
+        "e_shukichi_haneda",
+        "e_mary_sera",
+        "e_tsutomu_akai"
+      ]
+    },
+    {
+      "id": "g_police_academy",
+      "quick": true,
+      "name": {
+        "en": "Police Academy Five",
+        "zh": "警校组"
+      },
+      "members": [
+        "e_furuya",
+        "e_hiromitsu_morofushi",
+        "e_jinpei_matsuda",
+        "e_kenji_hagiwara",
+        "e_wataru_date",
+        "e_hachizo_onizuka"
+      ]
+    },
+    {
+      "id": "g_kudo",
+      "quick": true,
+      "name": {
+        "en": "Kudo family",
+        "zh": "工藤家"
+      },
+      "members": [
+        "e_yusaku_kudo",
+        "e_shinichi",
+        "e_yukiko_kudo"
+      ]
+    },
+    {
+      "id": "g_mouri",
+      "quick": true,
+      "name": {
+        "en": "Mouri family",
+        "zh": "毛利家"
+      },
+      "members": [
+        "e_kogoro",
+        "e_eri_kisaki",
+        "e_ran"
+      ]
+    },
+    {
+      "id": "g_hattori_toyama",
+      "quick": true,
+      "name": {
+        "en": "Hattori & Toyama families",
+        "zh": "服部家·远山家"
+      },
+      "members": [
+        "e_heiji",
+        "e_heizo_hattori",
+        "e_shizuka_hattori",
+        "e_kazuha_toyama",
+        "e_ginshiro_toyama"
+      ]
+    },
+    {
+      "id": "g_kuroba_kid",
+      "quick": true,
+      "name": {
+        "en": "Kuroba family / Kaitou Kid",
+        "zh": "黑羽家·怪盗基德"
+      },
+      "members": [
+        "e_kaito_kuroba",
+        "e_toichi_kuroba",
+        "e_chikage_kuroba",
+        "e_konosuke_jii",
+        "e_aoko_nakamori",
+        "e_ginzo_nakamori",
+        "e_midoriko_nakamori",
+        "e_akako_koizumi",
+        "e_saguru_hakuba",
+        "e_keiko_momoi",
+        "e_kaitou_corbeau"
+      ]
+    },
+    {
+      "id": "g_detective_boys",
+      "quick": true,
+      "name": {
+        "en": "Detective Boys",
+        "zh": "少年侦探团"
+      },
+      "members": [
+        "e_shinichi",
+        "e_miyano_shiho",
+        "e_ayumi_yoshida",
+        "e_mitsuhiko_tsuburaya",
+        "e_genta_kojima",
+        "e_hiroshi_agasa",
+        "e_sumiko_kobayashi",
+        "e_rumi_wakasa"
+      ]
+    },
+    {
+      "id": "g_fbi",
+      "quick": true,
+      "name": {
+        "en": "FBI",
+        "zh": "FBI"
+      },
+      "members": [
+        "e_akai",
+        "e_jodie",
+        "e_james_black",
+        "e_andre_camel"
+      ]
+    },
+    {
+      "id": "g_psb",
+      "quick": true,
+      "name": {
+        "en": "Public Security",
+        "zh": "公安"
+      },
+      "members": [
+        "e_furuya",
+        "e_hiromitsu_morofushi",
+        "e_yuya_kazami",
+        "e_hyoue_kuroda"
+      ]
+    },
+    {
+      "id": "g_bo_core",
+      "quick": true,
+      "name": {
+        "en": "Black Organization core",
+        "zh": "黑衣组织核心"
+      },
+      "members": [
+        "e_renya_karasuma",
+        "e_kanenori_wakita",
+        "e_gin",
+        "e_vodka",
+        "e_vermouth",
+        "e_chianti",
+        "e_korn",
+        "e_furuya",
+        "e_hondou",
+        "e_akai",
+        "e_miyano_shiho"
+      ]
+    },
+    {
+      "id": "g_suzuki",
+      "name": {
+        "en": "Suzuki family",
+        "zh": "铃木家"
+      },
+      "members": [
+        "e_sonoko_suzuki",
+        "e_jirokichi_suzuki",
+        "e_shiro_suzuki",
+        "e_tomoko_suzuki",
+        "e_ayako_suzuki",
+        "e_makoto_kyogoku"
+      ]
+    },
+    {
+      "id": "g_miyano",
+      "name": {
+        "en": "Miyano family",
+        "zh": "宫野家"
+      },
+      "members": [
+        "e_atsushi_miyano",
+        "e_elena_miyano",
+        "e_akemi",
+        "e_miyano_shiho"
+      ]
+    },
+    {
+      "id": "g_cia",
+      "name": {
+        "en": "CIA / Hondou family",
+        "zh": "CIA·本堂家"
+      },
+      "members": [
+        "e_hondou",
+        "e_ethan_hondou",
+        "e_eisuke_hondou"
+      ]
+    },
+    {
+      "id": "g_rum_case",
+      "name": {
+        "en": "The case 17 years ago",
+        "zh": "朗姆相关·17年前的案件"
+      },
+      "members": [
+        "e_kanenori_wakita",
+        "e_rumi_wakasa",
+        "e_kohji_haneda",
+        "e_amanda_hughes",
+        "e_hyoue_kuroda",
+        "e_tsutomu_akai",
+        "e_shukichi_haneda"
+      ]
+    },
+    {
+      "id": "g_bo",
+      "name": {
+        "en": "Black Organization (all)",
+        "zh": "黑衣组织全员"
+      },
+      "members": [
+        "e_renya_karasuma",
+        "e_kanenori_wakita",
+        "e_gin",
+        "e_vodka",
+        "e_vermouth",
+        "e_chianti",
+        "e_korn",
+        "e_calvados",
+        "e_tequila",
+        "e_pisco",
+        "e_irish",
+        "e_curacao",
+        "e_riesling",
+        "e_akemi",
+        "e_miyano_shiho",
+        "e_furuya",
+        "e_hondou",
+        "e_akai",
+        "e_hiromitsu_morofushi",
+        "e_rikumichi_kusuda",
+        "e_ki_ichiro_numabuchi",
+        "e_yoshiaki_hara",
+        "e_masaaki_okakura",
+        "e_kate_lauren",
+        "e_man_in_bar_black_organization",
+        "e_atsushi_miyano",
+        "e_elena_miyano"
+      ]
+    },
+    {
+      "id": "g_mpd",
+      "name": {
+        "en": "Tokyo MPD",
+        "zh": "警视厅"
+      },
+      "members": [
+        "e_juzo_megure",
+        "e_takagi",
+        "e_sato",
+        "e_ninzaburo_shiratori",
+        "e_kazunobu_chiba",
+        "e_naeko_miike",
+        "e_yumi_miyamoto",
+        "e_kiyonaga_matsumoto",
+        "e_chosuke_takagi",
+        "e_manabu_fujimaki",
+        "e_toshiro_odagiri",
+        "e_tadayoshi_uno",
+        "e_ginzo_nakamori",
+        "e_shintaro_chaki",
+        "e_officer_numata",
+        "e_inspector_hatori",
+        "e_officer_tome",
+        "e_female_forensics_member",
+        "e_toshio_moroboshi",
+        "e_detective_kobayashi",
+        "e_detective_yokoyama",
+        "e_detective_takikawa",
+        "e_detective_nakamura",
+        "e_detective_fukui",
+        "e_detective_kawanaka",
+        "e_detective_saitoh",
+        "e_detective_horita",
+        "e_detective_takano",
+        "e_detective_sogawa",
+        "e_detective_sugita",
+        "e_detective_okumura",
+        "e_detective_hirota",
+        "e_masayoshi_sato",
+        "e_superintendent_general_hakuba",
+        "e_inspector_yuminaga",
+        "e_inspector_momose",
+        "e_detective_terashima",
+        "e_detective_kojima",
+        "e_detective_miyazaki",
+        "e_detective_tomokawa",
+        "e_detective_yama",
+        "e_inspector_yuminaga_s_assistant",
+        "e_kyohei_nishimura",
+        "e_detective_tamura",
+        "e_detective_kurumazaki",
+        "e_detective_tsukumo",
+        "e_tomonori_ogawara",
+        "e_tamekichi_matsushiro",
+        "e_shoji_terabayashi",
+        "e_jinpei_matsuda",
+        "e_kenji_hagiwara",
+        "e_wataru_date"
+      ]
+    },
+    {
+      "id": "g_regional_police",
+      "name": {
+        "en": "Prefectural police",
+        "zh": "各地警察"
+      },
+      "members": [
+        "e_heizo_hattori",
+        "e_ginshiro_toyama",
+        "e_goro_otaki",
+        "e_kansuke_yamato",
+        "e_yui_uehara",
+        "e_taka_aki_morofushi",
+        "e_jugo_yokomizo",
+        "e_sango_yokomizo",
+        "e_chihaya_hagiwara",
+        "e_misao_yamamura",
+        "e_tsuyoshi_shikatsuno",
+        "e_fumimaro_ayanokoji"
+      ]
+    },
+    {
+      "id": "g_mysterious",
+      "name": {
+        "en": "Unidentified figures",
+        "zh": "身份未明的神秘人物"
+      },
+      "members": [
+        "e_mysterious_old_man_with_bird",
+        "e_mysterious_old_man",
+        "e_mysterious_man_with_sunglasses",
+        "e_mysterious_old_woman"
+      ]
+    },
+    {
+      "id": "g_others",
+      "name": {
+        "en": "Friends and others",
+        "zh": "亲友与其他"
+      },
+      "members": [
+        "e_yoko_okino",
+        "e_azusa_enomoto",
+        "e_tomoaki_araide",
+        "e_momiji_ooka",
+        "e_muga_iori",
+        "e_natalie_kuruma",
+        "e_ryusuke_higo",
+        "e_hideo_akagi",
+        "e_takahiro_sanada",
+        "e_suguru_itakura",
+        "e_sakurako_yonehara"
+      ]
     }
   ]
 }

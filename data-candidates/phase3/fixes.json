@@ -1,6 +1,6 @@
 {
   "_comment": "Phase 3 gate 2 structural fixes. Applied by scripts/relations/merge.ts to a preview copy only; public/conan-data.json is untouched until review passes.",
-  "decisions": "Coordinator answers 2026-12-03: (1) add first-generation Kid p_toichi_kid, p_kaitou_kid joins Kaito as second Kid; (2) keep Irish (Movie 13) and Curaçao (Movie 20) with canon: movie; (3) faction corrections only listed in DIFF.md (see proposals), not applied.",
+  "decisions": "Coordinator answers 2026-12-03: (1) add first-generation Kid p_toichi_kid, p_kaitou_kid joins Kaito as second Kid; (2) keep Irish (Movie 13) and Curaçao (Movie 20) with canon: movie; (3) faction corrections only listed in DIFF.md (see proposals), not applied. Gate 2 review 2026-12-03: all proposals approved (factions, sub-factions OSAKA_PD/NAGANO_PD/OTHER_PD/BO_RESEARCHER, canon movie for six more entities, canon magic_kaito for Akako, link type other).",
   "ops": [
     {
       "id": "fix-merge-scotch",
@@ -747,6 +747,214 @@
         }
       },
       "why": "p_akai_bo 是 hiddenUntilRevealed 身份，UI 本来就不会提前显示；补上是为了通过新增的「关系不能早于隐藏身份揭晓」检查。"
+    },
+    {
+      "id": "fix-factions",
+      "op": "patchPersonas",
+      "confidence": "high",
+      "summary": "阵营/子阵营修正（关口 2 验收批准，见 proposals.json）",
+      "items": [
+        {
+          "persona": "p_hiromitsu_morofushi",
+          "patch": {
+            "sub_faction": "PSB"
+          }
+        },
+        {
+          "persona": "p_yuya_kazami",
+          "patch": {
+            "sub_faction": "PSB"
+          }
+        },
+        {
+          "persona": "p_ethan_hondou",
+          "patch": {
+            "sub_faction": "CIA"
+          }
+        },
+        {
+          "persona": "p_tsutomu_akai",
+          "patch": {
+            "sub_faction": "MI6"
+          }
+        },
+        {
+          "persona": "p_mary_sera",
+          "patch": {
+            "sub_faction": "MI6"
+          }
+        },
+        {
+          "persona": "p_amanda_hughes",
+          "patch": {
+            "faction": "OTHER",
+            "sub_faction": null
+          }
+        },
+        {
+          "persona": "p_kaito_kuroba",
+          "patch": {
+            "faction": "OTHER",
+            "sub_faction": "MAGIC_KAITO"
+          }
+        },
+        {
+          "persona": "p_toichi_kuroba",
+          "patch": {
+            "faction": "OTHER",
+            "sub_faction": null
+          }
+        },
+        {
+          "persona": "p_kanenori_wakita",
+          "patch": {
+            "faction": "OTHER",
+            "sub_faction": null
+          }
+        },
+        {
+          "persona": "p_atsushi_miyano",
+          "patch": {
+            "faction": "OTHER",
+            "sub_faction": "BO_RESEARCHER"
+          }
+        },
+        {
+          "persona": "p_elena_miyano",
+          "patch": {
+            "faction": "OTHER",
+            "sub_faction": "BO_RESEARCHER"
+          }
+        },
+        {
+          "persona": "p_heizo_hattori",
+          "patch": {
+            "sub_faction": "OSAKA_PD"
+          }
+        },
+        {
+          "persona": "p_ginshiro_toyama",
+          "patch": {
+            "sub_faction": "OSAKA_PD"
+          }
+        },
+        {
+          "persona": "p_goro_otaki",
+          "patch": {
+            "sub_faction": "OSAKA_PD"
+          }
+        },
+        {
+          "persona": "p_kansuke_yamato",
+          "patch": {
+            "sub_faction": "NAGANO_PD"
+          }
+        },
+        {
+          "persona": "p_yui_uehara",
+          "patch": {
+            "sub_faction": "NAGANO_PD"
+          }
+        },
+        {
+          "persona": "p_taka_aki_morofushi",
+          "patch": {
+            "sub_faction": "NAGANO_PD"
+          }
+        },
+        {
+          "persona": "p_jugo_yokomizo",
+          "patch": {
+            "sub_faction": "OTHER_PD"
+          }
+        },
+        {
+          "persona": "p_chihaya_hagiwara",
+          "patch": {
+            "sub_faction": "OTHER_PD"
+          }
+        },
+        {
+          "persona": "p_sango_yokomizo",
+          "patch": {
+            "sub_faction": "OTHER_PD"
+          }
+        },
+        {
+          "persona": "p_misao_yamamura",
+          "patch": {
+            "sub_faction": "OTHER_PD"
+          }
+        },
+        {
+          "persona": "p_tsuyoshi_shikatsuno",
+          "patch": {
+            "sub_faction": "OTHER_PD"
+          }
+        },
+        {
+          "persona": "p_fumimaro_ayanokoji",
+          "patch": {
+            "sub_faction": "OTHER_PD"
+          }
+        },
+        {
+          "persona": "p_scotch",
+          "patch": {
+            "sub_faction": "BO_OUTER"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fix-canon",
+      "op": "patchEntities",
+      "confidence": "high",
+      "summary": "canon 标记（关口 2 验收批准）：剧场版人物 movie，《魔术快斗》人物 magic_kaito",
+      "items": [
+        {
+          "entity": "e_riesling",
+          "patch": {
+            "canon": "movie"
+          }
+        },
+        {
+          "entity": "e_masaaki_okakura",
+          "patch": {
+            "canon": "movie"
+          }
+        },
+        {
+          "entity": "e_yoshiaki_hara",
+          "patch": {
+            "canon": "movie"
+          }
+        },
+        {
+          "entity": "e_tsuyoshi_shikatsuno",
+          "patch": {
+            "canon": "movie"
+          }
+        },
+        {
+          "entity": "e_tadayoshi_uno",
+          "patch": {
+            "canon": "movie"
+          }
+        },
+        {
+          "entity": "e_toshio_moroboshi",
+          "patch": {
+            "canon": "movie"
+          }
+        },
+        {
+          "entity": "e_akako_koizumi",
+          "patch": {
+            "canon": "magic_kaito"
+          }
+        }
+      ]
     },
     {
       "id": "fix-canon-irish-curacao",

@@ -3,6 +3,7 @@
  *
  * Usage:
  *   npx tsx scripts/relations/merge.ts diff    # writes data-candidates/phase3/{relations.json,DIFF.md} and a validated preview
+ *   npx tsx scripts/relations/merge.ts diff --base <old data.json> --base-app <old appearances.json>  # same, against the pre-merge files
  *   npx tsx scripts/relations/merge.ts apply   # writes public/conan-data.json + public/appearances.json (only after review!)
  *
  * Inputs (all under data-candidates/phase3/):
@@ -28,8 +29,12 @@ const DATA_FILE = path.join(ROOT, 'public/conan-data.json');
 const APP_FILE = path.join(ROOT, 'public/appearances.json');
 const readJson = (f: string) => JSON.parse(fs.readFileSync(f, 'utf-8'));
 
-const base = readJson(DATA_FILE);
-const baseApp = readJson(APP_FILE);
+// --base <data.json> --base-app <appearances.json>: rebuild the diff against the pre-merge files
+// (e.g. `git show origin/main:public/conan-data.json`) after `apply` has been run once.
+const arg = (name: string) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
+if (mode === 'apply' && arg('--base')) throw new Error('apply always starts from public/conan-data.json');
+const base = readJson(arg('--base') ?? DATA_FILE);
+const baseApp = readJson(arg('--base-app') ?? APP_FILE);
 const fixes = readJson(path.join(P3, 'fixes.json'));
 const groups = readJson(path.join(P3, 'groups.json')).groups;
 const proposals = readJson(path.join(P3, 'proposals.json'));
@@ -135,6 +140,25 @@ for (const op of fixes.ops) {
       ch();
       break;
     }
+    case 'patchPersonas': {
+      const own = personaOwner();
+      for (const it of op.items) {
+        const e = own.get(it.persona);
+        if (!e) throw new Error(`${op.id}: unknown persona ${it.persona}`);
+        const p = e.personas.find((x: any) => x.persona_id === it.persona);
+        const old = `${p.faction}${p.sub_faction ? ' / ' + p.sub_faction : ''}`;
+        for (const [k, v] of Object.entries(it.patch)) { if (v === null) delete p[k]; else p[k] = v; }
+        changes.push({ id: `${op.id}:${it.persona}`, kind: 'faction', confidence: op.confidence, summary: `${it.persona}（${p.name.zh}）：${old} → ${p.faction}${p.sub_faction ? ' / ' + p.sub_faction : ''}` });
+      }
+      break;
+    }
+    case 'patchEntities': {
+      for (const it of op.items) {
+        Object.assign(entity(it.entity), it.patch);
+        changes.push({ id: `${op.id}:${it.entity}`, kind: 'canon', confidence: op.confidence, summary: `${it.entity}（${entity(it.entity).true_name.zh}）：${JSON.stringify(it.patch)}` });
+      }
+      break;
+    }
     case 'note':
       ch();
       break;
@@ -220,10 +244,15 @@ for (const raw of tsv) {
   for (const pid of [src, tgt]) {
     const p = allPersonas.get(pid);
     if (!p.hiddenUntilRevealed || !p.revealedAt) continue;
+    // Only raise the media the link already has; a medium the link leaves open stays open
+    // (it is converted through the mapping), so one character's episode number is never put on
+    // a link whose other end has no TV episode (e.g. Kazami: Movie 20 / File 998).
+    // Hidden personas are not drawn at all before their reveal, so their links cannot leak.
+    const fresh = !revealedAt;
     const r = (revealedAt ??= {});
     let bumped = false;
     for (const k of ['episodeIndex', 'chapterIndex'] as const)
-      if (p.revealedAt[k] !== undefined && (r[k] === undefined || r[k] < p.revealedAt[k])) { r[k] = p.revealedAt[k]; bumped = true; }
+      if (p.revealedAt[k] !== undefined && (fresh || r[k] !== undefined) && (r[k] === undefined || r[k] < p.revealedAt[k])) { r[k] = p.revealedAt[k]; bumped = true; }
     if (bumped) basis += `；不早于 ${pid} 的揭晓点`;
   }
   const key = relKey(src, tgt, type);
@@ -281,7 +310,7 @@ const L: string[] = [];
 const newLinks = relCandidates.length, totalLinks = data.links.length;
 const byConf = (c: string) => relCandidates.filter(r => r.confidence === c).length;
 L.push('# 第三期 · 关口 2：人物关系候选数据 diff', '');
-L.push('由 `npx tsx scripts/relations/merge.ts diff` 生成，请勿手改。候选只写进预览文件，**`public/conan-data.json` 尚未改动**。', '');
+L.push('由 `npx tsx scripts/relations/merge.ts diff` 生成，请勿手改。关口 2 验收通过后已用 `merge.ts apply` 合进 `public/conan-data.json`（diff 以合并前的 main 为基准：`--base`）。', '');
 L.push('来源：Detective Conan World wiki，经第一期 MediaWiki 客户端（`scripts/bo-timeline/mw-client.ts`：同一 User-Agent、≤1 请求/秒、`scripts/cache/` 缓存）读取。每条关系都附页面和 revid；label 是自己写的中文概括，不是 wiki 原文。', '');
 L.push('## 总览', '');
 L.push(`- 关系：现有 ${base.links.length} 条 + 新增 ${newLinks} 条 = **${totalLinks} 条**（high ${byConf('high')} / medium ${byConf('medium')} / low ${byConf('low')}）`);
@@ -299,11 +328,12 @@ L.push(`## 低置信度条目（${lowRel.length + lowFix.length}）`, '');
 if (lowFix.length) L.push(...fixHead, ...lowFix.map(fixRow), '');
 if (lowRel.length) L.push(...relHead, ...lowRel.map(relRow), '');
 
-L.push('## 结构性修复（fixes.json）', '', ...fixHead, ...changes.filter(c => c.kind !== 'renameZh' && c.kind !== 'patchNames').map(fixRow), '');
+L.push('## 结构性修复（fixes.json）', '', ...fixHead, ...changes.filter(c => !['renameZh', 'patchNames', 'faction', 'canon'].includes(c.kind)).map(fixRow), '');
+L.push('## 阵营 / canon 修正（fixes.json）', '', ...fixHead, ...changes.filter(c => c.kind === 'faction' || c.kind === 'canon').map(fixRow), '');
 L.push('## 中文名 / 日文名修正', '', ...fixHead, ...changes.filter(c => c.kind === 'renameZh' || c.kind === 'patchNames').map(fixRow), '');
 L.push('validate-data 新增检查：中文名里不能有假名或日文/繁体字形（附对照表）；日文名不能残留 undefined、括号罗马字或脚注；关系不能早于两端被隐藏身份的揭晓点；每个 entity 至少一条关系或属于一个 group（UI 可找到）。', '');
 
-L.push('## 待验收的修正建议（proposals.json，**未应用**）', '');
+L.push('## 修正建议（proposals.json；关口 2 验收已全部批准，由 fix-factions / fix-canon 应用）', '');
 L.push('| 对象 | 现状 | 建议 | wiki 依据 |', '|---|---|---|---|');
 for (const p of proposals.items) L.push(`| \`${p.target}\` ${esc(p.name)} | ${esc(p.current)} | ${esc(p.proposed)} | ${esc(p.evidence)} |`);
 L.push('');

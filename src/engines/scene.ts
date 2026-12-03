@@ -217,6 +217,7 @@ const LINK_TYPE_LABELS: Record<Link['type'], string> = {
   friendship: '友情',
   superior_subordinate: '上下级',
   classmate: '同期',
+  other: '其他',
 };
 
 function displayName(p: Persona): string {

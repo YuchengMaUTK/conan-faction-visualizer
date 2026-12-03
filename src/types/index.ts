@@ -195,8 +195,8 @@ export interface Entity {
   age?: number | null;
   /** 家庭关系 */
   relatives?: Relative[];
-  /** 非正篇来源。movie = 只在剧场版出现：默认显示，不受正篇集数/话数的防剧透进度限制 */
-  canon?: 'movie';
+  /** 非正篇来源。movie = 只在剧场版出现，magic_kaito = 只在《魔术快斗》出现：默认显示，不受正篇集数/话数的防剧透进度限制 */
+  canon?: 'movie' | 'magic_kaito';
 }
 
 /** 人物群组（UI 快捷入口，如赤井一家、警校组） */
@@ -223,7 +223,8 @@ export type LinkType =
   | 'rivalry'              // 对手/敌对
   | 'friendship'           // 友情
   | 'superior_subordinate' // 上下级
-  | 'classmate';           // 同期/同学（如警校组）
+  | 'classmate'            // 同期/同学（如警校组）
+  | 'other';               // 说不清的关系（只在别的类型都不合适时用）
 
 /** 关系边 — 绑定在 Persona 之间 */
 export interface Link {
