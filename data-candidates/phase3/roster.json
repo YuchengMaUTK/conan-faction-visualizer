@@ -1,0 +1,350 @@
+{
+ "_comment": "Phase 3 main characters (gate 1 roster, 80 + 5 added in review). Used for the coverage check in merge.ts.",
+ "roster": [
+  {
+   "entity": "e_akai",
+   "group": "赤井一家"
+  },
+  {
+   "entity": "e_masumi_sera",
+   "group": "赤井一家"
+  },
+  {
+   "entity": "e_shukichi_haneda",
+   "group": "赤井一家"
+  },
+  {
+   "entity": "e_mary_sera",
+   "group": "赤井一家"
+  },
+  {
+   "entity": "e_tsutomu_akai",
+   "group": "赤井一家"
+  },
+  {
+   "entity": "e_furuya",
+   "group": "警校组"
+  },
+  {
+   "entity": "e_hiromitsu_morofushi",
+   "group": "警校组"
+  },
+  {
+   "entity": "e_jinpei_matsuda",
+   "group": "警校组"
+  },
+  {
+   "entity": "e_kenji_hagiwara",
+   "group": "警校组"
+  },
+  {
+   "entity": "e_wataru_date",
+   "group": "警校组"
+  },
+  {
+   "entity": "e_yusaku_kudo",
+   "group": "工藤家"
+  },
+  {
+   "entity": "e_shinichi",
+   "group": "工藤家"
+  },
+  {
+   "entity": "e_yukiko_kudo",
+   "group": "工藤家"
+  },
+  {
+   "entity": "e_kogoro",
+   "group": "毛利家"
+  },
+  {
+   "entity": "e_eri_kisaki",
+   "group": "毛利家"
+  },
+  {
+   "entity": "e_ran",
+   "group": "毛利家"
+  },
+  {
+   "entity": "e_heiji",
+   "group": "服部家 / 远山家"
+  },
+  {
+   "entity": "e_heizo_hattori",
+   "group": "服部家 / 远山家"
+  },
+  {
+   "entity": "e_shizuka_hattori",
+   "group": "服部家 / 远山家"
+  },
+  {
+   "entity": "e_kazuha_toyama",
+   "group": "服部家 / 远山家"
+  },
+  {
+   "entity": "e_ginshiro_toyama",
+   "group": "服部家 / 远山家"
+  },
+  {
+   "entity": "e_sonoko_suzuki",
+   "group": "铃木家"
+  },
+  {
+   "entity": "e_jirokichi_suzuki",
+   "group": "铃木家"
+  },
+  {
+   "entity": "e_shiro_suzuki",
+   "group": "铃木家"
+  },
+  {
+   "entity": "e_tomoko_suzuki",
+   "group": "铃木家"
+  },
+  {
+   "entity": "e_ayako_suzuki",
+   "group": "铃木家"
+  },
+  {
+   "entity": "e_makoto_kyogoku",
+   "group": "铃木家"
+  },
+  {
+   "entity": "e_kaito_kuroba",
+   "group": "黑羽家 / 怪盗基德"
+  },
+  {
+   "entity": "e_toichi_kuroba",
+   "group": "黑羽家 / 怪盗基德"
+  },
+  {
+   "entity": "e_chikage_kuroba",
+   "group": "黑羽家 / 怪盗基德"
+  },
+  {
+   "entity": "e_konosuke_jii",
+   "group": "黑羽家 / 怪盗基德"
+  },
+  {
+   "entity": "e_aoko_nakamori",
+   "group": "黑羽家 / 怪盗基德"
+  },
+  {
+   "entity": "e_ginzo_nakamori",
+   "group": "黑羽家 / 怪盗基德"
+  },
+  {
+   "entity": "e_atsushi_miyano",
+   "group": "宫野家"
+  },
+  {
+   "entity": "e_elena_miyano",
+   "group": "宫野家"
+  },
+  {
+   "entity": "e_akemi",
+   "group": "宫野家"
+  },
+  {
+   "entity": "e_miyano_shiho",
+   "group": "宫野家"
+  },
+  {
+   "entity": "e_jodie",
+   "group": "FBI"
+  },
+  {
+   "entity": "e_james_black",
+   "group": "FBI"
+  },
+  {
+   "entity": "e_andre_camel",
+   "group": "FBI"
+  },
+  {
+   "entity": "e_yuya_kazami",
+   "group": "公安"
+  },
+  {
+   "entity": "e_hyoue_kuroda",
+   "group": "公安"
+  },
+  {
+   "entity": "e_hondou",
+   "group": "CIA / 本堂家"
+  },
+  {
+   "entity": "e_ethan_hondou",
+   "group": "CIA / 本堂家"
+  },
+  {
+   "entity": "e_eisuke_hondou",
+   "group": "CIA / 本堂家"
+  },
+  {
+   "entity": "e_juzo_megure",
+   "group": "警视厅"
+  },
+  {
+   "entity": "e_takagi",
+   "group": "警视厅"
+  },
+  {
+   "entity": "e_sato",
+   "group": "警视厅"
+  },
+  {
+   "entity": "e_ninzaburo_shiratori",
+   "group": "警视厅"
+  },
+  {
+   "entity": "e_kazunobu_chiba",
+   "group": "警视厅"
+  },
+  {
+   "entity": "e_naeko_miike",
+   "group": "警视厅"
+  },
+  {
+   "entity": "e_yumi_miyamoto",
+   "group": "警视厅"
+  },
+  {
+   "entity": "e_kiyonaga_matsumoto",
+   "group": "警视厅"
+  },
+  {
+   "entity": "e_ayumi_yoshida",
+   "group": "少年侦探团 / 阿笠"
+  },
+  {
+   "entity": "e_mitsuhiko_tsuburaya",
+   "group": "少年侦探团 / 阿笠"
+  },
+  {
+   "entity": "e_genta_kojima",
+   "group": "少年侦探团 / 阿笠"
+  },
+  {
+   "entity": "e_hiroshi_agasa",
+   "group": "少年侦探团 / 阿笠"
+  },
+  {
+   "entity": "e_gin",
+   "group": "黑衣组织"
+  },
+  {
+   "entity": "e_vodka",
+   "group": "黑衣组织"
+  },
+  {
+   "entity": "e_vermouth",
+   "group": "黑衣组织"
+  },
+  {
+   "entity": "e_chianti",
+   "group": "黑衣组织"
+  },
+  {
+   "entity": "e_korn",
+   "group": "黑衣组织"
+  },
+  {
+   "entity": "e_calvados",
+   "group": "黑衣组织"
+  },
+  {
+   "entity": "e_tequila",
+   "group": "黑衣组织"
+  },
+  {
+   "entity": "e_pisco",
+   "group": "黑衣组织"
+  },
+  {
+   "entity": "e_irish",
+   "group": "黑衣组织"
+  },
+  {
+   "entity": "e_curacao",
+   "group": "黑衣组织"
+  },
+  {
+   "entity": "e_renya_karasuma",
+   "group": "黑衣组织"
+  },
+  {
+   "entity": "e_kanenori_wakita",
+   "group": "朗姆相关"
+  },
+  {
+   "entity": "e_rumi_wakasa",
+   "group": "朗姆相关"
+  },
+  {
+   "entity": "e_kohji_haneda",
+   "group": "朗姆相关"
+  },
+  {
+   "entity": "e_amanda_hughes",
+   "group": "朗姆相关"
+  },
+  {
+   "entity": "e_taka_aki_morofushi",
+   "group": "长野县警 / 其他亲属"
+  },
+  {
+   "entity": "e_chihaya_hagiwara",
+   "group": "长野县警 / 其他亲属"
+  },
+  {
+   "entity": "e_kansuke_yamato",
+   "group": "长野县警 / 其他亲属"
+  },
+  {
+   "entity": "e_yui_uehara",
+   "group": "长野县警 / 其他亲属"
+  },
+  {
+   "entity": "e_tomoaki_araide",
+   "group": "其他常驻"
+  },
+  {
+   "entity": "e_azusa_enomoto",
+   "group": "其他常驻"
+  },
+  {
+   "entity": "e_momiji_ooka",
+   "group": "其他常驻"
+  },
+  {
+   "entity": "e_saguru_hakuba",
+   "group": "其他常驻"
+  },
+  {
+   "entity": "e_hachizo_onizuka",
+   "group": "警校组",
+   "added": "gate1-review"
+  },
+  {
+   "entity": "e_natalie_kuruma",
+   "group": "警校组",
+   "added": "gate1-review"
+  },
+  {
+   "entity": "e_akako_koizumi",
+   "group": "黑羽家 / 怪盗基德",
+   "added": "gate1-review"
+  },
+  {
+   "entity": "e_muga_iori",
+   "group": "其他常驻",
+   "added": "gate1-review"
+  },
+  {
+   "entity": "e_sumiko_kobayashi",
+   "group": "少年侦探团 / 阿笠",
+   "added": "gate1-review"
+  }
+ ]
+}

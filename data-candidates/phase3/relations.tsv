@@ -1,0 +1,269 @@
+# id | src | tgt | type | 中文 label | English label | wiki page | reveal | confidence | note
+## 赤井一家
+akai-01|p_akai_fbi|p_masumi_sera|family|兄妹（秀一是长兄）|Siblings (eldest brother)|Masumi_Sera|ch=821;ep=704|high|wiki：世良在神秘列车篇对质假赤井、说梦话时揭晓是赤井的妹妹（Manga File 821，动画 700–704，取该篇最后一集）。
+akai-02|p_akai_fbi|p_shukichi_haneda|family|兄弟（秀吉是二哥）|Brothers|Shukichi_Haneda|ch=974;ep=882|high|wiki：「海边的偶遇」篇（Manga 972–974，动画 881–882）回忆十年前赤井家一家四口，秀吉以二哥身份出现；取该篇最后一话/集。
+akai-03|p_masumi_sera|p_shukichi_haneda|family|兄妹（秀吉是二哥）|Siblings|Masumi_Sera|ch=974;ep=882|high|世良此前只提到"二哥"，身份在「海边的偶遇」篇（972–974 / 881–882）随回忆揭晓。
+akai-04|p_mary_sera|p_akai_fbi|family|母子（长子）|Mother and eldest son|Mary_Sera|ch=972;ep=882|high|wiki Mary Sera：「In file 972, Mary is revealed to be the Akai family's mother」。动画取该篇最后一集 882。
+akai-05|p_mary_sera|p_shukichi_haneda|family|母子（次子）|Mother and second son|Mary_Sera|ch=974;ep=882|high|同上，「海边的偶遇」篇。
+akai-06|p_mary_sera|p_masumi_sera|family|母女|Mother and daughter|Mary_Sera|ch=972;ep=882|high|File 972 揭晓玛丽是赤井家的母亲（此前只以"领域外的妹妹"身份出现）。
+akai-07|p_tsutomu_akai|p_mary_sera|family|夫妻|Husband and wife|Tsutomu_Akai|ch=974;ep=882|high|务武首次登场即 File 974 / 动画 881（「海边的偶遇」篇回忆）。
+akai-08|p_tsutomu_akai|p_akai_fbi|family|父子（长子，父亲失踪成为他加入FBI的动机）|Father and eldest son|Tsutomu_Akai|ch=974;ep=882|high|同上。
+akai-09|p_tsutomu_akai|p_shukichi_haneda|family|父子（次子）|Father and second son|Tsutomu_Akai|ch=974;ep=882|high|同上。
+akai-10|p_tsutomu_akai|p_masumi_sera|family|父女（真纯出生前父亲已失踪）|Father and daughter|Tsutomu_Akai|ch=974;ep=882|high|同上。
+akai-11|p_mary_sera|p_elena_miyano|family|姐妹（玛丽是姐姐）|Sisters|Mary_Sera|ch=1049;ep=1046|high|wiki：File 1049 回忆里贝尔摩德对玛丽说"你妹妹造的毒药"，正式确认两人是姐妹（「姐妹的生日派对」篇 1047–1050 / 1045–1046）。
+akai-12|p_akai_fbi|p_miyano_shiho|family|表兄妹|Cousins|Shuichi_Akai|ch=1049;ep=1046|high|由玛丽与艾莲娜是姐妹推出，wiki 两人页面 relatives 均列为 cousin；揭晓时间同 akai-11。
+akai-13|p_akai_fbi|p_akemi|family|表兄妹|Cousins|Shuichi_Akai|ch=1049;ep=1046|high|同上（两人另有已存在的恋人关系）。
+akai-14|p_masumi_sera|p_miyano_shiho|family|表姐妹|Cousins|Masumi_Sera|ch=1049;ep=1046|high|同上。
+akai-15|p_masumi_sera|p_akemi|family|表姐妹|Cousins|Masumi_Sera|ch=1049;ep=1046|high|同上。
+akai-16|p_shukichi_haneda|p_miyano_shiho|family|表兄妹|Cousins|Shukichi_Haneda|ch=1049;ep=1046|high|同上。
+akai-17|p_shukichi_haneda|p_akemi|family|表兄妹|Cousins|Shukichi_Haneda|ch=1049;ep=1046|high|同上。
+akai-18|p_mary_sera|p_miyano_shiho|family|姨妈与外甥女|Aunt and niece|Mary_Sera|ch=1049;ep=1046|high|同上。
+akai-19|p_mary_sera|p_akemi|family|姨妈与外甥女|Aunt and niece|Mary_Sera|ch=1049;ep=1046|high|同上。
+akai-20|p_elena_miyano|p_akai_fbi|family|姨妈与外甥|Aunt and nephew|Elena_Miyano|ch=1049;ep=1046|high|同上。
+akai-21|p_elena_miyano|p_masumi_sera|family|姨妈与外甥女|Aunt and niece|Elena_Miyano|ch=1049;ep=1046|high|同上。
+akai-22|p_elena_miyano|p_shukichi_haneda|family|姨妈与外甥|Aunt and nephew|Elena_Miyano|ch=1049;ep=1046|high|同上。
+akai-23|p_shukichi_haneda|p_kohji_haneda|family|没有血缘的兄弟（秀吉敬重的棋士）|Brothers, not by blood|Kohji_Haneda|ch=947;ep=850|high|wiki：「秀吉的信封」篇（Manga 947，动画 850）秀吉在电话里提到浩司。
+akai-24|p_akai_fbi|p_james_black|superior_subordinate|FBI 上司与部下|FBI boss and agent|James_Black|fa|high|两人同为 FBI 的关系自詹姆斯登场起即交代。
+akai-25|p_akai_fbi|p_andre_camel|colleague|FBI 同事（卡迈尔因当年失误对赤井心怀愧疚）|FBI colleagues|Andre_Camel|fa|high|
+akai-26|p_akai_fbi|p_kir|colleague|与 FBI 秘密合作的卧底|Secret cooperation with the FBI|Shuichi_Akai|ch=604;ep=500|high|水无怜奈的 CIA 身份及与 FBI 的合作在 Kir 押送篇揭晓（与 p_hondou 身份揭晓时间一致）。
+akai-27|p_akai_okiya|p_hiroshi_agasa|friendship|邻居兼协助者（博士帮他变装成冲矢昴）|Neighbour and helper|Hiroshi_Agasa|ch=897;ep=783|high|冲矢昴=赤井在绯色篇（Manga 894–898，动画 781–783）揭晓，阿笠协助变装同时交代。
+akai-28|p_yukiko_kudo|p_akai_okiya|master_apprentice|教他易容和做菜|Taught him disguise and cooking|Yukiko_Kudo|ch=897;ep=783|high|同上。
+akai-29|p_akai_bo|p_scotch|colleague|组织时期一同执行狙击任务|Missions together in the Organization|Hiromitsu_Morofushi|ch=938;ep=837|high|wiki：「不和的少女乐队」篇（Manga 936–938，动画 836–837）世良回忆四年前在车站见到赤井与苏格兰背着贝斯包同行。
+akai-30|p_akai_bo|p_furuya_bourbon|colleague|组织时期的同僚（莱伊、波本、苏格兰同组）|Fellow members in the Organization|Rei_Furuya|ch=938;ep=837|medium|同上一篇揭示三人曾在同一站台；三人同组执行任务是 wiki 的推测（"it's possible they were on a mission together"）。
+## 警校组
+psa-01|p_furuya_psb|p_hiromitsu_morofushi|classmate|警校同期|Police Academy classmates|Kenji_Hagiwara|ch=1021;ep=984|high|wiki：「基德与妖精之唇」篇 File 1021 / 动画 984 的回忆里警校五人同框。
+psa-02|p_furuya_psb|p_jinpei_matsuda|classmate|警校同期（松田教过他拆弹）|Police Academy classmates|Jinpei_Matsuda|ch=1021;ep=984|high|同上。
+psa-03|p_furuya_psb|p_kenji_hagiwara|classmate|警校同期（萩原教过他开车）|Police Academy classmates|Kenji_Hagiwara|ch=1021;ep=984|high|同上。
+psa-04|p_furuya_psb|p_wataru_date|classmate|警校同期（降谷第一，伊达第二）|Police Academy classmates|Wataru_Date|ch=1021;ep=984|high|同上。
+psa-05|p_hiromitsu_morofushi|p_jinpei_matsuda|classmate|警校同期|Police Academy classmates|Hiromitsu_Morofushi|ch=1021;ep=984|high|同上。
+psa-06|p_hiromitsu_morofushi|p_kenji_hagiwara|classmate|警校同期|Police Academy classmates|Hiromitsu_Morofushi|ch=1021;ep=984|high|同上。
+psa-07|p_hiromitsu_morofushi|p_wataru_date|classmate|警校同期|Police Academy classmates|Hiromitsu_Morofushi|ch=1021;ep=984|high|同上。
+psa-08|p_jinpei_matsuda|p_kenji_hagiwara|classmate|警校同期|Police Academy classmates|Jinpei_Matsuda|ch=1021;ep=984|high|同上。
+psa-09|p_jinpei_matsuda|p_wataru_date|classmate|警校同期|Police Academy classmates|Jinpei_Matsuda|ch=1021;ep=984|high|同上。
+psa-10|p_kenji_hagiwara|p_wataru_date|classmate|警校同期|Police Academy classmates|Kenji_Hagiwara|ch=1021;ep=984|high|同上。
+psa-11|p_furuya_psb|p_hiromitsu_morofushi|friendship|发小，"Zero"与"Hiro"|Childhood best friends|Taka'aki_Morofushi|ch=1021;ep=984|high|wiki：同一篇里高明想起弟弟说在东京交了个叫"Zero"的朋友。
+psa-12|p_jinpei_matsuda|p_kenji_hagiwara|friendship|拆弹组搭档、挚友（萩原殉职）|Bomb squad partners and best friends|Jinpei_Matsuda|ch=373;ep=304|high|wiki：连续爆炸犯篇（Manga 369–373，动画 304）交代松田的挚友四年前死于爆炸。
+psa-13|p_hachizo_onizuka|p_furuya_psb|master_apprentice|警校教官与学员|Academy instructor and student|Hachizo_Onizuka|ch=1135;ep=1029|medium|鬼冢在正篇 File 1135 首次登场（萩原称他"鬼冢教官"）；动画取 wiki infobox 的首次登场 Episode 1029，wiki 未写明该集是否交代师生关系。
+psa-14|p_hachizo_onizuka|p_hiromitsu_morofushi|master_apprentice|警校教官与学员|Academy instructor and student|Hachizo_Onizuka|ch=1135;ep=1029|medium|同上。
+psa-15|p_hachizo_onizuka|p_jinpei_matsuda|master_apprentice|警校教官与学员（松田叫他"鬼公"）|Academy instructor and student|Hachizo_Onizuka|ch=1135;ep=1029|medium|同上。
+psa-16|p_hachizo_onizuka|p_kenji_hagiwara|master_apprentice|警校教官与学员|Academy instructor and student|Hachizo_Onizuka|ch=1135;ep=1029|medium|同上。
+psa-17|p_hachizo_onizuka|p_wataru_date|master_apprentice|警校教官与学员|Academy instructor and student|Hachizo_Onizuka|ch=1135;ep=1029|medium|同上。
+psa-18|p_taka_aki_morofushi|p_hiromitsu_morofushi|family|兄弟（高明是哥哥）|Brothers|Taka'aki_Morofushi|ch=1021;ep=984|high|wiki：「基德与妖精之唇」篇（1018–1021 / 983–984）揭晓苏格兰就是高明的弟弟诸伏景光。
+psa-19|p_scotch|p_masumi_sera|friendship|四年前在车站教她弹贝斯|Taught her bass at a station|Masumi_Sera|ch=938;ep=837|high|wiki：「不和的少女乐队」篇世良回忆。
+psa-20|p_hiromitsu_morofushi|p_yuya_kazami|colleague|公安同僚|Public Security comrades|Yuya_Kazami|fa|low|wiki 只写"Yuya Kazami was his comrade"，没有写在哪一话揭晓；暂取两人中较晚的首次登场，实际可能更晚。
+psa-21|p_hiromitsu_morofushi|p_misao_yamamura|friendship|儿时玩伴（叫他"Hiro酱"）|Childhood friends|Hiromitsu_Morofushi|ch=1084;ep=1124|high|wiki：长野群马县境杀人事件（Manga 1082–1084，动画 1123–1124）。
+psa-22|p_wataru_date|p_natalie_kuruma|romantic|恋人（伊达殉职后她轻生）|Lovers|Wataru_Date|ch=808;ep=683|high|wiki：「拼命的爱之广播」篇（Manga 804–808，动画 681–683），取该篇最后一话/集。
+psa-23|p_wataru_date|p_takagi|master_apprentice|带教前辈与后辈（"渉兄弟"）|Mentor and junior|Wataru_Date|fa|high|伊达首次登场的同一案件即交代他是高木的前辈。
+psa-24|p_jinpei_matsuda|p_sato|romantic|互有好感（松田殉职前留言）|Mutual feelings|Miwako_Sato|ch=373;ep=304|high|wiki：连续爆炸犯篇松田在摩天轮爆炸前给佐藤发短信。
+psa-25|p_jinpei_matsuda|p_chihaya_hagiwara|romantic|松田的初恋（单恋）|Matsuda's first love (one-sided)|Chihaya_Hagiwara|ch=1085;ep=1116|high|wiki：File 1085 提到松田喜欢千速（相亲派对杀人事件 1085–1087 / 1115–1116）。
+psa-26|p_kenji_hagiwara|p_chihaya_hagiwara|family|姐弟（千速是姐姐）|Sister and younger brother|Chihaya_Hagiwara|ch=1073;ep=1098|high|千速正篇首次登场 File 1073 / 动画 1098（wiki 另列 1038 为动画原创的童年形象，不采用）。
+akai-31|p_atsushi_miyano|p_mary_sera|family|姻亲（厚司是玛丽的妹夫）|In-laws|Atsushi_Miyano|ch=1049;ep=1046|high|由玛丽与艾莲娜是姐妹推出（File 1049），wiki relatives 列 sister-in-law。
+akai-32|p_tsutomu_akai|p_elena_miyano|family|姻亲（务武是艾莲娜的姐夫）|In-laws|Elena_Miyano|ch=1049;ep=1046|high|同上。
+akai-33|p_atsushi_miyano|p_akai_fbi|family|姨父与外甥|Uncle by marriage and nephew|Atsushi_Miyano|ch=1049;ep=1046|high|同上。
+akai-34|p_atsushi_miyano|p_masumi_sera|family|姨父与外甥女|Uncle by marriage and niece|Atsushi_Miyano|ch=1049;ep=1046|high|同上。
+akai-35|p_atsushi_miyano|p_shukichi_haneda|family|姨父与外甥|Uncle by marriage and nephew|Atsushi_Miyano|ch=1049;ep=1046|high|同上。
+akai-36|p_masumi_sera|p_conan|friendship|认定柯南就是新一，暗中留意他|Suspects he is Shinichi|Masumi_Sera|fa|high|
+akai-37|p_shukichi_haneda|p_conan|friendship|初次见面就信任柯南的推理|Trusted his deductions at once|Shukichi_Haneda|fa|high|
+## 降谷零
+rei-09|p_furuya_bourbon|p_masumi_sera|friendship|四年前在车站见过她，后来重逢|Saw her at a station four years ago|Rei_Furuya|ch=938;ep=837|medium|wiki：「不和的少女乐队」篇世良回忆四年前的车站；两人关系谈不上友情，类型较勉强。
+rei-01|p_furuya_amuro|p_elena_miyano|friendship|童年时常替他包扎伤口的"艾莲娜老师"|Elena, who patched him up as a child|Elena_Miyano|ch=824;ep=704|high|wiki Elena Miyano：神秘列车篇（Manga 821/823–824，动画 702/704）安室的回忆里艾莲娜叫他"零君"；取 824/704。
+rei-02|p_furuya_psb|p_akemi|friendship|儿时相识（明美带他去母亲的诊所）|Knew each other as children|Akemi_Miyano|ch=1011;ep=953|high|wiki：黑兔俱乐部篇（Manga 1011，动画 953「未解决的鸡尾酒」）回忆。
+rei-03|p_furuya_psb|p_yuya_kazami|superior_subordinate|公安上司与直属部下|PSB superior and subordinate|Yuya_Kazami|fa|medium|风见首次登场是剧场版第20部，正篇 File 998；动画首次登场 wiki 只写剧场版，揭晓点只给漫画话数，动画模式按映射换算。
+rei-04|p_hyoue_kuroda|p_furuya_psb|superior_subordinate|公安上司（叫他"波本"）|PSB superior|Hyoue_Kuroda|ch=1017;ep=974|high|wiki：女警连续杀人事件结尾（Manga 1014–1017，动画 972–974）黑田与安室通电话。剧场版第22部更早，但按正篇计。
+rei-05|p_furuya_amuro|p_azusa_enomoto|colleague|波洛咖啡店同事|Café Poirot co-workers|Azusa_Enomoto|fa|high|
+rei-06|p_furuya_bourbon|p_vermouth|colleague|情报搭档（贝尔摩德替他做赤井面具）|Intelligence partners|Vermouth|ch=824;ep=704|high|神秘列车篇两人合作追捕雪莉；与 p_furuya_bourbon 身份揭晓同篇。
+rei-07|p_furuya_amuro|p_conan|friendship|亦敌亦友，互相试探又互相保护|Wary allies|Rei_Furuya|fa|medium|wiki 描述关系逐渐变化，没有单一揭晓点；取安室首次登场。
+rei-08|p_furuya_bourbon|p_renya_karasuma|superior_subordinate|受 BOSS 之命搜寻雪莉|Sent by the boss to find Sherry|Renya_Karasuma|ch=1008;ep=942|high|BOSS 身份揭晓点同已有 p_renya_karasuma（File 1008 / 动画 942）。
+## 工藤家与黑羽家
+kudo-01|p_yusaku_kudo|p_yukiko_kudo|family|夫妻|Husband and wife|Yusaku_Kudo|fa|high|
+kudo-02|p_yusaku_kudo|p_shinichi|family|父子|Father and son|Yusaku_Kudo|fa|high|
+kudo-03|p_yukiko_kudo|p_shinichi|family|母子|Mother and son|Yukiko_Kudo|fa|high|
+kudo-04|p_toichi_kuroba|p_yusaku_kudo|family|双胞胎兄弟（盗一是哥哥）|Twin brothers (Toichi is older)|Toichi_Kuroba|ch=1126;ep=1120|medium|wiki Toichi Kuroba：「It is later revealed in movie 27 that Toichi and Yusaku are indeed twin brothers」。**来自剧场版第27部（2024-04-12 上映），不是正篇**；revealedAt 取上映后正篇的第一话/集：File 1126（2024-06-12）、Episode 1120（2024-04-13）。注意：wiki 引用的 2019 年长崎采访（Q39）挂在盗一"仍然活着"那一条上，不是双胞胎这条。
+kudo-05|p_shinichi|p_kaito_kuroba|family|堂兄弟|Cousins|Shinichi_Kudo|ch=1126;ep=1120|medium|由 kudo-04 推出，wiki 两人页面 relatives 均列 cousin；来源与揭晓点同 kudo-04（剧场版第27部，不是正篇）。
+kudo-06|p_yusaku_kudo|p_toichi_kid|rivalry|亦敌亦友，"怪盗基德"之名由优作所起|Friendly rivals; Yusaku named him Kaitou Kid|Yusaku_Kudo|ch=573;ep=473|high|wiki：「新一的童年冒险」篇（Manga 570–573，动画 472–473）柯南解开初代基德（黑羽盗一）留给父亲的暗号。
+kudo-07|p_shinichi|p_toichi_kid|friendship|儿时被他邀去寻宝（自称"弟弟"）|Treasure-hunt challenge in childhood|Toichi_Kuroba|ch=573;ep=473|high|同上。
+kudo-08|p_toichi_kuroba|p_kaito_kuroba|family|父子|Father and son|Toichi_Kuroba|ch=573;ep=473|medium|正篇里盗一的身份在「新一的童年冒险」篇交代（动画472–473有盗一与幼年快斗的回忆）；父子关系出自《魔术快斗》，正篇没有更早的明确揭晓点。
+kudo-09|p_toichi_kid|p_kaitou_kid|master_apprentice|父亲与继承者（初代与第二代基德）|First and second Kaitou Kid|Kaitou_Kid|ch=573;ep=473|medium|wiki Kaitou Kid：盗一是 original Kaitou Kid，快斗是第二代。正篇里"基德有前后两代"的揭晓点取 kudo-06 同篇。
+kudo-10|p_toichi_kuroba|p_chikage_kuroba|family|夫妻|Husband and wife|Toichi_Kuroba|fa|medium|千影只在动画 Episode 627 出场（《魔术快斗》角色），正篇漫画没有出场，章节模式按映射换算。
+kudo-11|p_chikage_kuroba|p_kaito_kuroba|family|母子|Mother and son|Chikage_Kuroba|fa|medium|同上。
+kudo-12|p_toichi_kuroba|p_konosuke_jii|friendship|忠实的助手兼老友|Loyal assistant and friend|Toichi_Kuroba|fa|high|
+kudo-13|p_konosuke_jii|p_kaitou_kid|colleague|基德的幕后助手|Kid's assistant|Kaitou_Kid|fa|high|
+kudo-14|p_kaito_kuroba|p_aoko_nakamori|romantic|青梅竹马|Childhood sweethearts|Kaito_Kuroba|fa|high|
+kudo-15|p_ginzo_nakamori|p_aoko_nakamori|family|父女|Father and daughter|Ginzo_Nakamori|fa|high|
+kudo-16|p_ginzo_nakamori|p_kaitou_kid|rivalry|专门追捕基德的警部|The inspector chasing Kid|Ginzo_Nakamori|fa|high|
+kudo-17|p_ginzo_nakamori|p_kaito_kuroba|friendship|看着长大的邻家孩子|Like a family friend|Ginzo_Nakamori|fa|medium|该关系主要出自《魔术快斗》；取两人在正篇的较晚首次登场。
+kudo-18|p_kaitou_kid|p_conan|rivalry|宿敌（侦探与怪盗）|Detective vs. thief|Kaito_Kuroba|fa|high|
+kudo-19|p_jirokichi_suzuki|p_kaitou_kid|rivalry|一心要抓住基德的财阀顾问|The tycoon obsessed with catching Kid|Jirokichi_Suzuki|fa|high|
+kudo-20|p_saguru_hakuba|p_kaito_kuroba|rivalry|怀疑他就是基德的同班侦探|Classmate detective who suspects him|Saguru_Hakuba|fa|high|
+kudo-21|p_akako_koizumi|p_kaito_kuroba|romantic|想让他拜倒的魔女（一厢情愿）|The witch who wants him to fall for her|Akako_Koizumi|none|low|wiki Akako Koizumi：状态写着"Non-existing (Detective Conan)"，首次登场只有《魔术快斗》第6话和 OVA 1，正篇没有集数/话数可用。暂不设 revealedAt（默认显示），请验收人决定是否另设处理。
+kudo-22|p_akako_koizumi|p_aoko_nakamori|rivalry|情敌|Love rivals|Akako_Koizumi|none|low|同上。
+kudo-23|p_saguru_hakuba|p_aoko_nakamori|friendship|同班同学（曾以她为赌注与快斗打赌）|Classmates|Saguru_Hakuba|fa|medium|主要出自《魔术快斗》。
+kudo-24|p_saguru_hakuba|p_ginzo_nakamori|colleague|互不服气的搜查搭档|Reluctant partners against Kid|Saguru_Hakuba|fa|medium|主要出自《魔术快斗》。
+kudo-25|p_superintendent_general_hakuba|p_saguru_hakuba|family|父子（警视总监与儿子）|Father and son|Saguru_Hakuba|fa|medium|白马总监只在《魔术快斗》有首次登场记录，取白马探在正篇的首次登场。
+kudo-26|p_ginzo_nakamori|p_midoriko_nakamori|family|夫妻|Husband and wife|Ginzo_Nakamori|fa|medium|碧子是《魔术快斗》角色，正篇无出场记录，取中森在正篇的首次登场。
+kudo-27|p_midoriko_nakamori|p_aoko_nakamori|family|母女|Mother and daughter|Aoko_Nakamori|fa|medium|同上。
+kudo-28|p_ginzo_nakamori|p_shintaro_chaki|superior_subordinate|上司与部下|Superior and subordinate|Ginzo_Nakamori|fa|high|
+kudo-29|p_yusaku_kudo|p_hiroshi_agasa|friendship|老友兼邻居|Old friends and neighbours|Hiroshi_Agasa|fa|high|
+kudo-30|p_yukiko_kudo|p_hiroshi_agasa|friendship|邻居，托他照看柯南|Neighbour who looks after Conan|Yukiko_Kudo|fa|high|
+kudo-31|p_shinichi|p_hiroshi_agasa|friendship|情同叔侄，最早知道他变小的人|Like an uncle; first to know his secret|Hiroshi_Agasa|fa|high|
+kudo-32|p_yukiko_kudo|p_eri_kisaki|friendship|多年好友兼"帝丹小姐"选美对手|Old friends and pageant rivals|Eri_Kisaki|fa|high|
+kudo-33|p_yukiko_kudo|p_ran|friendship|把兰当成未来儿媳|Treats Ran like a future daughter-in-law|Yukiko_Kudo|fa|high|
+kudo-34|p_juzo_megure|p_yusaku_kudo|friendship|遇到难案会请教他的老朋友|Friend he consults on hard cases|Juzo_Megure|fa|high|
+kudo-35|p_juzo_megure|p_shinichi|friendship|信赖的高中生侦探|Trusted high-school detective|Juzo_Megure|fa|high|
+kudo-36|p_vermouth|p_yusaku_kudo|rivalry|受朗姆之命调查优作|Investigated him on Rum's orders|Vermouth|ch=1060;ep=1072|high|wiki：「工藤优作的电视节目」篇（Manga 1058–1060，动画 1071–1072）结尾柯南发现假优作是贝尔摩德。
+## 毛利家
+mouri-17|p_eri_kisaki|p_conan|friendship|觉得柯南在案件里帮了大忙|Finds him a big help|Eri_Kisaki|fa|high|
+mouri-18|p_yukiko_kudo|p_kogoro|friendship|帝丹高中的老同学|Old high-school friends|Yukiko_Kudo|fa|high|
+mouri-19|p_ran|p_momiji_ooka|friendship|互留联系方式、客客气气的熟人|Polite acquaintances|Momiji_Ooka|fa|medium|wiki："acquainted but not close"，类型用 friendship 偏强。
+mouri-20|p_juzo_megure|p_sonoko_suzuki|friendship|曾以身挡下凶手救了园子|Shielded her from a killer|Juzo_Megure|fa|high|
+mouri-01|p_kogoro|p_eri_kisaki|family|夫妻（分居十年）|Husband and wife (separated)|Kogoro_Mouri|fa|high|
+mouri-02|p_kogoro|p_ran|family|父女|Father and daughter|Kogoro_Mouri|fa|high|
+mouri-03|p_eri_kisaki|p_ran|family|母女|Mother and daughter|Eri_Kisaki|fa|high|
+mouri-04|p_kogoro|p_conan|friendship|收留柯南的"监护人"|Took Conan in|Kogoro_Mouri|fa|high|
+mouri-05|p_kogoro|p_juzo_megure|colleague|当年在搜查一课的前辈与部下|Former colleagues in the police|Kogoro_Mouri|fa|high|
+mouri-06|p_kogoro|p_inspector_yuminaga|superior_subordinate|曾在火灾调查科当他的部下|Briefly his subordinate in arson|Kogoro_Mouri|fa|high|
+mouri-07|p_kogoro|p_yoko_okino|friendship|小五郎追捧的偶像|His idol|Kogoro_Mouri|fa|high|
+mouri-08|p_kogoro|p_shinichi|rivalry|看不惯的"侦探小子"|The detective brat he resents|Kogoro_Mouri|fa|high|
+mouri-09|p_ran|p_sonoko_suzuki|friendship|从小一起长大的挚友|Best friends since childhood|Ran_Mouri|fa|high|
+mouri-10|p_ran|p_kazuha_toyama|friendship|好友（起初误会她喜欢平次）|Friends|Ran_Mouri|fa|high|
+mouri-11|p_ran|p_heiji|friendship|好朋友|Good friends|Ran_Mouri|fa|high|
+mouri-12|p_ran|p_masumi_sera|friendship|同班好友（似乎小时候见过）|Classmates and friends|Masumi_Sera|fa|high|
+mouri-13|p_ran|p_jodie|friendship|英语老师（后来很喜欢她）|English teacher she grew to like|Jodie_Starling|fa|high|
+mouri-14|p_eisuke_hondou|p_ran|romantic|单恋兰|One-sided crush|Eisuke_Hondou|fa|high|
+mouri-15|p_ran|p_tomoaki_araide|friendship|篮球部临时教练，关系友好|Friendly; he coached her club|Tomoaki_Araide|fa|high|
+mouri-16|p_ran|p_hiroshi_agasa|friendship|从小常去玩的博士家|Like an uncle since childhood|Hiroshi_Agasa|fa|high|
+## 服部家 / 远山家
+hat-13|p_juzo_megure|p_heiji|friendship|嫌他插手，又认可他的推理|Annoyed but respects him|Juzo_Megure|fa|high|
+hat-14|p_sonoko_suzuki|p_kazuha_toyama|friendship|见面不多但很友好|Friendly|Sonoko_Suzuki|fa|high|
+hat-01|p_heizo_hattori|p_heiji|family|父子|Father and son|Heizo_Hattori|fa|high|
+hat-02|p_shizuka_hattori|p_heiji|family|母子|Mother and son|Shizuka_Hattori|fa|high|
+hat-03|p_heizo_hattori|p_shizuka_hattori|family|夫妻|Husband and wife|Shizuka_Hattori|fa|high|
+hat-04|p_heiji|p_kazuha_toyama|romantic|青梅竹马|Childhood sweethearts|Heiji_Hattori|fa|high|
+hat-05|p_ginshiro_toyama|p_kazuha_toyama|family|父女|Father and daughter|Ginshiro_Toyama|fa|high|
+hat-06|p_ginshiro_toyama|p_heizo_hattori|friendship|多年挚友|Close friends|Ginshiro_Toyama|fa|high|
+hat-07|p_shizuka_hattori|p_kazuha_toyama|friendship|常通电话的准婆媳|Close, talk on the phone often|Shizuka_Hattori|fa|high|
+hat-08|p_heiji|p_goro_otaki|friendship|很要好的大阪警官|Good friends|Heiji_Hattori|fa|high|
+hat-09|p_heizo_hattori|p_goro_otaki|superior_subordinate|大阪府警本部长与部下|Osaka police chief and officer|Goro_Otaki|fa|medium|wiki 没有单独写这层上下级，按两人职务推出。
+hat-10|p_momiji_ooka|p_heiji|romantic|自称他的"未婚妻"（一厢情愿）|Calls herself his fiancée|Momiji_Ooka|fa|high|红叶动画首次登场只有剧场版第21部，取漫画 File 962；动画模式按映射换算。
+hat-11|p_momiji_ooka|p_kazuha_toyama|rivalry|情敌|Love rivals|Momiji_Ooka|fa|high|同上。
+hat-12|p_muga_iori|p_momiji_ooka|superior_subordinate|大冈家管家，对红叶忠心耿耿|Her loyal butler|Momiji_Ooka|ch=983|high|wiki：伊织在 File 981 化名出场，File 983 以本人身份出现；动画首次登场为剧场版第21部，动画模式按映射换算。
+## 铃木家
+suz-01|p_shiro_suzuki|p_tomoko_suzuki|family|夫妻|Husband and wife|Shiro_Suzuki|fa|high|
+suz-02|p_shiro_suzuki|p_sonoko_suzuki|family|父女|Father and daughter|Shiro_Suzuki|fa|high|
+suz-03|p_tomoko_suzuki|p_sonoko_suzuki|family|母女|Mother and daughter|Tomoko_Suzuki|fa|high|
+suz-04|p_shiro_suzuki|p_ayako_suzuki|family|父女|Father and daughter|Ayako_Suzuki|fa|high|
+suz-05|p_tomoko_suzuki|p_ayako_suzuki|family|母女|Mother and daughter|Ayako_Suzuki|fa|high|
+suz-06|p_ayako_suzuki|p_sonoko_suzuki|family|姐妹（绫子是姐姐）|Sisters|Ayako_Suzuki|fa|high|
+suz-07|p_jirokichi_suzuki|p_sonoko_suzuki|family|亲戚（次郎吉是父亲的堂兄）|Relatives (her father's cousin)|Jirokichi_Suzuki|fa|high|
+suz-08|p_jirokichi_suzuki|p_shiro_suzuki|family|堂兄弟|Cousins|Shiro_Suzuki|fa|high|
+suz-09|p_sonoko_suzuki|p_makoto_kyogoku|romantic|恋人（异地恋）|Lovers (long-distance)|Sonoko_Suzuki|fa|high|
+suz-10|p_tomoko_suzuki|p_makoto_kyogoku|friendship|起初反对，后来认可这个"女婿"|Came to approve of him|Tomoko_Suzuki|fa|high|
+suz-11|p_sonoko_suzuki|p_shinichi|friendship|儿时玩伴，爱拿他和兰开玩笑|Childhood friends|Sonoko_Suzuki|fa|high|
+suz-12|p_sonoko_suzuki|p_masumi_sera|friendship|同班好友|Classmates and friends|Sonoko_Suzuki|fa|high|
+suz-13|p_jirokichi_suzuki|p_ginzo_nakamori|colleague|联手抓基德（彼此看不顺眼）|Uneasy allies against Kid|Jirokichi_Suzuki|fa|high|
+## 宫野家
+miy-01|p_atsushi_miyano|p_akemi|family|父女|Father and daughter|Atsushi_Miyano|fa|high|
+miy-02|p_vermouth|p_mary_sera|rivalry|逼她服下 APTX4869|Forced APTX 4869 on her|Vermouth|ch=1049;ep=1046|high|wiki：File 1049 回忆。
+miy-03|p_vermouth|p_elena_miyano|rivalry|怨恨宫野夫妇的研究|Resents the Miyanos' research|Elena_Miyano|fa|medium|wiki 只说贝尔摩德把处境归咎于宫野夫妇，没有写揭晓话数；取较晚的首次登场。
+## FBI
+fbi-08|p_jodie|p_heiji|friendship|"英语老师对西部侦探"后互相欣赏|Mutual respect|Jodie_Starling|fa|high|
+fbi-01|p_james_black|p_jodie|superior_subordinate|在日 FBI 小组的上司与部下|Boss and agent|James_Black|fa|high|
+fbi-02|p_james_black|p_andre_camel|superior_subordinate|上司与部下|Boss and agent|Andre_Camel|fa|high|
+fbi-03|p_jodie|p_andre_camel|colleague|FBI 同事（曾假扮情侣脱身）|FBI colleagues|Andre_Camel|fa|high|
+fbi-04|p_james_black|p_conan|friendship|视他为平等的伙伴，叫他"酷小子"|Treats him as an equal|James_Black|fa|high|
+fbi-05|p_jodie|p_haibara|friendship|想把她纳入证人保护|Wanted to protect her|Jodie_Starling|fa|medium|朱蒂与灰原的保护关系在与贝尔摩德对决后（Calvados 篇）交代，此处取较晚的首次登场，可能偏早。
+fbi-06|p_jodie|p_tomoaki_araide|friendship|FBI 保护对象|Protected by the FBI|Jodie_Starling|ch=434;ep=345|high|wiki：贝尔摩德冒充新出的真相在「贝尔摩德揭面」（Manga 429/434，动画 345）揭晓。
+fbi-07|p_vermouth|p_tomoaki_araide|rivalry|冒充他的身份接近柯南和灰原|Impersonated him|Vermouth|ch=434;ep=345|high|同上。
+## CIA / 本堂家
+cia-01|p_hondou|p_eisuke_hondou|family|姐弟（瑛海是姐姐）|Sister and younger brother|Eisuke_Hondou|ch=604;ep=500|high|瑛祐一直在找的姐姐就是水无怜奈；她的本名与 CIA 身份在 Kir 押送篇揭晓（同 p_hondou.revealedAt）。
+cia-02|p_ethan_hondou|p_hondou|family|父女（同为 CIA 卧底，父亲为保护她而死）|Father and daughter|Ethan_Hondou|ch=604;ep=500|high|同上，伊森的回忆在同一篇。
+cia-03|p_ethan_hondou|p_eisuke_hondou|family|父子|Father and son|Eisuke_Hondou|ch=604;ep=500|medium|与 cia-02 同篇；wiki 未单独写出瑛祐与伊森父子关系的揭晓话数。
+cia-04|p_eisuke_hondou|p_conan|friendship|看穿柯南身份后道别|Saw through Conan|Eisuke_Hondou|fa|high|
+## 警视厅
+mpd-01|p_juzo_megure|p_takagi|superior_subordinate|上司与部下|Superior and subordinate|Wataru_Takagi|fa|high|
+mpd-02|p_juzo_megure|p_sato|superior_subordinate|上司与部下（佐藤视他如父）|Superior; a father figure to her|Miwako_Sato|fa|high|
+mpd-03|p_juzo_megure|p_ninzaburo_shiratori|superior_subordinate|常一起办案的上司与部下|Superior and subordinate|Ninzaburo_Shiratori|fa|high|
+mpd-04|p_juzo_megure|p_kazunobu_chiba|superior_subordinate|上司与部下|Superior and subordinate|Kazunobu_Chiba|fa|high|
+mpd-05|p_kiyonaga_matsumoto|p_juzo_megure|superior_subordinate|管理官与部下|Superior and subordinate|Juzo_Megure|fa|high|
+mpd-06|p_takagi|p_kazunobu_chiba|friendship|搭档兼好友|Partners and friends|Kazunobu_Chiba|fa|high|
+mpd-07|p_takagi|p_ninzaburo_shiratori|rivalry|曾经的情敌，后来是同事|Former love rivals|Ninzaburo_Shiratori|fa|high|
+mpd-08|p_sato|p_yumi_miyamoto|friendship|十多年的闺蜜|Best friends|Yumi_Miyamoto|fa|high|
+mpd-09|p_takagi|p_yumi_miyamoto|friendship|朋友（常被她调侃）|Friends|Yumi_Miyamoto|fa|high|
+mpd-10|p_kazunobu_chiba|p_naeko_miike|romantic|儿时互相喜欢的同学|Childhood mutual crush|Naeko_Miike|fa|high|
+mpd-11|p_yumi_miyamoto|p_naeko_miike|superior_subordinate|交通课的前辈与后辈|Senior and junior|Naeko_Miike|fa|high|
+mpd-12|p_naeko_miike|p_sakurako_yonehara|friendship|儿时的邻居和好友|Childhood friends|Naeko_Miike|fa|high|
+mpd-13|p_ninzaburo_shiratori|p_sumiko_kobayashi|romantic|白鸟的初恋|Shiratori's first love|Sumiko_Kobayashi|ch=406;ep=359|high|wiki：「遗失的戒指」篇（Manga 406，动画 359）白鸟得知小林就是初恋。
+mpd-14|p_ninzaburo_shiratori|p_sato|romantic|白鸟曾追求佐藤（佐藤只当他是朋友）|He once pursued her|Ninzaburo_Shiratori|fa|high|
+mpd-15|p_masayoshi_sato|p_sato|family|父女（父亲殉职）|Father and daughter|Masayoshi_Sato|fa|high|
+mpd-16|p_yumi_miyamoto|p_shukichi_haneda|romantic|大学时代的男友（分手后复合）|College boyfriend|Yumi_Miyamoto|fa|high|
+mpd-17|p_sato|p_conan|friendship|把他当平等的伙伴|Treats him as an equal|Miwako_Sato|fa|high|
+mpd-18|p_takagi|p_conan|friendship|最接近看穿柯南身份的警察|The officer closest to his secret|Wataru_Takagi|fa|high|
+mpd-19|p_hyoue_kuroda|p_conan|friendship|看重"沉睡的小五郎"背后的大脑|Trusts the brains behind Kogoro|Hyoue_Kuroda|fa|high|
+mpd-20|p_chihaya_hagiwara|p_jugo_yokomizo|romantic|互有好感|Mutual attraction|Chihaya_Hagiwara|fa|medium|wiki 写"Both seem to have romantic feelings"，属于暧昧阶段。
+mpd-21|p_chihaya_hagiwara|p_conan|friendship|把柯南看作和弟弟一样不服输的孩子|Sees her brother in him|Chihaya_Hagiwara|fa|high|
+## 少年侦探团
+db-22|p_hiroshi_agasa|p_takagi|friendship|常在案发现场碰面，关系不错|On good terms|Hiroshi_Agasa|fa|high|
+db-23|p_hiroshi_agasa|p_juzo_megure|friendship|常在案发现场碰面，警部信任他的推理|Megure trusts his deductions|Hiroshi_Agasa|fa|high|
+db-24|p_ginzo_nakamori|p_conan|friendship|欣赏这个总能坏基德好事的小孩|Likes the boy who foils Kid|Ginzo_Nakamori|fa|high|
+db-01|p_ayumi_yoshida|p_conan|romantic|喜欢柯南|Has a crush on Conan|Ayumi_Yoshida|fa|high|
+db-02|p_mitsuhiko_tsuburaya|p_ayumi_yoshida|romantic|暗恋步美|Has a crush on Ayumi|Mitsuhiko_Tsuburaya|fa|high|
+db-03|p_genta_kojima|p_ayumi_yoshida|romantic|暗恋步美|Has a crush on Ayumi|Genta_Kojima|fa|high|
+db-04|p_mitsuhiko_tsuburaya|p_genta_kojima|friendship|少年侦探团伙伴|Detective Boys teammates|Genta_Kojima|fa|high|
+db-05|p_genta_kojima|p_conan|friendship|少年侦探团伙伴（总想当团长）|Detective Boys teammates|Genta_Kojima|fa|high|
+db-06|p_mitsuhiko_tsuburaya|p_conan|friendship|少年侦探团伙伴|Detective Boys teammates|Mitsuhiko_Tsuburaya|fa|high|
+db-07|p_ayumi_yoshida|p_conan|friendship|少年侦探团伙伴|Detective Boys teammates|Ayumi_Yoshida|fa|high|
+db-08|p_genta_kojima|p_haibara|friendship|少年侦探团伙伴|Detective Boys teammates|Genta_Kojima|fa|high|
+db-09|p_mitsuhiko_tsuburaya|p_haibara|romantic|暗恋灰原|Has a crush on Ai|Mitsuhiko_Tsuburaya|fa|high|
+db-10|p_hiroshi_agasa|p_ayumi_yoshida|friendship|常带侦探团出游的博士|Takes the kids on trips|Hiroshi_Agasa|fa|medium|wiki 只写阿笠常带侦探团出游，没有逐人描写。
+db-11|p_hiroshi_agasa|p_genta_kojima|friendship|常带侦探团出游的博士|Takes the kids on trips|Hiroshi_Agasa|fa|medium|同上。
+db-12|p_hiroshi_agasa|p_mitsuhiko_tsuburaya|friendship|常带侦探团出游的博士|Takes the kids on trips|Hiroshi_Agasa|fa|medium|同上。
+db-13|p_sumiko_kobayashi|p_conan|master_apprentice|1年B班班主任与学生|Homeroom teacher and pupil|Sumiko_Kobayashi|fa|high|
+db-14|p_sumiko_kobayashi|p_haibara|master_apprentice|1年B班班主任与学生|Homeroom teacher and pupil|Sumiko_Kobayashi|fa|high|
+db-15|p_sumiko_kobayashi|p_ayumi_yoshida|master_apprentice|1年B班班主任与学生|Homeroom teacher and pupil|Sumiko_Kobayashi|fa|high|
+db-16|p_sumiko_kobayashi|p_mitsuhiko_tsuburaya|master_apprentice|1年B班班主任与学生|Homeroom teacher and pupil|Sumiko_Kobayashi|fa|high|
+db-17|p_sumiko_kobayashi|p_genta_kojima|master_apprentice|1年B班班主任与学生|Homeroom teacher and pupil|Sumiko_Kobayashi|fa|high|
+db-18|p_rumi_wakasa|p_sumiko_kobayashi|colleague|副班主任与班主任|Deputy and homeroom teacher|Rumi_Wakasa|fa|high|
+db-19|p_rumi_wakasa|p_conan|master_apprentice|副班主任，对柯南格外留意|Deputy teacher watching Conan|Rumi_Wakasa|fa|high|
+db-20|p_rumi_wakasa|p_haibara|friendship|灰原起初警惕，后来喜欢她|Ai came to like her|Shiho_Miyano|fa|high|
+db-21|p_ayumi_yoshida|p_hideo_akagi|friendship|步美是他的球迷|Ayumi is his fan|Ayumi_Yoshida|fa|high|
+## 黑衣组织
+bo-01|p_gin|p_tequila|superior_subordinate|琴酒手下（不用敬称）|Gin's subordinate|Tequila|fa|medium|wiki：龙舌兰是琴酒的部下，但不用敬称，"看起来像平级"。
+bo-02|p_vodka|p_tequila|colleague|同为琴酒手下|Fellow subordinates of Gin|Vodka|fa|high|
+bo-03|p_vodka|p_chianti|colleague|同为琴酒手下|Fellow subordinates of Gin|Vodka|fa|high|
+bo-04|p_vodka|p_korn|colleague|同为琴酒手下|Fellow subordinates of Gin|Vodka|fa|high|
+bo-05|p_vodka|p_vermouth|colleague|偶尔同行任务|Occasional mission partners|Vodka|fa|high|
+bo-06|p_chianti|p_vermouth|rivalry|认定她害死卡尔瓦多斯，扬言要杀她|Blames her for Calvados' death|Chianti|fa|high|
+bo-07|p_korn|p_vermouth|rivalry|同样记恨她害死卡尔瓦多斯|Also blames her for Calvados|Korn|fa|high|
+bo-08|p_chianti|p_calvados|friendship|狙击手同伴，为他的死记恨贝尔摩德|Sniper comrades|Chianti|fa|high|
+bo-09|p_korn|p_calvados|friendship|狙击手同伴|Sniper comrades|Korn|fa|high|
+bo-10|p_calvados|p_vermouth|romantic|单恋贝尔摩德，被她利用|In love with her, used by her|Calvados|fa|high|
+bo-11|p_pisco|p_irish|master_apprentice|提携他、像父亲一样的前辈|Mentor and father figure|Pisco|none|high|爱尔兰是剧场版第13部人物（canon: movie），默认显示，不设 revealedAt。
+bo-12|p_gin|p_irish|rivalry|琴酒对他的死毫不在意|Gin did not care if he died|Gin|none|high|同上。
+bo-13|p_rum|p_curacao|superior_subordinate|朗姆的心腹|Rum's right hand|Kanenori_Wakita|none|high|库拉索是剧场版第20部人物（canon: movie），默认显示。连到 p_rum（代号身份），胁田=朗姆仍按 p_rum.revealedAt 处理。
+bo-14|p_renya_karasuma|p_gin|superior_subordinate|BOSS 最信任的执行者|The boss's most trusted enforcer|Renya_Karasuma|ch=1008;ep=942|high|BOSS 身份揭晓点（同已有 p_renya_karasuma.revealedAt）。
+bo-15|p_renya_karasuma|p_pisco|superior_subordinate|追随 BOSS 多年的老干部|Long-serving executive|Renya_Karasuma|ch=1008;ep=942|high|同上。
+bo-16|p_renya_karasuma|p_rum|superior_subordinate|BOSS 的左右手|The boss's second-in-command|Kanenori_Wakita|ch=1008;ep=942|high|同上；朗姆是 BOSS 心腹早于 BOSS 身份揭晓，取较晚者。
+bo-17|p_rum|p_gin|superior_subordinate|琴酒对朗姆的命令照办|Gin follows his orders|Kanenori_Wakita|fa|medium|wiki 没有写这层上下级在哪一话揭晓；朗姆的名字在胁田首次登场前已被提及，取较晚首次登场。
+bo-18|p_rum|p_kohji_haneda|rivalry|十七年前杀害他的凶手|Killed him 17 years ago|Kohji_Haneda|ch=953;ep=864|high|wiki：「灵魂侦探杀人事件」（Manga 951–953，动画 863–864）琴酒提到17年前那件事是朗姆搞砸的任务。
+bo-19|p_rum|p_amanda_hughes|rivalry|十七年前害死她|Caused her death 17 years ago|Amanda_Hughes|ch=953;ep=864|medium|与 bo-18 同一案件，wiki 说两人同日遇害、证据指向朗姆；朗姆对阿曼达下手的细节在更晚的回忆里，取 bo-18 的揭晓点。
+bo-20|p_kanenori_wakita|p_kogoro|friendship|自称毛利的"弟子"，在波洛隔壁的寿司店打工|Calls himself Kogoro's apprentice|Kanenori_Wakita|fa|high|
+bo-21|p_vodka|p_miyano_shiho|colleague|组织里相识|Acquaintances in the Organization|Shiho_Miyano|fa|medium|wiki 只写"have met and are acquaintances"。
+bo-22|p_renya_karasuma|p_chianti|superior_subordinate|基安蒂比怕琴酒更怕 BOSS|She fears the boss more than Gin|Renya_Karasuma|ch=1008;ep=942|high|BOSS 身份揭晓点。
+bo-23|p_rum|p_vermouth|colleague|信任她的判断|Trusts her judgement|Kanenori_Wakita|fa|medium|wiki 只有一句"Rum suggested a level of trust in Vermouth's judgement"，未写话数。
+## 朗姆相关
+rum-01|p_rumi_wakasa|p_amanda_hughes|family|养母与养女（若狭本名浅香）|Adoptive mother and daughter|Rumi_Wakasa|ch=1109;ep=1167|high|wiki：「国际象棋大赛杀人事件」（Manga 1103–1109，动画 1164–1167）回忆揭晓若狭就是阿曼达的保镖浅香；取该篇最后一话/集。
+rum-02|p_rumi_wakasa|p_kohji_haneda|friendship|十七年前把她藏在书柜里救了她|He hid and saved her 17 years ago|Rumi_Wakasa|ch=1109;ep=1167|high|同上。
+rum-03|p_rumi_wakasa|p_rum|rivalry|复仇对象|Her target for revenge|Rumi_Wakasa|ch=1109;ep=1167|medium|若狭对朗姆的敌意随浅香身份一起揭晓；连到 p_rum，胁田=朗姆仍按 p_rum.revealedAt 处理。
+rum-04|p_rumi_wakasa|p_hyoue_kuroda|rivalry|彼此提防|Wary of each other|Rumi_Wakasa|ch=989;ep=910|medium|wiki：「燃烧帐篷杀人事件」（Manga 987–989，动画 909–910）黑田察觉她眼中的敌意；wiki 自己也说关系不明。
+rum-05|p_tsutomu_akai|p_rumi_wakasa|friendship|十七年前曾挺身保护她|Protected her 17 years ago|Tsutomu_Akai|ch=1099;ep=1149|medium|wiki：海边小屋杀人事件（Manga 1097–1099，动画 1148–1149）若狭的回忆；wiki 写"关系仍不明"。
+rum-06|p_tsutomu_akai|p_kohji_haneda|friendship|受羽田之父所托调查他的死|Investigated his death for his father|Tsutomu_Akai|ch=1038;ep=1020|high|wiki：「古董切面」篇（Manga 1037–1038，动画 1019–1020）赤井的回忆。
+rum-07|p_kohji_haneda|p_amanda_hughes|friendship|棋迷与棋士，同日遇害|Fan and shogi player|Kohji_Haneda|ch=950;ep=862|high|wiki：「羽田浩司之死」篇（Manga 948–950，动画 861–862）。
+rum-08|p_hyoue_kuroda|p_kohji_haneda|colleague|十七年前的案件中没能救下他|Failed to save him 17 years ago|Kohji_Haneda|ch=989;ep=910|low|wiki 说黑田本应与阿曼达见面、没能救下两人；揭晓话数没写明，取 wiki 记载黑田翻阅17年前案卷的「燃烧帐篷」篇。类型用 colleague 较勉强。
+## 长野
+nag-06|p_kansuke_yamato|p_conan|friendship|一眼看出案件背后是柯南在主导|Suspects Conan leads the cases|Kansuke_Yamato|fa|high|
+nag-01|p_taka_aki_morofushi|p_kansuke_yamato|rivalry|发小兼较劲的搭档|Childhood friends and rivals|Taka'aki_Morofushi|fa|high|
+nag-02|p_kansuke_yamato|p_yui_uehara|romantic|青梅竹马，互有好感|Childhood friends with feelings|Kansuke_Yamato|fa|medium|wiki：两人互相在意，但没有确认交往。
+nag-03|p_kansuke_yamato|p_yui_uehara|superior_subordinate|上司与部下|Superior and subordinate|Yui_Uehara|fa|high|
+nag-04|p_taka_aki_morofushi|p_yui_uehara|colleague|长野县警同僚|Nagano police colleagues|Taka'aki_Morofushi|fa|medium|按两人职务推出。
+nag-05|p_taka_aki_morofushi|p_misao_yamamura|friendship|相识后得知他是弟弟的儿时玩伴|Friends; Yamamura knew his brother|Taka'aki_Morofushi|ch=1084;ep=1124|high|wiki：长野群马县境杀人事件。
+## 其他

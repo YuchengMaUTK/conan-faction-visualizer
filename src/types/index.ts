@@ -195,6 +195,19 @@ export interface Entity {
   age?: number | null;
   /** 家庭关系 */
   relatives?: Relative[];
+  /** 非正篇来源。movie = 只在剧场版出现：默认显示，不受正篇集数/话数的防剧透进度限制 */
+  canon?: 'movie';
+}
+
+/** 人物群组（UI 快捷入口，如赤井一家、警校组） */
+export interface Group {
+  /** 唯一标识符，以 "g_" 为前缀 */
+  id: string;
+  name: I18nName;
+  /** 成员 entity_id */
+  members: string[];
+  /** 是否作为第一屏的快捷入口 */
+  quick?: boolean;
 }
 
 // ============================================================
@@ -209,7 +222,8 @@ export type LinkType =
   | 'colleague'            // 同事/同伙
   | 'rivalry'              // 对手/敌对
   | 'friendship'           // 友情
-  | 'superior_subordinate'; // 上下级
+  | 'superior_subordinate' // 上下级
+  | 'classmate';           // 同期/同学（如警校组）
 
 /** 关系边 — 绑定在 Persona 之间 */
 export interface Link {
@@ -331,6 +345,8 @@ export interface DataSet {
   relationshipEvents: RelationshipEvent[];
   episodeChapterMappings: EpisodeChapterMapping[];
   storyArcs: StoryArc[];
+  /** 人物群组（可选） */
+  groups?: Group[];
   metadata: {
     version: string;
     lastUpdated: string;

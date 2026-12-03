@@ -64,6 +64,11 @@
       "description": "集数-话数映射列表 / Episode-chapter mapping list",
       "items": { "$ref": "#/$defs/EpisodeChapterMapping" }
     },
+    "groups": {
+      "type": "array",
+      "description": "人物群组 / Character groups",
+      "items": { "$ref": "#/$defs/Group" }
+    },
     "storyArcs": {
       "type": "array",
       "description": "剧情篇章列表 / Story arc list",
@@ -261,7 +266,30 @@
           "type": "array",
           "description": "家庭关系 / Family relatives",
           "items": { "$ref": "#/$defs/Relative" }
+        },
+        "canon": {
+          "type": "string",
+          "description": "非正篇来源（可选）。movie = 只在剧场版出现：默认显示，不受正篇集数/话数防剧透进度限制 / Non-main-series origin (optional). movie = movie-only character: always shown, not gated by main-series spoiler progress",
+          "enum": ["movie"]
         }
+      }
+    },
+
+    "Group": {
+      "type": "object",
+      "description": "人物群组（UI 快捷入口，如赤井一家、警校组）/ Character group used as a UI shortcut",
+      "required": ["id", "name", "members"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^g_" },
+        "name": { "$ref": "#/$defs/I18nName" },
+        "members": {
+          "type": "array",
+          "description": "成员 entity_id / Member entity ids",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^e_" }
+        },
+        "quick": { "type": "boolean", "description": "第一屏快捷入口 / Shown as a quick-access chip" }
       }
     },
 
@@ -284,7 +312,7 @@
         "type": {
           "type": "string",
           "description": "关系类型 / Link type",
-          "enum": ["romantic", "family", "master_apprentice", "colleague", "rivalry", "friendship", "superior_subordinate"]
+          "enum": ["romantic", "family", "master_apprentice", "colleague", "rivalry", "friendship", "superior_subordinate", "classmate"]
         },
         "label": {
           "$ref": "#/$defs/I18nName",

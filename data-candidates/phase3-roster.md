@@ -1,7 +1,7 @@
 # 第三期 · 关口 1：主要人物名单
 
 - 分支：`data/relations-phase3`（基于 main `6f988d4`）
-- 共 **80** 人（75 人已在 `public/conan-data.json`，5 人新增）；其中 53 人目前**没有任何关系**。
+- 共 **85** 人：关口 1 的 80 人（75 人已在数据里，5 人新增）+ 验收时补的 5 人（4 人已在数据里，娜塔莉新增）。关口 1 时其中 53 人**没有任何关系**；关口 2 候选合并后 85/85 人都至少有一条（见 `data-candidates/phase3/DIFF.md` 末尾）。
 - 日文名、页面 revid 全部由 `scripts/relations/roster-check.ts` 经第一期 MediaWiki 客户端（`scripts/bo-timeline/mw-client.ts`：同一 User-Agent、≤1 请求/秒、`scripts/cache/` 缓存）读取各角色页 infobox 得到。
 - 新增 5 人的中文名为通行译名，关口 2 按 wiki「In other languages」再核对。
 - 「其他身份」列只列中文名不同的 persona 或有代号的 persona。
@@ -171,6 +171,16 @@
 | 78 | `e_azusa_enomoto` | 榎本梓 | 榎本 梓 | — | 是 | 0 | Azusa Enomoto (415142) |
 | 79 | `e_momiji_ooka` | 大岡红叶 | 大岡 紅葉 | — | 是 | 0 | Momiji Ooka (414457) |
 | 80 | `e_saguru_hakuba` | 白马探 | 白馬 探 | — | 是 | 0 | Saguru Hakuba (407660) |
+
+### 关口 1 验收时补充的 5 人
+
+| # | entity id | 中文名 | 日文名 (wiki) | 所属群组 | 已在数据里 | 说明 |
+|---|---|---|---|---|---|---|
+| 81 | `e_hachizo_onizuka` | 鬼冢八藏（原「鬼冢八蔵」） | 鬼塚 八蔵 | 警校组 | 是 | 警校组教官，和五人是师生关系 |
+| 82 | `e_natalie_kuruma` | 娜塔莉·来间 | ナタリー・来間 | 警校组 | **否（新增）** | 伊达航的女友；wiki 没有独立页面，`Natalie_Kuruma` 重定向到 List of notable case characters（revid 414477） |
+| 83 | `e_akako_koizumi` | 小泉红子 | 小泉 紅子 | 黑羽家 / 怪盗基德 | 是 | wiki 状态为 Non-existing (Detective Conan)，只在《魔术快斗》出场 |
+| 84 | `e_muga_iori` | 伊织无我（原「伊織無我」） | 伊織 無我 | 其他常驻 | 是 | 大冈红叶的管家 |
+| 85 | `e_sumiko_kobayashi` | 小林澄子 | 小林 澄子 | 少年侦探团 / 阿笠 | 是 | 少年侦探团的班主任 |
 
 ## 不在名单、但仍会保留在数据里的人
 

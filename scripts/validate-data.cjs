@@ -126,6 +126,60 @@ for (const ev of data.characterEvents) if (!HAN.test(ev.description || '')) fail
 for (const e of data.entities) for (const p of e.personas) if (p.name.zh && /[A-Za-z()\[\]]/.test(p.name.zh)) fail(`persona ${p.persona_id}: name.zh has Latin letters or brackets: ${p.name.zh}`);
 for (const ev of data.relationshipEvents) if (!HAN.test(ev.description || '')) fail(`relationshipEvent ${ev.id}: description has no Chinese text: ${JSON.stringify(ev.description)}`);
 
+// 10. Chinese names must use Simplified Chinese: no kana, no Japanese-only / traditional glyphs.
+//     JP_TRAD lists glyphs seen in scraped names together with the simplified form to use instead.
+const JP_TRAD = {
+  黒: '黑', 見: '见', 蔵: '藏', 溝: '沟', 綾: '绫', 倫: '伦', 徳: '德', 為: '为', 鈴: '铃', 岡: '冈', 倉: '仓',
+  巻: '卷', 鑑: '鉴', 識: '识', 員: '员', 諸: '诸', 滝: '泷', 斉: '齐', 広: '广', 織: '织', 無: '无', 桜: '樱',
+  鷹: '鹰', 恵: '惠', 貴: '贵', '𠮷': '吉', 鳥: '鸟', 澤: '泽', 沢: '泽', 辺: '边', 邊: '边', 戸: '户', 銀: '银',
+  渉: '涉', 歩: '步', 円: '圆', 実: '实', 県: '县', 児: '儿', 様: '样', 華: '华', 東: '东', 長: '长', 門: '门',
+  間: '间', 関: '关', 龍: '龙', 亜: '亚', 乗: '乘', 嶋: '岛', 島: '岛', 衛: '卫', 紅: '红', 葉: '叶', 達: '达',
+  靜: '静', 劍: '剑', 剣: '剑', 帰: '归', 気: '气', 読: '读', 応: '应', 図: '图', 対: '对', 発: '发', 単: '单',
+  変: '变', 鉄: '铁', 楽: '乐', 涼: '凉',
+};
+const KANA = /[぀-ヿ]/;
+const zhProblems = (z) => {
+  if (!z) return [];
+  const out = [];
+  if (KANA.test(z)) out.push('kana');
+  for (const ch of z) if (JP_TRAD[ch] && JP_TRAD[ch] !== ch) out.push(`${ch}→${JP_TRAD[ch]}`);
+  return out;
+};
+for (const e of data.entities) {
+  const names = [['true_name', e.true_name.zh], ...e.personas.map((p) => [p.persona_id, p.name.zh])];
+  for (const [k, z] of names) { const p = zhProblems(z); if (p.length) fail(`${e.entity_id} ${k}: name.zh "${z}" is not Simplified Chinese (${p.join(', ')})`); }
+  // Japanese name sanity: no leftover "undefined", romaji in brackets or footnote markers
+  for (const [k, n] of [['true_name', e.true_name], ...e.personas.map((p) => [p.persona_id, p.name])])
+    if (n.ja !== undefined && /undefined|\(|\)|\[\d+\]/.test(n.ja)) fail(`${e.entity_id} ${k}: name.ja looks unclean: ${JSON.stringify(n.ja)}`);
+}
+
+// 11. A link must not be revealed before a hidden persona at either end
+//     (hiddenUntilRevealed personas are not shown at all before their revealedAt).
+const personaById = new Map(allPersonas.map((p) => [p.persona_id, p]));
+const before = (a, b) => (a.episodeIndex !== undefined && b.episodeIndex !== undefined && a.episodeIndex < b.episodeIndex)
+  || (a.chapterIndex !== undefined && b.chapterIndex !== undefined && a.chapterIndex < b.chapterIndex);
+for (const l of data.links) {
+  for (const id of [l.source_persona_id, l.target_persona_id]) {
+    const p = personaById.get(id);
+    if (!p || !p.hiddenUntilRevealed || !p.revealedAt) continue;
+    if (!l.revealedAt || before(l.revealedAt, p.revealedAt))
+      fail(`link ${l.source_persona_id}->${l.target_persona_id} (${l.type}) is revealed before hidden persona ${id} (${JSON.stringify(p.revealedAt)})`);
+  }
+}
+
+// 12. Groups: unique ids, members exist
+const groups = data.groups || [];
+for (const d of dupes(groups.map((g) => g.id))) fail(`duplicate group id ${d}`);
+for (const g of groups) for (const m of g.members) if (!entityIds.has(m)) fail(`group ${g.id}: unknown member ${m}`);
+
+// 13. Every entity must be findable in the UI: at least one link, or membership in a group
+//     (groups are the non-event display entry: group chips + outer-ring nodes).
+const linked = new Set();
+for (const l of data.links) for (const id of [l.source_persona_id, l.target_persona_id]) if (personaOwner.has(id)) linked.add(personaOwner.get(id));
+const grouped = new Set(groups.flatMap((g) => g.members));
+for (const e of data.entities)
+  if (!linked.has(e.entity_id) && !grouped.has(e.entity_id)) fail(`entity ${e.entity_id} (${e.true_name.zh || e.true_name.en}) has no link and is in no group: it cannot be found in the UI`);
+
 if (errors.length) {
   console.error(`\n${errors.length} check(s) failed:`);
   for (const e of errors) console.error('  - ' + e);
