@@ -1,5 +1,8 @@
 import { useMemo, useRef, useState } from 'react';
 import type { StoryArc } from '../types';
+import { arcAt, arcsOf, subArcAt } from '../engines/arcs';
+
+export { arcAt };
 
 export interface TimelineEvent {
   index: number;
@@ -27,15 +30,6 @@ export interface CapsuleTimelineProps {
 
 const SPEEDS = [0.5, 1, 2, 4];
 
-export function arcAt(arcs: StoryArc[], mode: 'episode' | 'chapter', index: number): StoryArc | undefined {
-  let found: StoryArc | undefined;
-  for (const a of arcs) {
-    const start = mode === 'episode' ? a.startEpisodeIndex : a.startChapterIndex;
-    if (start <= index && (!found || start >= (mode === 'episode' ? found.startEpisodeIndex : found.startChapterIndex))) found = a;
-  }
-  return found;
-}
-
 export default function CapsuleTimeline({
   mode,
   current,
@@ -57,15 +51,14 @@ export default function CapsuleTimeline({
   const pct = (i: number) => ((Math.min(Math.max(i, 1), total) - 1) / Math.max(1, total - 1)) * 100;
   const unit = mode === 'episode' ? '集' : '话';
   const arc = arcAt(arcs, mode, current);
+  const sub = subArcAt(arcs, mode, current);
 
-  // arc labels, thinned so they never overlap
+  // level-1 arc labels only, thinned so they never overlap (level-2 sub-arcs go in the bubble)
   const arcMarks = useMemo(() => {
     const out: { id: string; name: string; p: number }[] = [];
     let last = -100;
-    const sorted = [...arcs]
-      .map((a) => ({ a, i: mode === 'episode' ? a.startEpisodeIndex : a.startChapterIndex }))
-      .sort((x, y) => x.i - y.i);
-    for (const { a, i } of sorted) {
+    for (const a of arcsOf(arcs, mode, 1)) {
+      const i = a.start;
       if (i > limit) continue;
       const p = pct(i);
       if (p - last < 7.5) continue;
@@ -133,7 +126,8 @@ export default function CapsuleTimeline({
             const i = pickFromPointer(e.clientX);
             if (e.buttons === 1) onChange(Math.min(limit, i));
             const ev = eventsByIndex.get(i);
-            setHover({ pct: pct(i), text: `第 ${i} ${unit}${i > limit ? ' · 超出你的进度' : ev ? ' · ' + ev.map((x) => x.title).join('；') : ''}` });
+            const hs = i <= limit ? subArcAt(arcs, mode, i) : undefined;
+            setHover({ pct: pct(i), text: `第 ${i} ${unit}${hs ? ` · 「${hs.name}」` : ''}${i > limit ? ' · 超出你的进度' : ev ? ' · ' + ev.map((x) => x.title).join('；') : ''}` });
           }}
           onPointerLeave={() => setHover(null)}
         >
@@ -142,6 +136,12 @@ export default function CapsuleTimeline({
             第 {current} {unit}
             {arc && <em> · {arc.name}</em>}
           </div>
+          {/* level-2 sub-arc: a subtitle above the bubble while the point is inside it */}
+          {sub && (
+            <div className="tl-bubble-sub" style={{ left: `clamp(var(--bubble-half), ${pct(current)}%, calc(100% - var(--bubble-half)))` }} data-testid="timeline-subarc">
+              {sub.name}
+            </div>
+          )}
           <div className="tl-bubble-tip" style={{ left: `${pct(current)}%` }} aria-hidden />
 
           <div className="tl-line" aria-hidden>

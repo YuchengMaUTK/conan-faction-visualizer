@@ -334,7 +334,11 @@
       "type": "FAKE_DEATH",
       "episodeIndex": 504,
       "chapterIndex": 609,
-      "description": "来叶山上，基尔在琴酒的监视下枪击赤井的胸口和头部，再把他的卡车连同\"尸体\"一起炸毁，以此重新取得组织的信任。"
+      "description": "来叶山上，基尔在琴酒的监视下枪击赤井的胸口和头部，再把他的卡车连同\"尸体\"一起炸毁，以此重新取得组织的信任。",
+      "revealedAt": {
+        "episodeIndex": 704,
+        "chapterIndex": 824
+      }
     },
     "description": "来叶山上，基尔在琴酒的监视下枪击赤井的胸口和头部，再把他的卡车连同\"尸体\"一起炸毁，以此重新取得组织的信任。",
     "confidence": "high",
@@ -358,7 +362,7 @@
       ]
     },
     "persona_id": "p_akai_fbi",
-    "note": "描述按揭晓前的视角写（假死手法在 File 897 才揭开，见 §35）。但事件类型 FAKE_DEATH 本身会在 ep504 显示\"假死\"标记，等于提前剧透，见 DIFF 末尾的问题。"
+    "note": "描述按揭晓前的视角写。revealedAt = ch824 / ep704（与冲矢昴 = 赤井的揭晓点相同，验收决定）：之前按死亡显示，之后按存活显示，档案卡保留\"假死（已揭晓）\"。"
   },
   {
     "id": "evt-bo-s30-01",
@@ -415,6 +419,33 @@
       ]
     },
     "persona_id": "p_akai_okiya"
+  },
+  {
+    "id": "evt-bo-s30-03",
+    "kind": "characterEvent",
+    "data": {
+      "id": "evt-bo-s30-03",
+      "entity_id": "e_furuya",
+      "type": "JOIN",
+      "episodeIndex": 509,
+      "chapterIndex": 622,
+      "description": "组织启用新成员\"波本\"：代号第一次被提到，本人还没有露面。"
+    },
+    "description": "组织启用新成员\"波本\"：代号第一次被提到，本人还没有露面。",
+    "confidence": "high",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 30,
+      "revid": 394350,
+      "also": [
+        {
+          "page": "Rei Furuya timeline",
+          "revid": 399786
+        }
+      ]
+    },
+    "persona_id": "p_furuya_bourbon",
+    "note": "验收决定：带代号的黑方身份可以早于 entity 的 first_appearance（validate-data 已放开这一种）。File 793 之前画成\"波本 ?\"剪影，不显示安室的脸。"
   },
   {
     "id": "evt-bo-s31-01",
@@ -541,10 +572,14 @@
       "type": "FAKE_DEATH",
       "episodeIndex": 704,
       "chapterIndex": 824,
-      "description": "货车厢被炸毁，组织以为雪莉已经死了；其实那是柯南请怪盗基德假扮的雪莉，基德乘滑翔翼脱身。"
+      "description": "货车厢被炸毁，组织以为雪莉已经死了；其实那是柯南请怪盗基德假扮的雪莉，基德乘滑翔翼脱身。",
+      "revealedAt": {
+        "episodeIndex": 704,
+        "chapterIndex": 824
+      }
     },
     "description": "货车厢被炸毁，组织以为雪莉已经死了；其实那是柯南请怪盗基德假扮的雪莉，基德乘滑翔翼脱身。",
-    "confidence": "medium",
+    "confidence": "high",
     "source": {
       "page": "Black_Organization_timeline",
       "section": 33,
@@ -561,7 +596,7 @@
       ]
     },
     "persona_id": "p_miyano_shiho",
-    "confidence_reason": "情节和时间点都明确；medium 是因为 FAKE_DEATH 作用于整个 entity：灰原哀从这里起一直带\"假死\"标记（组织确实一直以为雪莉死了，但灰原本人照常出场）。"
+    "note": "revealedAt = ch824 / ep704：同一话里就揭开了被炸的是基德（Volume 78 File 824 剧透框）。只作用于 p_miyano_shiho（雪莉），灰原哀不受影响。"
   },
   {
     "id": "evt-bo-s33-04",
@@ -575,7 +610,7 @@
       "description": "列车一案的最后，冲矢昴睁开眼睛看着贝尔摩德和波本——那双眼睛和赤井秀一一模一样。"
     },
     "description": "列车一案的最后，冲矢昴睁开眼睛看着贝尔摩德和波本——那双眼睛和赤井秀一一模一样。",
-    "confidence": "medium",
+    "confidence": "high",
     "source": {
       "page": "Black_Organization_timeline",
       "section": 33,
@@ -588,7 +623,7 @@
       ]
     },
     "persona_id": "p_akai_okiya",
-    "confidence_reason": "按现有 p_akai_okiya.revealedAt（ep704 / ch824）写，好与揭晓行合并；但 wiki 各处对揭晓点说法不一（823 / 824 / 897），见 DIFF 最前面的冲突表。"
+    "note": "按验收决定保持 p_akai_okiya.revealedAt（ch824 / ep704）：读者看到这双眼睛就等于揭晓；File 897（Volume 85）是正式确认。"
   },
   {
     "id": "evt-bo-s34-01",
@@ -829,7 +864,7 @@
       "description": "组织二号人物\"朗姆\"的代号第一次出现（本人还没有露面）。"
     },
     "description": "组织二号人物\"朗姆\"的代号第一次出现（本人还没有露面）。",
-    "confidence": "medium",
+    "confidence": "high",
     "source": {
       "page": "Black_Organization_timeline",
       "section": 35,
@@ -842,7 +877,7 @@
       ]
     },
     "persona_id": "p_rum",
-    "confidence_reason": "身份启用候选：朗姆作为独立人物从这里开始被提到。p_rum 有 revealedAt（ch1066），揭晓前它作为独立节点显示，不会泄露胁田；但 e_kanenori_wakita 已有更早的 entity JOIN（ep502 / ch607，仓库里的老人），不确定 UI 对\"晚于 entity JOIN 的身份 JOIN\"怎么处理，请验收人确认。"
+    "note": "验收决定保留：从这一话起 p_rum 作为黑区的\"朗姆 ?\"剪影节点出现，File 1066 再和胁田合并。"
   },
   {
     "id": "evt-bo-s37-01",
@@ -1309,7 +1344,11 @@
       "type": "FAKE_DEATH",
       "episodeIndex": 1079,
       "chapterIndex": 1065,
-      "description": "卡迈尔在海猿岛被组织围捕，靠赤井和柯南事先藏在针织帽里的血包和纸堆演了一出\"被琴酒击毙\"，组织以为已经除掉了他。"
+      "description": "卡迈尔在海猿岛被组织围捕，靠赤井和柯南事先藏在针织帽里的血包和纸堆演了一出\"被琴酒击毙\"，组织以为已经除掉了他。",
+      "revealedAt": {
+        "episodeIndex": 1079,
+        "chapterIndex": 1066
+      }
     },
     "description": "卡迈尔在海猿岛被组织围捕，靠赤井和柯南事先藏在针织帽里的血包和纸堆演了一出\"被琴酒击毙\"，组织以为已经除掉了他。",
     "confidence": "medium",
@@ -1333,7 +1372,8 @@
       ]
     },
     "persona_id": "p_andre_camel",
-    "confidence_reason": "假死发生在「猎人与猎物」（File 1065），手法在 File 1066 揭开；动画第 1077–1079 集对应 1061–1066，取最后一集 1079。"
+    "confidence_reason": "假死发生在「猎人与猎物」（File 1065），手法在 File 1066 揭开；动画第 1077–1079 集对应 1061–1066，取最后一集 1079。",
+    "note": "revealedAt = ch1066 / ep1079：手法在 File 1066 揭开（Volume 100 剧透框），取这一篇的最后一话 / 最后一集。"
   },
   {
     "id": "evt-bo-s50-03",
@@ -1508,10 +1548,10 @@
       "type": "EXPOSED",
       "episodeIndex": 1167,
       "chapterIndex": 1109,
-      "description": "柯南和赤井确认：若狭留美就是 17 年前阿曼达的保镖浅香（Rachel Asaka），她不肯下水，是为了遮住当年逃出燃烧的车子时留下的伤疤。"
+      "description": "若狭留美就是浅香：柯南和赤井确认，她就是 17 年前阿曼达的保镖浅香（Rachel Asaka），不肯下水是为了遮住当年逃出燃烧的车子时留下的伤疤。"
     },
-    "description": "柯南和赤井确认：若狭留美就是 17 年前阿曼达的保镖浅香（Rachel Asaka），她不肯下水，是为了遮住当年逃出燃烧的车子时留下的伤疤。",
-    "confidence": "medium",
+    "description": "若狭留美就是浅香：柯南和赤井确认，她就是 17 年前阿曼达的保镖浅香（Rachel Asaka），不肯下水是为了遮住当年逃出燃烧的车子时留下的伤疤。",
+    "confidence": "high",
     "source": {
       "page": "Black_Organization_timeline",
       "section": 51,
@@ -1527,8 +1567,8 @@
         }
       ]
     },
-    "persona_id": "p_rumi_wakasa",
-    "confidence_reason": "读者在回忆里（File 1106–1107）已经能看出浅香就是若狭，柯南和赤井在 File 1109 才下结论；取后者。若狭留美没有\"浅香\"这个 persona，建议另行新增（见 DIFF 末尾），这里先用 EXPOSED 记在 entity 上。"
+    "persona_id": "p_asaka",
+    "note": "挂在新身份 p_asaka（hiddenUntilRevealed，revealedAt ch1109 / ep1167）上，与揭晓行合并成一行。"
   },
   {
     "id": "evt-bo-s51-06",
@@ -1651,7 +1691,6 @@
       "id": "evt-bo-p1110-04",
       "entity_id": "e_andre_camel",
       "type": "PLOT",
-      "onlyIn": "manga",
       "chapterIndex": 1147,
       "description": "卡迈尔在命案现场与胁田兼则相遇，两人都认出了对方就是两年前仓库里的那个人。"
     },
@@ -1662,7 +1701,7 @@
       "revid": 404606
     },
     "persona_id": "p_andre_camel",
-    "confidence_reason": "这一话的 wiki 页面没有剧情概要，只在\"Referencing\"一栏写了这一点；未动画化，onlyIn=manga。"
+    "confidence_reason": "这一话的 wiki 页面没有剧情概要，只在\"Referencing\"一栏写了这一点；未动画化，不填 episodeIndex（动画模式下不显示）。"
   },
   {
     "id": "evt-bo-p1110-05",
@@ -1671,7 +1710,6 @@
       "id": "evt-bo-p1110-05",
       "entity_id": "e_rumi_wakasa",
       "type": "PLOT",
-      "onlyIn": "manga",
       "chapterIndex": 1149,
       "description": "若狭凭声音认出胁田兼则就是朗姆，在案发现场一直盯着他、不让他离开；案子一破她就当面拦人，朗姆用牙齿敲出摩斯电码召来手下开车撞进公寓制造混乱，趁乱脱身。"
     },
@@ -1688,7 +1726,7 @@
       ]
     },
     "persona_id": "p_rumi_wakasa",
-    "confidence_reason": "话页没有剧情概要；内容取自 Rumi Wakasa 页和 Volume 108 的剧透框，具体一话取摩斯电码那一话（File 1149）。未动画化，onlyIn=manga。"
+    "confidence_reason": "话页没有剧情概要；内容取自 Rumi Wakasa 页和 Volume 108 的剧透框，具体一话取摩斯电码那一话（File 1149）。未动画化，不填 episodeIndex（动画模式下不显示）。"
   },
   {
     "id": "evt-bo-p1110-06",
@@ -1697,7 +1735,6 @@
       "id": "evt-bo-p1110-06",
       "entity_id": "e_kanenori_wakita",
       "type": "PLOT",
-      "onlyIn": "manga",
       "chapterIndex": 1150,
       "description": "朗姆看到冲矢昴睁开的眼睛，开始怀疑他是赤井务武；冲矢则提醒柯南，同样想打倒组织的降谷零和若狭留美也未必能完全信任。"
     },
@@ -1721,13 +1758,12 @@
     "data": {
       "id": "evt-bo-p1110-07",
       "entity_id": "e_mary_sera",
-      "type": "EXPOSED",
-      "onlyIn": "manga",
+      "type": "PLOT",
       "chapterIndex": 1153,
       "description": "记者偷拍的照片在网上公开，朗姆从中认出世良玛丽，看穿她服下 APTX4869 后变小了，开始琢磨为什么同一种药有人死、有人变小。"
     },
     "description": "记者偷拍的照片在网上公开，朗姆从中认出世良玛丽，看穿她服下 APTX4869 后变小了，开始琢磨为什么同一种药有人死、有人变小。",
-    "confidence": "medium",
+    "confidence": "high",
     "source": {
       "page": "Mary Sera",
       "revid": 413225,
@@ -1739,6 +1775,6 @@
       ]
     },
     "persona_id": "p_mary_sera",
-    "confidence_reason": "玛丽的身份是对朗姆暴露、不是对读者揭晓，用 EXPOSED 还是 PLOT 请验收人定；未动画化，onlyIn=manga。"
+    "note": "验收决定改为 PLOT：读者早就知道玛丽变小了，这里是朗姆在剧情里看穿。"
   }
 ]

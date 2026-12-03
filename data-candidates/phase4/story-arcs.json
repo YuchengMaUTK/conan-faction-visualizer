@@ -13,7 +13,7 @@
       "revid": 394350,
       "section": 26
     },
-    "timelineLabel": "无对应标签（时间轴这一段没有篇章标签）"
+    "timelineLabel": "落在 arc-201「黑色冲击」（ch499–504）内"
   },
   {
     "id": "arc-c02",
@@ -35,11 +35,11 @@
         }
       ]
     },
-    "timelineLabel": "无对应标签（时间轴这一段没有篇章标签）"
+    "timelineLabel": "落在 arc-202「本堂瑛祐篇」（ch550–590）内"
   },
   {
     "id": "arc-c03",
-    "name": "伤疤赤井篇",
+    "name": "疤痕赤井篇",
     "description": "百货公司炸弹案中出现脸上有伤疤的\"赤井\"，组织在外埋伏",
     "startEpisodeIndex": 578,
     "startChapterIndex": 700,
@@ -57,7 +57,7 @@
         }
       ]
     },
-    "timelineLabel": "无对应标签（时间轴这一段没有篇章标签）"
+    "timelineLabel": "落在 arc-203「疤痕赤井篇」（ch700–704）内"
   },
   {
     "id": "arc-c04",
@@ -79,7 +79,7 @@
         }
       ]
     },
-    "timelineLabel": "落在 arc-006「波本篇」（ch793–898）内"
+    "timelineLabel": "落在 arc-006「波本篇」（ch793–898）内；落在 arc-204「神秘列车篇」（ch818–824）内"
   },
   {
     "id": "arc-c05",
@@ -95,7 +95,7 @@
       "revid": 394350,
       "section": 37
     },
-    "timelineLabel": "无对应标签（时间轴这一段没有篇章标签）"
+    "timelineLabel": "落在 arc-205「朗姆的三种传闻」（ch906–908）内"
   },
   {
     "id": "arc-c06",
@@ -123,7 +123,7 @@
         }
       ]
     },
-    "timelineLabel": "无对应标签（时间轴这一段没有篇章标签）"
+    "timelineLabel": "落在 arc-206「羽田浩司案（17 年前）」（ch948–957）内"
   },
   {
     "id": "arc-c07",
@@ -156,7 +156,7 @@
         }
       ]
     },
-    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内；落在 arc-009「修学旅行篇」（ch1000–1005）内"
+    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内；落在 arc-009「修学旅行篇」（ch1000–1005）内；落在 arc-207「老板身份揭晓」（ch1005–1012）内"
   },
   {
     "id": "arc-c08",
@@ -172,7 +172,7 @@
       "revid": 394350,
       "section": 48
     },
-    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内"
+    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内；落在 arc-208「玛丽变小之谜」（ch1048–1049）内"
   },
   {
     "id": "arc-c09",
@@ -194,7 +194,7 @@
         }
       ]
     },
-    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内"
+    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内；落在 arc-209「猎捕浅香（17 年前的真相）」（ch1103–1109）内"
   },
   {
     "id": "arc-c10",
@@ -207,7 +207,7 @@
       "page": "Volume 108",
       "revid": 416083
     },
-    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内；落在 arc-013「混沌篇」（ch1144–…）内"
+    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内；落在 arc-013「混沌篇」（ch1144–…）内；落在 arc-210「混沌：朗姆与若狭正面交锋」（ch1147–1150）内"
   },
   {
     "id": "arc-c11",
@@ -220,6 +220,6 @@
       "page": "Volume 108",
       "revid": 416083
     },
-    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内；落在 arc-013「混沌篇」（ch1144–…）内"
+    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内；落在 arc-013「混沌篇」（ch1144–…）内；落在 arc-211「恐吓记者杀人事件（玛丽暴露）」（ch1151–1153）内"
   }
 ]

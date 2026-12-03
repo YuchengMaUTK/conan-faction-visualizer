@@ -3,7 +3,7 @@ import type { CharacterEventType, DataSet, Persona, TimePoint } from '../types';
 import type { Scene, SceneNode } from '../engines/scene';
 import { CANON_LABEL, RELATION_BUCKETS, appearancesText, factionTag, firstAppearanceText } from '../engines/labels';
 import { codenameLabel, FACTION_LABEL, revealedPersonas, SUB_LABEL } from '../engines/scene';
-import { eventIndexForMode } from '../engines/event-engine';
+import { eventIndexForMode, isFakeDeathRevealed } from '../engines/event-engine';
 import { isWithinProgress, type SpoilerProgress } from '../engines/spoiler';
 
 const BASE_URL = import.meta.env.BASE_URL ?? '/';
@@ -165,10 +165,10 @@ export default function PersonCard({ node, dataSet, point, mode, progress, onClo
           <ol className="card-events">
             {events.length === 0 && <li className="muted">进度内暂无记录</li>}
             {events.map(({ e, i }) => (
-              <li key={e.id} className={`ev-${e.type}${i > cur ? ' is-future' : ''}`}>
+              <li key={e.id} className={`ev-${e.type === 'FAKE_DEATH' && !isFakeDeathRevealed(e, point, mappings) ? 'DEATH' : e.type}${i > cur ? ' is-future' : ''}`}>
                 <button onClick={() => onJump(i)} title="跳到这个时间点">
                   <span className="ev-when">第 {i} {unit}</span>
-                  <span className="ev-type">{EVENT_LABEL[e.type]}</span>
+                  <span className="ev-type">{e.type === 'FAKE_DEATH' ? (isFakeDeathRevealed(e, point, mappings) ? '假死（已揭晓）' : '死亡') : EVENT_LABEL[e.type]}</span>
                   <span className="ev-desc">{e.description}</span>
                 </button>
               </li>

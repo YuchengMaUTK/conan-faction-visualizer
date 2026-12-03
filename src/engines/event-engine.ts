@@ -17,6 +17,8 @@ import { convertTimePoint } from './timeline-utils';
  * (anime and manga orders differ, e.g. ep128 ↔ ch13-16, ep118 ↔ ch185-188), and only
  * falls back to the nearest episode-chapter mapping when that number is missing.
  * Events marked onlyIn ('manga' | 'anime') return undefined in the other mode.
+ * Not animated yet: in episode mode, an event with only a chapterIndex beyond the last
+ * episode-chapter mapping is not shown at all (no extrapolation past the mappings).
  */
 export function eventIndexForMode(
   event: Pick<CharacterEvent, 'episodeIndex' | 'chapterIndex' | 'onlyIn'>,
@@ -29,6 +31,10 @@ export function eventIndexForMode(
   const own = mode === 'episode' ? event.episodeIndex : event.chapterIndex;
   if (own !== undefined) return own;
   if (mappings.length === 0) return undefined;
+  if (mode === 'episode' && event.episodeIndex === undefined && event.chapterIndex !== undefined) {
+    const lastMapped = Math.max(...mappings.map((m) => m.chapterIndex));
+    if (event.chapterIndex > lastMapped) return undefined;
+  }
   const other: TimePoint =
     mode === 'episode'
       ? event.chapterIndex !== undefined ? { chapterIndex: event.chapterIndex } : {}
@@ -76,6 +82,23 @@ function sortEventsChronologically(
   const time = (e: CharacterEvent) =>
     eventIndexForMode(e, mode, mappings) ?? e.episodeIndex ?? e.chapterIndex ?? 0;
   return [...events].sort((a, b) => time(a) - time(b));
+}
+
+/** Event types whose persona_id limits them to that persona (the others always apply to the whole entity). */
+export const PERSONA_SCOPED = new Set<CharacterEventType>(['JOIN', 'DEATH', 'FAKE_DEATH']);
+
+/** Is a reveal point reached at `timePoint` (compared in the point's mode; no point = always). */
+function isRevealedPoint(reveal: CharacterEvent['revealedAt'], timePoint: TimePoint, mappings: EpisodeChapterMapping[]): boolean {
+  if (!reveal || (reveal.episodeIndex === undefined && reveal.chapterIndex === undefined)) return true;
+  const m = modeOf(timePoint);
+  if (!m) return false;
+  const i = eventIndexForMode(reveal, m.mode, mappings);
+  return i !== undefined && i <= m.value;
+}
+
+/** Has the viewer learnt at `timePoint` that this FAKE_DEATH was fake? */
+export function isFakeDeathRevealed(event: CharacterEvent, timePoint: TimePoint, mappings: EpisodeChapterMapping[]): boolean {
+  return event.type === 'FAKE_DEATH' && isRevealedPoint(event.revealedAt, timePoint, mappings);
 }
 
 /**
@@ -161,28 +184,55 @@ export function computeSnapshot(data: DataSet, timePoint: TimePoint): FactionSna
       mappings
     );
 
-    // Compute cumulative status by applying events in order (PLOT events keep the status)
-    let status: CharacterState['status'] | null = null;
-    for (const event of relevantEvents) {
-      status = statusFromEventType(event.type) ?? status;
-    }
+    // Status per persona (agreed with the reviewer, phase 4):
+    // - events without persona_id, and EXPOSED / DEFECT / LEAVE / PLOT with one, apply to the whole entity;
+    // - JOIN / DEATH / FAKE_DEATH with a persona_id only change that persona (Akai's fake death is on
+    //   p_akai_fbi: Okiya keeps going as his own red node);
+    // - a persona that has its own JOIN only exists from that JOIN on (Okiya ep509, Bourbon File 622);
+    // - FAKE_DEATH is DEAD until its revealedAt (when the viewer learns it was fake), FAKE_DEAD after.
+    const idx = (e: CharacterEvent) => eventIndexForMode(e, mode, mappings) ?? 0;
+    const personaScoped = (e: CharacterEvent) => !!e.persona_id && PERSONA_SCOPED.has(e.type);
+    const statusOf = (e: CharacterEvent): CharacterState['status'] | null => {
+      const s = statusFromEventType(e.type);
+      if (s === 'FAKE_DEAD' && !isRevealedPoint(e.revealedAt, timePoint, mappings)) return 'DEAD';
+      return s;
+    };
+    // the entity's first appearance (its earliest JOIN, whichever identity it names) also brings in the
+    // identities that have no JOIN of their own (Kaito under Kid's JOIN, Hiromitsu under Scotch's)
+    // (an entity-wide JOIN wins: Bourbon's codename JOIN in File 622 must not bring in Amuro before 793)
+    const allJoins = sortEventsChronologically(data.characterEvents.filter((e) => e.entity_id === entity.entity_id && e.type === 'JOIN'), mode, mappings);
+    const firstJoin = allJoins.find((e) => !e.persona_id) ?? allJoins[0];
+    const personaStatus = (personaId: string): { status: CharacterState['status'] | null; at?: number } => {
+      const ownJoins = relevantEvents.filter((e) => e.persona_id === personaId && e.type === 'JOIN');
+      const hasOwnJoin = data.characterEvents.some((e) => e.persona_id === personaId && e.type === 'JOIN');
+      if (hasOwnJoin && ownJoins.length === 0) return { status: null };
+      const from = ownJoins.length ? Math.min(...ownJoins.map(idx)) : -Infinity;
+      let status: CharacterState['status'] | null = null;
+      let at: number | undefined;
+      for (const e of relevantEvents) {
+        if (personaScoped(e) && e.persona_id !== personaId && !(e === firstJoin && !hasOwnJoin)) continue;
+        if (idx(e) < from) continue;
+        const s = statusOf(e);
+        if (s !== null) { status = s; at = idx(e); }
+      }
+      return { status, at };
+    };
 
     // Movie-only / Magic Kaito-only characters (entity.canon, or no main-series first appearance at all)
     // are always shown, not gated by the main-series point; their JOIN carries no episode/chapter,
     // so take the entity status.
-    if (status === null && isAlwaysShown(entity)) status = entity.status === 'dead' ? 'DEAD' : 'ACTIVE';
-
-    // No status-bearing event yet (none at all, or only PLOT) — entity hasn't appeared yet
-    if (status === null) continue;
+    const fallback: CharacterState['status'] | null = isAlwaysShown(entity) ? (entity.status === 'dead' ? 'DEAD' : 'ACTIVE') : null;
 
     // Check if there's an event at exactly the current timePoint
     const currentEvents = relevantEvents.filter((e) => isEventAtExact(e, timePoint, mappings));
     const hasCurrentEvent = currentEvents.length > 0;
     const currentEvent = hasCurrentEvent ? currentEvents[currentEvents.length - 1] : undefined;
 
-    // For each Persona of this Entity, create a CharacterState
-    // All Personas share the same event status (status sync)
     for (const persona of entity.personas) {
+      const ps = personaStatus(persona.persona_id);
+      const status = ps.status ?? fallback;
+      // No status-bearing event yet (none at all, or only PLOT) — this identity hasn't appeared yet
+      if (status === null) continue;
       const characterState: CharacterState = {
         entity_id: entity.entity_id,
         persona_id: persona.persona_id,
@@ -190,6 +240,7 @@ export function computeSnapshot(data: DataSet, timePoint: TimePoint): FactionSna
         codename: persona.codename ?? undefined,
         avatar: persona.avatar,
         status,
+        ...(ps.at !== undefined ? { statusAt: ps.at } : {}),
         faction: persona.faction,
         sub_faction: persona.sub_faction,
         base_appearances: entity.base_appearances,

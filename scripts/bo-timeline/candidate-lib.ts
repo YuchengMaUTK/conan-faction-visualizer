@@ -32,6 +32,8 @@ export interface SectionCtx {
   source: Source;
   chapters: { start: number; end: number };
   episodes: { start: number; end: number };
+  /** phase 4: chapters not animated yet may omit episodeIndex (hidden in anime mode past the last mapping) */
+  allowNoEpisode?: boolean;
 }
 
 const hasCJK = (s: unknown) => typeof s === 'string' && /[一-鿿]/.test(s);
@@ -59,7 +61,7 @@ export function validateItems(items: any[], ctx: SectionCtx, data: any): string[
       if (d.chapterIndex !== undefined && (d.chapterIndex < ctx.chapters.start || d.chapterIndex > ctx.chapters.end))
         errors.push(`${at}: chapterIndex ${d.chapterIndex} outside ${ctx.chapters.start}-${ctx.chapters.end}`);
       if (d.onlyIn !== undefined && !['manga', 'anime'].includes(d.onlyIn)) errors.push(`${at}: onlyIn must be manga or anime`);
-      const needEp = d.onlyIn !== 'manga', needCh = d.onlyIn !== 'anime';
+      const needEp = d.onlyIn !== 'manga' && !(ctx.allowNoEpisode && d.episodeIndex === undefined), needCh = d.onlyIn !== 'anime';
       if ((needEp && !Number.isInteger(d.episodeIndex)) || (needCh && !Number.isInteger(d.chapterIndex)))
         errors.push(`${at}: episodeIndex and chapterIndex must be integers (one may be omitted only with onlyIn)`);
       if (d.onlyIn === 'manga' && d.episodeIndex !== undefined) errors.push(`${at}: onlyIn=manga events must not have episodeIndex`);

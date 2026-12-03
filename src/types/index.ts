@@ -41,10 +41,14 @@ export interface StoryArc {
   id: string;
   name: string;
   description: string;
-  startEpisodeIndex: number;
-  startChapterIndex: number;
+  /** 起始动画集数（还没动画化的篇章不填：动画模式下不显示） */
+  startEpisodeIndex?: number;
+  /** 起始漫画话数（不在漫画正篇里的篇章不填，如警察学校篇：漫画模式下不显示） */
+  startChapterIndex?: number;
   endEpisodeIndex?: number;
   endChapterIndex?: number;
+  /** 层级（默认 1）：1 = 时间轴下方的篇章标签；2 = 子篇章，只作为药丸气泡的副标题和大事记的小节标题 */
+  level?: 1 | 2;
 }
 
 // ============================================================
@@ -269,7 +273,8 @@ export interface Link {
 /**
  * 角色事件类型
  * - PLOT：主线剧情节点，只做时间轴标注，不改变角色状态
- * - FAKE_DEATH：假死。按存活显示，假死事件之后在节点和档案卡上加“假死”小标
+ * - FAKE_DEATH：假死。revealedAt（观众得知是假死）之前按死亡显示，之后按存活显示，档案卡保留“假死（已揭晓）”
+ * 带 persona_id 的 JOIN / DEATH / FAKE_DEATH 只改变那一个身份的状态；没有 persona_id 的作用于整个 Entity
  */
 export type CharacterEventType = 'JOIN' | 'LEAVE' | 'DEATH' | 'EXPOSED' | 'DEFECT' | 'PLOT' | 'FAKE_DEATH';
 
@@ -285,6 +290,8 @@ export interface CharacterEvent {
   chapterIndex?: number;
   /** 仅在某一版本成立：manga = 只在漫画模式显示（动画模式下忽略，不经映射换算）；anime 反之 */
   onlyIn?: 'manga' | 'anime';
+  /** FAKE_DEATH：观众得知是假死的时间点（必填，不早于事件本身） */
+  revealedAt?: RevealPoint;
   description: string;
 }
 
@@ -333,8 +340,10 @@ export interface CharacterState {
   name: I18nName;
   codename?: string;
   avatar: string;
-  /** FAKE_DEAD：假死（表世界视为死亡，上帝视角视为存活） */
+  /** FAKE_DEAD：假死且观众已得知是假的（按存活显示）；假死揭晓之前是 DEAD */
   status: 'ACTIVE' | 'LEFT' | 'DEAD' | 'EXPOSED' | 'FAKE_DEAD';
+  /** 决定 status 的那条事件的时间点（当前模式下的集数/话数）：合并节点取最近的一条 */
+  statusAt?: number;
   /** 所属阵营 */
   faction: Faction;
   /** 子阵营（可选） */

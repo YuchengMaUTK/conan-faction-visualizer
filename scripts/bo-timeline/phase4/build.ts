@@ -4,13 +4,18 @@
  * Usage:
  *   npx tsx scripts/bo-timeline/fetch.ts --limit 39                 # timeline sections (cached)
  *   npx tsx scripts/bo-timeline/phase4/fetch-pages.ts               # supplementary pages (cached)
- *   npx tsx scripts/bo-timeline/phase4/build.ts                     # this script
+ *   npx tsx scripts/bo-timeline/phase4/build.ts                     # this script (review files + dry run)
+ *   npx tsx scripts/bo-timeline/phase4/build.ts --apply             # gate 2: also write public/conan-data.json
  *
  * Input : data-candidates/phase4/raw/items.json  (groups of raw items, written by reading the cached pages)
  *         data-candidates/phase4/pages.json      (title → revid of every supplementary page)
  * Output: data-candidates/phase4/events.json, relationship-events.json, story-arcs.json,
  *         DIFF.md, POST-1110.md, and a dry-run merged preview in scripts/cache/phase4-preview.json
- *         (validated with scripts/validate-data.cjs). public/conan-data.json is NOT modified.
+ *         (validated with scripts/validate-data.cjs). public/conan-data.json is only written with --apply.
+ *
+ * Base: public/conan-data.json as on main before phase 4 (git merge-base with origin/main), so the
+ * script is idempotent after --apply. Gate 2: the reviewer's structural fixes (fixes.ts) are applied
+ * to the base first, then the candidates.
  *
  * Same rules as phase 1: validateItems() from candidate-lib.ts (Chinese descriptions, confidence +
  * reason, indices inside the section range, persona belongs to entity), plus phase-4 checks:
@@ -26,12 +31,17 @@ import { execFileSync } from 'child_process';
 import { ROOT, PAGE, getSectionWikitext, getRevision } from '../mw-client.ts';
 import { parseHeading } from '../parse-lib.ts';
 import { validateItems, type Candidate, type Source } from '../candidate-lib.ts';
-import { applyCandidates } from '../apply-lib.ts';
+import { applyCandidates, type Change } from '../apply-lib.ts';
+import { applyPhase4Fixes } from './fixes.ts';
 
 const OUT = path.join(ROOT, 'data-candidates/phase4');
 const raw = JSON.parse(fs.readFileSync(path.join(OUT, 'raw/items.json'), 'utf-8'));
 const pages: Record<string, { revid: number; title: string }> = JSON.parse(fs.readFileSync(path.join(OUT, 'pages.json'), 'utf-8'));
-const DATA = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/conan-data.json'), 'utf-8'));
+const APPLY = process.argv.includes('--apply');
+const baseRef = execFileSync('git', ['merge-base', 'HEAD', 'origin/main'], { cwd: ROOT, encoding: 'utf-8' }).trim();
+const BASE = JSON.parse(execFileSync('git', ['show', `${baseRef}:public/conan-data.json`], { cwd: ROOT, encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 }));
+const FIXED = applyPhase4Fixes(BASE, raw.storyArcs);
+const DATA = FIXED.data;
 
 const personaOf = new Map<string, any>();
 const entityOf = new Map<string, any>();
@@ -71,7 +81,7 @@ async function main() {
       else title = h.title;
     }
     const base: Source | any = g.section !== null ? { page: PAGE, section: g.section, revid: rev.revid } : null;
-    const ctx = { source: base ?? { page: '(post-1110)', section: 0, revid: 0 }, chapters: chapters ?? { start: 0, end: 99999 }, episodes: episodes ?? { start: 0, end: 99999 } };
+    const ctx = { source: base ?? { page: '(post-1110)', section: 0, revid: 0 }, chapters: chapters ?? { start: 0, end: 99999 }, episodes: episodes ?? { start: 0, end: 99999 }, allowNoEpisode: g.key === 'post-1110' };
     const items = g.items.map((it: any) => ({ ...it, description: it.description ?? it.data.description }));
     for (const e of validateItems(items, ctx, DATA)) errors.push(`[${g.key}] ${e}`);
     const n: Record<string, number> = {};
@@ -97,6 +107,12 @@ async function main() {
   for (const { g, c } of evs) {
     const d = c.data;
     if (d.type === 'JOIN' && !c.persona_id) errors.push(`${c.id}: JOIN needs persona_id`);
+    if (d.onlyIn) errors.push(`${c.id}: onlyIn is not used in phase 4 (not animated yet = no episodeIndex)`);
+    if (d.type === 'FAKE_DEATH') {
+      const r = d.revealedAt;
+      if (!r) errors.push(`${c.id}: FAKE_DEATH needs revealedAt`);
+      else if ((r.chapterIndex ?? Infinity) < (d.chapterIndex ?? -Infinity) || (r.episodeIndex ?? Infinity) < (d.episodeIndex ?? -Infinity)) errors.push(`${c.id}: revealedAt before the event`);
+    }
     for (const x of DATA.characterEvents) {
       if (x.entity_id === d.entity_id && x.type === d.type && samePoint(x, d)) errors.push(`${c.id}: duplicates existing ${x.id}`);
       else if (x.entity_id === d.entity_id && x.type !== 'JOIN' && samePoint(x, d)) warnings.push(`${c.id}: same point as existing ${x.id} (${x.type})`);
@@ -137,14 +153,15 @@ async function main() {
   const files = groups.map((g) => ({ section: g.section ?? 9999, items: g.items }));
   const report = { sections: groups.filter((g) => g.numbered).map((g) => ({ index: g.section, episodes: g.episodes, chapters: g.chapters })) };
   const { data: merged, changes } = applyCandidates(DATA, files, report);
-  const preview = path.join(ROOT, 'scripts/cache/phase4-preview.json');
-  fs.writeFileSync(preview, JSON.stringify(merged, null, 2));
+  merged.metadata.version = '2.3.0';
+  const preview = APPLY ? path.join(ROOT, 'public/conan-data.json') : path.join(ROOT, 'scripts/cache/phase4-preview.json');
+  fs.writeFileSync(preview, JSON.stringify(merged, null, 2) + (APPLY ? '\n' : ''));
   let validation = '';
   try { validation = execFileSync('node', [path.join(ROOT, 'scripts/validate-data.cjs'), preview], { encoding: 'utf-8' }); }
   catch (e: any) { validation = (e.stdout ?? '') + (e.stderr ?? ''); warnings.push('preview validation FAILED'); }
   const mappings = changes.filter((x) => x.kind === 'episodeChapterMapping');
 
-  writeDiff(groups, arcs, mergedReveal, warnings, validation, mappings, rev.revid);
+  writeDiff(groups, arcs, mergedReveal, warnings, validation, mappings, rev.revid, FIXED.changes);
   writePost1110(groups.find((g) => g.key === 'post-1110')!, groups.find((g) => g.section === 51)!);
 
   const cnt = (t: string) => evs.filter((x) => x.c.data.type === t).length;
@@ -179,13 +196,13 @@ const HEAD = ['| 置信度 | 类型 | 人物 | 时间点 | 内容 | 来源 (revi
 const RANK: Record<string, number> = { low: 0, medium: 1, high: 2 };
 const gname = (g: Group) => (g.section !== null ? `§${g.section} ${g.title}` : g.title);
 
-function writeDiff(groups: Group[], arcs: any[], merged: Map<string, string>, warnings: string[], validation: string, mappings: any[], revid: number) {
+function writeDiff(groups: Group[], arcs: any[], merged: Map<string, string>, warnings: string[], validation: string, mappings: any[], revid: number, fixes: Change[]) {
   const L: string[] = [];
   const all = groups.flatMap((g) => g.items);
   const evs = all.filter((c) => c.kind === 'characterEvent');
   const cnt = (t: string) => evs.filter((c) => c.data.type === t).length;
-  L.push('# 第四期 · 关口 1：黑衣组织主线后半段候选数据 diff', '');
-  L.push('由 `npx tsx scripts/bo-timeline/phase4/build.ts` 从 `data-candidates/phase4/raw/items.json` 生成，请勿手改。本期**没有**改 `public/conan-data.json`。', '');
+  L.push('# 第四期：黑衣组织主线后半段数据 diff（关口 1 候选 + 关口 2 验收决定）', '');
+  L.push('由 `npx tsx scripts/bo-timeline/phase4/build.ts` 从 `data-candidates/phase4/raw/items.json` 和 `scripts/bo-timeline/phase4/fixes.ts` 生成，请勿手改。关口 1 已通过验收；关口 2 按验收决定修改后，用 `build.ts --apply` 合进了 `public/conan-data.json`（diff 以合并前的 main 为基准）。', '');
   L.push(`主来源：\`${PAGE}\` revid ${revid}，§25–§51（§26 之前第一期已处理）。补充来源：Volume_N 页、各话页面、动画篇章页、人物页和人物 timeline 页，revid 见 \`data-candidates/phase4/pages.json\`。读取方式同第一期：\`scripts/bo-timeline/mw-client.ts\`（同一 User-Agent、≤1 请求/秒、\`scripts/cache/\` 缓存不提交）。description 是自己写的中文概括。`, '');
   L.push('## 总览', '');
   L.push(`- 事件 **${evs.length}** 条：PLOT ${cnt('PLOT')}，DEATH ${cnt('DEATH')}，FAKE_DEATH ${cnt('FAKE_DEATH')}，EXPOSED ${cnt('EXPOSED')}，DEFECT ${cnt('DEFECT')}，JOIN ${cnt('JOIN')}（身份启用，均带 persona_id）`);
@@ -198,13 +215,16 @@ function writeDiff(groups: Group[], arcs: any[], merged: Map<string, string>, wa
   L.push('合并预演（`scripts/cache/phase4-preview.json`，用第一期 `applyCandidates` 合并后跑 `node scripts/validate-data.cjs`）：', '', '```', validation.trim(), '```', '');
 
   L.push(`## 一、与已有 revealedAt 冲突（${raw.conflicts.length}）`, '');
-  L.push('wiki 写的揭晓话数和我们记的不一样。**都没有改已有数据**；对应的新事件按已有 revealedAt 写，好与揭晓行合并。', '');
+  L.push('wiki 写的揭晓话数和我们记的不一样。每处后面是验收人的决定。', '');
   for (const x of raw.conflicts) {
     L.push(`### §${x.section} · \`${x.target}\` — 我们：${at(x.ours)}`, '');
     L.push('| wiki 页面 | 位置 | 写的是 |', '|---|---|---|');
     for (const w of x.wiki) { const r = pageRef(w.page); L.push(`| [${r.page}](${wikiUrl(r.page, r.revid)}) ${r.revid} | ${esc(w.where)} | ${esc(w.says)} |`); }
-    L.push('', `${x.note}`, '');
+    L.push('', `${x.note}`, '', `**验收决定：** ${x.decision ?? '（无）'}`, '');
   }
+  L.push(`## 关口 2：按验收决定应用的修改（${fixes.length}）`, '');
+  L.push('| ID | 类型 | 内容 |', '|---|---|---|', ...fixes.map((f) => `| \`${f.candidateId}\` | ${f.kind} | ${esc(f.summary)}${f.note ? `<br>*说明：${esc(f.note)}*` : ''} |`), '');
+  L.push('代码侧（同一个 PR）：CharacterEvent.revealedAt（FAKE_DEATH 揭晓前按死亡显示）、带 persona_id 的 JOIN / DEATH / FAKE_DEATH 只作用于该身份、动画模式下只有话数且超出最后一条集话映射的事件不显示、StoryArc.level（level 2 只作气泡副标题和大事记小节标题）、带代号的黑方身份 JOIN 可以早于 first_appearance（File 793 之前波本画成剪影）。', '');
 
   const nonHigh = groups.map((g) => ({ g, xs: [...g.items].filter((c) => c.confidence !== 'high').sort((a, b) => RANK[a.confidence] - RANK[b.confidence]) })).filter((x) => x.xs.length);
   L.push(`## 二、低置信度条目（low ${all.filter((c) => c.confidence === 'low').length} / medium ${all.filter((c) => c.confidence === 'medium').length}，按小节）`, '');

@@ -1,7 +1,7 @@
 {
   "$schema": "./conan-data-schema.json",
   "metadata": {
-    "version": "2.2.0",
+    "version": "2.3.0",
     "lastUpdated": "2026-12-03",
     "totalEpisodes": 1221,
     "totalChapters": 1169
@@ -960,7 +960,7 @@
         "ja_romaji": "Kusuda Rikumichi",
         "zh": "楠田陆道"
       },
-      "status": "alive",
+      "status": "dead",
       "base_appearances": 6,
       "wiki_url": "https://www.detectiveconanworld.com/wiki/Rikumichi_Kusuda",
       "personas": [
@@ -991,7 +991,7 @@
         "ja_romaji": "Īsan Hondō",
         "zh": "本堂伊森"
       },
-      "status": "alive",
+      "status": "dead",
       "base_appearances": 6,
       "wiki_url": "https://www.detectiveconanworld.com/wiki/Ethan_Hondou",
       "personas": [
@@ -4037,6 +4037,28 @@
           "sub_faction": "DETECTIVE",
           "avatar": "avatars/p_rumi_wakasa.png",
           "is_default_display": true
+        },
+        {
+          "persona_id": "p_asaka",
+          "name": {
+            "en": "Rachel Asaka",
+            "ja": "浅香",
+            "zh": "浅香"
+          },
+          "faction": "RED",
+          "avatar": "avatars/p_rumi_wakasa.png",
+          "codename": null,
+          "is_default_display": false,
+          "description": {
+            "en": "Amanda Hughes' bodyguard 17 years ago",
+            "zh": "17 年前阿曼达·休斯的保镖",
+            "ja": "17年前のアマンダ・ヒューズのボディーガード"
+          },
+          "revealedAt": {
+            "episodeIndex": 1167,
+            "chapterIndex": 1109
+          },
+          "hiddenUntilRevealed": true
         }
       ],
       "first_appearance": {
@@ -6494,7 +6516,6 @@
     {
       "id": "evt-bo-scotch-death",
       "entity_id": "e_hiromitsu_morofushi",
-      "persona_id": "p_scotch",
       "type": "DEATH",
       "episodeIndex": 836,
       "chapterIndex": 937,
@@ -6890,6 +6911,572 @@
       "description": "娜塔莉·来间首次登场",
       "episodeIndex": 681,
       "chapterIndex": 804
+    },
+    {
+      "id": "evt-bo-s25-01",
+      "entity_id": "e_shinichi",
+      "persona_id": "p_conan",
+      "type": "PLOT",
+      "episodeIndex": 394,
+      "chapterIndex": 475,
+      "description": "柯南根据之前录下的按键音推出了组织老板的联络号码，灰原警告他那是不能打开的\"潘多拉魔盒\"，托高木去查只会害死高木。"
+    },
+    {
+      "id": "evt-bo-s27-01",
+      "entity_id": "e_akai",
+      "persona_id": "p_akai_fbi",
+      "type": "PLOT",
+      "episodeIndex": 462,
+      "chapterIndex": 550,
+      "description": "FBI 商量如何处置昏迷中的水无怜奈，赤井主张把她当作引组织上钩的诱饵。"
+    },
+    {
+      "id": "evt-bo-s27-02",
+      "entity_id": "e_eisuke_hondou",
+      "persona_id": "p_eisuke_hondou",
+      "type": "PLOT",
+      "episodeIndex": 462,
+      "chapterIndex": 550,
+      "description": "柯南发现转学生本堂瑛祐总把话题引到水无怜奈身上，还和她用同样的测谎手法，开始怀疑他与组织有关。"
+    },
+    {
+      "id": "evt-bo-s28-01",
+      "entity_id": "e_eisuke_hondou",
+      "persona_id": "p_eisuke_hondou",
+      "type": "PLOT",
+      "episodeIndex": 485,
+      "chapterIndex": 584,
+      "description": "柯南继续追查本堂瑛祐和他的父亲，怀疑这对父子与水无怜奈、与组织都有牵连。"
+    },
+    {
+      "id": "evt-bo-s29-01",
+      "entity_id": "e_rikumichi_kusuda",
+      "persona_id": "p_rikumichi_kusuda",
+      "type": "PLOT",
+      "episodeIndex": 496,
+      "chapterIndex": 597,
+      "description": "楠田陆道假装颈椎扭伤住进杯户中央医院，暗中搜寻被 FBI 藏起来的基尔；柯南和赤井从三名可疑病人里锁定了他。"
+    },
+    {
+      "id": "evt-bo-s29-02",
+      "entity_id": "e_rikumichi_kusuda",
+      "persona_id": "p_rikumichi_kusuda",
+      "type": "DEATH",
+      "episodeIndex": 497,
+      "chapterIndex": 598,
+      "description": "楠田被 FBI 识破后驾车逃走，被赤井追上时开枪自尽；他的死只有 FBI 和柯南知道。"
+    },
+    {
+      "id": "evt-bo-s29-03",
+      "entity_id": "e_akai",
+      "persona_id": "p_akai_bo",
+      "type": "EXPOSED",
+      "episodeIndex": 497,
+      "chapterIndex": 599,
+      "description": "詹姆斯向柯南讲出赤井的过去：他曾化名诸星大、借宫野明美接近组织，拿到代号\"莱伊\"后因 FBI 抓捕琴酒的行动失误而暴露，被迫离开组织。"
+    },
+    {
+      "id": "evt-bo-s29-04",
+      "entity_id": "e_hondou",
+      "persona_id": "p_hondou",
+      "type": "EXPOSED",
+      "episodeIndex": 500,
+      "chapterIndex": 604,
+      "description": "水无怜奈的真实身份揭开：她是潜入组织的 CIA 探员本堂瑛海，瑛祐是她的亲弟弟；她答应与 FBI 合作，重新回到组织卧底。"
+    },
+    {
+      "id": "evt-bo-s29-05",
+      "entity_id": "e_ethan_hondou",
+      "persona_id": "p_ethan_hondou",
+      "type": "DEATH",
+      "episodeIndex": 500,
+      "chapterIndex": 604,
+      "description": "回忆揭示：CIA 卧底本堂伊森为保住女儿瑛海的身份，让组织以为是她亲手杀了自己，随后自尽。死亡发生在正篇之前。"
+    },
+    {
+      "id": "evt-bo-s29-06",
+      "entity_id": "e_gin",
+      "persona_id": "p_gin",
+      "type": "PLOT",
+      "episodeIndex": 501,
+      "chapterIndex": 605,
+      "description": "琴酒觉得 FBI 这次出手太消极，怀疑赤井另有图谋；BOSS 据此要求基尔亲手杀掉赤井，证明自己的忠诚。"
+    },
+    {
+      "id": "evt-bo-s29-07",
+      "entity_id": "e_andre_camel",
+      "persona_id": "p_andre_camel",
+      "type": "PLOT",
+      "episodeIndex": 502,
+      "chapterIndex": 607,
+      "description": "卡迈尔向朱蒂坦白：两年前 FBI 在仓库设伏抓琴酒时，他被一个可疑的老人套出了行动，害得赤井在组织里暴露、明美因此被杀。"
+    },
+    {
+      "id": "evt-bo-s29-08",
+      "entity_id": "e_akai",
+      "persona_id": "p_akai_fbi",
+      "type": "FAKE_DEATH",
+      "episodeIndex": 504,
+      "chapterIndex": 609,
+      "revealedAt": {
+        "episodeIndex": 704,
+        "chapterIndex": 824
+      },
+      "description": "来叶山上，基尔在琴酒的监视下枪击赤井的胸口和头部，再把他的卡车连同\"尸体\"一起炸毁，以此重新取得组织的信任。"
+    },
+    {
+      "id": "evt-bo-s30-01",
+      "entity_id": "e_hondou",
+      "persona_id": "p_kir",
+      "type": "PLOT",
+      "episodeIndex": 509,
+      "chapterIndex": 622,
+      "description": "基尔向 FBI 通风报信：组织启用了擅长推理和情报收集的新成员\"波本\"，专门负责搜寻雪莉。"
+    },
+    {
+      "id": "evt-bo-s30-02",
+      "entity_id": "e_akai",
+      "persona_id": "p_akai_okiya",
+      "type": "PLOT",
+      "episodeIndex": 510,
+      "chapterIndex": 624,
+      "description": "公寓被烧掉的研究生冲矢昴经柯南牵线住进了工藤宅；灰原第一次见到他时就感到了组织成员的气息。"
+    },
+    {
+      "id": "evt-bo-s30-03",
+      "entity_id": "e_furuya",
+      "persona_id": "p_furuya_bourbon",
+      "type": "JOIN",
+      "episodeIndex": 509,
+      "chapterIndex": 622,
+      "description": "组织启用新成员\"波本\"：代号第一次被提到，本人还没有露面。"
+    },
+    {
+      "id": "evt-bo-s31-01",
+      "entity_id": "e_gin",
+      "persona_id": "p_gin",
+      "type": "PLOT",
+      "episodeIndex": 578,
+      "chapterIndex": 700,
+      "description": "新闻画面里拍到一个长得像赤井、脸上有烧伤疤的男人出现在米花百货，琴酒带着伏特加、基安蒂和科恩在外面埋伏这个\"伤疤赤井\"。"
+    },
+    {
+      "id": "evt-bo-s31-02",
+      "entity_id": "e_hondou",
+      "persona_id": "p_kir",
+      "type": "PLOT",
+      "episodeIndex": 581,
+      "chapterIndex": 704,
+      "description": "琴酒因\"伤疤赤井\"再次怀疑基尔，基尔反问：叫她爆头、约在来叶山的都是琴酒自己，她哪有机会做手脚？加上贝尔摩德出面，琴酒才作罢。"
+    },
+    {
+      "id": "evt-bo-s33-01",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 703,
+      "chapterIndex": 822,
+      "description": "贝尔摩德扮成\"伤疤赤井\"引开世良，又瞒着波本改动计划，打算让雪莉和货车厢一起被炸掉。"
+    },
+    {
+      "id": "evt-bo-s33-02",
+      "entity_id": "e_furuya",
+      "persona_id": "p_furuya_bourbon",
+      "type": "EXPOSED",
+      "episodeIndex": 704,
+      "chapterIndex": 823,
+      "description": "神秘列车上，安室透在\"雪莉\"面前自报代号波本，还承认之前在朱蒂和卡迈尔面前出现的\"伤疤赤井\"是他扮的，用来试探赤井是不是真的死了。"
+    },
+    {
+      "id": "evt-bo-s33-03",
+      "entity_id": "e_miyano_shiho",
+      "persona_id": "p_miyano_shiho",
+      "type": "FAKE_DEATH",
+      "episodeIndex": 704,
+      "chapterIndex": 824,
+      "revealedAt": {
+        "episodeIndex": 704,
+        "chapterIndex": 824
+      },
+      "description": "货车厢被炸毁，组织以为雪莉已经死了；其实那是柯南请怪盗基德假扮的雪莉，基德乘滑翔翼脱身。"
+    },
+    {
+      "id": "evt-bo-s33-04",
+      "entity_id": "e_akai",
+      "persona_id": "p_akai_okiya",
+      "type": "EXPOSED",
+      "episodeIndex": 704,
+      "chapterIndex": 824,
+      "description": "列车一案的最后，冲矢昴睁开眼睛看着贝尔摩德和波本——那双眼睛和赤井秀一一模一样。"
+    },
+    {
+      "id": "evt-bo-s34-01",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 706,
+      "chapterIndex": 827,
+      "description": "贝尔摩德遵守对有希子的承诺，对波本谎称已经\"把雪莉送进了坟墓\"。"
+    },
+    {
+      "id": "evt-bo-s34-02",
+      "entity_id": "e_furuya",
+      "persona_id": "p_furuya_bourbon",
+      "type": "PLOT",
+      "episodeIndex": 706,
+      "chapterIndex": 827,
+      "description": "波本决定继续留在毛利小五郎身边——他对\"沉睡的小五郎\"和那个叫柯南的孩子产生了兴趣。"
+    },
+    {
+      "id": "evt-bo-s35-01",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 780,
+      "chapterIndex": 893,
+      "description": "贝尔摩德扮成朱蒂向卡迈尔套话，得知楠田陆道当年是在车里开枪自尽的。"
+    },
+    {
+      "id": "evt-bo-s35-02",
+      "entity_id": "e_furuya",
+      "persona_id": "p_furuya_bourbon",
+      "type": "PLOT",
+      "episodeIndex": 781,
+      "chapterIndex": 894,
+      "description": "波本推断出赤井假死的手法，亲自登门工藤宅与冲矢昴对质，同时派同伴在来叶山围堵朱蒂和卡迈尔。"
+    },
+    {
+      "id": "evt-bo-s35-03",
+      "entity_id": "e_akai",
+      "persona_id": "p_akai_fbi",
+      "type": "PLOT",
+      "episodeIndex": 783,
+      "chapterIndex": 897,
+      "description": "赤井秀一在来叶山现身截住公安的人，在电话里叫出波本的本名降谷零，并为\"那个人\"的事向他致歉；真相揭开：来叶山的死是他与柯南、基尔联手设计的假死，烧焦的尸体是楠田陆道，冲矢昴就是他的变装。"
+    },
+    {
+      "id": "evt-bo-s35-04",
+      "entity_id": "e_yusaku_kudo",
+      "persona_id": "p_yusaku_kudo",
+      "type": "PLOT",
+      "episodeIndex": 783,
+      "chapterIndex": 897,
+      "description": "在工藤宅与波本对质的\"冲矢昴\"其实是工藤优作的变装，为的是洗清冲矢昴是赤井的嫌疑。"
+    },
+    {
+      "id": "evt-bo-s35-05",
+      "entity_id": "e_furuya",
+      "persona_id": "p_furuya_bourbon",
+      "type": "PLOT",
+      "episodeIndex": 783,
+      "chapterIndex": 898,
+      "description": "波本对贝尔摩德谎称已经确认赤井死了，替赤井和基尔守住了秘密；他还暗示自己知道贝尔摩德与 BOSS 的关系。"
+    },
+    {
+      "id": "evt-bo-s35-06",
+      "entity_id": "e_hondou",
+      "persona_id": "p_kir",
+      "type": "PLOT",
+      "episodeIndex": 783,
+      "chapterIndex": 898,
+      "description": "基尔发邮件提醒赤井：组织里一个代号\"朗姆\"、接近 BOSS 的人物开始行动了；赤井告诫 FBI 同伴，此人比琴酒更可怕。"
+    },
+    {
+      "id": "evt-bo-s35-07",
+      "entity_id": "e_kanenori_wakita",
+      "persona_id": "p_rum",
+      "type": "JOIN",
+      "episodeIndex": 783,
+      "chapterIndex": 898,
+      "description": "组织二号人物\"朗姆\"的代号第一次出现（本人还没有露面）。"
+    },
+    {
+      "id": "evt-bo-s37-01",
+      "entity_id": "e_miyano_shiho",
+      "persona_id": "p_haibara",
+      "type": "PLOT",
+      "episodeIndex": 793,
+      "chapterIndex": 908,
+      "description": "灰原告诉柯南：朗姆是组织的二号人物，传闻里有魁梧大汉、女人气的男人、老人三种样子；案子结束后她又想起，朗姆在一次事故中失去了一只眼睛，装的是义眼。"
+    },
+    {
+      "id": "evt-bo-s38-01",
+      "entity_id": "e_hyoue_kuroda",
+      "persona_id": "p_hyoue_kuroda",
+      "type": "PLOT",
+      "episodeIndex": 815,
+      "chapterIndex": 920,
+      "description": "长野县警的黑田兵卫调任警视厅，接替松本清长；他身材魁梧、头发花白、一只眼受过伤，成了柯南心中朗姆的第一个嫌疑人，但灰原说没在他身上感到组织的气息。"
+    },
+    {
+      "id": "evt-bo-s39-01",
+      "entity_id": "e_kohji_haneda",
+      "persona_id": "p_kohji_haneda",
+      "type": "DEATH",
+      "episodeIndex": 861,
+      "chapterIndex": 948,
+      "description": "回忆：17 年前，棋士羽田浩司在美国参赛期间离奇死亡，他的名字也出现在 APTX4869 的受害者名单上。死亡发生在正篇之前。"
+    },
+    {
+      "id": "evt-bo-s39-02",
+      "entity_id": "e_amanda_hughes",
+      "persona_id": "p_amanda_hughes",
+      "type": "DEATH",
+      "episodeIndex": 861,
+      "chapterIndex": 948,
+      "description": "同一时期，美国投资家阿曼达·休斯死在酒店房间，她的保镖浅香下落不明，被当成了凶手。死亡发生在正篇之前。"
+    },
+    {
+      "id": "evt-bo-s39-03",
+      "entity_id": "e_akai",
+      "persona_id": "p_akai_okiya",
+      "type": "PLOT",
+      "episodeIndex": 862,
+      "chapterIndex": 950,
+      "description": "冲矢昴和柯南解开羽田浩司的死前讯息：从\"PUT ON MASCARA\"去掉碎镜上的字母，剩下的拼成\"ASACA RUM\"，指向朗姆是幕后主使；冲矢还透露，自己的父亲也和这起案子有关。"
+    },
+    {
+      "id": "evt-bo-s40-01",
+      "entity_id": "e_gin",
+      "persona_id": "p_gin",
+      "type": "PLOT",
+      "episodeIndex": 864,
+      "chapterIndex": 953,
+      "description": "琴酒和伏特加谈起羽田浩司一案，说那是朗姆搞砸的工作；琴酒更在意总往组织的事里插手的毛利小五郎，主张趁早除掉他。"
+    },
+    {
+      "id": "evt-bo-s41-01",
+      "entity_id": "e_furuya",
+      "persona_id": "p_furuya_bourbon",
+      "type": "PLOT",
+      "episodeIndex": 867,
+      "chapterIndex": 957,
+      "description": "波本和贝尔摩德奉命调查名为\"ASACA\"的新歌，结果只是巧合；波本在案中发现冲矢昴是左撇子，再次怀疑他就是赤井。"
+    },
+    {
+      "id": "evt-bo-s42-01",
+      "entity_id": "e_kanenori_wakita",
+      "persona_id": "p_kanenori_wakita",
+      "type": "PLOT",
+      "episodeIndex": 895,
+      "chapterIndex": 977,
+      "description": "毛利事务所隔壁伊吕波寿司的新师傅胁田兼则戴着眼罩，推理也有一手，案后拜小五郎为师；他身材高大、上了年纪、左眼受伤，被柯南列为朗姆的第三个嫌疑人。"
+    },
+    {
+      "id": "evt-bo-s42-02",
+      "entity_id": "e_rumi_wakasa",
+      "persona_id": "p_rumi_wakasa",
+      "type": "PLOT",
+      "episodeIndex": 910,
+      "chapterIndex": 989,
+      "description": "露营焚烧帐篷案中，若狭留美听到\"义眼\"时神色大变，见到黑田也愣住；灰原发现她右眼看不见，柯南还瞥见她口袋里有个像将棋棋子的东西——她成了朗姆的第二个嫌疑人。"
+    },
+    {
+      "id": "evt-bo-s44-01",
+      "entity_id": "e_rumi_wakasa",
+      "persona_id": "p_rumi_wakasa",
+      "type": "PLOT",
+      "episodeIndex": 928,
+      "chapterIndex": 1005,
+      "description": "新一在京都破案的消息在网上传开，黑田和胁田都看到了；若狭则在暗处翻看 APTX 受害者名单，工藤新一和羽田浩司的名字被标了出来，她的背上满是伤疤。"
+    },
+    {
+      "id": "evt-bo-s45-01",
+      "entity_id": "e_furuya",
+      "persona_id": "p_furuya_bourbon",
+      "type": "PLOT",
+      "episodeIndex": 942,
+      "chapterIndex": 1008,
+      "description": "组织没有被\"冲田总司\"的说法骗过，朗姆发邮件催促波本收集工藤新一的情报（\"时间就是金钱\"）。"
+    },
+    {
+      "id": "evt-bo-s45-02",
+      "entity_id": "e_renya_karasuma",
+      "persona_id": "p_renya_karasuma",
+      "type": "EXPOSED",
+      "episodeIndex": 942,
+      "chapterIndex": 1008,
+      "description": "优作和冲矢昴推断，羽田浩司的死前讯息\"ASACA RUM\"其实是一个词\"CARASUMA\"，指向本应早已去世的日本首富乌丸莲耶——组织的 BOSS；工藤夫妇决定留在日本应战。"
+    },
+    {
+      "id": "evt-bo-s46-01",
+      "entity_id": "e_furuya",
+      "persona_id": "p_furuya_amuro",
+      "type": "PLOT",
+      "episodeIndex": 954,
+      "chapterIndex": 1012,
+      "description": "安室用从兰的钱包里偷配的钥匙潜入工藤宅找新一的线索，与卸下伪装的赤井持枪对峙，随后被突然现身的工藤优作夫妇请去喝茶。"
+    },
+    {
+      "id": "evt-bo-s47-01",
+      "entity_id": "e_furuya",
+      "persona_id": "p_furuya_amuro",
+      "type": "PLOT",
+      "episodeIndex": 1004,
+      "chapterIndex": 1029,
+      "description": "长野雪山一案中，柯南悄悄问安室认不认识朗姆；安室没有正面回答，只说朗姆是个\"非常急性子\"的人。"
+    },
+    {
+      "id": "evt-bo-s48-01",
+      "entity_id": "e_mary_sera",
+      "persona_id": "p_mary_sera",
+      "type": "PLOT",
+      "episodeIndex": 1046,
+      "chapterIndex": 1049,
+      "description": "回忆：数月前在伦敦，贝尔摩德扮成赤井务武把玛丽约到沃克斯豪尔桥，被识破后强行喂她 APTX4869；玛丽跳进河里，身体缩小活了下来，贝尔摩德没能确认她的生死。"
+    },
+    {
+      "id": "evt-bo-s49-01",
+      "entity_id": "e_vermouth",
+      "persona_id": "p_vermouth",
+      "type": "PLOT",
+      "episodeIndex": 1072,
+      "chapterIndex": 1060,
+      "description": "贝尔摩德奉朗姆之命试探工藤优作，优作看穿圈套、将计就计；她对琴酒说这次调查令人失望，没有动手，但随时可以除掉他。"
+    },
+    {
+      "id": "evt-bo-s50-01",
+      "entity_id": "e_gin",
+      "persona_id": "p_gin",
+      "type": "PLOT",
+      "episodeIndex": 1077,
+      "chapterIndex": 1061,
+      "description": "组织破解了 FBI 的通讯密码，接连杀害多名 FBI 探员；FBI 想用假密码反设圈套，却被朗姆识破。"
+    },
+    {
+      "id": "evt-bo-s50-02",
+      "entity_id": "e_andre_camel",
+      "persona_id": "p_andre_camel",
+      "type": "FAKE_DEATH",
+      "episodeIndex": 1079,
+      "chapterIndex": 1065,
+      "revealedAt": {
+        "episodeIndex": 1079,
+        "chapterIndex": 1066
+      },
+      "description": "卡迈尔在海猿岛被组织围捕，靠赤井和柯南事先藏在针织帽里的血包和纸堆演了一出\"被琴酒击毙\"，组织以为已经除掉了他。"
+    },
+    {
+      "id": "evt-bo-s50-03",
+      "entity_id": "e_kanenori_wakita",
+      "persona_id": "p_rum",
+      "type": "EXPOSED",
+      "episodeIndex": 1079,
+      "chapterIndex": 1066,
+      "description": "朗姆卸下伪装、化身胁田兼则回到伊吕波寿司——他也是两年前在仓库里识破赤井身份的那个老人，当年还把赤井和卡迈尔的照片发给科恩，下令见到就杀。"
+    },
+    {
+      "id": "evt-bo-s51-01",
+      "entity_id": "e_kanenori_wakita",
+      "persona_id": "p_rum",
+      "type": "PLOT",
+      "episodeIndex": 1165,
+      "chapterIndex": 1105,
+      "description": "象棋大赛一案后，朗姆察觉了若狭留美的存在，打算让基安蒂和科恩除掉她。"
+    },
+    {
+      "id": "evt-bo-s51-02",
+      "entity_id": "e_kohji_haneda",
+      "persona_id": "p_kohji_haneda",
+      "type": "PLOT",
+      "episodeIndex": 1166,
+      "chapterIndex": 1107,
+      "description": "回忆 17 年前：朗姆为逼阿曼达为组织效力而搜捕她的保镖浅香，阿曼达吞下毒药拒绝；羽田浩司把浅香藏进书架、把\"角行\"护身符交给她，自己被朗姆杀害，临死前用碎镜留下\"CARASUMA\"。"
+    },
+    {
+      "id": "evt-bo-s51-03",
+      "entity_id": "e_chianti",
+      "persona_id": "p_chianti",
+      "type": "PLOT",
+      "episodeIndex": 1167,
+      "chapterIndex": 1109,
+      "description": "基安蒂和科恩把撑着若狭雨伞的小林老师错当成目标，开枪失手；若狭早已在楼顶埋伏，反狙击打中了基安蒂的肩膀，朗姆只得撤退。"
+    },
+    {
+      "id": "evt-bo-s51-04",
+      "entity_id": "e_hyoue_kuroda",
+      "persona_id": "p_hyoue_kuroda",
+      "type": "PLOT",
+      "episodeIndex": 1167,
+      "chapterIndex": 1109,
+      "description": "柯南解读出阿曼达的死前讯息是\"小心眼睛\"，黑田随即想起：17 年前与他擦身而过的那个男人，有一只像蛇一样的眼睛。"
+    },
+    {
+      "id": "evt-bo-s51-05",
+      "entity_id": "e_rumi_wakasa",
+      "persona_id": "p_asaka",
+      "type": "EXPOSED",
+      "episodeIndex": 1167,
+      "chapterIndex": 1109,
+      "description": "若狭留美就是浅香：柯南和赤井确认，她就是 17 年前阿曼达的保镖浅香（Rachel Asaka），不肯下水是为了遮住当年逃出燃烧的车子时留下的伤疤。"
+    },
+    {
+      "id": "evt-bo-s51-06",
+      "entity_id": "e_tsutomu_akai",
+      "persona_id": "p_tsutomu_akai",
+      "type": "PLOT",
+      "episodeIndex": 1167,
+      "chapterIndex": 1109,
+      "description": "赤井回忆：17 年前羽田浩司的父亲打电话请身为 MI6 特工的赤井务武赴美调查儿子的死，务武答应在玛丽生下孩子前回来——那是秀一最后一次听到父亲的声音。"
+    },
+    {
+      "id": "evt-bo-p1110-01",
+      "entity_id": "e_kanenori_wakita",
+      "persona_id": "p_rum",
+      "type": "PLOT",
+      "episodeIndex": 1170,
+      "chapterIndex": 1112,
+      "description": "朗姆想不通若狭为什么还留在帝丹小学；另一边优作推测，若狭一直在网上定期发布羽田案的消息，借此顺藤摸瓜找到了阿笠家的电脑和柯南。"
+    },
+    {
+      "id": "evt-bo-p1110-02",
+      "entity_id": "e_furuya",
+      "persona_id": "p_furuya_psb",
+      "type": "PLOT",
+      "episodeIndex": 1172,
+      "chapterIndex": 1115,
+      "description": "带鹰的神秘老人从对面列车上打来电话，命令降谷零彻底调查柯南；降谷接下任务，却没有告诉打来电话的上司黑田。"
+    },
+    {
+      "id": "evt-bo-p1110-03",
+      "entity_id": "e_furuya",
+      "persona_id": "p_furuya_amuro",
+      "type": "PLOT",
+      "episodeIndex": 1185,
+      "chapterIndex": 1125,
+      "description": "柯南发现光彦别在围巾上的徽章重得反常，拆开一看里面藏着窃听器，当场毁掉；窃听的人正是安室透。"
+    },
+    {
+      "id": "evt-bo-p1110-04",
+      "entity_id": "e_andre_camel",
+      "persona_id": "p_andre_camel",
+      "type": "PLOT",
+      "chapterIndex": 1147,
+      "description": "卡迈尔在命案现场与胁田兼则相遇，两人都认出了对方就是两年前仓库里的那个人。"
+    },
+    {
+      "id": "evt-bo-p1110-05",
+      "entity_id": "e_rumi_wakasa",
+      "persona_id": "p_rumi_wakasa",
+      "type": "PLOT",
+      "chapterIndex": 1149,
+      "description": "若狭凭声音认出胁田兼则就是朗姆，在案发现场一直盯着他、不让他离开；案子一破她就当面拦人，朗姆用牙齿敲出摩斯电码召来手下开车撞进公寓制造混乱，趁乱脱身。"
+    },
+    {
+      "id": "evt-bo-p1110-06",
+      "entity_id": "e_kanenori_wakita",
+      "persona_id": "p_rum",
+      "type": "PLOT",
+      "chapterIndex": 1150,
+      "description": "朗姆看到冲矢昴睁开的眼睛，开始怀疑他是赤井务武；冲矢则提醒柯南，同样想打倒组织的降谷零和若狭留美也未必能完全信任。"
+    },
+    {
+      "id": "evt-bo-p1110-07",
+      "entity_id": "e_mary_sera",
+      "persona_id": "p_mary_sera",
+      "type": "PLOT",
+      "chapterIndex": 1153,
+      "description": "记者偷拍的照片在网上公开，朗姆从中认出世良玛丽，看穿她服下 APTX4869 后变小了，开始琢磨为什么同一种药有人死、有人变小。"
     }
   ],
   "links": [
@@ -7755,8 +8342,8 @@
         "zh": "FBI 同事（卡迈尔因当年失误对赤井心怀愧疚）"
       },
       "revealedAt": {
-        "episodeIndex": 497,
-        "chapterIndex": 599
+        "episodeIndex": 502,
+        "chapterIndex": 607
       }
     },
     {
@@ -10498,12 +11085,12 @@
       }
     },
     {
-      "source_persona_id": "p_rumi_wakasa",
+      "source_persona_id": "p_asaka",
       "target_persona_id": "p_amanda_hughes",
       "type": "family",
       "label": {
-        "en": "Adoptive mother and daughter",
-        "zh": "养母与养女（若狭本名浅香）"
+        "en": "Adoptive mother and daughter (her bodyguard)",
+        "zh": "养母与养女（浅香是她的保镖）"
       },
       "revealedAt": {
         "chapterIndex": 1109,
@@ -10511,7 +11098,7 @@
       }
     },
     {
-      "source_persona_id": "p_rumi_wakasa",
+      "source_persona_id": "p_asaka",
       "target_persona_id": "p_kohji_haneda",
       "type": "friendship",
       "label": {
@@ -10704,6 +11291,14 @@
       "chapterIndex": 422,
       "newStatus": "DATING",
       "description": "佐藤美和子与高木涉开始交往"
+    },
+    {
+      "id": "revt-bo-s29-01",
+      "relationshipId": "rel-akai_bo-akemi",
+      "episodeIndex": 497,
+      "chapterIndex": 599,
+      "newStatus": "SEPARATED",
+      "description": "赤井暴露离开组织后与明美分开；明美死前发给他的最后一封短信问：如果她脱离组织，能不能真正和她交往。"
     }
   ],
   "episodeChapterMappings": [
@@ -10833,6 +11428,16 @@
       "publicationDate": "2005-11"
     },
     {
+      "episodeIndex": 462,
+      "chapterIndex": 550,
+      "publicationDate": "2006-11"
+    },
+    {
+      "episodeIndex": 484,
+      "chapterIndex": 582,
+      "publicationDate": "2007-07"
+    },
+    {
       "episodeIndex": 491,
       "chapterIndex": 595,
       "publicationDate": "2007-10"
@@ -10841,6 +11446,11 @@
       "episodeIndex": 509,
       "chapterIndex": 609,
       "publicationDate": "2008-04"
+    },
+    {
+      "episodeIndex": 578,
+      "chapterIndex": 700,
+      "publicationDate": "2010-04"
     },
     {
       "episodeIndex": 621,
@@ -10853,6 +11463,16 @@
       "publicationDate": "2012-10"
     },
     {
+      "episodeIndex": 701,
+      "chapterIndex": 818,
+      "publicationDate": "2013-05"
+    },
+    {
+      "episodeIndex": 779,
+      "chapterIndex": 893,
+      "publicationDate": "2015-03"
+    },
+    {
       "episodeIndex": 779,
       "chapterIndex": 894,
       "publicationDate": "2015-03"
@@ -10863,9 +11483,39 @@
       "publicationDate": "2015-05"
     },
     {
+      "episodeIndex": 792,
+      "chapterIndex": 906,
+      "publicationDate": "2015-08"
+    },
+    {
+      "episodeIndex": 861,
+      "chapterIndex": 948,
+      "publicationDate": "2016-11"
+    },
+    {
+      "episodeIndex": 863,
+      "chapterIndex": 951,
+      "publicationDate": "2016-12"
+    },
+    {
+      "episodeIndex": 866,
+      "chapterIndex": 954,
+      "publicationDate": "2017-01"
+    },
+    {
       "episodeIndex": 927,
       "chapterIndex": 1000,
       "publicationDate": "2018-06"
+    },
+    {
+      "episodeIndex": 928,
+      "chapterIndex": 1005,
+      "publicationDate": "2018-10"
+    },
+    {
+      "episodeIndex": 941,
+      "chapterIndex": 1006,
+      "publicationDate": "2018-11"
     },
     {
       "episodeIndex": 941,
@@ -10873,8 +11523,33 @@
       "publicationDate": "2019-01"
     },
     {
+      "episodeIndex": 954,
+      "chapterIndex": 1012,
+      "publicationDate": "2019-05"
+    },
+    {
+      "episodeIndex": 1004,
+      "chapterIndex": 1029,
+      "publicationDate": "2020-09"
+    },
+    {
+      "episodeIndex": 1045,
+      "chapterIndex": 1048,
+      "publicationDate": "2022-03"
+    },
+    {
+      "episodeIndex": 1072,
+      "chapterIndex": 1060,
+      "publicationDate": "2023-03"
+    },
+    {
       "episodeIndex": 1077,
-      "chapterIndex": 1105,
+      "chapterIndex": 1061,
+      "publicationDate": "2023-04"
+    },
+    {
+      "episodeIndex": 1164,
+      "chapterIndex": 1103,
       "publicationDate": "2023-04"
     }
   ],
@@ -10886,7 +11561,8 @@
       "startEpisodeIndex": 1,
       "startChapterIndex": 1,
       "endEpisodeIndex": 1,
-      "endChapterIndex": 5
+      "endChapterIndex": 5,
+      "level": 1
     },
     {
       "id": "arc-002",
@@ -10895,7 +11571,8 @@
       "startEpisodeIndex": 128,
       "startChapterIndex": 176,
       "endEpisodeIndex": 128,
-      "endChapterIndex": 179
+      "endChapterIndex": 179,
+      "level": 1
     },
     {
       "id": "arc-003",
@@ -10904,7 +11581,8 @@
       "startEpisodeIndex": 129,
       "startChapterIndex": 176,
       "endEpisodeIndex": 130,
-      "endChapterIndex": 181
+      "endChapterIndex": 181,
+      "level": 1
     },
     {
       "id": "arc-004",
@@ -10913,7 +11591,8 @@
       "startEpisodeIndex": 176,
       "startChapterIndex": 238,
       "endEpisodeIndex": 345,
-      "endChapterIndex": 434
+      "endChapterIndex": 434,
+      "level": 1
     },
     {
       "id": "arc-005",
@@ -10922,7 +11601,8 @@
       "startEpisodeIndex": 491,
       "startChapterIndex": 595,
       "endEpisodeIndex": 504,
-      "endChapterIndex": 609
+      "endChapterIndex": 609,
+      "level": 1
     },
     {
       "id": "arc-008",
@@ -10931,7 +11611,8 @@
       "startEpisodeIndex": 616,
       "startChapterIndex": 743,
       "endEpisodeIndex": 621,
-      "endChapterIndex": 752
+      "endChapterIndex": 752,
+      "level": 1
     },
     {
       "id": "arc-006",
@@ -10940,7 +11621,8 @@
       "startEpisodeIndex": 667,
       "startChapterIndex": 793,
       "endEpisodeIndex": 783,
-      "endChapterIndex": 898
+      "endChapterIndex": 898,
+      "level": 1
     },
     {
       "id": "arc-007",
@@ -10949,14 +11631,16 @@
       "startEpisodeIndex": 779,
       "startChapterIndex": 894,
       "endEpisodeIndex": 783,
-      "endChapterIndex": 898
+      "endChapterIndex": 898,
+      "level": 1
     },
     {
       "id": "arc-010",
       "name": "朗姆篇",
       "description": "组织二号人物朗姆身份之谜",
       "startEpisodeIndex": 894,
-      "startChapterIndex": 975
+      "startChapterIndex": 975,
+      "level": 1
     },
     {
       "id": "arc-009",
@@ -10965,32 +11649,139 @@
       "startEpisodeIndex": 927,
       "startChapterIndex": 1000,
       "endEpisodeIndex": 928,
-      "endChapterIndex": 1005
+      "endChapterIndex": 1005,
+      "level": 1
     },
     {
       "id": "arc-011",
       "name": "警察学校篇",
       "description": "降谷零、松田阵平、萩原研二等人的警校时代回忆",
-      "startEpisodeIndex": 1027,
-      "startChapterIndex": 1061,
-      "endEpisodeIndex": 1031,
-      "endChapterIndex": 1066
+      "startEpisodeIndex": 1029,
+      "endEpisodeIndex": 1061,
+      "level": 1
     },
     {
       "id": "arc-012",
       "name": "FBI连续杀害事件",
       "description": "FBI成员遭组织连续袭击，赤井秀一与朗姆正面对峙",
       "startEpisodeIndex": 1077,
-      "startChapterIndex": 1062,
+      "startChapterIndex": 1061,
       "endEpisodeIndex": 1079,
-      "endChapterIndex": 1066
+      "endChapterIndex": 1066,
+      "level": 1
     },
     {
       "id": "arc-013",
       "name": "混沌篇",
       "description": "朗姆身份最终揭露，组织与正义方的决战序幕",
-      "startEpisodeIndex": 1144,
-      "startChapterIndex": 1144
+      "startChapterIndex": 1144,
+      "level": 1
+    },
+    {
+      "id": "arc-201",
+      "name": "黑色冲击",
+      "description": "基尔（水无怜奈）登场，组织暗杀议员的计划被柯南和 FBI 搅乱",
+      "startEpisodeIndex": 425,
+      "startChapterIndex": 499,
+      "endEpisodeIndex": 425,
+      "endChapterIndex": 504,
+      "level": 2
+    },
+    {
+      "id": "arc-202",
+      "name": "本堂瑛祐篇",
+      "description": "本堂瑛祐转学到帝丹高中寻找姐姐，柯南追查他与水无怜奈的关系",
+      "startEpisodeIndex": 462,
+      "startChapterIndex": 550,
+      "endEpisodeIndex": 494,
+      "endChapterIndex": 590,
+      "level": 2
+    },
+    {
+      "id": "arc-203",
+      "name": "疤痕赤井篇",
+      "description": "百货公司炸弹案中出现脸上有伤疤的\"赤井\"，组织在外埋伏",
+      "startEpisodeIndex": 578,
+      "startChapterIndex": 700,
+      "endEpisodeIndex": 581,
+      "endChapterIndex": 704,
+      "level": 2
+    },
+    {
+      "id": "arc-204",
+      "name": "神秘列车篇",
+      "description": "波本与贝尔摩德在贝尔树特快上围捕雪莉，安室透就是波本",
+      "startEpisodeIndex": 701,
+      "startChapterIndex": 818,
+      "endEpisodeIndex": 704,
+      "endChapterIndex": 824,
+      "level": 2
+    },
+    {
+      "id": "arc-205",
+      "name": "朗姆的三种传闻",
+      "description": "灰原透露朗姆是二号人物、一只眼是义眼",
+      "startEpisodeIndex": 792,
+      "startChapterIndex": 906,
+      "endEpisodeIndex": 793,
+      "endChapterIndex": 908,
+      "level": 2
+    },
+    {
+      "id": "arc-206",
+      "name": "羽田浩司案（17 年前）",
+      "description": "十七年前羽田浩司与阿曼达之死，死前讯息\"ASACA RUM\"",
+      "startEpisodeIndex": 861,
+      "startChapterIndex": 948,
+      "endEpisodeIndex": 867,
+      "endChapterIndex": 957,
+      "level": 2
+    },
+    {
+      "id": "arc-207",
+      "name": "老板身份揭晓",
+      "description": "新一在京都现身引起组织注意，优作解出\"CARASUMA\"，BOSS 是乌丸莲耶",
+      "startEpisodeIndex": 928,
+      "startChapterIndex": 1005,
+      "endEpisodeIndex": 954,
+      "endChapterIndex": 1012,
+      "level": 2
+    },
+    {
+      "id": "arc-208",
+      "name": "玛丽变小之谜",
+      "description": "回忆伦敦沃克斯豪尔桥：贝尔摩德给玛丽喂下 APTX4869",
+      "startEpisodeIndex": 1045,
+      "startChapterIndex": 1048,
+      "endEpisodeIndex": 1046,
+      "endChapterIndex": 1049,
+      "level": 2
+    },
+    {
+      "id": "arc-209",
+      "name": "猎捕浅香（17 年前的真相）",
+      "description": "象棋大赛杀人事件：若狭留美就是浅香，基安蒂被反狙击",
+      "startEpisodeIndex": 1164,
+      "startChapterIndex": 1103,
+      "endEpisodeIndex": 1167,
+      "endChapterIndex": 1109,
+      "level": 2
+    },
+    {
+      "id": "arc-210",
+      "name": "混沌：朗姆与若狭正面交锋",
+      "description": "游戏主播密室杀人事件：若狭认出胁田就是朗姆，朗姆怀疑冲矢昴是赤井务武",
+      "startChapterIndex": 1147,
+      "endChapterIndex": 1150,
+      "level": 2
+    },
+    {
+      "id": "arc-211",
+      "name": "恐吓记者杀人事件（玛丽暴露）",
+      "description": "偷拍照片公开，朗姆看穿玛丽变小",
+      "startChapterIndex": 1151,
+      "endChapterIndex": 1153,
+      "level": 2
     }
   ],
   "groups": [

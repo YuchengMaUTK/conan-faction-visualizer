@@ -245,7 +245,11 @@
             "type": "FAKE_DEATH",
             "episodeIndex": 504,
             "chapterIndex": 609,
-            "description": "来叶山上，基尔在琴酒的监视下枪击赤井的胸口和头部，再把他的卡车连同\"尸体\"一起炸毁，以此重新取得组织的信任。"
+            "description": "来叶山上，基尔在琴酒的监视下枪击赤井的胸口和头部，再把他的卡车连同\"尸体\"一起炸毁，以此重新取得组织的信任。",
+            "revealedAt": {
+              "episodeIndex": 704,
+              "chapterIndex": 824
+            }
           },
           "confidence": "high",
           "sources": [
@@ -253,7 +257,7 @@
             "Clash of Red and Black",
             "Akai's fake death technique"
           ],
-          "note": "描述按揭晓前的视角写（假死手法在 File 897 才揭开，见 §35）。但事件类型 FAKE_DEATH 本身会在 ep504 显示\"假死\"标记，等于提前剧透，见 DIFF 末尾的问题。"
+          "note": "描述按揭晓前的视角写。revealedAt = ch824 / ep704（与冲矢昴 = 赤井的揭晓点相同，验收决定）：之前按死亡显示，之后按存活显示，档案卡保留\"假死（已揭晓）\"。"
         }
       ]
     },
@@ -304,6 +308,22 @@
           "sources": [
             "Shuichi Akai timeline"
           ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_furuya_bourbon",
+          "data": {
+            "entity_id": "e_furuya",
+            "type": "JOIN",
+            "episodeIndex": 509,
+            "chapterIndex": 622,
+            "description": "组织启用新成员\"波本\"：代号第一次被提到，本人还没有露面。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Rei Furuya timeline"
+          ],
+          "note": "验收决定：带代号的黑方身份可以早于 entity 的 first_appearance（validate-data 已放开这一种）。File 793 之前画成\"波本 ?\"剪影，不显示安室的脸。"
         }
       ]
     },
@@ -412,14 +432,18 @@
             "type": "FAKE_DEATH",
             "episodeIndex": 704,
             "chapterIndex": 824,
-            "description": "货车厢被炸毁，组织以为雪莉已经死了；其实那是柯南请怪盗基德假扮的雪莉，基德乘滑翔翼脱身。"
+            "description": "货车厢被炸毁，组织以为雪莉已经死了；其实那是柯南请怪盗基德假扮的雪莉，基德乘滑翔翼脱身。",
+            "revealedAt": {
+              "episodeIndex": 704,
+              "chapterIndex": 824
+            }
           },
-          "confidence": "medium",
-          "confidence_reason": "情节和时间点都明确；medium 是因为 FAKE_DEATH 作用于整个 entity：灰原哀从这里起一直带\"假死\"标记（组织确实一直以为雪莉死了，但灰原本人照常出场）。",
+          "confidence": "high",
           "sources": [
             "Ai Haibara timeline",
             "Volume 78"
-          ]
+          ],
+          "note": "revealedAt = ch824 / ep704：同一话里就揭开了被炸的是基德（Volume 78 File 824 剧透框）。只作用于 p_miyano_shiho（雪莉），灰原哀不受影响。"
         },
         {
           "kind": "characterEvent",
@@ -431,11 +455,11 @@
             "chapterIndex": 824,
             "description": "列车一案的最后，冲矢昴睁开眼睛看着贝尔摩德和波本——那双眼睛和赤井秀一一模一样。"
           },
-          "confidence": "medium",
-          "confidence_reason": "按现有 p_akai_okiya.revealedAt（ep704 / ch824）写，好与揭晓行合并；但 wiki 各处对揭晓点说法不一（823 / 824 / 897），见 DIFF 最前面的冲突表。",
+          "confidence": "high",
           "sources": [
             "Shuichi Akai timeline"
-          ]
+          ],
+          "note": "按验收决定保持 p_akai_okiya.revealedAt（ch824 / ep704）：读者看到这双眼睛就等于揭晓；File 897（Volume 85）是正式确认。"
         }
       ]
     },
@@ -600,11 +624,11 @@
             "chapterIndex": 898,
             "description": "组织二号人物\"朗姆\"的代号第一次出现（本人还没有露面）。"
           },
-          "confidence": "medium",
-          "confidence_reason": "身份启用候选：朗姆作为独立人物从这里开始被提到。p_rum 有 revealedAt（ch1066），揭晓前它作为独立节点显示，不会泄露胁田；但 e_kanenori_wakita 已有更早的 entity JOIN（ep502 / ch607，仓库里的老人），不确定 UI 对\"晚于 entity JOIN 的身份 JOIN\"怎么处理，请验收人确认。",
+          "confidence": "high",
           "sources": [
             "Ai Haibara timeline"
-          ]
+          ],
+          "note": "验收决定保留：从这一话起 p_rum 作为黑区的\"朗姆 ?\"剪影节点出现，File 1066 再和胁田合并。"
         }
       ]
     },
@@ -1004,7 +1028,11 @@
             "type": "FAKE_DEATH",
             "episodeIndex": 1079,
             "chapterIndex": 1065,
-            "description": "卡迈尔在海猿岛被组织围捕，靠赤井和柯南事先藏在针织帽里的血包和纸堆演了一出\"被琴酒击毙\"，组织以为已经除掉了他。"
+            "description": "卡迈尔在海猿岛被组织围捕，靠赤井和柯南事先藏在针织帽里的血包和纸堆演了一出\"被琴酒击毙\"，组织以为已经除掉了他。",
+            "revealedAt": {
+              "episodeIndex": 1079,
+              "chapterIndex": 1066
+            }
           },
           "confidence": "medium",
           "confidence_reason": "假死发生在「猎人与猎物」（File 1065），手法在 File 1066 揭开；动画第 1077–1079 集对应 1061–1066，取最后一集 1079。",
@@ -1012,7 +1040,8 @@
             "Andre Camel",
             "Shuichi Akai timeline",
             "Volume 100"
-          ]
+          ],
+          "note": "revealedAt = ch1066 / ep1079：手法在 File 1066 揭开（Volume 100 剧透框），取这一篇的最后一话 / 最后一集。"
         },
         {
           "kind": "characterEvent",
@@ -1109,20 +1138,20 @@
         },
         {
           "kind": "characterEvent",
-          "persona_id": "p_rumi_wakasa",
+          "persona_id": "p_asaka",
           "data": {
             "entity_id": "e_rumi_wakasa",
             "type": "EXPOSED",
             "episodeIndex": 1167,
             "chapterIndex": 1109,
-            "description": "柯南和赤井确认：若狭留美就是 17 年前阿曼达的保镖浅香（Rachel Asaka），她不肯下水，是为了遮住当年逃出燃烧的车子时留下的伤疤。"
+            "description": "若狭留美就是浅香：柯南和赤井确认，她就是 17 年前阿曼达的保镖浅香（Rachel Asaka），不肯下水是为了遮住当年逃出燃烧的车子时留下的伤疤。"
           },
-          "confidence": "medium",
-          "confidence_reason": "读者在回忆里（File 1106–1107）已经能看出浅香就是若狭，柯南和赤井在 File 1109 才下结论；取后者。若狭留美没有\"浅香\"这个 persona，建议另行新增（见 DIFF 末尾），这里先用 EXPOSED 记在 entity 上。",
+          "confidence": "high",
           "sources": [
             "The Queen's Gambit",
             "Rumi Wakasa"
-          ]
+          ],
+          "note": "挂在新身份 p_asaka（hiddenUntilRevealed，revealedAt ch1109 / ep1167）上，与揭晓行合并成一行。"
         },
         {
           "kind": "characterEvent",
@@ -1157,7 +1186,7 @@
           "end": 1221
         }
       },
-      "rangeNote": "Black_Organization_timeline 最晚只写到 File 1109。1144 话以后还没有动画化，按 onlyIn=manga 记（只在漫画模式显示）。",
+      "rangeNote": "Black_Organization_timeline 最晚只写到 File 1109。File 1144 以后还没有动画化：这些事件不填 episodeIndex，动画模式下（超出最后一条集话映射的话数）不显示，以后动画化了补上 episodeIndex 即可。",
       "items": [
         {
           "kind": "characterEvent",
@@ -1216,12 +1245,11 @@
           "data": {
             "entity_id": "e_andre_camel",
             "type": "PLOT",
-            "onlyIn": "manga",
             "chapterIndex": 1147,
             "description": "卡迈尔在命案现场与胁田兼则相遇，两人都认出了对方就是两年前仓库里的那个人。"
           },
           "confidence": "medium",
-          "confidence_reason": "这一话的 wiki 页面没有剧情概要，只在\"Referencing\"一栏写了这一点；未动画化，onlyIn=manga。",
+          "confidence_reason": "这一话的 wiki 页面没有剧情概要，只在\"Referencing\"一栏写了这一点；未动画化，不填 episodeIndex（动画模式下不显示）。",
           "sources": [
             "The Crucial Moment of Chaos"
           ]
@@ -1232,12 +1260,11 @@
           "data": {
             "entity_id": "e_rumi_wakasa",
             "type": "PLOT",
-            "onlyIn": "manga",
             "chapterIndex": 1149,
             "description": "若狭凭声音认出胁田兼则就是朗姆，在案发现场一直盯着他、不让他离开；案子一破她就当面拦人，朗姆用牙齿敲出摩斯电码召来手下开车撞进公寓制造混乱，趁乱脱身。"
           },
           "confidence": "medium",
-          "confidence_reason": "话页没有剧情概要；内容取自 Rumi Wakasa 页和 Volume 108 的剧透框，具体一话取摩斯电码那一话（File 1149）。未动画化，onlyIn=manga。",
+          "confidence_reason": "话页没有剧情概要；内容取自 Rumi Wakasa 页和 Volume 108 的剧透框，具体一话取摩斯电码那一话（File 1149）。未动画化，不填 episodeIndex（动画模式下不显示）。",
           "sources": [
             "Rumi Wakasa",
             "Volume 108"
@@ -1249,7 +1276,6 @@
           "data": {
             "entity_id": "e_kanenori_wakita",
             "type": "PLOT",
-            "onlyIn": "manga",
             "chapterIndex": 1150,
             "description": "朗姆看到冲矢昴睁开的眼睛，开始怀疑他是赤井务武；冲矢则提醒柯南，同样想打倒组织的降谷零和若狭留美也未必能完全信任。"
           },
@@ -1264,17 +1290,16 @@
           "persona_id": "p_mary_sera",
           "data": {
             "entity_id": "e_mary_sera",
-            "type": "EXPOSED",
-            "onlyIn": "manga",
+            "type": "PLOT",
             "chapterIndex": 1153,
             "description": "记者偷拍的照片在网上公开，朗姆从中认出世良玛丽，看穿她服下 APTX4869 后变小了，开始琢磨为什么同一种药有人死、有人变小。"
           },
-          "confidence": "medium",
-          "confidence_reason": "玛丽的身份是对朗姆暴露、不是对读者揭晓，用 EXPOSED 还是 PLOT 请验收人定；未动画化，onlyIn=manga。",
+          "confidence": "high",
           "sources": [
             "Mary Sera",
             "Volume 108"
-          ]
+          ],
+          "note": "验收决定改为 PLOT：读者早就知道玛丽变小了，这里是朗姆在剧情里看穿。"
         }
       ]
     }
@@ -1309,7 +1334,8 @@
           "says": "Subaru Okiya is really Shuichi Akai in disguise → ch897 / ep783"
         }
       ],
-      "note": "wiki 三种说法：823、824（暗示）、897（正式揭开）。现有数据取 824 的暗示点；没有改。"
+      "note": "wiki 三种说法：823、824（暗示）、897（正式揭开）。现有数据取 824 的暗示点；没有改。",
+      "decision": "保持 ch824 / ep704（防剧透取观众最早得知的时间点）；File 897 作为\"正式确认\"写进 evt-bo-s33-04 的 note。"
     },
     {
       "section": 29,
@@ -1335,7 +1361,8 @@
           "says": "动画 497 对应 598–599 → 支持 497"
         }
       ],
-      "note": "动画集数 497 / 498 两种归法，漫画 599 一致；没有改。"
+      "note": "动画集数 497 / 498 两种归法，漫画 599 一致；没有改。",
+      "decision": "保持 ep497（Clash of Red and Black 页把 598–599 话明确对到第 497 集）。"
     },
     {
       "section": 29,
@@ -1356,7 +1383,8 @@
           "says": "动画 502"
         }
       ],
-      "note": "label 里\"因当年失误心怀愧疚\"这部分要到 ch607 / ep502 才揭晓，比现有 revealedAt 晚；可以把 revealedAt 改到 ch607 / ep502，或者把 label 改成不含失误的说法。没有改。"
+      "note": "label 里\"因当年失误心怀愧疚\"这部分要到 ch607 / ep502 才揭晓，比现有 revealedAt 晚；可以把 revealedAt 改到 ch607 / ep502，或者把 label 改成不含失误的说法。没有改。",
+      "decision": "label 不动，revealedAt 改为 ch607 / ep502（fix4-link-akai-camel）。"
     }
   ],
   "storyArcs": [
@@ -1390,7 +1418,7 @@
       "wikiName": "The Shadow of the Black Organization + Whereabouts of the Black Photograph（§27–28）"
     },
     {
-      "name": "伤疤赤井篇",
+      "name": "疤痕赤井篇",
       "description": "百货公司炸弹案中出现脸上有伤疤的\"赤井\"，组织在外埋伏",
       "startEpisodeIndex": 578,
       "endEpisodeIndex": 581,
@@ -1528,13 +1556,7 @@
     "已有 arc-010 朗姆篇（ep894 / ch975 起，无终点）和 arc-013 混沌篇（ep1144 / ch1144 起）：混沌篇的动画起点 ep1144 与漫画 File 1144 同号，看起来是照抄的，File 1144 还没有动画化（不在本期范围，只提醒）。"
   ],
   "questions": [
-    "FAKE_DEATH 剧透：赤井的假死（`evt-bo-s29-08`，ep504 / ch609）在读者眼里要到 File 897 才揭开，但类型 FAKE_DEATH 本身会在 ep504 就显示\"假死\"标记。可选：(a) 照现在这样；(b) ep504 改记 DEATH，File 897 再记一条让他恢复的事件（现有类型里没有\"复活\"，需要定规则）；(c) 保留 FAKE_DEATH，但 UI 在揭晓点之前按 DEATH 显示（要给事件加\"揭晓点\"字段，属于改 schema，本期没做）。",
-    "FAKE_DEATH 的状态会被之后的状态事件覆盖：赤井 ep504 假死后，已有的冲矢昴 JOIN（evt-016，ep509 / ch622）会把整个 e_akai 变回 ACTIVE，假死标记只持续 5 集；而组织其实一直以为赤井死了。灰原（雪莉 ch824 起）和卡迈尔（ch1065 起）之后没有状态事件，会一直带假死标记。要不要让带 persona_id 的 FAKE_DEATH / JOIN 只作用于那个 persona（第一期 SUMMARY 里也提过），请定。",
-    "若狭留美 = 浅香（Rachel Asaka）：建议给 e_rumi_wakasa 新增 persona「浅香」（revealedAt ch1109 / ep1167），这样揭晓行会自动生成；本期没有加 persona，先用 EXPOSED（`evt-bo-s51-05`）记在 entity 上。",
-    "身份启用 JOIN：朗姆代号先于本人出现（`evt-bo-s35-07`），记为 p_rum 的 JOIN（ep783 / ch898，medium），是否算\"启用\"请定，不需要就删掉。波本同理本想在 ep509 / ch622（基尔第一次通报波本）记一条 p_furuya_bourbon 的 JOIN，但 validate-data 不允许 JOIN 早于 entity 的 first_appearance（降谷零是 File 793），所以没有加。",
-    "1144 话以后未动画化的事件用了 onlyIn: \"manga\"（只在漫画模式显示）。这个字段原本表示\"只在漫画版成立\"（第一期 evt-bo-s8-01），这里借用来表示\"还没动画化\"；动画化以后需要补 episodeIndex 并去掉 onlyIn。",
-    "世良玛丽在 File 1153 被朗姆认出（`evt-bo-p1110-07`）用了 EXPOSED（会把玛丽的状态设为 EXPOSED）；如果 EXPOSED 只用于\"对读者揭晓身份\"，就改成 PLOT。",
-    "现有数据里的问题（不在本期范围，没改）：集话映射里有一条 ep1077 ↔ ch1105（应为 ep1077 ↔ ch1061 附近）；arc-011 警察学校篇的话数是 ch1061–1066（那是 FBI 连续杀害事件）；e_rikumichi_kusuda、e_ethan_hondou 的 status 是 alive（本期的 DEATH 事件会覆盖）。"
+    "关口 1 的问题已全部由验收人决定，见 DIFF「关口 2：按验收决定应用的修改」。"
   ],
   "post1110Skipped": [
     "File 1113–1115 新干线命案：除了神秘老人命令降谷调查柯南（已补 `evt-bo-p1110-02`），是日常案件。",
