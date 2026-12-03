@@ -23,7 +23,7 @@ import {
   type SimulationNodeDatum,
 } from 'd3-force';
 import type { SceneNode, Zone } from './scene';
-import { ZONE_ANCHOR, ZONE_BOUNDS } from './scene';
+import { sideOf, ZONE_ANCHOR, ZONE_BOUNDS } from './scene';
 
 export interface SimNode extends SimulationNodeDatum {
   id: string;
@@ -40,6 +40,28 @@ export interface Geometry {
   padBottom: number;
   /** zone rectangles in px (nodes are clamped inside, minus their radius) */
   rect: Record<Zone, Rect>;
+}
+
+/**
+ * Node radius: supporting characters are small dots; main characters scale with their appearances,
+ * normalised per side so the org side is not dwarfed by the cast of the main story.
+ */
+export function nodeRadii(nodes: SceneNode[], compact: boolean): Map<string, number> {
+  const range = new Map<string, [number, number]>();
+  for (const n of nodes) {
+    const k = sideOf(n.zone);
+    const [lo, hi] = range.get(k) ?? [Infinity, -Infinity];
+    range.set(k, [Math.min(lo, n.appearances), Math.max(hi, n.appearances)]);
+  }
+  const out = new Map<string, number>();
+  for (const n of nodes) {
+    if (!n.isMain) { out.set(n.id, compact ? 4.5 : 7); continue; }
+    const [min, max] = range.get(sideOf(n.zone))!;
+    const t = max === min ? 0.5 : Math.sqrt((n.appearances - min) / (max - min));
+    const r = (compact ? 7 : 12) + t * (compact ? 11 : 22);
+    out.set(n.id, n.zone === 'middle' ? Math.max(r, compact ? 14 : 22) : r);
+  }
+  return out;
 }
 
 /** Zone rectangles for a canvas of w × h. */
@@ -101,10 +123,37 @@ export function ringTargets(nodes: SimNode[], g: Geometry): Map<string, { x: num
   return out;
 }
 
+/**
+ * Spread targets for the main characters: a sunflower (Vogel spiral) over each zone's ellipse, so
+ * both sides use their full width instead of piling up around one anchor. The biggest names get the
+ * inner slots. Supporting characters keep the outer ring (ringTargets).
+ */
+export function spreadTargets(nodes: SimNode[], g: Geometry): Map<string, { x: number; y: number }> {
+  const out = new Map<string, { x: number; y: number }>();
+  const golden = Math.PI * (3 - Math.sqrt(5));
+  for (const zone of ['red', 'black', 'black-edge'] as const) {
+    const ms = nodes
+      .filter((d) => d.node.isMain && d.node.zone === zone)
+      .sort((a, b) => b.r - a.r || a.node.entityId.localeCompare(b.node.entityId));
+    if (!ms.length) continue;
+    const R = g.rect[zone];
+    const cx = (R.x0 + R.x1) / 2, cy = (R.y0 + R.y1) / 2;
+    const k = zone === 'black-edge' ? 0.6 : zone === 'black' ? 0.85 : 0.72;
+    const rx = ((R.x1 - R.x0) / 2) * k, ry = ((R.y1 - R.y0) / 2) * (zone === 'black-edge' ? 0.8 : k);
+    ms.forEach((d, i) => {
+      const rad = Math.sqrt((i + 0.5) / ms.length);
+      const t = i * golden;
+      out.set(d.id, { x: cx + rx * rad * Math.cos(t), y: cy + ry * rad * Math.sin(t) });
+    });
+  }
+  return out;
+}
+
 export function createLayout(simNodes: SimNode[], links: SimLink[], o: LayoutOptions): { sim: Simulation<SimNode, SimLink>; geo: Geometry } {
   const { w, h, compact } = o;
   const g = geometry(w, h, compact);
   const ring = ringTargets(simNodes, g);
+  const spread = spreadTargets(simNodes, g);
 
   // the few people in the middle band are spread evenly down the divider
   const middle = simNodes.filter((d) => d.node.zone === 'middle').sort((a, b) => a.node.entityId.localeCompare(b.node.entityId));
@@ -121,14 +170,14 @@ export function createLayout(simNodes: SimNode[], links: SimLink[], o: LayoutOpt
   const sim = forceSimulation<SimNode, SimLink>(simNodes)
     .force(
       'x',
-      forceX<SimNode>((d) => ring.get(d.id)?.x ?? ZONE_ANCHOR[d.node.zone] * w).strength((d) =>
-        d.node.zone === 'middle' ? 0.8 : ring.has(d.id) ? 0.35 : edge(d) ? 0.3 : 0.1
+      forceX<SimNode>((d) => ring.get(d.id)?.x ?? spread.get(d.id)?.x ?? ZONE_ANCHOR[d.node.zone] * w).strength((d) =>
+        d.node.zone === 'middle' ? 0.8 : ring.has(d.id) ? 0.35 : edge(d) ? 0.3 : d.node.zone === 'black' ? 0.3 : 0.12
       )
     )
     .force(
       'y',
-      forceY<SimNode>((d) => ring.get(d.id)?.y ?? slotY.get(d.id) ?? centerY(d)).strength((d) =>
-        d.node.zone === 'middle' ? 0.5 : ring.has(d.id) ? 0.35 : 0.06
+      forceY<SimNode>((d) => ring.get(d.id)?.y ?? slotY.get(d.id) ?? spread.get(d.id)?.y ?? centerY(d)).strength((d) =>
+        d.node.zone === 'middle' ? 0.5 : ring.has(d.id) ? 0.35 : d.node.zone === 'black' ? 0.3 : 0.12
       )
     )
     .force('charge', forceManyBody<SimNode>().strength((d) => (d.node.isMain ? -(compact ? 30 : 60) - d.r * (compact ? 3 : 6) : compact ? -6 : -10)))

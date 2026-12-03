@@ -60,6 +60,8 @@ export interface SceneNode {
   isMain: boolean;
   /** Entity.canon (movie / magic_kaito): always shown, badge in the UI */
   canon?: string;
+  /** on the phase-3 roster (DataSet.roster): its name label is never covered by an avatar */
+  roster?: boolean;
   /** drawn as a cover identity only (Wakita before the Rum reveal): kept close to the people it is embedded with */
   cover?: boolean;
   /**
@@ -93,23 +95,27 @@ export const MAIN_SUB_FACTIONS = new Set(['FBI', 'CIA', 'PSB']);
 
 /** x anchor (0..1 of the width) for each zone */
 export const ZONE_ANCHOR: Record<Zone, number> = {
-  red: 0.24,
-  middle: 0.5,
-  'black-edge': 0.62,
-  black: 0.77,
+  red: 0.27,
+  middle: 0.58,
+  'black-edge': 0.685,
+  black: 0.81,
 };
 
 /**
  * Hard x bounds (0..1) each zone is clamped to, so the red-left / black-right split always holds.
- * Three areas only: red, the mole band, black. black-edge is the strip of the black zone next to the
- * divider (inside the left third of the black zone).
+ * Three areas only: red, the mole band, black. The width follows the head count (about 136 red
+ * identities, 27 black): red ≈ 0–53 %, mole band ≈ 55–61 %, black ≈ 64–98 %. black-edge is the strip
+ * of the black zone next to the divider (inside the left third of the black zone).
  */
 export const ZONE_BOUNDS: Record<Zone, [number, number]> = {
-  red: [0.03, 0.43],
-  middle: [0.46, 0.54],
-  'black-edge': [0.57, 0.68],
-  black: [0.57, 0.97],
+  red: [0.015, 0.53],
+  middle: [0.55, 0.61],
+  'black-edge': [0.64, 0.73],
+  black: [0.64, 0.985],
 };
+
+/** x of the line between the red zone and the mole band / the mole band and the black zone (0..1). */
+export const DIVIDERS = { left: 0.54, center: 0.58, right: 0.625 };
 
 /** Organisation researchers: black side, next to the divider, dashed ring. */
 export const isResearcher = (p: Pick<Persona, 'sub_faction'>) => p.sub_faction === 'BO_RESEARCHER';
@@ -247,6 +253,7 @@ export function buildScene(
   opts: SceneOptions
 ): Scene {
   const main = mainLineEntityIds(data);
+  const roster = new Set(data.roster ?? []);
   const stateByPersona = new Map(snapshotStates.map((s) => [s.persona_id, s]));
   const nodes: SceneNode[] = [];
   const personaToNode = new Map<string, string>();
@@ -287,6 +294,7 @@ export function buildScene(
       rank: 0,
       isMain,
       canon: entity.canon,
+      ...(roster.has(entity.entity_id) ? { roster: true } : {}),
     };
 
     if (revealed.length > 0) {

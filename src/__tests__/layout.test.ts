@@ -4,7 +4,8 @@ import type { DataSet, TimePoint } from '../types';
 import { computeSnapshot } from '../engines/event-engine';
 import { buildScene, snapshotStates } from '../engines/scene';
 import { filterLinksBySpoiler } from '../engines/spoiler';
-import { createLayout, geometry, inRect, initialPosition, type SimLink, type SimNode } from '../engines/layout';
+import { createLayout, geometry, inRect, initialPosition, nodeRadii, type SimLink, type SimNode } from '../engines/layout';
+import { labelsOverAvatars, placeLabels, type Pos } from '../engines/label-layout';
 
 const data = rawData as unknown as DataSet;
 
@@ -12,13 +13,14 @@ const data = rawData as unknown as DataSet;
 function layoutAt(point: TimePoint, w = 1440, h = 730, compact = false, clusterIds: Set<string> | null = null) {
   const sc = buildScene(data, snapshotStates(computeSnapshot(data, point)), filterLinksBySpoiler(data.links, point, null, data.episodeChapterMappings), point, { factionFilters: {} });
   const g = geometry(w, h, compact);
-  const nodes: SimNode[] = sc.nodes.map((n) => ({ id: n.id, node: n, r: n.isMain ? 16 : 6, ...initialPosition(n, g, w) }));
+  const radius = nodeRadii(sc.nodes, compact);
+  const nodes: SimNode[] = sc.nodes.map((n) => ({ id: n.id, node: n, r: radius.get(n.id)!, ...initialPosition(n, g, w) }));
   const links: SimLink[] = sc.edges.map((e) => ({ source: e.source, target: e.target, kind: 'rel', weight: 1, cross: e.cross }));
   const { sim, geo } = createLayout(nodes, links, { w, h, compact, clusterIds });
   sim.stop();
   sim.tick(400);
   const at = (pred: (n: SimNode) => boolean) => nodes.find(pred)!;
-  return { nodes, geo, at };
+  return { nodes, geo, at, scene: sc };
 }
 
 const KUROBA = ['p_kaito_kuroba', 'p_kaitou_kid', 'p_toichi_kuroba', 'p_toichi_kid', 'p_chikage_kuroba'];
@@ -122,5 +124,46 @@ describe('layout zones (plan A: red, mole band, black — no neutral band)', () 
       const nearEdge = minors.filter((d) => d.x! < R.x0 + (R.x1 - R.x0) * 0.12).length;
       expect(nearEdge / minors.length).toBeLessThan(0.4);
     }
+  });
+});
+
+describe('space and labels', () => {
+  it('horizontal space follows the head count: the red zone is wider than the black zone, the mole band stays in between', () => {
+    const g = geometry(1440, 730, false);
+    const wid = (z: 'red' | 'black' | 'middle') => g.rect[z].x1 - g.rect[z].x0;
+    expect(wid('red')).toBeGreaterThan(wid('black') * 1.3);
+    expect(g.rect.red.x1).toBeLessThan(g.rect.middle.x0);
+    expect(g.rect.middle.x1).toBeLessThan(g.rect.black.x0);
+    expect(g.rect.black.x1).toBeGreaterThan(1440 * 0.95);
+  });
+
+  it('both sides use their own width: red and black nodes are spread, not piled up around one anchor', () => {
+    for (const [w, h, c] of [[1440, 730, false], [390, 560, true]] as const) {
+      const { nodes, geo } = layoutAt({ episodeIndex: data.metadata.totalEpisodes }, w, h, c);
+      for (const zone of ['red', 'black'] as const) {
+        const R = geo.rect[zone];
+        const xs = nodes.filter((d) => d.node.zone === zone).map((d) => d.x!);
+        expect(Math.max(...xs) - Math.min(...xs), `${zone} ${w}`).toBeGreaterThan((R.x1 - R.x0) * (c ? 0.5 : 0.7));
+        // the outer half of the zone (away from the divider) is used too
+        const outer = zone === 'red' ? xs.filter((x) => x < (R.x0 + R.x1) / 2) : xs.filter((x) => x > (R.x0 + R.x1) / 2);
+        expect(outer.length / xs.length, `${zone} ${w}`).toBeGreaterThan(0.3);
+      }
+    }
+  });
+
+  it('after the layout settles, no label of the 85 roster characters overlaps any avatar', () => {
+    const roster = new Set(data.roster);
+    const points: TimePoint[] = [{ episodeIndex: data.metadata.totalEpisodes }, { episodeIndex: 704 }, { chapterIndex: 1050 }];
+    for (const point of points)
+      for (const [w, h, c] of [[1440, 730, false], [390, 560, true]] as const) {
+        const { nodes, scene } = layoutAt(point, w, h, c);
+        const pos = new Map<string, Pos>(nodes.map((d) => [d.id, { x: d.x!, y: d.y!, r: d.r }]));
+        const labels = placeLabels(scene.nodes, pos, { compact: c, minX: 4, maxX: w - 4, topLimit: c ? 52 : 62 });
+        const rosterLabels = [...labels.keys()].filter((id) => roster.has(scene.nodes.find((n) => n.id === id)!.entityId));
+        // the big names are labelled (on desktop most of the roster is)
+        expect(rosterLabels.length, `${JSON.stringify(point)} ${w}`).toBeGreaterThan(c ? 10 : 35);
+        const bad = labelsOverAvatars(labels, pos).filter((x) => rosterLabels.includes(x.label));
+        expect(bad, `${JSON.stringify(point)} ${w}`).toEqual([]);
+      }
   });
 });

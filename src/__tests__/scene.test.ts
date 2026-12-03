@@ -33,7 +33,7 @@ function sceneAt(point: TimePoint, o: Partial<SceneOptions> = {}) {
 describe('faction anchoring', () => {
   it('anchors Justice left, the mole band in the middle and the Black Org right', () => {
     expect(ZONE_ANCHOR.red).toBeLessThan(ZONE_ANCHOR.middle);
-    expect(ZONE_ANCHOR.middle).toBe(0.5);
+    expect(ZONE_BOUNDS.middle[0]).toBeGreaterThan(ZONE_BOUNDS.red[1]);
     expect(ZONE_ANCHOR.middle).toBeLessThan(ZONE_ANCHOR['black-edge']);
     expect(ZONE_ANCHOR['black-edge']).toBeLessThan(ZONE_ANCHOR.black);
   });

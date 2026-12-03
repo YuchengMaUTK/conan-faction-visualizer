@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import type { Simulation } from 'd3-force';
 import type { Scene, SceneNode, SceneEdge } from '../engines/scene';
-import { sideOf } from '../engines/scene';
-import { createLayout, geometry, initialPosition, type SimLink, type SimNode } from '../engines/layout';
+import { DIVIDERS, sideOf, ZONE_ANCHOR } from '../engines/scene';
+import { createLayout, geometry, initialPosition, nodeRadii, type SimLink, type SimNode } from '../engines/layout';
+import { placeLabels, type Pos } from '../engines/label-layout';
 import { CANON_LABEL } from '../engines/labels';
 import type { CoAppearancePair } from '../engines/co-appearance';
 
@@ -38,14 +39,6 @@ const RING: Record<string, string> = {
 function avatarUrl(a?: string) {
   if (!a) return undefined;
   return a.startsWith('http') ? a : `${BASE_URL}${a}`;
-}
-
-function radiusFor(n: SceneNode, min: number, max: number, compact: boolean): number {
-  // supporting characters: small dots on the outer ring of their zone
-  if (!n.isMain) return compact ? 4.5 : 7;
-  const t = max === min ? 0.5 : Math.sqrt((n.appearances - min) / (max - min));
-  const r = (compact ? 7 : 12) + t * (compact ? 11 : 22);
-  return n.zone === 'middle' ? Math.max(r, compact ? 14 : 22) : r;
 }
 
 /** Edge path with a gentle curve. */
@@ -122,20 +115,13 @@ export default function RedBlackGraph({
     const { w, h } = size;
     const prev = nodesRef.current;
     const next = new Map<string, SimNode>();
-    // node size is normalised per side, so the org side is not dwarfed by the cast of the main story
-    const range = new Map<string, [number, number]>();
-    for (const n of scene.nodes) {
-      const k = sideOf(n.zone);
-      const [lo, hi] = range.get(k) ?? [Infinity, -Infinity];
-      range.set(k, [Math.min(lo, n.appearances), Math.max(hi, n.appearances)]);
-    }
+    const radius = nodeRadii(scene.nodes, compact);
     // where did a node come from? (flip merges personas into an entity node and vice versa)
     const prevByEntity = new Map<string, SimNode[]>();
     for (const sn of prev.values()) prevByEntity.set(sn.node.entityId, [...(prevByEntity.get(sn.node.entityId) ?? []), sn]);
 
     for (const n of scene.nodes) {
-      const [min, max] = range.get(sideOf(n.zone))!;
-      const r = radiusFor(n, min, max, compact);
+      const r = radius.get(n.id)!;
       const old = prev.get(n.id);
       if (old) {
         // changed side (Wakita at the Rum reveal): animate the move instead of jumping
@@ -265,69 +251,19 @@ export default function RedBlackGraph({
   const labelRank = compact ? 4 : 8;
   const { w, h } = size;
 
-  // greedy label placement: focus first, then the mole band, neighbours, big names; skip collisions
+  // name labels: own layer above every avatar, greedy placement with collision avoidance (engines/label-layout.ts)
   const labelPos = (() => {
-    const out = new Map<string, { x: number; y: number }>();
-    const boxes: [number, number, number, number][] = [];
     const k = view.k;
-    const minX = (4 - view.x) / k, maxX = (w - 4 - view.x) / k;
-    const fs = compact ? 10.5 : 11;
-    const cands = scene.nodes
-      .map((n) => {
-        const sn = sims.get(n.id);
-        if (!sn || sn.x === undefined || sn.y === undefined) return null;
-        const isFocus = n.id === selectedId || n.id === hoveredId;
-        const wanted = isFocus || (neighbours ? neighbours.has(n.id) : n.isMain && (n.rank < labelRank || n.zone === 'middle' || n.silhouette));
-        if (!wanted) return null;
-        // group chip / search: every member is named, whatever its size (placed with collision avoidance)
-        const must = isFocus || (!focusId && !!highlightIds && highlightIds.has(n.id));
-        const prio = isFocus ? 0 : must ? 0.5 : n.zone === 'middle' || n.silhouette ? 1 : neighbours ? 2 : 3 + n.rank / 100;
-        return { n, sn, isFocus, must, prio };
-      })
-      .filter((c): c is NonNullable<typeof c> => !!c)
-      .sort((a, b) => a.prio - b.prio);
-    // other nodes are obstacles too, so a label never sits on top of someone's avatar
-    const circles = scene.nodes
-      .map((n) => sims.get(n.id))
-      .filter((c): c is SimNode => !!c && c.x !== undefined && c.y !== undefined);
-    const hitsNode = (box: [number, number, number, number], self: string) =>
-      circles.some((c) => {
-        if (c.id === self) return false;
-        const cx = Math.max(box[0], Math.min(c.x!, box[2]));
-        const cy = Math.max(box[1], Math.min(c.y!, box[3]));
-        return (cx - c.x!) ** 2 + (cy - c.y!) ** 2 < (c.r - 1) ** 2;
-      });
-    for (const { n, sn, isFocus, must } of cands) {
-      const half = (n.label.length * fs) / 2 + 2;
-      const cx = Math.min(Math.max(sn.x!, minX + half), maxX - half);
-      // try below the node first, then above it; members of a highlighted group also try the sides
-      // and a second ring of offsets, and are placed below anyway if every slot is taken
-      const tries: [number, number][] = [[cx, sn.y! + sn.r + 13], [cx, sn.y! - sn.r - 5]];
-      if (must) {
-        const sx = sn.r + 4 + half;
-        tries.push([sn.x! + sx, sn.y! + 4], [sn.x! - sx, sn.y! + 4], [cx, sn.y! + sn.r + 26], [cx, sn.y! - sn.r - 18], [sn.x! + sx, sn.y! - 10], [sn.x! - sx, sn.y! - 10]);
-      }
-      let placed: { x: number; y: number; box: [number, number, number, number] } | null = null;
-      for (const [tx, y] of tries) {
-        const x = Math.min(Math.max(tx, minX + half), maxX - half);
-        const box: [number, number, number, number] = [x - half, y - fs, x + half, y + 3];
-        const topLimit = ((compact ? 52 : 62) - view.y) / k; // keep clear of the zone titles and group chips
-        const hit =
-          box[1] < topLimit ||
-          boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) ||
-          // the two biggest names per side may overlap a small neighbour's avatar rather than vanish
-          (n.zone !== 'middle' && (n.rank >= 2 || !n.isMain) && hitsNode(box, n.id));
-        if (!hit || isFocus) { placed = { x, y, box }; break; }
-      }
-      if (!placed && must) {
-        const y = sn.y! + sn.r + 13;
-        placed = { x: cx, y, box: [cx - half, y - fs, cx + half, y + 3] };
-      }
-      if (!placed) continue;
-      boxes.push(placed.box);
-      out.set(n.id, { x: placed.x - sn.x!, y: placed.y - sn.y! });
+    const pos = new Map<string, Pos>();
+    for (const n of scene.nodes) {
+      const sn = sims.get(n.id);
+      if (sn && sn.x !== undefined && sn.y !== undefined) pos.set(n.id, { x: sn.x, y: sn.y, r: sn.r });
     }
-    return out;
+    return placeLabels(scene.nodes, pos, {
+      selectedId, hoveredId, neighbours, highlightIds, compact,
+      minX: (4 - view.x) / k, maxX: (w - 4 - view.x) / k,
+      topLimit: ((compact ? 52 : 62) - view.y) / k, // keep clear of the zone titles and group chips
+    });
   })(); // recomputed every render (positions move every tick)
 
   // edge labels: always for a hovered node; for a selected node only when it has few relations
@@ -380,11 +316,11 @@ export default function RedBlackGraph({
 
         {/* zones */}
         <g className="zones" aria-hidden>
-          <rect x={w * 0.455} y={geometry(w, h, compact).rect.middle.y0 - 6} width={w * 0.09} height={h} className="zone-band" />
-          <line x1={w / 2} y1={compact ? 24 : 30} x2={w / 2} y2={h - 8} className="zone-divider" />
-          <text x={w * 0.24} y={compact ? 18 : 24} className="zone-label zone-label-red">正 义 阵 营</text>
-          <text x={w / 2} y={compact ? 18 : 24} className="zone-label zone-label-gold">{compact ? '卧底' : '卧 底 · 双 面'}</text>
-          <text x={w * 0.77} y={compact ? 18 : 24} className="zone-label zone-label-black">黑 衣 组 织</text>
+          <rect x={w * DIVIDERS.left} y={geometry(w, h, compact).rect.middle.y0 - 6} width={w * (DIVIDERS.right - DIVIDERS.left)} height={h} className="zone-band" />
+          <line x1={w * DIVIDERS.center} y1={compact ? 24 : 30} x2={w * DIVIDERS.center} y2={h - 8} className="zone-divider" />
+          <text x={w * ZONE_ANCHOR.red} y={compact ? 18 : 24} className="zone-label zone-label-red">正 义 阵 营</text>
+          <text x={w * DIVIDERS.center} y={compact ? 18 : 24} className="zone-label zone-label-gold">{compact ? '卧底' : '卧 底 · 双 面'}</text>
+          <text x={w * ZONE_ANCHOR.black} y={compact ? 18 : 24} className="zone-label zone-label-black">{compact ? '黑衣组织' : '黑 衣 组 织'}</text>
         </g>
 
         <g transform={`translate(${view.x},${view.y}) scale(${view.k})`}>
@@ -416,7 +352,6 @@ export default function RedBlackGraph({
               const r = s.r;
               const faded = neighbours ? !neighbours.has(n.id) : false;
               const isFocus = n.id === selectedId || n.id === hoveredId;
-              const lp = labelPos.get(n.id);
               const href = avatarUrl(n.avatar);
               const ring = n.silhouette ? '#3a3a42' : RING[n.faction] ?? RING.RED;
               const mig = migRef.current.get(n.id);
@@ -473,12 +408,19 @@ export default function RedBlackGraph({
                       </g>
                     )}
                   </g>
-                  {lp && (
-                    <text x={lp.x} y={lp.y} className={`node-label${n.zone === 'middle' ? ' node-label-gold' : ''}`}>
-                      {n.label}
-                    </text>
-                  )}
                 </g>
+              );
+            })}
+          </g>
+          {/* name labels: a layer above every avatar, so no avatar ever covers a name */}
+          <g className="labels" aria-hidden data-testid="node-labels">
+            {scene.nodes.map((n) => {
+              const lp = labelPos.get(n.id);
+              if (!lp) return null;
+              return (
+                <text key={n.id} x={lp.x} y={lp.y} className={`node-label${n.zone === 'middle' ? ' node-label-gold' : ''}`} data-label-for={n.id}>
+                  {n.label}
+                </text>
               );
             })}
           </g>

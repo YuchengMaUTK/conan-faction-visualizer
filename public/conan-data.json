@@ -1815,7 +1815,8 @@
       "first_appearance": {
         "medium": "movie",
         "number": 4
-      }
+      },
+      "canon": "movie"
     },
     {
       "entity_id": "e_tadayoshi_uno",
