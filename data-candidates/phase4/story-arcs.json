@@ -1,0 +1,225 @@
+[
+  {
+    "id": "arc-c01",
+    "name": "黑色冲击",
+    "description": "基尔（水无怜奈）登场，组织暗杀议员的计划被柯南和 FBI 搅乱",
+    "startEpisodeIndex": 425,
+    "startChapterIndex": 499,
+    "endEpisodeIndex": 425,
+    "endChapterIndex": 504,
+    "wikiName": "Black Impact / Assassination plot with Chianti, Korn, and Kir",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "revid": 394350,
+      "section": 26
+    },
+    "timelineLabel": "无对应标签（时间轴这一段没有篇章标签）"
+  },
+  {
+    "id": "arc-c02",
+    "name": "本堂瑛祐篇",
+    "description": "本堂瑛祐转学到帝丹高中寻找姐姐，柯南追查他与水无怜奈的关系",
+    "startEpisodeIndex": 462,
+    "startChapterIndex": 550,
+    "endEpisodeIndex": 494,
+    "endChapterIndex": 590,
+    "wikiName": "The Shadow of the Black Organization + Whereabouts of the Black Photograph（§27–28）",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "revid": 394350,
+      "section": 27,
+      "also": [
+        {
+          "page": "Eisuke Hondou",
+          "revid": 415141
+        }
+      ]
+    },
+    "timelineLabel": "无对应标签（时间轴这一段没有篇章标签）"
+  },
+  {
+    "id": "arc-c03",
+    "name": "伤疤赤井篇",
+    "description": "百货公司炸弹案中出现脸上有伤疤的\"赤井\"，组织在外埋伏",
+    "startEpisodeIndex": 578,
+    "startChapterIndex": 700,
+    "endEpisodeIndex": 581,
+    "endChapterIndex": 704,
+    "wikiName": "Ambush for Scar Akai / The Crisis Beckoned by the Red Omen",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "revid": 394350,
+      "section": 31,
+      "also": [
+        {
+          "page": "The Crisis Beckoned by the Red Omen",
+          "revid": 416013
+        }
+      ]
+    },
+    "timelineLabel": "无对应标签（时间轴这一段没有篇章标签）"
+  },
+  {
+    "id": "arc-c04",
+    "name": "神秘列车篇",
+    "description": "波本与贝尔摩德在贝尔树特快上围捕雪莉，安室透就是波本",
+    "startEpisodeIndex": 701,
+    "startChapterIndex": 818,
+    "endEpisodeIndex": 704,
+    "endChapterIndex": 824,
+    "wikiName": "Bourbon and Vermouth aboard the Mystery Train / The Jet-Black Mystery Train",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "revid": 394350,
+      "section": 33,
+      "also": [
+        {
+          "page": "The Jet-Black Mystery Train",
+          "revid": 408746
+        }
+      ]
+    },
+    "timelineLabel": "落在 arc-006「波本篇」（ch793–898）内"
+  },
+  {
+    "id": "arc-c05",
+    "name": "朗姆的三种传闻",
+    "description": "灰原透露朗姆是二号人物、一只眼是义眼",
+    "startEpisodeIndex": 792,
+    "startChapterIndex": 906,
+    "endEpisodeIndex": 793,
+    "endChapterIndex": 908,
+    "wikiName": "The 3 Descriptions of Rum",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "revid": 394350,
+      "section": 37
+    },
+    "timelineLabel": "无对应标签（时间轴这一段没有篇章标签）"
+  },
+  {
+    "id": "arc-c06",
+    "name": "羽田浩司案（17 年前）",
+    "description": "十七年前羽田浩司与阿曼达之死，死前讯息\"ASACA RUM\"",
+    "startEpisodeIndex": 861,
+    "startChapterIndex": 948,
+    "endEpisodeIndex": 867,
+    "endChapterIndex": 957,
+    "wikiName": "Kohji Haneda's Murder Case from 17 years Ago + Soul Detective + A Song named ASACA（§39–41）",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "revid": 394350,
+      "section": 39,
+      "also": [
+        {
+          "page": "Black_Organization_timeline",
+          "section": 40,
+          "revid": 394350
+        },
+        {
+          "page": "Black_Organization_timeline",
+          "section": 41,
+          "revid": 394350
+        }
+      ]
+    },
+    "timelineLabel": "无对应标签（时间轴这一段没有篇章标签）"
+  },
+  {
+    "id": "arc-c07",
+    "name": "老板身份揭晓",
+    "description": "新一在京都现身引起组织注意，优作解出\"CARASUMA\"，BOSS 是乌丸莲耶",
+    "startEpisodeIndex": 928,
+    "startChapterIndex": 1005,
+    "endEpisodeIndex": 954,
+    "endChapterIndex": 1012,
+    "wikiName": "The Shadow Approaching Shinichi Kudo and the True Identity of the Boss（§43–46）",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "revid": 394350,
+      "section": 43,
+      "also": [
+        {
+          "page": "Black_Organization_timeline",
+          "section": 44,
+          "revid": 394350
+        },
+        {
+          "page": "Black_Organization_timeline",
+          "section": 45,
+          "revid": 394350
+        },
+        {
+          "page": "Black_Organization_timeline",
+          "section": 46,
+          "revid": 394350
+        }
+      ]
+    },
+    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内；落在 arc-009「修学旅行篇」（ch1000–1005）内"
+  },
+  {
+    "id": "arc-c08",
+    "name": "玛丽变小之谜",
+    "description": "回忆伦敦沃克斯豪尔桥：贝尔摩德给玛丽喂下 APTX4869",
+    "startEpisodeIndex": 1045,
+    "startChapterIndex": 1048,
+    "endEpisodeIndex": 1046,
+    "endChapterIndex": 1049,
+    "wikiName": "Vermouth in London",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "revid": 394350,
+      "section": 48
+    },
+    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内"
+  },
+  {
+    "id": "arc-c09",
+    "name": "猎捕浅香（17 年前的真相）",
+    "description": "象棋大赛杀人事件：若狭留美就是浅香，基安蒂被反狙击",
+    "startEpisodeIndex": 1164,
+    "startChapterIndex": 1103,
+    "endEpisodeIndex": 1167,
+    "endChapterIndex": 1109,
+    "wikiName": "Hunting Asaka / Chess Tournament Murder Case / The 17-Year-Old Truth",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "revid": 394350,
+      "section": 51,
+      "also": [
+        {
+          "page": "Volume 104",
+          "revid": 409797
+        }
+      ]
+    },
+    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内"
+  },
+  {
+    "id": "arc-c10",
+    "name": "混沌：朗姆与若狭正面交锋",
+    "description": "游戏主播密室杀人事件：若狭认出胁田就是朗姆，朗姆怀疑冲矢昴是赤井务武",
+    "startChapterIndex": 1147,
+    "endChapterIndex": 1150,
+    "wikiName": "Video Gamer Locked Room Murder Case（File 1147–1150，未动画化）",
+    "source": {
+      "page": "Volume 108",
+      "revid": 416083
+    },
+    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内；落在 arc-013「混沌篇」（ch1144–…）内"
+  },
+  {
+    "id": "arc-c11",
+    "name": "恐吓记者杀人事件（玛丽暴露）",
+    "description": "偷拍照片公开，朗姆看穿玛丽变小",
+    "startChapterIndex": 1151,
+    "endChapterIndex": 1153,
+    "wikiName": "Blackmail Journalist Murder Case（File 1151–1153，未动画化）",
+    "source": {
+      "page": "Volume 108",
+      "revid": 416083
+    },
+    "timelineLabel": "落在 arc-010「朗姆篇」（ch975–…）内；落在 arc-013「混沌篇」（ch1144–…）内"
+  }
+]
