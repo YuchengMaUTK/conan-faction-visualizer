@@ -14,7 +14,10 @@
  *   surface faction, never merged. A single-persona entity in that state is a silhouette
  *   (e.g. the Boss before ep942 / File 1008).
  * - FAKE_DEAD is shown as alive, with a "假死" badge (fakeDead).
- * - Vermouth-type entities (BLACK + OTHER) sit on the black side close to the divider.
+ * - There is no neutral zone (plan A): everyone is red or black by what the viewer knows at the time.
+ *   A cover identity (Persona.cover: Wakita) is red until its real identity is revealed; the merged
+ *   node then goes to the real identity's side (Rum → black), not to the mole band.
+ * - Organisation researchers (BO_RESEARCHER: the Miyano parents) sit on the black side next to the divider.
  */
 import type {
   CharacterState,
@@ -27,8 +30,9 @@ import type {
 } from '../types';
 import { isRevealedAt } from './spoiler';
 import { eventIndexForMode } from './event-engine';
+import { CODENAME_ZH, LINK_TYPE_LABEL, factionTag } from './labels';
 
-export type Zone = 'red' | 'black' | 'middle' | 'black-edge' | 'other';
+export type Zone = 'red' | 'black' | 'middle' | 'black-edge';
 export type NodeFaction = Faction | 'DUAL';
 
 export interface SceneNode {
@@ -52,12 +56,19 @@ export interface SceneNode {
   appearances: number;
   /** importance rank among visible nodes on the same side (0 = biggest) */
   rank: number;
+  /** main character: full-size node in the zone; others are small nodes on the zone's outer ring */
   isMain: boolean;
+  /** Entity.canon (movie / magic_kaito): always shown, badge in the UI */
+  canon?: string;
+  /** on the phase-3 roster (DataSet.roster): its name label is never covered by an avatar */
+  roster?: boolean;
+  /** drawn as a cover identity only (Wakita before the Rum reveal): kept close to the people it is embedded with */
+  cover?: boolean;
   /**
    * Faction label of a merged (entity) node, derived only from revealed identities.
    * GOLD = 双面 · 立场未明: red and black identities are linked but the true identity is still secret.
    */
-  stance?: { label: string; tone: 'RED' | 'BLACK' | 'OTHER' | 'GOLD' };
+  stance?: { label: string; tone: 'RED' | 'BLACK' | 'GOLD' };
 }
 
 export interface SceneEdge {
@@ -77,7 +88,6 @@ export interface Scene {
 }
 
 export interface SceneOptions {
-  showSupporting: boolean;
   factionFilters: Record<string, boolean>;
 }
 
@@ -85,28 +95,30 @@ export const MAIN_SUB_FACTIONS = new Set(['FBI', 'CIA', 'PSB']);
 
 /** x anchor (0..1 of the width) for each zone */
 export const ZONE_ANCHOR: Record<Zone, number> = {
-  red: 0.24,
-  middle: 0.5,
-  'black-edge': 0.62,
-  black: 0.77,
-  /** OTHER faction (Sharon Vineyard, Toichi Kuroba): a neutral strip along the top of the black zone */
-  other: 0.8,
+  red: 0.27,
+  middle: 0.58,
+  'black-edge': 0.685,
+  black: 0.81,
 };
 
-/** Vertical band (0..1 of the height) a zone is limited to; zones not listed use the full height. */
-export const ZONE_Y_BAND: Partial<Record<Zone, [number, number]>> = {
-  other: [0, 0.2],
-  black: [0.18, 1],
-};
-
-/** Hard x bounds (0..1) each zone is clamped to, so the red-left / black-right split always holds. */
+/**
+ * Hard x bounds (0..1) each zone is clamped to, so the red-left / black-right split always holds.
+ * Three areas only: red, the mole band, black. The width follows the head count (about 136 red
+ * identities, 27 black): red ≈ 0–53 %, mole band ≈ 55–61 %, black ≈ 64–98 %. black-edge is the strip
+ * of the black zone next to the divider (inside the left third of the black zone).
+ */
 export const ZONE_BOUNDS: Record<Zone, [number, number]> = {
-  red: [0.03, 0.43],
-  other: [0.6, 0.97],
-  middle: [0.46, 0.54],
-  'black-edge': [0.56, 0.68],
-  black: [0.57, 0.97],
+  red: [0.015, 0.53],
+  middle: [0.55, 0.61],
+  'black-edge': [0.64, 0.73],
+  black: [0.64, 0.985],
 };
+
+/** x of the line between the red zone and the mole band / the mole band and the black zone (0..1). */
+export const DIVIDERS = { left: 0.54, center: 0.58, right: 0.625 };
+
+/** Organisation researchers: black side, next to the divider, dashed ring. */
+export const isResearcher = (p: Pick<Persona, 'sub_faction'>) => p.sub_faction === 'BO_RESEARCHER';
 
 export function factionsOf(personas: Persona[]): Set<Faction> {
   return new Set(personas.map((p) => p.faction));
@@ -119,31 +131,37 @@ export function isCrossFaction(personas: Persona[]): boolean {
 }
 
 /**
+ * The personas that decide where a merged group sits: a cover identity (Persona.cover) gives way to
+ * the real identity once that is revealed too (Wakita + Rum → Rum's side).
+ */
+export function truePersonas(personas: Persona[]): Persona[] {
+  const real = personas.filter((p) => !p.cover);
+  return real.length ? real : personas;
+}
+
+/** Zone of personas that all sit on one side. */
+function sideZone(personas: Persona[]): Zone {
+  if (personas.some((p) => p.faction === 'RED')) return 'red';
+  return personas.every(isResearcher) ? 'black-edge' : 'black';
+}
+
+/**
  * Zone of a (merged) group of personas of one entity.
- * RED+BLACK → middle band; BLACK+OTHER (Vermouth) → black side next to the divider.
+ * RED+BLACK → middle band (double agents), unless one side is only a cover identity.
+ * BO_RESEARCHER only → black side next to the divider.
  */
 export function classifyZone(personas: Persona[]): Zone {
-  const f = factionsOf(personas);
-  if (f.has('RED') && f.has('BLACK')) return 'middle';
-  if (f.has('BLACK') && f.has('OTHER')) return 'black-edge';
-  if (f.has('BLACK')) return 'black';
-  if (f.has('RED')) return 'red';
-  return 'other';
+  const real = truePersonas(personas);
+  if (isCrossFaction(real)) return 'middle';
+  return sideZone(real);
 }
 
-/** Zone of a single persona drawn on its own (surface position). OTHER is never in the mole band. */
+/** Zone of a single persona drawn on its own (surface position): never the mole band. */
 export function personaZone(_entity: Entity, persona: Persona): Zone {
-  if (persona.faction === 'RED') return 'red';
-  if (persona.faction === 'BLACK') return 'black';
-  return 'other';
+  return sideZone([persona]);
 }
 
-export const FACTION_LABEL: Record<string, string> = { RED: '正义阵营', BLACK: '黑衣组织', OTHER: '其他' };
-export const SUB_LABEL: Record<string, string> = {
-  FBI: 'FBI', CIA: 'CIA', MI6: 'MI6', PSB: '公安', TOKYO_MPD: '警视厅', OSAKA_PD: '大阪府警', NAGANO_PD: '长野县警',
-  OTHER_PD: '警察', DETECTIVE: '侦探', DETECTIVE_BOYS: '少年侦探团', BO_CORE: '组织核心', BO_OUTER: '组织成员',
-  BO_INFILTRATOR: '卧底', BO_DEFECTOR: '叛逃者', KAITOU_KID: '怪盗基德',
-};
+export { FACTION_LABEL, SUB_LABEL, CODENAME_ZH, factionTag } from './labels';
 
 /**
  * Stance of a merged group. If its identities span red and black while the entity's true identity
@@ -153,43 +171,34 @@ export const SUB_LABEL: Record<string, string> = {
 export function stanceOf(entity: Entity, revealed: Persona[]): NonNullable<SceneNode['stance']> {
   const truth = entity.personas.filter((p) => p.is_default_display || p.hiddenUntilRevealed);
   const truthKnown = truth.every((p) => revealed.includes(p));
-  if (isCrossFaction(revealed) && !truthKnown) return { label: '双面 · 立场未明', tone: 'GOLD' };
-  const def = revealed.find((p) => p.is_default_display) ?? truth.find((p) => revealed.includes(p)) ?? revealed[0];
-  const sub = def.sub_faction ? SUB_LABEL[def.sub_faction] ?? def.sub_faction : undefined;
-  return { label: sub ? `${FACTION_LABEL[def.faction]} · ${sub}` : FACTION_LABEL[def.faction], tone: def.faction };
+  const real = truePersonas(revealed);
+  if (isCrossFaction(real) && !truthKnown) return { label: '双面 · 立场未明', tone: 'GOLD' };
+  const def = real.find((p) => p.is_default_display) ?? truth.find((p) => real.includes(p)) ?? real[0];
+  return { label: factionTag(def.faction, def.sub_faction), tone: def.faction };
 }
-
-/** Chinese names of org codenames (the persona codename field is English). */
-export const CODENAME_ZH: Record<string, string> = {
-  Gin: '琴酒', Vodka: '伏特加', Vermouth: '贝尔摩德', Sherry: '雪莉', Kir: '基尔', Bourbon: '波本',
-  Rye: '黑麦威士忌', Chianti: '基安蒂', Korn: '科恩', Tequila: '龙舌兰', Calvados: '卡尔瓦多斯',
-  Scotch: '苏格兰威士忌', Pisco: '皮斯科', Rum: '朗姆', Irish: '爱尔兰威士忌', Curacao: '库拉索',
-};
 
 export function codenameLabel(p: Persona): string {
   return p.codename ? CODENAME_ZH[p.codename] ?? p.codename : displayName(p);
 }
 
 /**
- * Main-line characters shown by default: anyone with a BLACK persona, cross-faction entities,
- * FBI/CIA/PSB members, and anyone appearing in a link.
+ * Main characters (full-size nodes): members of the quick-access groups (赤井一家, 警校组 …),
+ * anyone with a BLACK persona, cross-faction entities, FBI/CIA/PSB members, and anyone with at
+ * least two relations. Everyone else is still drawn, as a small node on the outer ring of their zone.
  */
 export function mainLineEntityIds(data: DataSet): Set<string> {
-  const inLinks = new Set<string>();
-  for (const l of data.links) {
-    inLinks.add(l.source_persona_id);
-    inLinks.add(l.target_persona_id);
-  }
+  const linkCount = new Map<string, number>();
+  for (const l of data.links)
+    for (const p of new Set([l.source_persona_id, l.target_persona_id])) linkCount.set(p, (linkCount.get(p) ?? 0) + 1);
+  const quick = new Set((data.groups ?? []).filter((g) => g.quick).flatMap((g) => g.members));
   const out = new Set<string>();
   for (const e of data.entities) {
+    const links = e.personas.reduce((n, p) => n + (linkCount.get(p.persona_id) ?? 0), 0);
     if (
+      quick.has(e.entity_id) ||
+      links >= 2 ||
       isCrossFaction(e.personas) ||
-      e.personas.some(
-        (p) =>
-          p.faction === 'BLACK' ||
-          (p.sub_faction !== undefined && MAIN_SUB_FACTIONS.has(p.sub_faction)) ||
-          inLinks.has(p.persona_id)
-      )
+      e.personas.some((p) => p.faction === 'BLACK' || (p.sub_faction !== undefined && MAIN_SUB_FACTIONS.has(p.sub_faction)))
     ) {
       out.add(e.entity_id);
     }
@@ -208,24 +217,15 @@ function passesFilter(p: Persona, filters: Record<string, boolean>): boolean {
   return true;
 }
 
-const LINK_TYPE_LABELS: Record<Link['type'], string> = {
-  romantic: '恋人',
-  family: '家人',
-  master_apprentice: '师徒',
-  colleague: '同事',
-  rivalry: '对手',
-  friendship: '友情',
-  superior_subordinate: '上下级',
-};
+const LINK_TYPE_LABELS: Record<string, string> = LINK_TYPE_LABEL;
 
 function displayName(p: Persona): string {
   return p.name.zh || p.name.en;
 }
 
-export function sideOf(zone: Zone): 'red' | 'black' | 'middle' | 'other' {
+export function sideOf(zone: Zone): 'red' | 'black' | 'middle' {
   if (zone === 'red') return 'red';
   if (zone === 'middle') return 'middle';
-  if (zone === 'other') return 'other';
   return 'black';
 }
 
@@ -253,6 +253,7 @@ export function buildScene(
   opts: SceneOptions
 ): Scene {
   const main = mainLineEntityIds(data);
+  const roster = new Set(data.roster ?? []);
   const stateByPersona = new Map(snapshotStates.map((s) => [s.persona_id, s]));
   const nodes: SceneNode[] = [];
   const personaToNode = new Map<string, string>();
@@ -274,7 +275,6 @@ export function buildScene(
 
   for (const entity of data.entities) {
     const isMain = main.has(entity.entity_id);
-    if (!opts.showSupporting && !isMain) continue;
     const present = entity.personas.filter((p) => {
       const s = stateByPersona.get(p.persona_id);
       return s && isVisibleStatus(s) && joined(p) && passesFilter(p, opts.factionFilters);
@@ -293,11 +293,16 @@ export function buildScene(
       appearances: entity.base_appearances,
       rank: 0,
       isMain,
+      canon: entity.canon,
+      ...(roster.has(entity.entity_id) ? { roster: true } : {}),
     };
 
     if (revealed.length > 0) {
-      const shown = mergedDisplay(revealed, point, data);
-      const display = shown.find((p) => p.faction !== 'BLACK') ?? shown[0];
+      const real = truePersonas(revealed);
+      // cover identity next to its revealed real identity (Wakita / Rum): both names, the real side
+      const coverMerge = real.length < revealed.length;
+      const shown = coverMerge ? [...revealed.filter((p) => p.cover), ...real] : mergedDisplay(revealed, point, data);
+      const display = coverMerge ? revealed.find((p) => p.cover)! : shown.find((p) => p.faction !== 'BLACK') ?? shown[0];
       const zone = classifyZone(revealed);
       const id = entity.entity_id;
       nodes.push({
@@ -306,9 +311,10 @@ export function buildScene(
         kind: 'entity',
         personaIds: revealed.map((p) => p.persona_id),
         zone,
-        faction: zone === 'middle' ? 'DUAL' : display.faction,
-        sub_faction: display.sub_faction,
-        label: shown.map(displayName).join(' / '),
+        faction: zone === 'middle' ? 'DUAL' : coverMerge ? real[0].faction : display.faction,
+        sub_faction: coverMerge ? real[0].sub_faction : display.sub_faction,
+        label: shown.map((p) => (coverMerge && !p.cover ? codenameLabel(p) : displayName(p))).join(' / '),
+        ...(revealed.every((p) => p.cover) ? { cover: true } : {}),
         codename: revealed.find((p) => p.codename)?.codename ?? undefined,
         avatar: display.avatar,
         silhouette: false,
@@ -338,7 +344,7 @@ export function buildScene(
   }
 
   // importance rank by appearances, within each side (so the org side gets its own big names)
-  for (const side of ['red', 'middle', 'black', 'other'] as const) {
+  for (const side of ['red', 'middle', 'black'] as const) {
     nodes
       .filter((n) => sideOf(n.zone) === side)
       .sort((a, b) => b.appearances - a.appearances)
@@ -357,9 +363,8 @@ export function buildScene(
     const key = s < t ? `${s}|${t}` : `${t}|${s}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    // gold "cross-faction" only between Justice, mole band and org; OTHER links stay neutral
-    const sa = sideOf(zoneById.get(s)!), sb = sideOf(zoneById.get(t)!);
-    const cross = sa !== 'other' && sb !== 'other' && sa !== sb;
+    // gold "cross-faction" between Justice, mole band and org
+    const cross = sideOf(zoneById.get(s)!) !== sideOf(zoneById.get(t)!);
     edges.push({
       id: key,
       source: s,
@@ -374,6 +379,6 @@ export function buildScene(
 }
 
 /** All states of a snapshot as one list. */
-export function snapshotStates(s: { redFaction: CharacterState[]; blackFaction: CharacterState[]; otherFaction: CharacterState[] }): CharacterState[] {
-  return [...s.redFaction, ...s.blackFaction, ...s.otherFaction];
+export function snapshotStates(s: { redFaction: CharacterState[]; blackFaction: CharacterState[] }): CharacterState[] {
+  return [...s.redFaction, ...s.blackFaction];
 }

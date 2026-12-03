@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { CharacterEventType, DataSet, Persona, TimePoint } from '../types';
-import type { SceneNode } from '../engines/scene';
+import type { Scene, SceneNode } from '../engines/scene';
+import { CANON_LABEL, RELATION_BUCKETS, appearancesText, factionTag, firstAppearanceText } from '../engines/labels';
 import { codenameLabel, FACTION_LABEL, revealedPersonas, SUB_LABEL } from '../engines/scene';
 import { eventIndexForMode } from '../engines/event-engine';
 import { isWithinProgress, type SpoilerProgress } from '../engines/spoiler';
@@ -18,9 +19,13 @@ export interface PersonCardProps {
   progress: SpoilerProgress | null;
   onClose: () => void;
   onJump: (index: number) => void;
+  /** select another person (from the relations list) */
+  onPick?: (nodeId: string) => void;
+  /** current scene: the relations listed are exactly the (spoiler-filtered) edges drawn */
+  scene?: Scene;
 }
 
-export default function PersonCard({ node, dataSet, point, mode, progress, onClose, onJump }: PersonCardProps) {
+export default function PersonCard({ node, dataSet, point, mode, progress, onClose, onJump, onPick, scene }: PersonCardProps) {
   const entity = dataSet.entities.find((e) => e.entity_id === node.entityId);
   const mappings = dataSet.episodeChapterMappings;
 
@@ -53,6 +58,17 @@ export default function PersonCard({ node, dataSet, point, mode, progress, onClo
       .sort((a, b) => a.i - b.i);
   }, [entity, node, progress, mappings, mode, curIndex, dataSet]);
 
+  // family / friends / … : the drawn edges of this node, grouped
+  const relations = useMemo(() => {
+    if (!scene || node.silhouette) return [];
+    const byId = new Map(scene.nodes.map((n) => [n.id, n]));
+    const rows = scene.edges
+      .filter((e) => e.source === node.id || e.target === node.id)
+      .map((e) => ({ e, other: byId.get(e.source === node.id ? e.target : e.source)! }))
+      .filter((r) => r.other);
+    return RELATION_BUCKETS.map((b) => ({ ...b, rows: rows.filter((r) => b.types.includes(r.e.type)) })).filter((b) => b.rows.length);
+  }, [scene, node]);
+
   if (!entity) return null;
   const p = personas[face % Math.max(1, personas.length)];
   const flipNext = () => {
@@ -61,7 +77,10 @@ export default function PersonCard({ node, dataSet, point, mode, progress, onClo
     window.setTimeout(() => { setFace((f) => (f + 1) % personas.length); setTurning(false); }, 220);
   };
   const cur = mode === 'episode' ? point.episodeIndex ?? 0 : point.chapterIndex ?? 0;
-  const fa = entity.first_appearance;
+  // an identity drawn on its own (not revealed yet) shows no entity facts: they belong to the other identity
+  const ownFacts = node.kind === 'entity';
+  const faText = ownFacts ? firstAppearanceText(entity.first_appearance) : null;
+  const appText = ownFacts ? appearancesText(entity) : null;
   const status = node.dimmed ? (node.status === 'LEFT' ? '离开' : '已死亡') : node.status === 'EXPOSED' ? '身份已暴露' : '活跃';
   const unit = mode === 'episode' ? '集' : '话';
 
@@ -90,12 +109,18 @@ export default function PersonCard({ node, dataSet, point, mode, progress, onClo
                   // merged node: stance from revealed identities only (never spoils the true side)
                   <span className={`tag tag-${node.stance.tone}`} data-testid="card-stance">{node.stance.label}</span>
                 ) : (
-                  <>
-                    <span className={`tag tag-${p.faction}`}>{FACTION_LABEL[p.faction]}</span>
-                    {p.sub_faction && <span className="tag">{SUB_LABEL[p.sub_faction] ?? p.sub_faction}</span>}
-                  </>
+                  p.sub_faction === 'BO_RESEARCHER' ? (
+                    // researchers: "组织研究员", never "黑衣组织"
+                    <span className={`tag tag-${p.faction}`} data-testid="card-faction">{factionTag(p.faction, p.sub_faction)}</span>
+                  ) : (
+                    <>
+                      <span className={`tag tag-${p.faction}`} data-testid="card-faction">{FACTION_LABEL[p.faction]}</span>
+                      {p.sub_faction && <span className="tag">{SUB_LABEL[p.sub_faction] ?? p.sub_faction}</span>}
+                    </>
+                  )
                 )}
                 <span className="tag tag-status">{status}</span>
+                {entity.canon && <span className="tag tag-canon" data-testid="card-canon" title="非正篇人物：默认显示，不受防剧透进度限制">{CANON_LABEL[entity.canon] ?? entity.canon}</span>}
                 {node.fakeDead && <span className="tag tag-fake" data-testid="card-fake-badge" title="假死：对外宣称已死亡，其实还活着">假死</span>}
               </p>
             </div>
@@ -110,10 +135,32 @@ export default function PersonCard({ node, dataSet, point, mode, progress, onClo
               <button className="flip-btn" onClick={flipNext} title="翻转身份">↻ 翻转</button>
             </div>
           )}
-          <dl className="card-facts">
-            <div><dt>首次登场</dt><dd>{fa?.anime_episode ? `动画第 ${fa.anime_episode} 集` : '—'} · {fa?.manga_file ? `漫画第 ${fa.manga_file} 话` : '—'}</dd></div>
-            <div><dt>动画出场</dt><dd>{entity.base_appearances} 集</dd></div>
-          </dl>
+          {(faText || appText) && (
+            <dl className="card-facts">
+              {faText && <div><dt>首次登场</dt><dd data-testid="card-first-appearance">{faText}</dd></div>}
+              {appText && <div><dt>动画出场</dt><dd data-testid="card-appearances">{appText}</dd></div>}
+            </dl>
+          )}
+          {relations.length > 0 && (
+            <div className="card-relations" data-testid="card-relations">
+              <h4>人物关系</h4>
+              {relations.map((b) => (
+                <div key={b.key} className="rel-bucket">
+                  <h5>{b.label}</h5>
+                  <ul>
+                    {b.rows.map(({ e, other }) => (
+                      <li key={e.id}>
+                        <button onClick={() => onPick?.(other.id)} title={`查看 ${other.label}`}>
+                          <b>{other.label}</b>
+                          <span>{e.label}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          )}
           <h4>关键事件</h4>
           <ol className="card-events">
             {events.length === 0 && <li className="muted">进度内暂无记录</li>}

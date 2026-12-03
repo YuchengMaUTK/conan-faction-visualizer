@@ -1,0 +1,966 @@
+{
+  "_comment": "Phase 3 gate 2 structural fixes. Applied by scripts/relations/merge.ts to a preview copy only; public/conan-data.json is untouched until review passes.",
+  "decisions": "Coordinator answers 2026-12-03: (1) add first-generation Kid p_toichi_kid, p_kaitou_kid joins Kaito as second Kid; (2) keep Irish (Movie 13) and Curaçao (Movie 20) with canon: movie; (3) faction corrections only listed in DIFF.md (see proposals), not applied. Gate 2 review 2026-12-03: all proposals approved (factions, sub-factions OSAKA_PD/NAGANO_PD/OTHER_PD/BO_RESEARCHER, canon movie for six more entities, canon magic_kaito for Akako, link type other).",
+  "ops": [
+    {
+      "id": "fix-merge-scotch",
+      "op": "mergeEntity",
+      "from": "e_scotch",
+      "into": "e_hiromitsu_morofushi",
+      "confidence": "high",
+      "summary": "合并 e_scotch → e_hiromitsu_morofushi：p_scotch 成为诸伏景光的代号身份；诸伏景光本名身份在「基德与妖精之唇」篇揭晓前完全不显示（同降谷零的公安身份做法）",
+      "source": {
+        "page": "Hiromitsu_Morofushi",
+        "note": "Kaitou Kid and the Fairy's Lips (Manga 1018–1021, Anime 983–984): Scotch's identity is revealed to be Hiromitsu Morofushi"
+      },
+      "entityPatch": {
+        "status": "dead",
+        "first_appearance": {
+          "manga_file": 937,
+          "anime_episode": 836
+        },
+        "true_name": {
+          "en": "Hiromitsu Morofushi",
+          "ja": "諸伏 景光",
+          "ja_romaji": "Morofushi Hiromitsu",
+          "zh": "诸伏景光"
+        }
+      },
+      "personaPatch": {
+        "p_hiromitsu_morofushi": {
+          "is_default_display": true,
+          "revealedAt": {
+            "episodeIndex": 984,
+            "chapterIndex": 1021
+          },
+          "hiddenUntilRevealed": true,
+          "description": {
+            "en": "PSB agent (undercover in the BO)",
+            "zh": "公安警察（潜入组织）",
+            "ja": "公安警察（組織に潜入）"
+          }
+        },
+        "p_scotch": {
+          "is_default_display": false
+        }
+      },
+      "events": [
+        {
+          "id": "evt-auto-e_scotch",
+          "persona_id": "p_scotch",
+          "confidence": "high",
+          "why": "苏格兰的首次登场，归到代号身份。"
+        },
+        {
+          "id": "evt-bo-scotch-death",
+          "persona_id": "p_scotch",
+          "confidence": "high",
+          "why": "死亡事件原本就挂在 p_scotch。"
+        }
+      ],
+      "appearances": "union"
+    },
+    {
+      "id": "fix-hiromitsu-join",
+      "op": "patchEvent",
+      "event": "evt-auto-e_hiromitsu_morofushi",
+      "confidence": "medium",
+      "summary": "原「诸伏景光首次登场」事件（ep836/ch937）与苏格兰首次登场重复，而且会在本名揭晓前泄露本名：改为 PLOT「苏格兰的本名揭晓」，时间移到 ep984/ch1021",
+      "patch": {
+        "type": "PLOT",
+        "persona_id": "p_hiromitsu_morofushi",
+        "episodeIndex": 984,
+        "chapterIndex": 1021,
+        "description": "苏格兰的本名揭晓：他是长野县警诸伏高明的弟弟诸伏景光，生前是潜入组织的公安警察。"
+      },
+      "why": "wiki 只写揭晓在 Manga 1018–1021 / Anime 983–984 这一篇，取最后一话/集。"
+    },
+    {
+      "id": "fix-merge-kid",
+      "op": "mergeEntity",
+      "from": "e_kaitou_kid",
+      "into": "e_kaito_kuroba",
+      "confidence": "high",
+      "summary": "合并 e_kaitou_kid → e_kaito_kuroba：p_kaitou_kid 成为黑羽快斗的身份（第二代怪盗基德）；快斗本人身份在正篇首次露面（File 159 / 动画 76）前不显示",
+      "source": {
+        "page": "Kaitou_Kid",
+        "note": "Toichi Kuroba was secretly the original Kaitou Kid … Kaito takes his father's place as the second Kaitou Kid"
+      },
+      "personaPatch": {
+        "p_kaito_kuroba": {
+          "is_default_display": true,
+          "revealedAt": {
+            "episodeIndex": 76,
+            "chapterIndex": 159
+          },
+          "hiddenUntilRevealed": true
+        },
+        "p_kaitou_kid": {
+          "is_default_display": false,
+          "name": {
+            "en": "Kaitou Kid",
+            "ja": "怪盗キッド",
+            "ja_romaji": "Kaitō Kiddo",
+            "zh": "怪盗基德"
+          },
+          "description": {
+            "en": "Second-generation Kaitou Kid",
+            "zh": "第二代怪盗基德",
+            "ja": "二代目怪盗キッド"
+          }
+        }
+      },
+      "events": [
+        {
+          "id": "evt-auto-e_kaitou_kid",
+          "persona_id": "p_kaitou_kid",
+          "confidence": "high",
+          "why": "正篇 File 156 / 动画 76 的基德是快斗（初代基德八年前已失踪），归到第二代基德。"
+        }
+      ],
+      "appearances": "union",
+      "appearancesConfidence": "low",
+      "appearancesWhy": "e_kaitou_kid 的出场列表来自 wiki「Kaitou Kid Appearances」，可能含初代基德（盗一）在回忆里的出场（例如动画 472–473），无法逐集区分，全部并入快斗；会让快斗的共同出场线略多。"
+    },
+    {
+      "id": "fix-toichi-kid",
+      "op": "addPersona",
+      "entity": "e_toichi_kuroba",
+      "confidence": "high",
+      "summary": "黑羽盗一新增身份 p_toichi_kid「怪盗基德（初代）」，揭晓点：「新一的童年冒险」篇（Manga 570–573，动画 472–473）",
+      "source": {
+        "page": "Toichi_Kuroba",
+        "note": "the original [[Kaitou Kid]]; aliases Kaitou Kid / Phantom Thief Kid 1412"
+      },
+      "persona": {
+        "persona_id": "p_toichi_kid",
+        "name": {
+          "en": "Kaitou Kid (first)",
+          "ja": "怪盗キッド（初代）",
+          "ja_romaji": "Kaitō Kiddo",
+          "zh": "怪盗基德（初代）"
+        },
+        "faction": "OTHER",
+        "sub_faction": "KAITOU_KID",
+        "avatar": "avatars/p_kaitou_kid.png",
+        "codename": null,
+        "is_default_display": false,
+        "description": {
+          "en": "The original Kaitou Kid",
+          "zh": "初代怪盗基德",
+          "ja": "初代怪盗キッド"
+        },
+        "revealedAt": {
+          "episodeIndex": 473,
+          "chapterIndex": 573
+        }
+      },
+      "why": "头像用 wiki 已有的怪盗基德形象（p_kaitou_kid.png，同一身白衣）：不能用盗一本人的脸，否则在「新一的童年冒险」篇之前单独显示的初代基德节点会泄露他是谁。不新画。"
+    },
+    {
+      "id": "fix-rum",
+      "op": "addPersona",
+      "entity": "e_kanenori_wakita",
+      "confidence": "high",
+      "summary": "胁田兼则新增身份 p_rum「朗姆」（代号 Rum），揭晓点：FBI 连续杀人事件（Manga 1061–1066，动画 1077–1079）；true_name.ja 由「ラム」改为「脇田 兼則」",
+      "source": {
+        "page": "Kanenori_Wakita",
+        "note": "FBI Serial Murder Case: Rum then puts on his disguise and drops off at Iroha Sushi, and is revealed to be Kanenori Wakita"
+      },
+      "persona": {
+        "persona_id": "p_rum",
+        "name": {
+          "en": "Rum",
+          "ja": "ラム",
+          "ja_romaji": "Ramu",
+          "zh": "朗姆"
+        },
+        "faction": "BLACK",
+        "sub_faction": "BO_CORE",
+        "avatar": "avatars/silhouette.svg",
+        "codename": "Rum",
+        "is_default_display": false,
+        "description": {
+          "en": "BO second-in-command",
+          "zh": "组织二号人物",
+          "ja": "組織のナンバー2"
+        },
+        "revealedAt": {
+          "episodeIndex": 1079,
+          "chapterIndex": 1066
+        }
+      },
+      "entityPatch": {
+        "true_name": {
+          "en": "Kanenori Wakita",
+          "ja": "脇田 兼則",
+          "ja_romaji": "Wakita Kanenori",
+          "zh": "胁田兼则"
+        }
+      },
+      "personaPatch": {
+        "p_kanenori_wakita": {
+          "name": {
+            "en": "Kanenori Wakita",
+            "ja": "脇田 兼則",
+            "ja_romaji": "Wakita Kanenori",
+            "zh": "胁田兼则"
+          },
+          "description": {
+            "en": "Sushi chef at Iroha Sushi",
+            "zh": "伊吕波寿司的厨师",
+            "ja": "いろは寿司の板前"
+          }
+        }
+      },
+      "why": "wiki infobox 的 japanese-name 写的是「ラム」，「脇田 兼則」取自正文。朗姆没有不泄露身份的 wiki 图（Rum 页面是指向胁田的剧透软重定向），头像用通用剪影：用胁田的脸会在 File 1066 前泄露身份。"
+    },
+    {
+      "id": "fix-irish",
+      "op": "addEntity",
+      "confidence": "high",
+      "summary": "新增 e_irish 爱尔兰（剧场版第13部，canon: movie）",
+      "source": {
+        "page": "Irish"
+      },
+      "entity": {
+        "entity_id": "e_irish",
+        "canon": "movie",
+        "status": "dead",
+        "base_appearances": 0,
+        "gender": "male",
+        "true_name": {
+          "en": "Irish",
+          "ja": "アイリッシュ",
+          "ja_romaji": "Airisshu",
+          "zh": "爱尔兰"
+        },
+        "wiki_url": "https://www.detectiveconanworld.com/wiki/Irish",
+        "personas": [
+          {
+            "persona_id": "p_irish",
+            "name": {
+              "en": "Irish",
+              "ja": "アイリッシュ",
+              "ja_romaji": "Airisshu",
+              "zh": "爱尔兰"
+            },
+            "faction": "BLACK",
+            "sub_faction": "BO_CORE",
+            "avatar": "avatars/p_irish.jpg",
+            "codename": "Irish",
+            "is_default_display": true,
+            "description": {
+              "en": "BO member (Movie 13)",
+              "zh": "组织成员（剧场版第13部）",
+              "ja": "組織のメンバー（劇場版13）"
+            }
+          }
+        ]
+      },
+      "events": [
+        {
+          "id": "evt-p3-irish-death",
+          "entity_id": "e_irish",
+          "persona_id": "p_irish",
+          "type": "DEATH",
+          "description": "爱尔兰在剧场版《漆黑的追踪者》结尾被组织灭口。"
+        }
+      ],
+      "why": "status=dead 需要 DEATH 事件：剧场版事件不设集数/话数（默认显示）。头像按现有脚本从 wiki 取 Irish Profile.jpg，取不到则用剪影。"
+    },
+    {
+      "id": "fix-curacao",
+      "op": "addEntity",
+      "confidence": "high",
+      "summary": "新增 e_curacao 库拉索（剧场版第20部，canon: movie）",
+      "source": {
+        "page": "Curaçao"
+      },
+      "entity": {
+        "entity_id": "e_curacao",
+        "canon": "movie",
+        "status": "dead",
+        "base_appearances": 0,
+        "gender": "female",
+        "true_name": {
+          "en": "Curaçao",
+          "ja": "キュラソー",
+          "ja_romaji": "Kyurasō",
+          "zh": "库拉索"
+        },
+        "wiki_url": "https://www.detectiveconanworld.com/wiki/Cura%C3%A7ao",
+        "personas": [
+          {
+            "persona_id": "p_curacao",
+            "name": {
+              "en": "Curaçao",
+              "ja": "キュラソー",
+              "ja_romaji": "Kyurasō",
+              "zh": "库拉索"
+            },
+            "faction": "BLACK",
+            "sub_faction": "BO_CORE",
+            "avatar": "avatars/p_curacao.jpg",
+            "codename": "Curaçao",
+            "is_default_display": true,
+            "description": {
+              "en": "Rum's right hand (Movie 20)",
+              "zh": "朗姆的心腹（剧场版第20部）",
+              "ja": "ラムの側近（劇場版20）"
+            }
+          }
+        ]
+      },
+      "events": [
+        {
+          "id": "evt-p3-curacao-death",
+          "entity_id": "e_curacao",
+          "persona_id": "p_curacao",
+          "type": "DEATH",
+          "description": "库拉索在剧场版《纯黑的噩梦》结尾为救少年侦探团牺牲。"
+        }
+      ],
+      "why": "同上。"
+    },
+    {
+      "id": "fix-suzuki",
+      "op": "addEntities",
+      "confidence": "high",
+      "summary": "新增铃木家三人：e_shiro_suzuki 铃木史郎、e_tomoko_suzuki 铃木朋子、e_ayako_suzuki 铃木绫子",
+      "source": {
+        "page": "Sonoko_Suzuki"
+      },
+      "entities": [
+        {
+          "entity_id": "e_shiro_suzuki",
+          "status": "alive",
+          "base_appearances": 0,
+          "gender": "male",
+          "first_appearance": {
+            "manga_file": 156,
+            "anime_episode": 76
+          },
+          "true_name": {
+            "en": "Shiro Suzuki",
+            "ja": "鈴木 史郎",
+            "ja_romaji": "Suzuki Shirō",
+            "zh": "铃木史郎"
+          },
+          "wiki_url": "https://www.detectiveconanworld.com/wiki/Shiro_Suzuki",
+          "personas": [
+            {
+              "persona_id": "p_shiro_suzuki",
+              "name": {
+                "en": "Shiro Suzuki",
+                "ja": "鈴木 史郎",
+                "ja_romaji": "Suzuki Shirō",
+                "zh": "铃木史郎"
+              },
+              "faction": "RED",
+              "sub_faction": "DETECTIVE",
+              "avatar": "avatars/p_shiro_suzuki.jpg",
+              "is_default_display": true,
+              "description": {
+                "en": "Suzuki Group chairman",
+                "zh": "铃木财团会长",
+                "ja": "鈴木財閥会長"
+              }
+            }
+          ]
+        },
+        {
+          "entity_id": "e_tomoko_suzuki",
+          "status": "alive",
+          "base_appearances": 0,
+          "gender": "female",
+          "first_appearance": {
+            "manga_file": 157,
+            "anime_episode": 76
+          },
+          "true_name": {
+            "en": "Tomoko Suzuki",
+            "ja": "鈴木 朋子",
+            "ja_romaji": "Suzuki Tomoko",
+            "zh": "铃木朋子"
+          },
+          "wiki_url": "https://www.detectiveconanworld.com/wiki/Tomoko_Suzuki",
+          "personas": [
+            {
+              "persona_id": "p_tomoko_suzuki",
+              "name": {
+                "en": "Tomoko Suzuki",
+                "ja": "鈴木 朋子",
+                "ja_romaji": "Suzuki Tomoko",
+                "zh": "铃木朋子"
+              },
+              "faction": "RED",
+              "sub_faction": "DETECTIVE",
+              "avatar": "avatars/p_tomoko_suzuki.jpg",
+              "is_default_display": true,
+              "description": {
+                "en": "Wife of the Suzuki chairman",
+                "zh": "铃木财团会长夫人",
+                "ja": "鈴木財閥会長夫人"
+              }
+            }
+          ]
+        },
+        {
+          "entity_id": "e_ayako_suzuki",
+          "status": "alive",
+          "base_appearances": 0,
+          "gender": "female",
+          "first_appearance": {
+            "manga_file": 40,
+            "anime_episode": 34
+          },
+          "true_name": {
+            "en": "Ayako Suzuki",
+            "ja": "鈴木 綾子",
+            "ja_romaji": "Suzuki Ayako",
+            "zh": "铃木绫子"
+          },
+          "wiki_url": "https://www.detectiveconanworld.com/wiki/Ayako_Suzuki",
+          "personas": [
+            {
+              "persona_id": "p_ayako_suzuki",
+              "name": {
+                "en": "Ayako Suzuki",
+                "ja": "鈴木 綾子",
+                "ja_romaji": "Suzuki Ayako",
+                "zh": "铃木绫子"
+              },
+              "faction": "RED",
+              "sub_faction": "DETECTIVE",
+              "avatar": "avatars/p_ayako_suzuki.jpg",
+              "is_default_display": true,
+              "description": {
+                "en": "Sonoko's older sister",
+                "zh": "园子的姐姐",
+                "ja": "園子の姉"
+              }
+            }
+          ]
+        }
+      ],
+      "why": "首次登场、日文名取自各自 wiki infobox。sub_faction 沿用现有平民角色的 DETECTIVE 写法。"
+    },
+    {
+      "id": "fix-natalie",
+      "op": "addEntities",
+      "confidence": "high",
+      "summary": "新增 e_natalie_kuruma 娜塔莉·来间（伊达航的女友）",
+      "source": {
+        "page": "Natalie_Kuruma",
+        "note": "Natalie Kuruma 重定向到「List of notable case characters」的表格行：English teacher in Hokkaido, Date's girlfriend; appears in The Life-Threatening Broadcast of Love"
+      },
+      "entities": [
+        {
+          "entity_id": "e_natalie_kuruma",
+          "status": "dead",
+          "base_appearances": 0,
+          "gender": "female",
+          "first_appearance": {
+            "manga_file": 804,
+            "anime_episode": 681
+          },
+          "true_name": {
+            "en": "Natalie Kuruma",
+            "ja": "ナタリー・来間",
+            "ja_romaji": "Natarī Kuruma",
+            "zh": "娜塔莉·来间"
+          },
+          "wiki_url": "https://www.detectiveconanworld.com/wiki/List_of_notable_case_characters#Natalie_Kuruma",
+          "personas": [
+            {
+              "persona_id": "p_natalie_kuruma",
+              "name": {
+                "en": "Natalie Kuruma",
+                "ja": "ナタリー・来間",
+                "ja_romaji": "Natarī Kuruma",
+                "zh": "娜塔莉·来间"
+              },
+              "faction": "RED",
+              "sub_faction": "DETECTIVE",
+              "avatar": "avatars/p_natalie_kuruma.jpg",
+              "is_default_display": true,
+              "description": {
+                "en": "Wataru Date's girlfriend",
+                "zh": "伊达航的女友",
+                "ja": "伊達航の恋人"
+              }
+            }
+          ]
+        }
+      ],
+      "events": [
+        {
+          "id": "evt-p3-natalie-death",
+          "entity_id": "e_natalie_kuruma",
+          "persona_id": "p_natalie_kuruma",
+          "type": "DEATH",
+          "episodeIndex": 683,
+          "chapterIndex": 808,
+          "description": "伊达航殉职后，娜塔莉以为自己被抛弃而轻生（在「拼命的爱之广播」篇中揭晓）。"
+        }
+      ],
+      "why": "她没有独立 wiki 页面；首次登场取所在案件 Manga 804–808 / 动画 681–683。死亡发生在正篇之前，事件时间取揭晓篇的最后一话/集。"
+    },
+    {
+      "id": "fix-zh-names",
+      "op": "renameZh",
+      "confidence": "high",
+      "summary": "中文名统一为简体通行译名（28 人；entity.true_name.zh 与名字相同的 persona.name.zh 一起改）",
+      "items": [
+        {
+          "entity": "e_toichi_kuroba",
+          "zh": "黑羽盗一",
+          "why": "任务点名"
+        },
+        {
+          "entity": "e_chikage_kuroba",
+          "zh": "黑羽千影",
+          "why": "任务点名"
+        },
+        {
+          "entity": "e_yuya_kazami",
+          "zh": "风见裕也",
+          "why": "任务点名"
+        },
+        {
+          "entity": "e_hyoue_kuroda",
+          "zh": "黑田兵卫",
+          "why": "任务点名"
+        },
+        {
+          "entity": "e_heizo_hattori",
+          "zh": "服部平藏",
+          "why": "任务点名"
+        },
+        {
+          "entity": "e_james_black",
+          "zh": "詹姆斯·布莱克",
+          "why": "任务点名：原文把姓放在前面"
+        },
+        {
+          "entity": "e_mysterious_old_man_with_bird",
+          "zh": "带鹰的神秘老人",
+          "why": "任务点名：原文是日文「鷹を持つ老人」，按 wiki 英文名 Mysterious Old Man with Bird 意译"
+        },
+        {
+          "entity": "e_hachizo_onizuka",
+          "zh": "鬼冢八藏",
+          "why": "验收人点名"
+        },
+        {
+          "entity": "e_muga_iori",
+          "zh": "伊织无我",
+          "why": "验收人点名"
+        },
+        {
+          "entity": "e_masaaki_okakura",
+          "zh": "冈仓政明",
+          "why": "岡/倉 为日文字形"
+        },
+        {
+          "entity": "e_suguru_itakura",
+          "zh": "板仓卓",
+          "why": "倉 为日文字形"
+        },
+        {
+          "entity": "e_manabu_fujimaki",
+          "zh": "藤卷学",
+          "why": "巻 为日文字形"
+        },
+        {
+          "entity": "e_female_forensics_member",
+          "zh": "女性鉴识员",
+          "why": "鑑識員 为日文字形"
+        },
+        {
+          "entity": "e_toshio_moroboshi",
+          "zh": "诸星登志夫",
+          "why": "諸 为繁体/日文字形"
+        },
+        {
+          "entity": "e_detective_takikawa",
+          "zh": "泷川",
+          "why": "滝 为日文字形"
+        },
+        {
+          "entity": "e_detective_saitoh",
+          "zh": "齐藤",
+          "why": "斉 为日文字形"
+        },
+        {
+          "entity": "e_detective_hirota",
+          "zh": "广田",
+          "why": "広 为日文字形"
+        },
+        {
+          "entity": "e_jugo_yokomizo",
+          "zh": "横沟重悟",
+          "why": "溝 为日文字形"
+        },
+        {
+          "entity": "e_fumimaro_ayanokoji",
+          "zh": "绫小路文麿",
+          "why": "綾 为日文字形（麿 在简体中沿用）"
+        },
+        {
+          "entity": "e_tomonori_ogawara",
+          "zh": "大河原伦德",
+          "why": "倫徳 为日文字形"
+        },
+        {
+          "entity": "e_tamekichi_matsushiro",
+          "zh": "松代为吉",
+          "why": "為 为日文字形"
+        },
+        {
+          "entity": "e_jirokichi_suzuki",
+          "zh": "铃木次郎吉",
+          "why": "鈴 为日文字形"
+        },
+        {
+          "entity": "e_shukichi_haneda",
+          "zh": "羽田秀吉",
+          "why": "𠮷（土口）是日文原作用字，简体通行译名写「秀吉」；日文名保留 𠮷"
+        },
+        {
+          "entity": "e_momiji_ooka",
+          "zh": "大冈红叶",
+          "why": "岡 为日文字形"
+        },
+        {
+          "entity": "e_sakurako_yonehara",
+          "zh": "米原樱子",
+          "why": "桜 为日文字形"
+        },
+        {
+          "entity": "e_keiko_momoi",
+          "zh": "桃井惠子",
+          "why": "恵 为日文字形"
+        },
+        {
+          "entity": "e_takahiro_sanada",
+          "zh": "真田贵大",
+          "why": "貴 为日文字形"
+        },
+        {
+          "entity": "e_inspector_yuminaga_s_assistant",
+          "zh": "弓长警部的助手",
+          "why": "原文混入假名「の」，按 wiki 英文名意译"
+        }
+      ]
+    },
+    {
+      "id": "fix-ja-names",
+      "op": "patchNames",
+      "confidence": "high",
+      "summary": "日文名清理（按 wiki infobox / 正文重写）",
+      "items": [
+        {
+          "entity": "e_riesling",
+          "ja": "リースリング",
+          "why": "原值混入罗马字和别名「(Rīsuringu)  レオナ・ブッフホルツ」；别名 レオナ・ブッフホルツ 来自小说版，保留到 nicknames",
+          "nickname": {
+            "en": "Leona Buchholz",
+            "ja": "レオナ・ブッフホルツ"
+          },
+          "ja_romaji": "Rīsuringu"
+        },
+        {
+          "entity": "e_ginshiro_toyama",
+          "ja": "遠山 銀司郎",
+          "ja_romaji": "Tōyama Ginshirō",
+          "why": "原值混入罗马字和脚注「[1]」"
+        },
+        {
+          "entity": "e_tsuyoshi_shikatsuno",
+          "ja": "鹿角 剛士",
+          "ja_romaji": "Shikatsuno Tsuyoshi",
+          "why": "原值缺失（显示为 undefined）；wiki infobox english-name 栏写着 鹿角 剛士"
+        }
+      ]
+    },
+    {
+      "id": "fix-link-furuya-akai",
+      "op": "patchLink",
+      "confidence": "high",
+      "match": {
+        "source": "p_furuya_psb",
+        "target": "p_akai_fbi",
+        "type": "rivalry"
+      },
+      "summary": "已有关系 p_furuya_psb ↔ p_akai_fbi [rivalry]「对手」：label 改为「因苏格兰之死结怨」，补 revealedAt ch938/ep837",
+      "patch": {
+        "label": {
+          "en": "Feud over Scotch's death",
+          "zh": "因苏格兰之死结怨（降谷认定是赤井害死了景光）",
+          "ja": "スコッチの死をめぐる因縁"
+        },
+        "revealedAt": {
+          "episodeIndex": 837,
+          "chapterIndex": 938
+        }
+      },
+      "source": {
+        "page": "Rei_Furuya",
+        "note": "During The Unfriendly Girls Band (Manga 936–938, Anime 836–837) … Rei inwardly comments that her brother had killed Scotch; Rei's animosity towards Akai appears to stem from the death of Hiromitsu"
+      },
+      "why": "wiki 在「不和的少女乐队」篇首次写明降谷认为赤井杀了苏格兰；真相（景光自尽）在「波本的任务」篇（954–957 / 866–867）。"
+    },
+    {
+      "id": "fix-link-rye-gin",
+      "op": "patchLink",
+      "confidence": "high",
+      "match": {
+        "source": "p_akai_bo",
+        "target": "p_gin",
+        "type": "rivalry"
+      },
+      "summary": "已有关系 p_akai_bo ↔ p_gin [rivalry] 补 revealedAt ep497/ch599（= 诸星大身份的揭晓点）",
+      "patch": {
+        "revealedAt": {
+          "episodeIndex": 497,
+          "chapterIndex": 599
+        }
+      },
+      "why": "p_akai_bo 是 hiddenUntilRevealed 身份，UI 本来就不会提前显示；补上是为了通过新增的「关系不能早于隐藏身份揭晓」检查。"
+    },
+    {
+      "id": "fix-link-rye-akemi",
+      "op": "patchLink",
+      "confidence": "high",
+      "match": {
+        "source": "p_akai_bo",
+        "target": "p_akemi",
+        "type": "romantic"
+      },
+      "summary": "已有关系 p_akai_bo ↔ p_akemi [romantic] 补 revealedAt ep497/ch599（= 诸星大身份的揭晓点）",
+      "patch": {
+        "revealedAt": {
+          "episodeIndex": 497,
+          "chapterIndex": 599
+        }
+      },
+      "why": "p_akai_bo 是 hiddenUntilRevealed 身份，UI 本来就不会提前显示；补上是为了通过新增的「关系不能早于隐藏身份揭晓」检查。"
+    },
+    {
+      "id": "fix-factions",
+      "op": "patchPersonas",
+      "confidence": "high",
+      "summary": "阵营/子阵营修正（关口 2 验收批准，见 proposals.json）",
+      "items": [
+        {
+          "persona": "p_hiromitsu_morofushi",
+          "patch": {
+            "sub_faction": "PSB"
+          }
+        },
+        {
+          "persona": "p_yuya_kazami",
+          "patch": {
+            "sub_faction": "PSB"
+          }
+        },
+        {
+          "persona": "p_ethan_hondou",
+          "patch": {
+            "sub_faction": "CIA"
+          }
+        },
+        {
+          "persona": "p_tsutomu_akai",
+          "patch": {
+            "sub_faction": "MI6"
+          }
+        },
+        {
+          "persona": "p_mary_sera",
+          "patch": {
+            "sub_faction": "MI6"
+          }
+        },
+        {
+          "persona": "p_amanda_hughes",
+          "patch": {
+            "faction": "OTHER",
+            "sub_faction": null
+          }
+        },
+        {
+          "persona": "p_kaito_kuroba",
+          "patch": {
+            "faction": "OTHER",
+            "sub_faction": "MAGIC_KAITO"
+          }
+        },
+        {
+          "persona": "p_toichi_kuroba",
+          "patch": {
+            "faction": "OTHER",
+            "sub_faction": null
+          }
+        },
+        {
+          "persona": "p_kanenori_wakita",
+          "patch": {
+            "faction": "OTHER",
+            "sub_faction": null
+          }
+        },
+        {
+          "persona": "p_atsushi_miyano",
+          "patch": {
+            "faction": "OTHER",
+            "sub_faction": "BO_RESEARCHER"
+          }
+        },
+        {
+          "persona": "p_elena_miyano",
+          "patch": {
+            "faction": "OTHER",
+            "sub_faction": "BO_RESEARCHER"
+          }
+        },
+        {
+          "persona": "p_heizo_hattori",
+          "patch": {
+            "sub_faction": "OSAKA_PD"
+          }
+        },
+        {
+          "persona": "p_ginshiro_toyama",
+          "patch": {
+            "sub_faction": "OSAKA_PD"
+          }
+        },
+        {
+          "persona": "p_goro_otaki",
+          "patch": {
+            "sub_faction": "OSAKA_PD"
+          }
+        },
+        {
+          "persona": "p_kansuke_yamato",
+          "patch": {
+            "sub_faction": "NAGANO_PD"
+          }
+        },
+        {
+          "persona": "p_yui_uehara",
+          "patch": {
+            "sub_faction": "NAGANO_PD"
+          }
+        },
+        {
+          "persona": "p_taka_aki_morofushi",
+          "patch": {
+            "sub_faction": "NAGANO_PD"
+          }
+        },
+        {
+          "persona": "p_jugo_yokomizo",
+          "patch": {
+            "sub_faction": "OTHER_PD"
+          }
+        },
+        {
+          "persona": "p_chihaya_hagiwara",
+          "patch": {
+            "sub_faction": "OTHER_PD"
+          }
+        },
+        {
+          "persona": "p_sango_yokomizo",
+          "patch": {
+            "sub_faction": "OTHER_PD"
+          }
+        },
+        {
+          "persona": "p_misao_yamamura",
+          "patch": {
+            "sub_faction": "OTHER_PD"
+          }
+        },
+        {
+          "persona": "p_tsuyoshi_shikatsuno",
+          "patch": {
+            "sub_faction": "OTHER_PD"
+          }
+        },
+        {
+          "persona": "p_fumimaro_ayanokoji",
+          "patch": {
+            "sub_faction": "OTHER_PD"
+          }
+        },
+        {
+          "persona": "p_scotch",
+          "patch": {
+            "sub_faction": "BO_OUTER"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fix-canon",
+      "op": "patchEntities",
+      "confidence": "high",
+      "summary": "canon 标记（关口 2 验收批准）：剧场版人物 movie，《魔术快斗》人物 magic_kaito",
+      "items": [
+        {
+          "entity": "e_riesling",
+          "patch": {
+            "canon": "movie"
+          }
+        },
+        {
+          "entity": "e_masaaki_okakura",
+          "patch": {
+            "canon": "movie"
+          }
+        },
+        {
+          "entity": "e_yoshiaki_hara",
+          "patch": {
+            "canon": "movie"
+          }
+        },
+        {
+          "entity": "e_tsuyoshi_shikatsuno",
+          "patch": {
+            "canon": "movie"
+          }
+        },
+        {
+          "entity": "e_tadayoshi_uno",
+          "patch": {
+            "canon": "movie"
+          }
+        },
+        {
+          "entity": "e_toshio_moroboshi",
+          "patch": {
+            "canon": "movie"
+          }
+        },
+        {
+          "entity": "e_akako_koizumi",
+          "patch": {
+            "canon": "magic_kaito"
+          }
+        }
+      ]
+    },
+    {
+      "id": "fix-canon-irish-curacao",
+      "op": "note",
+      "confidence": "high",
+      "summary": "爱尔兰、库拉索的 entity 带 canon: \"movie\"（类型定义、schema、validate-data 同步）；它们的关系不设 revealedAt"
+    }
+  ]
+}

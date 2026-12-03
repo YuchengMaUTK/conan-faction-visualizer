@@ -1,28 +1,13 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import {
-  forceCollide,
-  forceLink,
-  forceManyBody,
-  forceSimulation,
-  forceX,
-  forceY,
-  type Simulation,
-  type SimulationLinkDatum,
-  type SimulationNodeDatum,
-} from 'd3-force';
+import type { Simulation } from 'd3-force';
 import type { Scene, SceneNode, SceneEdge } from '../engines/scene';
-import { ZONE_ANCHOR, ZONE_BOUNDS, ZONE_Y_BAND, sideOf } from '../engines/scene';
+import { DIVIDERS, sideOf, ZONE_ANCHOR } from '../engines/scene';
+import { createLayout, geometry, initialPosition, nodeRadii, type SimLink, type SimNode } from '../engines/layout';
+import { placeLabels, type Pos } from '../engines/label-layout';
+import { CANON_LABEL } from '../engines/labels';
 import type { CoAppearancePair } from '../engines/co-appearance';
 
 const BASE_URL = import.meta.env.BASE_URL ?? '/';
-
-interface SimNode extends SimulationNodeDatum {
-  id: string;
-  r: number;
-  node: SceneNode;
-}
-
-type SimLink = SimulationLinkDatum<SimNode> & { kind: 'rel' | 'co'; weight: number; cross?: boolean };
 
 export interface RedBlackGraphProps {
   scene: Scene;
@@ -35,24 +20,25 @@ export interface RedBlackGraphProps {
   onBackgroundClick: () => void;
   /** search hits: when set, every other node is faded */
   highlightIds?: ReadonlySet<string> | null;
+  /** nodes pulled together (a selected group, or a person and their direct relations) */
+  clusterIds?: ReadonlySet<string> | null;
+  /** entity-id sets always kept together a little (the Kuroba family / Kaitou Kid cluster) */
+  cohesionEntityIds?: ReadonlyArray<ReadonlySet<string>>;
 }
+
+/** How long a node takes to move to its new zone (Wakita → black at the Rum reveal). */
+export const MIGRATE_MS = 1600;
+const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 const RING: Record<string, string> = {
   RED: 'var(--c-red)',
   BLACK: 'var(--c-steel)',
-  OTHER: 'var(--c-neutral)',
   DUAL: 'var(--c-gold)',
 };
 
 function avatarUrl(a?: string) {
   if (!a) return undefined;
   return a.startsWith('http') ? a : `${BASE_URL}${a}`;
-}
-
-function radiusFor(n: SceneNode, min: number, max: number, compact: boolean): number {
-  const t = max === min ? 0.5 : Math.sqrt((n.appearances - min) / (max - min));
-  const r = (compact ? 7 : 12) + t * (compact ? 11 : 22);
-  return n.zone === 'middle' ? Math.max(r, compact ? 14 : 22) : r;
 }
 
 /** Edge path with a gentle curve. */
@@ -73,11 +59,15 @@ export default function RedBlackGraph({
   onNodeClick,
   onBackgroundClick,
   highlightIds,
+  clusterIds,
+  cohesionEntityIds,
 }: RedBlackGraphProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 1000, h: 560 });
   const simRef = useRef<Simulation<SimNode, SimLink> | null>(null);
   const nodesRef = useRef(new Map<string, SimNode>());
+  // nodes moving to another zone: drawn on a tween from where they were (the sim already sits in the new zone)
+  const migRef = useRef(new Map<string, { x: number; y: number; t0: number; from: string }>());
   const [, setTick] = useState(0);
   const [view, setView] = useState({ x: 0, y: 0, k: 1 });
   const dragRef = useRef<{ kind: 'pan' | 'node'; id?: string; sx: number; sy: number; ox: number; oy: number; moved: boolean } | null>(null);
@@ -114,7 +104,7 @@ export default function RedBlackGraph({
     for (const p of coPairs) {
       const a = pick(p.a), b = pick(p.b);
       if (!a || !b || a.id === b.id) continue;
-      const side = (z: string) => (z === 'red' || z === 'other' ? 'L' : z === 'middle' ? 'M' : 'R');
+      const side = (z: string) => (z === 'red' ? 'L' : z === 'middle' ? 'M' : 'R');
       out.push({ id: `co:${a.id}|${b.id}`, source: a.id, target: b.id, w: p.count / maxCount, count: p.count, sameSide: side(a.zone) === side(b.zone) });
     }
     return out;
@@ -125,22 +115,19 @@ export default function RedBlackGraph({
     const { w, h } = size;
     const prev = nodesRef.current;
     const next = new Map<string, SimNode>();
-    // node size is normalised per side, so the org side is not dwarfed by the cast of the main story
-    const range = new Map<string, [number, number]>();
-    for (const n of scene.nodes) {
-      const k = sideOf(n.zone);
-      const [lo, hi] = range.get(k) ?? [Infinity, -Infinity];
-      range.set(k, [Math.min(lo, n.appearances), Math.max(hi, n.appearances)]);
-    }
+    const radius = nodeRadii(scene.nodes, compact);
     // where did a node come from? (flip merges personas into an entity node and vice versa)
     const prevByEntity = new Map<string, SimNode[]>();
     for (const sn of prev.values()) prevByEntity.set(sn.node.entityId, [...(prevByEntity.get(sn.node.entityId) ?? []), sn]);
 
     for (const n of scene.nodes) {
-      const [min, max] = range.get(sideOf(n.zone))!;
-      const r = radiusFor(n, min, max, compact);
+      const r = radius.get(n.id)!;
       const old = prev.get(n.id);
       if (old) {
+        // changed side (Wakita at the Rum reveal): animate the move instead of jumping
+        if (sideOf(old.node.zone) !== sideOf(n.zone) && old.x !== undefined && old.y !== undefined) {
+          migRef.current.set(n.id, { x: old.x, y: old.y, t0: performance.now(), from: old.node.zone });
+        }
         old.node = n;
         old.r = r;
         next.set(n.id, old);
@@ -152,8 +139,7 @@ export default function RedBlackGraph({
         x = siblings.reduce((s, v) => s + (v.x ?? 0), 0) / siblings.length;
         y = siblings.reduce((s, v) => s + (v.y ?? 0), 0) / siblings.length;
       } else {
-        x = ZONE_ANCHOR[n.zone] * w + (Math.random() - 0.5) * w * 0.12;
-        y = h / 2 + (Math.random() - 0.5) * h * 0.6;
+        ({ x, y } = initialPosition(n, geometry(w, h, compact), w));
       }
       next.set(n.id, { id: n.id, r, node: n, x, y });
     }
@@ -165,61 +151,24 @@ export default function RedBlackGraph({
     for (const c of coEdges) if (c.sameSide) links.push({ source: c.source, target: c.target, kind: 'co', weight: c.w });
 
     simRef.current?.stop();
-    const padTop = compact ? 34 : 44;
-    const padBottom = compact ? 22 : 26;
-    const side = compact ? 10 : 14; // safe margin left/right (labels are clamped separately)
-    // the few people in the middle band are spread evenly down the divider
-    const middle = simNodes.filter((d) => d.node.zone === 'middle').sort((a, b) => a.node.entityId.localeCompare(b.node.entityId));
-    const slotY = new Map<string, number>();
-    // evenly spaced slots, never closer than a node diameter plus its label
-    const minGap = Math.max(...middle.map((d) => d.r * 2 + 22), 0);
-    const span = Math.max(h - padTop - padBottom - 60, minGap * middle.length);
-    middle.forEach((d, i) => slotY.set(d.id, padTop + 30 + ((i + 0.5) / middle.length) * span));
-    const yBand = (d: SimNode): [number, number] => {
-      const b = ZONE_Y_BAND[d.node.zone];
-      const lo = padTop + d.r, hi = h - padBottom - d.r - 14;
-      if (!b) return [lo, hi];
-      return [Math.max(lo, b[0] * h + padTop * 0.5 + d.r), Math.min(hi, b[1] * h - d.r)];
-    };
-    const sim = forceSimulation<SimNode, SimLink>(simNodes)
-      .force('x', forceX<SimNode>((d) => ZONE_ANCHOR[d.node.zone] * w).strength((d) => (d.node.zone === 'middle' ? 0.8 : 0.1)))
-      .force('y', forceY<SimNode>((d) => slotY.get(d.id) ?? (yBand(d)[0] + yBand(d)[1]) / 2).strength((d) => (d.node.zone === 'middle' ? 0.5 : 0.06)))
-      .force('charge', forceManyBody<SimNode>().strength((d) => -(compact ? 30 : 60) - d.r * (compact ? 3 : 6)))
-      .force('collide', forceCollide<SimNode>((d) => d.r + (compact ? 5 : 9)).iterations(2))
-      .force(
-        'link',
-        forceLink<SimNode, SimLink>(links)
-          .id((d) => d.id)
-          .distance((l) => (l.kind === 'co' ? 60 : compact ? 50 : 80))
-          .strength((l) => (l.kind === 'co' ? 0.02 + 0.1 * l.weight : l.cross ? 0.004 : 0.06))
-      )
-      .force('bounds', () => {
-        for (const d of simNodes) {
-          const [lo, hi] = ZONE_BOUNDS[d.node.zone];
-          const minX = Math.max(lo * w, side) + d.r, maxX = Math.min(hi * w, w - side) - d.r;
-          if (d.x! < minX) { d.x = minX; d.vx = Math.abs(d.vx ?? 0) * 0.3; }
-          if (d.x! > maxX) { d.x = maxX; d.vx = -Math.abs(d.vx ?? 0) * 0.3; }
-          const [minY, maxY] = yBand(d);
-          if (d.y! < minY) d.y = minY;
-          if (d.y! > maxY) d.y = maxY;
-          // middle-band nodes stay within reach of their slot so they never overlap
-          const slot = slotY.get(d.id);
-          if (slot !== undefined) {
-            const lim = Math.max(4, minGap / 2 - d.r - 6);
-            if (d.y! < slot - lim) d.y = slot - lim;
-            if (d.y! > slot + lim) d.y = slot + lim;
-          }
-        }
-      })
-      .alpha(prev.size ? 0.6 : 1)
-      .alphaDecay(0.035);
+    const cohesion = (cohesionEntityIds ?? []).map((ids) => new Set(simNodes.filter((d) => ids.has(d.node.entityId)).map((d) => d.id)));
+    const { sim } = createLayout(simNodes, links, { w, h, compact, clusterIds, selectedId, warm: prev.size > 0, cohesion });
     let raf = 0;
     sim.on('tick', () => {
       if (!raf) raf = requestAnimationFrame(() => { raf = 0; setTick((t) => t + 1); });
     });
     simRef.current = sim;
-    return () => { sim.stop(); cancelAnimationFrame(raf); };
-  }, [scene, coEdges, size, compact]);
+    // keep redrawing while a node is migrating, even after the simulation has cooled down
+    let migRaf = 0;
+    const migLoop = () => {
+      const now = performance.now();
+      for (const [id, m] of migRef.current) if (now - m.t0 > MIGRATE_MS) migRef.current.delete(id);
+      setTick((t) => t + 1);
+      if (migRef.current.size) migRaf = requestAnimationFrame(migLoop);
+    };
+    if (migRef.current.size) migRaf = requestAnimationFrame(migLoop);
+    return () => { sim.stop(); cancelAnimationFrame(raf); cancelAnimationFrame(migRaf); };
+  }, [scene, coEdges, size, compact, clusterIds]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // --- neighbourhood for hover / selection highlight ---
   const focusId = hoveredId ?? selectedId;
@@ -285,73 +234,56 @@ export default function RedBlackGraph({
     }
   };
 
-  const sims = nodesRef.current;
+  // drawn positions: the simulation's, except for nodes still on their way to a new zone
+  const sims = (() => {
+    const real = nodesRef.current;
+    if (!migRef.current.size) return real;
+    const now = performance.now();
+    const out = new Map(real);
+    for (const [id, m] of migRef.current) {
+      const sn = real.get(id);
+      if (!sn || sn.x === undefined || sn.y === undefined) continue;
+      const t = ease(Math.min(1, (now - m.t0) / MIGRATE_MS));
+      out.set(id, { ...sn, x: m.x + (sn.x - m.x) * t, y: m.y + (sn.y - m.y) * t });
+    }
+    return out;
+  })();
   const labelRank = compact ? 4 : 8;
   const { w, h } = size;
 
-  // greedy label placement: focus first, then the mole band, neighbours, big names; skip collisions
+  // name labels: own layer above every avatar, greedy placement with collision avoidance (engines/label-layout.ts)
   const labelPos = (() => {
-    const out = new Map<string, { x: number; y: number }>();
-    const boxes: [number, number, number, number][] = [];
     const k = view.k;
-    const minX = (4 - view.x) / k, maxX = (w - 4 - view.x) / k;
-    const fs = compact ? 10.5 : 11;
-    const cands = scene.nodes
-      .map((n) => {
-        const sn = sims.get(n.id);
-        if (!sn || sn.x === undefined || sn.y === undefined) return null;
-        const isFocus = n.id === selectedId || n.id === hoveredId;
-        const wanted = isFocus || (neighbours ? neighbours.has(n.id) : n.rank < labelRank || n.zone === 'middle' || n.silhouette);
-        if (!wanted) return null;
-        const prio = isFocus ? 0 : n.zone === 'middle' || n.silhouette ? 1 : neighbours ? 2 : 3 + n.rank / 100;
-        return { n, sn, isFocus, prio };
-      })
-      .filter((c): c is NonNullable<typeof c> => !!c)
-      .sort((a, b) => a.prio - b.prio);
-    // other nodes are obstacles too, so a label never sits on top of someone's avatar
-    const circles = scene.nodes
-      .map((n) => sims.get(n.id))
-      .filter((c): c is SimNode => !!c && c.x !== undefined && c.y !== undefined);
-    const hitsNode = (box: [number, number, number, number], self: string) =>
-      circles.some((c) => {
-        if (c.id === self) return false;
-        const cx = Math.max(box[0], Math.min(c.x!, box[2]));
-        const cy = Math.max(box[1], Math.min(c.y!, box[3]));
-        return (cx - c.x!) ** 2 + (cy - c.y!) ** 2 < (c.r - 1) ** 2;
-      });
-    for (const { n, sn, isFocus } of cands) {
-      const half = (n.label.length * fs) / 2 + 2;
-      const x = Math.min(Math.max(sn.x!, minX + half), maxX - half);
-      // try below the node first, then above it
-      let placed: { y: number; box: [number, number, number, number] } | null = null;
-      for (const y of [sn.y! + sn.r + 13, sn.y! - sn.r - 5]) {
-        const box: [number, number, number, number] = [x - half, y - fs, x + half, y + 3];
-        const topLimit = ((compact ? 26 : 34) - view.y) / k; // keep clear of the zone titles
-        const hit =
-          box[1] < topLimit ||
-          boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) ||
-          // the two biggest names per side may overlap a small neighbour's avatar rather than vanish
-          (n.zone !== 'middle' && (n.rank >= 2 || n.zone === 'other') && hitsNode(box, n.id));
-        if (!hit || isFocus) { placed = { y, box }; break; }
-      }
-      if (!placed) continue;
-      const y = placed.y;
-      boxes.push(placed.box);
-      out.set(n.id, { x: x - sn.x!, y: y - sn.y! });
+    const pos = new Map<string, Pos>();
+    for (const n of scene.nodes) {
+      const sn = sims.get(n.id);
+      if (sn && sn.x !== undefined && sn.y !== undefined) pos.set(n.id, { x: sn.x, y: sn.y, r: sn.r });
     }
-    return out;
+    return placeLabels(scene.nodes, pos, {
+      selectedId, hoveredId, neighbours, highlightIds, compact,
+      minX: (4 - view.x) / k, maxX: (w - 4 - view.x) / k,
+      topLimit: ((compact ? 52 : 62) - view.y) / k, // keep clear of the zone titles and group chips
+    });
   })(); // recomputed every render (positions move every tick)
 
+  // edge labels: always for a hovered node; for a selected node only when it has few relations
+  // (the person card lists them all, so a hub like Furuya does not turn into a pile of text)
+  // without a focused person, a highlighted set (group chip / search) lights the lines inside it
+  const inSet = (e: SceneEdge) => !focusId && !!highlightIds && highlightIds.has(e.source) && highlightIds.has(e.target);
+  const focusEdgeCount = focusId
+    ? scene.edges.filter((e) => e.source === focusId || e.target === focusId).length
+    : scene.edges.filter(inSet).length;
+  const showEdgeLabels = !!hoveredId || focusEdgeCount <= 6;
   const renderEdge = (e: SceneEdge) => {
     const a = sims.get(e.source), b = sims.get(e.target);
     if (!a || !b) return null;
-    const active = neighbours ? neighbours.has(e.source) && neighbours.has(e.target) && (e.source === focusId || e.target === focusId) : false;
+    const active = neighbours ? neighbours.has(e.source) && neighbours.has(e.target) && (e.source === focusId || e.target === focusId || inSet(e)) : false;
     const faded = neighbours && !active;
-    const tone = e.cross ? 'cross' : a.node.zone === 'other' || b.node.zone === 'other' ? 'neutral' : a.node.zone === 'red' ? 'red' : 'black';
+    const tone = e.cross ? 'cross' : a.node.zone === 'red' ? 'red' : 'black';
     return (
       <g key={e.id} className={`edge edge-${tone}${active ? ' is-active' : ''}${faded ? ' is-faded' : ''}`}>
         <path d={edgePath(a, b)} />
-        {active && (
+        {active && showEdgeLabels && (
           <text x={((a.x ?? 0) + (b.x ?? 0)) / 2} y={((a.y ?? 0) + (b.y ?? 0)) / 2 - 4} className="edge-label">
             {e.label}
           </text>
@@ -384,11 +316,11 @@ export default function RedBlackGraph({
 
         {/* zones */}
         <g className="zones" aria-hidden>
-          <rect x={w * 0.455} y={0} width={w * 0.09} height={h} className="zone-band" />
-          <line x1={w / 2} y1={compact ? 24 : 30} x2={w / 2} y2={h - 8} className="zone-divider" />
-          <text x={w * 0.24} y={compact ? 18 : 24} className="zone-label zone-label-red">正 义 阵 营</text>
-          <text x={w / 2} y={compact ? 18 : 24} className="zone-label zone-label-gold">{compact ? '卧底' : '卧 底 · 双 面'}</text>
-          <text x={w * 0.77} y={compact ? 18 : 24} className="zone-label zone-label-black">黑 衣 组 织</text>
+          <rect x={w * DIVIDERS.left} y={geometry(w, h, compact).rect.middle.y0 - 6} width={w * (DIVIDERS.right - DIVIDERS.left)} height={h} className="zone-band" />
+          <line x1={w * DIVIDERS.center} y1={compact ? 24 : 30} x2={w * DIVIDERS.center} y2={h - 8} className="zone-divider" />
+          <text x={w * ZONE_ANCHOR.red} y={compact ? 18 : 24} className="zone-label zone-label-red">正 义 阵 营</text>
+          <text x={w * DIVIDERS.center} y={compact ? 18 : 24} className="zone-label zone-label-gold">{compact ? '卧底' : '卧 底 · 双 面'}</text>
+          <text x={w * ZONE_ANCHOR.black} y={compact ? 18 : 24} className="zone-label zone-label-black">{compact ? '黑衣组织' : '黑 衣 组 织'}</text>
         </g>
 
         <g transform={`translate(${view.x},${view.y}) scale(${view.k})`}>
@@ -406,6 +338,13 @@ export default function RedBlackGraph({
             </g>
           )}
           <g className="edges">{scene.edges.map(renderEdge)}</g>
+          <g className="migrate-trails" aria-hidden>
+            {[...migRef.current].map(([id, m]) => {
+              const c = sims.get(id);
+              if (!c || c.x === undefined || c.y === undefined) return null;
+              return <line key={id} x1={m.x} y1={m.y} x2={c.x} y2={c.y} className="migrate-trail" />;
+            })}
+          </g>
           <g className="nodes">
             {scene.nodes.map((n) => {
               const s = sims.get(n.id);
@@ -413,9 +352,10 @@ export default function RedBlackGraph({
               const r = s.r;
               const faded = neighbours ? !neighbours.has(n.id) : false;
               const isFocus = n.id === selectedId || n.id === hoveredId;
-              const lp = labelPos.get(n.id);
               const href = avatarUrl(n.avatar);
-              const ring = n.silhouette ? '#3a3a42' : RING[n.faction] ?? RING.OTHER;
+              const ring = n.silhouette ? '#3a3a42' : RING[n.faction] ?? RING.RED;
+              const mig = migRef.current.get(n.id);
+              const researcher = n.sub_faction === 'BO_RESEARCHER';
               const cls = [
                 'node',
                 'node-enter',
@@ -424,6 +364,9 @@ export default function RedBlackGraph({
                 faded ? 'is-faded' : '',
                 isFocus ? 'is-focus' : '',
                 n.zone === 'middle' ? 'is-mole' : '',
+                n.isMain ? '' : 'is-minor',
+                mig ? 'is-migrating' : '',
+                researcher ? 'is-researcher' : '',
               ].join(' ');
               return (
                 <g
@@ -435,11 +378,12 @@ export default function RedBlackGraph({
                   onPointerEnter={() => onHover(n.id)}
                   onPointerLeave={() => onHover(null)}
                   role="button"
-                  aria-label={n.fakeDead ? `${n.label}（假死）` : n.label}
+                  aria-label={`${n.label}${n.fakeDead ? '（假死）' : ''}${n.canon ? `（${CANON_LABEL[n.canon] ?? n.canon}）` : ''}`}
                   tabIndex={0}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onNodeClick(n); }}
                 >
                   <g className={cls}>
+                    {mig && <circle r={r + 10} className="migrate-halo" data-testid={`migrating-${n.id}`} />}
                     {n.zone === 'middle' && <circle r={r + 5} className="mole-halo" />}
                     <circle r={r} className="node-bg" />
                     {n.silhouette ? (
@@ -449,8 +393,14 @@ export default function RedBlackGraph({
                     ) : (
                       <text className="node-initial" dy="0.36em" fontSize={r * 0.8}>{n.label.charAt(0)}</text>
                     )}
-                    <circle r={r} className="node-ring" stroke={ring} strokeWidth={n.zone === 'middle' ? 2.5 : n.rank < labelRank ? 2.2 : 1.6} strokeDasharray={n.silhouette ? '3 3' : undefined} />
+                    <circle r={r} className="node-ring" stroke={ring} strokeWidth={n.zone === 'middle' ? 2.5 : n.rank < labelRank ? 2.2 : 1.6} strokeDasharray={n.silhouette ? '3 3' : researcher ? '4 3' : undefined} data-testid={researcher ? `researcher-ring-${n.id}` : undefined} />
                     {n.dimmed && <line x1={-r * 0.7} y1={-r * 0.7} x2={r * 0.7} y2={r * 0.7} className="dead-mark" />}
+                    {n.canon && r >= 9 && (
+                      <g className="canon-badge" transform={`translate(0,${r + 1})`} data-testid={`canon-badge-${n.id}`}>
+                        <rect x={-17} y={-6} width={34} height={12} rx={6} />
+                        <text dy="0.35em">{CANON_LABEL[n.canon] ?? n.canon}</text>
+                      </g>
+                    )}
                     {n.fakeDead && (
                       <g className="fake-badge" transform={`translate(${r * 0.72},${-r * 0.78})`} data-testid={`fake-badge-${n.id}`}>
                         <rect x={-13} y={-7} width={26} height={14} rx={7} />
@@ -458,12 +408,19 @@ export default function RedBlackGraph({
                       </g>
                     )}
                   </g>
-                  {lp && (
-                    <text x={lp.x} y={lp.y} className={`node-label${n.zone === 'middle' ? ' node-label-gold' : n.zone === 'other' ? ' node-label-neutral' : ''}`}>
-                      {n.label}
-                    </text>
-                  )}
                 </g>
+              );
+            })}
+          </g>
+          {/* name labels: a layer above every avatar, so no avatar ever covers a name */}
+          <g className="labels" aria-hidden data-testid="node-labels">
+            {scene.nodes.map((n) => {
+              const lp = labelPos.get(n.id);
+              if (!lp) return null;
+              return (
+                <text key={n.id} x={lp.x} y={lp.y} className={`node-label${n.zone === 'middle' ? ' node-label-gold' : ''}`} data-label-for={n.id}>
+                  {n.label}
+                </text>
               );
             })}
           </g>

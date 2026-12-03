@@ -3,16 +3,15 @@ import { useStore } from '../store';
 import { useUi } from '../store/ui';
 import type { TimePoint } from '../types';
 import { buildScene, codenameLabel, snapshotStates, type SceneNode } from '../engines/scene';
-import { eventIndexForMode } from '../engines/event-engine';
-import { isWithinProgress, progressLimit, hasProgress } from '../engines/spoiler';
+import { buildFeed, matchesFilter } from '../engines/feed';
+import { progressLimit, hasProgress } from '../engines/spoiler';
 import { coAppearancePairs, type AppearancesFile } from '../engines/co-appearance';
-import { buildStorylines } from '../engines/storyline';
-import { cpEntries, relationshipEventsUpTo } from '../engines/cp';
+import { cpEntries } from '../engines/cp';
 import { parseUrlState, serializeUrlState } from '../engines/url-state';
 import RedBlackGraph from './RedBlackGraph';
 import CapsuleTimeline, { type TimelineEvent } from './CapsuleTimeline';
 import PersonCard from './PersonCard';
-import StorylineView from './StorylineView';
+import EventsPanel, { type FeedItem } from './EventsPanel';
 import FilterDrawer from './FilterDrawer';
 import SpoilerDialog from './SpoilerDialog';
 import ErrorBoundary from './ErrorBoundary';
@@ -51,8 +50,8 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     if (loadingState !== 'loaded' || !dataSet || urlApplied.current) return;
     urlApplied.current = true;
     const s = parseUrlState(window.location.search);
-    ui.setView(s.view);
-    ui.setShowSupporting(s.showSupporting);
+    ui.setFeedOpen(s.feedOpen);
+    if (s.group && dataSet.groups?.some((g) => g.id === s.group)) ui.setActiveGroup(s.group);
     ui.setShowCoAppearance(s.showCoAppearance);
     for (const k of s.filtersOff) store.setGraphFactionFilter(k, false);
     if (s.time?.chapterIndex !== undefined) store.setTimelineMode('chapter');
@@ -63,26 +62,25 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
   useEffect(() => {
     if (!urlApplied.current) return;
     const qs = serializeUrlState({
-      view: ui.view,
       // the latest point is the default: keep the plain URL clean
       time: current >= total ? undefined : point,
       selected: selectedCharacterId ?? undefined,
-      showSupporting: ui.showSupporting,
+      group: ui.activeGroup ?? undefined,
+      feedOpen: ui.feedOpen,
       showCoAppearance: ui.showCoAppearance,
       filtersOff: Object.entries(graphFactionFilters).filter(([, v]) => !v).map(([k]) => k),
     });
     const url = `${window.location.pathname}${qs}${window.location.hash}`;
     if (url !== `${window.location.pathname}${window.location.search}${window.location.hash}`) window.history.replaceState(null, '', url);
-  }, [ui.view, current, total, mode, selectedCharacterId, ui.showSupporting, ui.showCoAppearance, graphFactionFilters]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ui.feedOpen, ui.activeGroup, current, total, mode, selectedCharacterId, ui.showCoAppearance, graphFactionFilters]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- scene ----
   const scene = useMemo(() => {
     if (!dataSet || !factionSnapshot) return null;
     return buildScene(dataSet, snapshotStates(factionSnapshot), links, point, {
-      showSupporting: ui.showSupporting,
       factionFilters: graphFactionFilters,
     });
-  }, [dataSet, factionSnapshot, links, current, mode, ui.showSupporting, graphFactionFilters]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [dataSet, factionSnapshot, links, current, mode, graphFactionFilters]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const coPairs = useMemo(() => {
     if (!scene || !ui.showCoAppearance) return [];
@@ -90,26 +88,13 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     return coAppearancePairs(appearances, ids, mode, current, { perNode: 3, minCount: 3 });
   }, [scene, appearances, mode, current, ui.showCoAppearance]);
 
-  // ---- timeline events ----
-  const timelineEvents: TimelineEvent[] = useMemo(() => {
-    if (!dataSet) return [];
-    const out: TimelineEvent[] = [];
-    for (const e of dataSet.characterEvents) {
-      const i = eventIndexForMode(e, mode, mappings);
-      if (i === undefined || i > limit || !isWithinProgress(e, spoilerProgress, mappings)) continue;
-      out.push({ index: i, title: e.description, kind: e.type === 'DEATH' ? 'death' : e.type === 'EXPOSED' || e.type === 'DEFECT' ? 'exposed' : 'event' });
-    }
-    for (const e of relationshipEventsUpTo(dataSet.relationshipEvents, mode === 'episode' ? { episodeIndex: limit } : { chapterIndex: limit }, spoilerProgress, mappings)) {
-      out.push({ index: e.index, title: `♥ ${e.description}`, kind: 'cp' });
-    }
-    for (const en of dataSet.entities) for (const p of en.personas) {
-      if (!p.revealedAt) continue;
-      const i = eventIndexForMode(p.revealedAt, mode, mappings);
-      if (i === undefined || i > limit || !isWithinProgress(p.revealedAt, spoilerProgress, mappings)) continue;
-      out.push({ index: i, title: `身份揭晓：${codenameLabel(p)}`, kind: 'reveal' });
-    }
-    return out.sort((a, b) => a.index - b.index);
-  }, [dataSet, mode, mappings, limit, spoilerProgress]);
+  // ---- 大事记 feed + timeline ticks: one list; the ticks follow the feed filter ("主线" by default) ----
+  const feed = useMemo(() => (dataSet ? buildFeed(dataSet, mode, limit, spoilerProgress) : []), [dataSet, mode, limit, spoilerProgress]);
+  const feedItems: FeedItem[] = feed;
+  const timelineEvents: TimelineEvent[] = useMemo(
+    () => feed.filter((e) => matchesFilter(e, ui.feedFilter)).map((e) => ({ index: e.index, title: e.kind === 'cp' ? `♥ ${e.title}` : e.title, kind: e.tick })),
+    [feed, ui.feedFilter]
+  );
 
   const stops = useMemo(() => [...new Set(timelineEvents.map((e) => e.index))], [timelineEvents]);
 
@@ -175,18 +160,43 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     return c ? new Set(c.nodes) : null;
   }, [cps, selectedCP]);
 
+  // search: only the personas that matched (spoiler-safe) → the nodes they are drawn as
+  const searchNodes: SceneNode[] = useMemo(() => {
+    if (!scene || !searchQuery.trim()) return [];
+    const hits = new Set(searchResults);
+    return scene.nodes.filter((n) => n.personaIds.some((p) => hits.has(p)));
+  }, [scene, searchQuery, searchResults]);
+
+  // group chip: highlight the members and pull them together
+  const groups = dataSet?.groups ?? [];
+  const groupNodes = useMemo(() => {
+    const g = groups.find((x) => x.id === ui.activeGroup);
+    if (!g || !scene) return null;
+    const members = new Set(g.members);
+    return new Set(scene.nodes.filter((n) => members.has(n.entityId)).map((n) => n.id));
+  }, [groups, ui.activeGroup, scene]);
+
   const searchHits = useMemo(() => {
     if (cpHighlight) return cpHighlight;
-    if (!scene || !searchQuery.trim()) return null;
-    const hits = new Set(searchResults);
-    return new Set(scene.nodes.filter((n) => n.personaIds.some((p) => hits.has(p))).map((n) => n.id));
-  }, [scene, searchQuery, searchResults, cpHighlight]);
+    if (groupNodes) return groupNodes;
+    if (!searchQuery.trim()) return null;
+    return new Set(searchNodes.map((n) => n.id));
+  }, [searchNodes, searchQuery, cpHighlight, groupNodes]);
 
-  const storylines = useMemo(() => {
-    if (!dataSet || ui.view !== 'story') return [];
-    // single (god) view: fake deaths do not end a line
-    return buildStorylines(dataSet, { mode, limit, godEye: true, progress: spoilerProgress });
-  }, [dataSet, ui.view, mode, limit, spoilerProgress]);
+  // clicking a person pulls their family and friends (direct relations) next to them
+  const clusterIds = useMemo(() => {
+    if (groupNodes) return groupNodes;
+    if (!selectedNode || !scene) return null;
+    const s = new Set<string>([selectedNode.id]);
+    for (const e of scene.edges) {
+      if (e.source === selectedNode.id) s.add(e.target);
+      if (e.target === selectedNode.id) s.add(e.source);
+    }
+    return s.size > 1 ? s : null;
+  }, [groupNodes, selectedNode, scene]);
+
+  // the Kuroba family / Kaitou Kid form their own cluster in the red zone
+  const cohesion = useMemo(() => (dataSet?.groups ?? []).filter((g) => g.id === 'g_kuroba_kid').map((g) => new Set(g.members)), [dataSet]);
 
   const share = async () => {
     try {
@@ -215,27 +225,42 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     : `我看到：${[spoilerProgress.episode ? `动画第 ${spoilerProgress.episode} 集` : '', spoilerProgress.chapter ? `漫画第 ${spoilerProgress.chapter} 话` : ''].filter(Boolean).join(' / ')}`;
 
   return (
-    <div className={`rb-app${ui.drawerOpen ? ' drawer-open' : ''}`}>
+    <div className={`rb-app${ui.drawerOpen ? ' drawer-open' : ''}${ui.feedOpen ? ' feed-open' : ''}`}>
       <div className="grain" aria-hidden />
       <header className="rb-header">
         <div className="rb-brand">
           <h1 className="rb-title">赤と黒</h1>
           <span className="rb-sub">名侦探柯南 · 红黑阵营图</span>
         </div>
-        <nav className="rb-tabs" aria-label="视图">
-          <button className={ui.view === 'graph' ? 'on' : ''} onClick={() => ui.setView('graph')} data-testid="tab-graph">阵营图</button>
-          <button className={ui.view === 'story' ? 'on' : ''} onClick={() => ui.setView('story')} data-testid="tab-story">故事线</button>
-        </nav>
         <div className="rb-actions">
-          <input
-            className="rb-search"
-            type="search"
-            placeholder="搜索人物 / 代号"
-            value={searchQuery}
-            onChange={(e) => store.setSearchQuery(e.target.value)}
-            aria-label="搜索人物"
-            data-testid="search-input"
-          />
+          <div className="rb-search-wrap">
+            <input
+              className="rb-search"
+              type="search"
+              placeholder="搜索人物 / 日文名 / 代号 / 别名"
+              value={searchQuery}
+              onChange={(e) => store.setSearchQuery(e.target.value)}
+              onKeyDown={(e) => { if (e.key === 'Enter' && searchNodes[0]) { store.selectCharacter(searchNodes[0].id); store.setSearchQuery(''); } }}
+              aria-label="搜索人物"
+              data-testid="search-input"
+            />
+            {searchQuery.trim() && (
+              <ul className="search-results" data-testid="search-results">
+                {searchNodes.length === 0 && <li className="muted small">当前时间点没有找到</li>}
+                {searchNodes.slice(0, 8).map((n) => (
+                  <li key={n.id}>
+                    <button onClick={() => { store.selectCharacter(n.id); store.setSearchQuery(''); ui.setActiveGroup(null); }}>
+                      {n.label}{n.codename && codenameLabel({ codename: n.codename } as never) !== n.label && <small> · {codenameLabel({ codename: n.codename } as never)}</small>}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+          <button className={`icon-btn${ui.feedOpen ? ' is-on' : ''}`} onClick={() => ui.setFeedOpen(!ui.feedOpen)} aria-expanded={ui.feedOpen} data-testid="feed-btn" title="大事记">
+            <svg viewBox="0 0 20 20" width="16" height="16"><path d="M5 4h10M5 8h10M5 12h6M5 16h8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" /></svg>
+            <span>大事记</span>
+          </button>
           <button className="icon-btn" onClick={() => ui.setDrawerOpen(!ui.drawerOpen)} aria-expanded={ui.drawerOpen} data-testid="filter-btn" title="筛选">
             <svg viewBox="0 0 20 20" width="16" height="16"><path d="M3 5h14M6 10h8M8.5 15h3" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
             <span>筛选</span>
@@ -256,19 +281,31 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
           open={ui.drawerOpen}
           filters={graphFactionFilters}
           onFilter={store.setGraphFactionFilter}
-          showSupporting={ui.showSupporting}
-          onShowSupporting={ui.setShowSupporting}
           showCoAppearance={ui.showCoAppearance}
           onShowCoAppearance={ui.setShowCoAppearance}
           coAvailable={!!appearances}
           onClose={() => ui.setDrawerOpen(false)}
           nodeCount={scene.nodes.length}
+          subKeys={[...new Set(dataSet.entities.flatMap((e) => e.personas.map((q) => q.sub_faction).filter((x): x is string => !!x)))]}
           edgeCount={scene.edges.length}
         />
 
         <main className="rb-stage">
-          {ui.view === 'graph' ? (
-            <ErrorBoundary>
+          {groups.some((g) => g.quick) && (
+            <nav className="group-chips" aria-label="群组" data-testid="group-chips">
+              {groups.filter((g) => g.quick).map((g) => (
+                <button
+                  key={g.id}
+                  className={`chip${ui.activeGroup === g.id ? ' on' : ''}`}
+                  onClick={() => { ui.setActiveGroup(ui.activeGroup === g.id ? null : g.id); store.selectCharacter(null); setSelectedCP(null); }}
+                  data-testid={`group-${g.id}`}
+                >
+                  {g.name.zh ?? g.name.en}
+                </button>
+              ))}
+            </nav>
+          )}
+          <ErrorBoundary>
               <RedBlackGraph
                 scene={scene}
                 coPairs={coPairs}
@@ -277,26 +314,14 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
                 hoveredId={ui.hoveredId}
                 onHover={ui.setHovered}
                 onNodeClick={onNodeClick}
-                onBackgroundClick={() => store.selectCharacter(null)}
+                onBackgroundClick={() => { store.selectCharacter(null); ui.setActiveGroup(null); }}
                 highlightIds={searchHits}
+                clusterIds={clusterIds}
+                cohesionEntityIds={cohesion}
               />
-            </ErrorBoundary>
-          ) : (
-            <ErrorBoundary>
-              <StorylineView
-                lines={storylines}
-                arcs={dataSet.storyArcs}
-                mode={mode}
-                total={total}
-                limit={limit}
-                current={current}
-                onPick={(id) => store.selectCharacter(id)}
-                onJump={setIndex}
-              />
-            </ErrorBoundary>
-          )}
+          </ErrorBoundary>
 
-          {nowEvents.length > 0 && (ui.playing || ui.view === 'graph') && (
+          {nowEvents.length > 0 && (
             <div className={`event-caption${ui.playing ? ' is-live' : ''}`} key={current} data-testid="event-caption">
               <span className="when">{mode === 'episode' ? `第 ${current} 集` : `第 ${current} 话`}</span>
               <span className="what">{nowEvents.slice(0, 2).map((e) => e.title).join('；')}{nowEvents.length > 2 ? ` 等 ${nowEvents.length} 件事` : ''}</span>
@@ -314,9 +339,25 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
               progress={spoilerProgress}
               onClose={() => store.selectCharacter(null)}
               onJump={setIndex}
+              onPick={(id) => store.selectCharacter(id)}
+              scene={scene}
             />
           )}
         </main>
+
+        <EventsPanel
+          open={ui.feedOpen}
+          items={feedItems}
+          arcs={dataSet.storyArcs}
+          mode={mode}
+          current={current}
+          focus={selectedNode ? { entityId: selectedNode.entityId, personaIds: selectedNode.personaIds, label: selectedNode.label } : null}
+          filter={ui.feedFilter}
+          onFilter={ui.setFeedFilter}
+          onClearFocus={() => store.selectCharacter(null)}
+          onJump={setIndex}
+          onClose={() => ui.setFeedOpen(false)}
+        />
       </div>
 
       <CapsuleTimeline

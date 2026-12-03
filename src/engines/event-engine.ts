@@ -7,6 +7,7 @@ import type {
   CharacterEventType,
   KeyEvent,
   EpisodeChapterMapping,
+  Entity,
 } from '../types';
 import { convertTimePoint } from './timeline-utils';
 
@@ -121,6 +122,17 @@ function assignImportanceRanks(states: CharacterState[]): void {
 }
 
 /**
+ * Shown at every point, not gated by the main-series timeline: movie-only / Magic Kaito-only
+ * characters (entity.canon), and characters whose first appearance has no main-series number at all
+ * (e.g. Toshiro Odagiri: first appearance Movie 4, the wiki lists no main-series appearance).
+ */
+export function isAlwaysShown(entity: Pick<Entity, 'canon' | 'first_appearance'>): boolean {
+  if (entity.canon) return true;
+  const fa = entity.first_appearance;
+  return !!fa && !!fa.medium && fa.manga_file === undefined && fa.anime_episode === undefined;
+}
+
+/**
  * Compute a FactionSnapshot at the given timePoint.
  *
  * For each Entity:
@@ -128,7 +140,7 @@ function assignImportanceRanks(states: CharacterState[]): void {
  * 2. Filter to events at or before the timePoint, sort chronologically
  * 3. Compute cumulative status from events
  * 4. For each Persona of the Entity, create a CharacterState sharing the same status
- * 5. Assign each CharacterState to redFaction/blackFaction/otherFaction based on Persona's faction
+ * 5. Assign each CharacterState to redFaction/blackFaction based on Persona's faction
  * 6. Compute importanceRank within each faction
  *
  * Requirements: 6.1-6.4
@@ -136,7 +148,6 @@ function assignImportanceRanks(states: CharacterState[]): void {
 export function computeSnapshot(data: DataSet, timePoint: TimePoint): FactionSnapshot {
   const redFaction: CharacterState[] = [];
   const blackFaction: CharacterState[] = [];
-  const otherFaction: CharacterState[] = [];
   const mappings = data.episodeChapterMappings ?? [];
   const mode = modeOf(timePoint)?.mode ?? 'episode';
 
@@ -155,6 +166,11 @@ export function computeSnapshot(data: DataSet, timePoint: TimePoint): FactionSna
     for (const event of relevantEvents) {
       status = statusFromEventType(event.type) ?? status;
     }
+
+    // Movie-only / Magic Kaito-only characters (entity.canon, or no main-series first appearance at all)
+    // are always shown, not gated by the main-series point; their JOIN carries no episode/chapter,
+    // so take the entity status.
+    if (status === null && isAlwaysShown(entity)) status = entity.status === 'dead' ? 'DEAD' : 'ACTIVE';
 
     // No status-bearing event yet (none at all, or only PLOT) — entity hasn't appeared yet
     if (status === null) continue;
@@ -183,22 +199,16 @@ export function computeSnapshot(data: DataSet, timePoint: TimePoint): FactionSna
       };
 
       // Assign to the correct faction list based on Persona's faction
-      if (persona.faction === 'RED') {
-        redFaction.push(characterState);
-      } else if (persona.faction === 'BLACK') {
-        blackFaction.push(characterState);
-      } else {
-        otherFaction.push(characterState);
-      }
+      if (persona.faction === 'BLACK') blackFaction.push(characterState);
+      else redFaction.push(characterState);
     }
   }
 
   // Assign importance ranks within each faction
   assignImportanceRanks(redFaction);
   assignImportanceRanks(blackFaction);
-  assignImportanceRanks(otherFaction);
 
-  return { redFaction, blackFaction, otherFaction };
+  return { redFaction, blackFaction };
 }
 
 /**

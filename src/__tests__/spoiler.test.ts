@@ -96,24 +96,25 @@ describe('link revealedAt', () => {
     expect(filterLinksBySpoiler(ls, { episodeIndex: 300 }, { chapter: 190 }, mappings)).toHaveLength(2);
   });
 
-  it('the two Boss links (lnk-bo-s24-05/06) are revealed at ep 942 / File 1008', () => {
-    const boss = data.links.filter((l) => l.target_persona_id === 'p_renya_karasuma');
-    expect(boss).toHaveLength(2);
+  it('every link to the Boss is revealed at ep 942 / File 1008', () => {
+    const boss = data.links.filter((l) => l.target_persona_id === 'p_renya_karasuma' || l.source_persona_id === 'p_renya_karasuma');
+    const n = boss.length;
+    expect(n).toBeGreaterThanOrEqual(2);
     for (const l of boss) expect(l.revealedAt).toEqual({ episodeIndex: 942, chapterIndex: 1008 });
     const visible = (pt: { episodeIndex?: number; chapterIndex?: number }) =>
-      filterLinksBySpoiler(data.links, pt, null, M).filter((l) => l.target_persona_id === 'p_renya_karasuma').length;
+      filterLinksBySpoiler(data.links, pt, null, M).filter((l) => l.target_persona_id === 'p_renya_karasuma' || l.source_persona_id === 'p_renya_karasuma').length;
     expect(visible({ episodeIndex: 941 })).toBe(0);
-    expect(visible({ episodeIndex: 942 })).toBe(2);
+    expect(visible({ episodeIndex: 942 })).toBe(n);
     expect(visible({ chapterIndex: 1007 })).toBe(0);
-    expect(visible({ chapterIndex: 1008 })).toBe(2);
+    expect(visible({ chapterIndex: 1008 })).toBe(n);
   });
 
-  it('all ten persona reveal points are present', () => {
+  it('all persona reveal points are present (phase 3 adds Scotch/Hiromitsu, Kaito/Kid, first Kid, Rum)', () => {
     const ids = data.entities.flatMap((e) => e.personas).filter((x) => x.revealedAt).map((x) => x.persona_id).sort();
     expect(ids).toEqual([
-      'p_akai_bo', 'p_akai_okiya', 'p_furuya_amuro', 'p_furuya_bourbon', 'p_furuya_psb', 'p_hondou', 'p_kir', 'p_miyano_shiho', 'p_renya_karasuma', 'p_sharon_vineyard',
+      'p_akai_bo', 'p_akai_okiya', 'p_furuya_amuro', 'p_furuya_bourbon', 'p_furuya_psb', 'p_hiromitsu_morofushi', 'p_hondou', 'p_kaito_kuroba', 'p_kir', 'p_miyano_shiho', 'p_renya_karasuma', 'p_rum', 'p_sharon_vineyard', 'p_toichi_kid',
     ]);
     const hidden = data.entities.flatMap((e) => e.personas).filter((x) => x.hiddenUntilRevealed).map((x) => x.persona_id).sort();
-    expect(hidden).toEqual(['p_akai_bo', 'p_furuya_psb', 'p_hondou']);
+    expect(hidden).toEqual(['p_akai_bo', 'p_furuya_psb', 'p_hiromitsu_morofushi', 'p_hondou', 'p_kaito_kuroba']);
   });
 });

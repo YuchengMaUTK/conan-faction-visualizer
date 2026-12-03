@@ -145,7 +145,6 @@ export const useStore = create<AppState>((set, get) => ({
   graphFactionFilters: {
     RED: true,
     BLACK: true,
-    OTHER: true,
     FBI: true,
     CIA: true,
     MI6: true,

@@ -1,0 +1,767 @@
+{
+  "Shuichi_Akai": {
+    "entity": "e_akai",
+    "revid": 410681,
+    "title": "Shuichi Akai"
+  },
+  "Masumi_Sera": {
+    "entity": "e_masumi_sera",
+    "revid": 414580,
+    "title": "Masumi Sera"
+  },
+  "Shukichi_Haneda": {
+    "entity": "e_shukichi_haneda",
+    "revid": 411977,
+    "title": "Shukichi Haneda"
+  },
+  "Mary_Sera": {
+    "entity": "e_mary_sera",
+    "revid": 413225,
+    "title": "Mary Sera"
+  },
+  "Tsutomu_Akai": {
+    "entity": "e_tsutomu_akai",
+    "revid": 407643,
+    "title": "Tsutomu Akai"
+  },
+  "Rei_Furuya": {
+    "entity": "e_furuya",
+    "revid": 416084,
+    "title": "Rei Furuya"
+  },
+  "Hiromitsu_Morofushi": {
+    "entity": "e_hiromitsu_morofushi",
+    "revid": 407629,
+    "title": "Hiromitsu Morofushi"
+  },
+  "Jinpei_Matsuda": {
+    "entity": "e_jinpei_matsuda",
+    "revid": 416113,
+    "title": "Jinpei Matsuda"
+  },
+  "Kenji_Hagiwara": {
+    "entity": "e_kenji_hagiwara",
+    "revid": 409622,
+    "title": "Kenji Hagiwara"
+  },
+  "Wataru_Date": {
+    "entity": "e_wataru_date",
+    "revid": 407683,
+    "title": "Wataru Date"
+  },
+  "Yusaku_Kudo": {
+    "entity": "e_yusaku_kudo",
+    "revid": 411125,
+    "title": "Yusaku Kudo"
+  },
+  "Shinichi_Kudo": {
+    "entity": "e_shinichi",
+    "revid": 411085,
+    "title": "Shinichi Kudo"
+  },
+  "Yukiko_Kudo": {
+    "entity": "e_yukiko_kudo",
+    "revid": 407606,
+    "title": "Yukiko Kudo"
+  },
+  "Kogoro_Mouri": {
+    "entity": "e_kogoro",
+    "revid": 411206,
+    "title": "Kogoro Mouri"
+  },
+  "Eri_Kisaki": {
+    "entity": "e_eri_kisaki",
+    "revid": 413163,
+    "title": "Eri Kisaki"
+  },
+  "Ran_Mouri": {
+    "entity": "e_ran",
+    "revid": 414062,
+    "title": "Ran Mouri"
+  },
+  "Heiji_Hattori": {
+    "entity": "e_heiji",
+    "revid": 414231,
+    "title": "Heiji Hattori"
+  },
+  "Heizo_Hattori": {
+    "entity": "e_heizo_hattori",
+    "revid": 414232,
+    "title": "Heizo Hattori"
+  },
+  "Shizuka_Hattori": {
+    "entity": "e_shizuka_hattori",
+    "revid": 407651,
+    "title": "Shizuka Hattori"
+  },
+  "Kazuha_Toyama": {
+    "entity": "e_kazuha_toyama",
+    "revid": 415773,
+    "title": "Kazuha Toyama"
+  },
+  "Ginshiro_Toyama": {
+    "entity": "e_ginshiro_toyama",
+    "revid": 415894,
+    "title": "Ginshiro Toyama"
+  },
+  "Sonoko_Suzuki": {
+    "entity": "e_sonoko_suzuki",
+    "revid": 407617,
+    "title": "Sonoko Suzuki"
+  },
+  "Jirokichi_Suzuki": {
+    "entity": "e_jirokichi_suzuki",
+    "revid": 410505,
+    "title": "Jirokichi Suzuki"
+  },
+  "Ayako_Suzuki": {
+    "entity": "e_ayako_suzuki",
+    "revid": 407681,
+    "title": "Ayako Suzuki"
+  },
+  "Tomoko_Suzuki": {
+    "entity": "e_tomoko_suzuki",
+    "revid": 407656,
+    "title": "Tomoko Suzuki"
+  },
+  "Shiro_Suzuki": {
+    "entity": "e_shiro_suzuki",
+    "revid": 413169,
+    "title": "Shiro Suzuki"
+  },
+  "Makoto_Kyogoku": {
+    "entity": "e_makoto_kyogoku",
+    "revid": 407618,
+    "title": "Makoto Kyogoku"
+  },
+  "Kaito_Kuroba": {
+    "entity": "e_kaito_kuroba",
+    "revid": 415748,
+    "title": "Kaito Kuroba"
+  },
+  "Toichi_Kuroba": {
+    "entity": "e_toichi_kuroba",
+    "revid": 402378,
+    "title": "Toichi Kuroba"
+  },
+  "Chikage_Kuroba": {
+    "entity": "e_chikage_kuroba",
+    "revid": 402027,
+    "title": "Chikage Kuroba"
+  },
+  "Konosuke_Jii": {
+    "entity": "e_konosuke_jii",
+    "revid": 407600,
+    "title": "Konosuke Jii"
+  },
+  "Aoko_Nakamori": {
+    "entity": "e_aoko_nakamori",
+    "revid": 408800,
+    "title": "Aoko Nakamori"
+  },
+  "Ginzo_Nakamori": {
+    "entity": "e_ginzo_nakamori",
+    "revid": 407657,
+    "title": "Ginzo Nakamori"
+  },
+  "Atsushi_Miyano": {
+    "entity": "e_atsushi_miyano",
+    "revid": 407691,
+    "title": "Atsushi Miyano"
+  },
+  "Elena_Miyano": {
+    "entity": "e_elena_miyano",
+    "revid": 411943,
+    "title": "Elena Miyano"
+  },
+  "Akemi_Miyano": {
+    "entity": "e_akemi",
+    "revid": 407671,
+    "title": "Akemi Miyano"
+  },
+  "Shiho_Miyano": {
+    "entity": "e_miyano_shiho",
+    "revid": 411482,
+    "title": "Shiho Miyano"
+  },
+  "Jodie_Starling": {
+    "entity": "e_jodie",
+    "revid": 410696,
+    "title": "Jodie Starling"
+  },
+  "James_Black": {
+    "entity": "e_james_black",
+    "revid": 407632,
+    "title": "James Black"
+  },
+  "Andre_Camel": {
+    "entity": "e_andre_camel",
+    "revid": 407634,
+    "title": "Andre Camel"
+  },
+  "Yuya_Kazami": {
+    "entity": "e_yuya_kazami",
+    "revid": 412557,
+    "title": "Yuya Kazami"
+  },
+  "Hyoue_Kuroda": {
+    "entity": "e_hyoue_kuroda",
+    "revid": 407625,
+    "title": "Hyoue Kuroda"
+  },
+  "Hidemi_Hondou": {
+    "entity": "e_hondou",
+    "revid": 407635,
+    "title": "Hidemi Hondou"
+  },
+  "Ethan_Hondou": {
+    "entity": "e_ethan_hondou",
+    "revid": 407637,
+    "title": "Ethan Hondou"
+  },
+  "Eisuke_Hondou": {
+    "entity": "e_eisuke_hondou",
+    "revid": 415141,
+    "title": "Eisuke Hondou"
+  },
+  "Juzo_Megure": {
+    "entity": "e_juzo_megure",
+    "revid": 409034,
+    "title": "Juzo Megure"
+  },
+  "Wataru_Takagi": {
+    "entity": "e_takagi",
+    "revid": 413812,
+    "title": "Wataru Takagi"
+  },
+  "Miwako_Sato": {
+    "entity": "e_sato",
+    "revid": 413975,
+    "title": "Miwako Sato"
+  },
+  "Ninzaburo_Shiratori": {
+    "entity": "e_ninzaburo_shiratori",
+    "revid": 412561,
+    "title": "Ninzaburo Shiratori"
+  },
+  "Kazunobu_Chiba": {
+    "entity": "e_kazunobu_chiba",
+    "revid": 412555,
+    "title": "Kazunobu Chiba"
+  },
+  "Naeko_Miike": {
+    "entity": "e_naeko_miike",
+    "revid": 407622,
+    "title": "Naeko Miike"
+  },
+  "Yumi_Miyamoto": {
+    "entity": "e_yumi_miyamoto",
+    "revid": 409036,
+    "title": "Yumi Miyamoto"
+  },
+  "Kiyonaga_Matsumoto": {
+    "entity": "e_kiyonaga_matsumoto",
+    "revid": 412586,
+    "title": "Kiyonaga Matsumoto"
+  },
+  "Ayumi_Yoshida": {
+    "entity": "e_ayumi_yoshida",
+    "revid": 412503,
+    "title": "Ayumi Yoshida"
+  },
+  "Mitsuhiko_Tsuburaya": {
+    "entity": "e_mitsuhiko_tsuburaya",
+    "revid": 407611,
+    "title": "Mitsuhiko Tsuburaya"
+  },
+  "Genta_Kojima": {
+    "entity": "e_genta_kojima",
+    "revid": 407612,
+    "title": "Genta Kojima"
+  },
+  "Hiroshi_Agasa": {
+    "entity": "e_hiroshi_agasa",
+    "revid": 413998,
+    "title": "Hiroshi Agasa"
+  },
+  "Gin": {
+    "entity": "e_gin",
+    "revid": 410493,
+    "title": "Gin"
+  },
+  "Vodka": {
+    "entity": "e_vodka",
+    "revid": 407668,
+    "title": "Vodka"
+  },
+  "Vermouth": {
+    "entity": "e_vermouth",
+    "revid": 413125,
+    "title": "Vermouth"
+  },
+  "Chianti": {
+    "entity": "e_chianti",
+    "revid": 407672,
+    "title": "Chianti"
+  },
+  "Korn": {
+    "entity": "e_korn",
+    "revid": 407673,
+    "title": "Korn"
+  },
+  "Calvados": {
+    "entity": "e_calvados",
+    "revid": 407674,
+    "title": "Calvados"
+  },
+  "Tequila": {
+    "entity": "e_tequila",
+    "revid": 410359,
+    "title": "Tequila"
+  },
+  "Pisco": {
+    "entity": "e_pisco",
+    "revid": 407669,
+    "title": "Pisco"
+  },
+  "Irish": {
+    "entity": "e_irish",
+    "revid": 415327,
+    "title": "Irish"
+  },
+  "Curaçao": {
+    "entity": "e_curacao",
+    "revid": 410647,
+    "title": "Curaçao"
+  },
+  "Kanenori_Wakita": {
+    "entity": "e_kanenori_wakita",
+    "revid": 415419,
+    "title": "Kanenori Wakita"
+  },
+  "Renya_Karasuma": {
+    "entity": "e_renya_karasuma",
+    "revid": 412826,
+    "title": "Renya Karasuma"
+  },
+  "Rumi_Wakasa": {
+    "entity": "e_rumi_wakasa",
+    "revid": 410486,
+    "title": "Rumi Wakasa"
+  },
+  "Kohji_Haneda": {
+    "entity": "e_kohji_haneda",
+    "revid": 407688,
+    "title": "Kohji Haneda"
+  },
+  "Amanda_Hughes": {
+    "entity": "e_amanda_hughes",
+    "revid": 407689,
+    "title": "Amanda Hughes"
+  },
+  "Taka'aki_Morofushi": {
+    "entity": "e_taka_aki_morofushi",
+    "revid": 407628,
+    "title": "Taka'aki Morofushi"
+  },
+  "Chihaya_Hagiwara": {
+    "entity": "e_chihaya_hagiwara",
+    "revid": 414975,
+    "title": "Chihaya Hagiwara"
+  },
+  "Kansuke_Yamato": {
+    "entity": "e_kansuke_yamato",
+    "revid": 407626,
+    "title": "Kansuke Yamato"
+  },
+  "Yui_Uehara": {
+    "entity": "e_yui_uehara",
+    "revid": 413999,
+    "title": "Yui Uehara"
+  },
+  "Sumiko_Kobayashi": {
+    "entity": "e_sumiko_kobayashi",
+    "revid": 410502,
+    "title": "Sumiko Kobayashi"
+  },
+  "Tomoaki_Araide": {
+    "entity": "e_tomoaki_araide",
+    "revid": 407666,
+    "title": "Tomoaki Araide"
+  },
+  "Azusa_Enomoto": {
+    "entity": "e_azusa_enomoto",
+    "revid": 415142,
+    "title": "Azusa Enomoto"
+  },
+  "Momiji_Ooka": {
+    "entity": "e_momiji_ooka",
+    "revid": 414457,
+    "title": "Momiji Ooka"
+  },
+  "Saguru_Hakuba": {
+    "entity": "e_saguru_hakuba",
+    "revid": 407660,
+    "title": "Saguru Hakuba"
+  },
+  "Hachizo_Onizuka": {
+    "entity": "e_hachizo_onizuka",
+    "revid": 404402,
+    "title": "Hachizo Onizuka"
+  },
+  "Akako_Koizumi": {
+    "entity": "e_akako_koizumi",
+    "revid": 408798,
+    "title": "Akako Koizumi"
+  },
+  "Muga_Iori": {
+    "entity": "e_muga_iori",
+    "revid": 414458,
+    "title": "Muga Iori"
+  },
+  "Natalie_Kuruma": {
+    "entity": "e_natalie_kuruma",
+    "revid": 414477,
+    "title": "List of notable case characters"
+  },
+  "Kaitou_Kid": {
+    "entity": "e_kaitou_kid",
+    "revid": 416129,
+    "title": "Kaitou Kid"
+  },
+  "Misao_Yamamura": {
+    "entity": "e_misao_yamamura",
+    "revid": 413446,
+    "title": "Misao Yamamura"
+  },
+  "Jugo_Yokomizo": {
+    "entity": "e_jugo_yokomizo",
+    "revid": 407679,
+    "title": "Jugo Yokomizo"
+  },
+  "Goro_Otaki": {
+    "entity": "e_goro_otaki",
+    "revid": 414230,
+    "title": "Goro Otaki"
+  },
+  "Inspector_Yuminaga": {
+    "entity": "e_inspector_yuminaga",
+    "revid": 415365,
+    "title": "Inspector Yuminaga"
+  },
+  "Yoko_Okino": {
+    "entity": "e_yoko_okino",
+    "revid": 407652,
+    "title": "Yoko Okino"
+  },
+  "Shintaro_Chaki": {
+    "entity": "e_shintaro_chaki",
+    "revid": 407658,
+    "title": "Shintaro Chaki"
+  },
+  "Midoriko_Nakamori": {
+    "entity": "e_midoriko_nakamori",
+    "revid": 415338,
+    "title": "Midoriko Nakamori"
+  },
+  "Sakurako_Yonehara": {
+    "entity": "e_sakurako_yonehara",
+    "revid": 407675,
+    "title": "Sakurako Yonehara"
+  },
+  "Masayoshi_Sato": {
+    "entity": "e_masayoshi_sato",
+    "revid": 381258,
+    "title": "Masayoshi Sato"
+  },
+  "Superintendent_General_Hakuba": {
+    "entity": "e_superintendent_general_hakuba",
+    "revid": 410665,
+    "title": "Superintendent General Hakuba"
+  },
+  "Riesling": {
+    "entity": "e_riesling",
+    "revid": 415330,
+    "title": "Riesling"
+  },
+  "Tsuyoshi_Shikatsuno": {
+    "entity": "e_tsuyoshi_shikatsuno",
+    "revid": 415380,
+    "title": "Tsuyoshi Shikatsuno"
+  },
+  "Mysterious_Old_Man_with_Bird": {
+    "entity": "e_mysterious_old_man_with_bird",
+    "revid": 394551,
+    "title": "Mysterious Old Man with Bird"
+  },
+  "Hideo_Akagi": {
+    "entity": "e_hideo_akagi",
+    "revid": 408799,
+    "title": "Hideo Akagi"
+  },
+  "Inspector_Yuminaga's_assistant": {
+    "entity": "e_inspector_yuminaga_s_assistant",
+    "revid": 415355,
+    "title": "Inspector Yuminaga's assistant"
+  },
+  "Mysterious_Old_Man": {
+    "entity": "e_mysterious_old_man",
+    "revid": 376325,
+    "title": "Mysterious Old Man"
+  },
+  "Mysterious_man_with_sunglasses": {
+    "entity": "e_mysterious_man_with_sunglasses",
+    "revid": 394484,
+    "title": "Mysterious man with sunglasses"
+  },
+  "Mysterious_Old_Woman": {
+    "entity": "e_mysterious_old_woman",
+    "revid": 409207,
+    "title": "Mysterious Old Woman"
+  },
+  "Rikumichi_Kusuda": {
+    "entity": "e_rikumichi_kusuda",
+    "revid": 415332,
+    "title": "Rikumichi Kusuda"
+  },
+  "Ki'ichiro_Numabuchi": {
+    "entity": "e_ki_ichiro_numabuchi",
+    "revid": 415333,
+    "title": "Ki'ichiro Numabuchi"
+  },
+  "Yoshiaki_Hara": {
+    "entity": "e_yoshiaki_hara",
+    "revid": 415326,
+    "title": "Yoshiaki Hara"
+  },
+  "Masaaki_Okakura": {
+    "entity": "e_masaaki_okakura",
+    "revid": 410636,
+    "title": "Masaaki Okakura"
+  },
+  "Kate_Lauren": {
+    "entity": "e_kate_lauren",
+    "revid": 409487,
+    "title": "Kate Lauren"
+  },
+  "Man_in_bar_(Black_Organization)": {
+    "entity": "e_man_in_bar_black_organization",
+    "revid": 415334,
+    "title": "Man in bar (Black Organization)"
+  },
+  "Suguru_Itakura": {
+    "entity": "e_suguru_itakura",
+    "revid": 411427,
+    "title": "Suguru Itakura"
+  },
+  "Chosuke_Takagi": {
+    "entity": "e_chosuke_takagi",
+    "revid": 415364,
+    "title": "Chosuke Takagi"
+  },
+  "Manabu_Fujimaki": {
+    "entity": "e_manabu_fujimaki",
+    "revid": 415350,
+    "title": "Manabu Fujimaki"
+  },
+  "Toshiro_Odagiri": {
+    "entity": "e_toshiro_odagiri",
+    "revid": 415363,
+    "title": "Toshiro Odagiri"
+  },
+  "Tadayoshi_Uno": {
+    "entity": "e_tadayoshi_uno",
+    "revid": 412085,
+    "title": "Tadayoshi Uno"
+  },
+  "Officer_Numata": {
+    "entity": "e_officer_numata",
+    "revid": 415302,
+    "title": "Officer Numata"
+  },
+  "Inspector_Hatori": {
+    "entity": "e_inspector_hatori",
+    "revid": 410666,
+    "title": "Inspector Hatori"
+  },
+  "Officer_Tome": {
+    "entity": "e_officer_tome",
+    "revid": 413974,
+    "title": "Officer Tome"
+  },
+  "Female_forensics_member": {
+    "entity": "e_female_forensics_member",
+    "revid": 415301,
+    "title": "Female forensics member"
+  },
+  "Toshio_Moroboshi": {
+    "entity": "e_toshio_moroboshi",
+    "revid": 415371,
+    "title": "Toshio Moroboshi"
+  },
+  "Detective_Kobayashi": {
+    "entity": "e_detective_kobayashi",
+    "revid": 415366,
+    "title": "Detective Kobayashi"
+  },
+  "Detective_Yokoyama": {
+    "entity": "e_detective_yokoyama",
+    "revid": 415367,
+    "title": "Detective Yokoyama"
+  },
+  "Detective_Takikawa": {
+    "entity": "e_detective_takikawa",
+    "revid": 415359,
+    "title": "Detective Takikawa"
+  },
+  "Detective_Nakamura": {
+    "entity": "e_detective_nakamura",
+    "revid": 415358,
+    "title": "Detective Nakamura"
+  },
+  "Detective_Fukui": {
+    "entity": "e_detective_fukui",
+    "revid": 415351,
+    "title": "Detective Fukui"
+  },
+  "Detective_Kawanaka": {
+    "entity": "e_detective_kawanaka",
+    "revid": 415352,
+    "title": "Detective Kawanaka"
+  },
+  "Detective_Saitoh": {
+    "entity": "e_detective_saitoh",
+    "revid": 415349,
+    "title": "Detective Saitoh"
+  },
+  "Detective_Horita": {
+    "entity": "e_detective_horita",
+    "revid": 415348,
+    "title": "Detective Horita"
+  },
+  "Detective_Takano": {
+    "entity": "e_detective_takano",
+    "revid": 415369,
+    "title": "Detective Takano"
+  },
+  "Detective_Sogawa": {
+    "entity": "e_detective_sogawa",
+    "revid": 415354,
+    "title": "Detective Sogawa"
+  },
+  "Detective_Sugita": {
+    "entity": "e_detective_sugita",
+    "revid": 413420,
+    "title": "Detective Sugita"
+  },
+  "Detective_Okumura": {
+    "entity": "e_detective_okumura",
+    "revid": 415357,
+    "title": "Detective Okumura"
+  },
+  "Detective_Hirota": {
+    "entity": "e_detective_hirota",
+    "revid": 415360,
+    "title": "Detective Hirota"
+  },
+  "Inspector_Momose": {
+    "entity": "e_inspector_momose",
+    "revid": 415299,
+    "title": "Inspector Momose"
+  },
+  "Detective_Terashima": {
+    "entity": "e_detective_terashima",
+    "revid": 415361,
+    "title": "Detective Terashima"
+  },
+  "Detective_Kojima": {
+    "entity": "e_detective_kojima",
+    "revid": 411418,
+    "title": "Detective Kojima"
+  },
+  "Detective_Miyazaki": {
+    "entity": "e_detective_miyazaki",
+    "revid": 415373,
+    "title": "Detective Miyazaki"
+  },
+  "Detective_Tomokawa": {
+    "entity": "e_detective_tomokawa",
+    "revid": 415374,
+    "title": "Detective Tomokawa"
+  },
+  "Detective_Yama": {
+    "entity": "e_detective_yama",
+    "revid": 415375,
+    "title": "Detective Yama"
+  },
+  "Kyohei_Nishimura": {
+    "entity": "e_kyohei_nishimura",
+    "revid": 412446,
+    "title": "Kyohei Nishimura"
+  },
+  "Detective_Tamura": {
+    "entity": "e_detective_tamura",
+    "revid": 412450,
+    "title": "Detective Tamura"
+  },
+  "Fumimaro_Ayanokoji": {
+    "entity": "e_fumimaro_ayanokoji",
+    "revid": 414277,
+    "title": "Fumimaro Ayanokoji"
+  },
+  "Detective_Kurumazaki": {
+    "entity": "e_detective_kurumazaki",
+    "revid": 407665,
+    "title": "Detective Kurumazaki"
+  },
+  "Sango_Yokomizo": {
+    "entity": "e_sango_yokomizo",
+    "revid": 408826,
+    "title": "Sango Yokomizo"
+  },
+  "Tomonori_Ogawara": {
+    "entity": "e_tomonori_ogawara",
+    "revid": 415377,
+    "title": "Tomonori Ogawara"
+  },
+  "Detective_Tsukumo": {
+    "entity": "e_detective_tsukumo",
+    "revid": 415378,
+    "title": "Detective Tsukumo"
+  },
+  "Tamekichi_Matsushiro": {
+    "entity": "e_tamekichi_matsushiro",
+    "revid": 415362,
+    "title": "Tamekichi Matsushiro"
+  },
+  "Shoji_Terabayashi": {
+    "entity": "e_shoji_terabayashi",
+    "revid": 405293,
+    "title": "Shoji Terabayashi"
+  },
+  "Ryusuke_Higo": {
+    "entity": "e_ryusuke_higo",
+    "revid": 407694,
+    "title": "Ryusuke Higo"
+  },
+  "Kaitou_Corbeau": {
+    "entity": "e_kaitou_corbeau",
+    "revid": 415345,
+    "title": "Kaitou Corbeau"
+  },
+  "Keiko_Momoi": {
+    "entity": "e_keiko_momoi",
+    "revid": 415339,
+    "title": "Keiko Momoi"
+  },
+  "Takahiro_Sanada": {
+    "entity": "e_takahiro_sanada",
+    "revid": 412560,
+    "title": "Takahiro Sanada"
+  },
+  "Scotch": {
+    "entity": "e_scotch",
+    "revid": 407629,
+    "title": "Hiromitsu Morofushi"
+  }
+}

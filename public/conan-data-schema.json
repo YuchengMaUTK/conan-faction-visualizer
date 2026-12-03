@@ -64,6 +64,16 @@
       "description": "集数-话数映射列表 / Episode-chapter mapping list",
       "items": { "$ref": "#/$defs/EpisodeChapterMapping" }
     },
+    "groups": {
+      "type": "array",
+      "description": "人物群组 / Character groups",
+      "items": { "$ref": "#/$defs/Group" }
+    },
+    "roster": {
+      "type": "array",
+      "description": "第三期主要人物名单（entity_id）：大事记“主线”筛选里只显示这些人的首次登场 / Phase-3 main roster; the events panel's default filter only lists their first appearances",
+      "items": { "type": "string", "pattern": "^e_" }
+    },
     "storyArcs": {
       "type": "array",
       "description": "剧情篇章列表 / Story arc list",
@@ -103,15 +113,29 @@
       "description": "首次登场信息 / First appearance information",
       "additionalProperties": false,
       "properties": {
+        "medium": {
+          "type": "string",
+          "description": "首次登场不在正篇时的来源：movie = 剧场版，magic_kaito = 《魔术快斗》漫画，tv_special = TV 特别篇，game = 游戏 / Where the character first appeared when it was not the main series",
+          "enum": ["movie", "magic_kaito", "tv_special", "game"]
+        },
+        "number": {
+          "type": "integer",
+          "description": "来源编号：剧场版第几部 / 《魔术快斗》第几话 / 特别篇第几部 / Movie, Magic Kaito chapter or special number",
+          "minimum": 1
+        },
+        "title": {
+          "type": "string",
+          "description": "来源标题（游戏等没有编号的来源）/ Title, for sources without a number (games)"
+        },
         "manga_file": {
           "type": "integer",
-          "description": "漫画话数（File 编号） / Manga file number",
-          "minimum": 0
+          "description": "正篇漫画首次登场话数（File 编号） / First main-series manga file",
+          "minimum": 1
         },
         "anime_episode": {
           "type": "integer",
-          "description": "动画集数 / Anime episode number",
-          "minimum": 0
+          "description": "正篇动画首次登场集数 / First main-series TV episode",
+          "minimum": 1
         }
       }
     },
@@ -167,7 +191,7 @@
         "faction": {
           "type": "string",
           "description": "所属阵营 / Faction",
-          "enum": ["RED", "BLACK", "OTHER"]
+          "enum": ["RED", "BLACK"]
         },
         "sub_faction": {
           "type": "string",
@@ -188,6 +212,10 @@
         "revealedAt": {
           "$ref": "#/$defs/RevealPoint",
           "description": "该身份被揭晓属于此 Entity 的时间点（可选，之前视为剧透）/ When the viewer learns this persona belongs to this entity (optional; a spoiler before it)"
+        },
+        "cover": {
+          "type": "boolean",
+          "description": "伪装身份：真身（同一 Entity 里另一阵营的身份）揭晓后并入真身的阵营区，不算双面卧底（如胁田兼则 → 朗姆）/ Cover identity: once the real identity is revealed the merged node goes to the real identity's zone, not the mole band"
         },
         "hiddenUntilRevealed": {
           "type": "boolean",
@@ -261,7 +289,30 @@
           "type": "array",
           "description": "家庭关系 / Family relatives",
           "items": { "$ref": "#/$defs/Relative" }
+        },
+        "canon": {
+          "type": "string",
+          "description": "非正篇来源（可选）。movie = 只在剧场版出现，magic_kaito = 只在《魔术快斗》出现：都默认显示，不受正篇集数/话数防剧透进度限制 / Non-main-series origin (optional): movie-only or Magic Kaito-only characters are always shown, not gated by main-series spoiler progress",
+          "enum": ["movie", "magic_kaito"]
         }
+      }
+    },
+
+    "Group": {
+      "type": "object",
+      "description": "人物群组（UI 快捷入口，如赤井一家、警校组）/ Character group used as a UI shortcut",
+      "required": ["id", "name", "members"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^g_" },
+        "name": { "$ref": "#/$defs/I18nName" },
+        "members": {
+          "type": "array",
+          "description": "成员 entity_id / Member entity ids",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^e_" }
+        },
+        "quick": { "type": "boolean", "description": "第一屏快捷入口 / Shown as a quick-access chip" }
       }
     },
 
@@ -284,7 +335,7 @@
         "type": {
           "type": "string",
           "description": "关系类型 / Link type",
-          "enum": ["romantic", "family", "master_apprentice", "colleague", "rivalry", "friendship", "superior_subordinate"]
+          "enum": ["romantic", "family", "master_apprentice", "colleague", "rivalry", "friendship", "superior_subordinate", "classmate", "other"]
         },
         "label": {
           "$ref": "#/$defs/I18nName",

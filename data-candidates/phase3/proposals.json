@@ -1,0 +1,138 @@
+{
+  "_comment": "Faction / canon corrections found while reading the wiki. All approved in the gate 2 review (2026-12-03) and applied through fixes.json ops fix-factions / fix-canon.",
+  "items": [
+    {
+      "target": "p_hiromitsu_morofushi",
+      "name": "诸伏景光",
+      "current": "RED / DETECTIVE",
+      "proposed": "RED / PSB",
+      "evidence": "Hiromitsu Morofushi: investigator from the Tokyo MPD Public Security Bureau"
+    },
+    {
+      "target": "p_scotch",
+      "name": "苏格兰",
+      "current": "BLACK / BO_INFILTRATOR",
+      "proposed": "保持不变（与 p_furuya_bourbon 的 BO_OUTER 写法不一致，可统一为 BO_OUTER）",
+      "evidence": "—"
+    },
+    {
+      "target": "p_yuya_kazami",
+      "name": "风见裕也",
+      "current": "RED / TOKYO_MPD",
+      "proposed": "RED / PSB",
+      "evidence": "Yuya Kazami: Tokyo MPD Public Security Bureau Assistant Inspector"
+    },
+    {
+      "target": "p_hyoue_kuroda",
+      "name": "黑田兵卫",
+      "current": "RED / TOKYO_MPD",
+      "proposed": "保持 TOKYO_MPD（警视厅管理官），另在 g_psb 群组里",
+      "evidence": "Rei Furuya: revealed in Movie 22 that Kuroda is Zero's superior in the PSB"
+    },
+    {
+      "target": "p_ethan_hondou",
+      "name": "本堂伊森",
+      "current": "RED / DETECTIVE",
+      "proposed": "RED / CIA",
+      "evidence": "Ethan Hondou: CIA agent"
+    },
+    {
+      "target": "p_tsutomu_akai",
+      "name": "赤井务武",
+      "current": "RED / FBI",
+      "proposed": "RED / MI6",
+      "evidence": "Tsutomu Akai: MI6 agent"
+    },
+    {
+      "target": "p_mary_sera",
+      "name": "世良玛丽",
+      "current": "RED / DETECTIVE",
+      "proposed": "RED / MI6",
+      "evidence": "Mary Sera: MI6 agent / Housewife"
+    },
+    {
+      "target": "p_amanda_hughes",
+      "name": "阿曼达·休斯",
+      "current": "RED / FBI",
+      "proposed": "OTHER（无子阵营）",
+      "evidence": "Amanda Hughes: Politician"
+    },
+    {
+      "target": "p_kaito_kuroba",
+      "name": "黑羽快斗",
+      "current": "RED / DETECTIVE",
+      "proposed": "OTHER / MAGIC_KAITO（平民身份）；基德身份 p_kaitou_kid 保持 OTHER / KAITOU_KID",
+      "evidence": "Kaito Kuroba: Ekoda High School Student / Magician / Phantom Thief (secretly)"
+    },
+    {
+      "target": "p_toichi_kuroba",
+      "name": "黑羽盗一",
+      "current": "OTHER / KAITOU_KID",
+      "proposed": "OTHER（无子阵营，魔术师）；KAITOU_KID 只留给新身份 p_toichi_kid",
+      "evidence": "Toichi Kuroba: Magician / Phantom Thief (secretly)"
+    },
+    {
+      "target": "p_kanenori_wakita",
+      "name": "胁田兼则",
+      "current": "BLACK / BO_CORE",
+      "proposed": "OTHER（寿司店厨师的表面身份）；BLACK 只留给新身份 p_rum。否则朗姆揭晓前胁田就被画在黑区，等于剧透",
+      "evidence": "Kanenori Wakita: revealed to be Rum in the FBI Serial Murder Case (File 1066)"
+    },
+    {
+      "target": "p_atsushi_miyano, p_elena_miyano",
+      "name": "宫野厚司、宫野艾莲娜",
+      "current": "RED / DETECTIVE",
+      "proposed": "BLACK / BO_OUTER（组织的研究员）或 OTHER",
+      "evidence": "两人在组织里研究 APTX（wiki: Silver Bullet project）；具体归属请验收人定"
+    },
+    {
+      "target": "p_heizo_hattori, p_ginshiro_toyama, p_goro_otaki",
+      "name": "服部平藏、远山银司郎、大泷悟郎",
+      "current": "RED / TOKYO_MPD",
+      "proposed": "RED / OSAKA_PD",
+      "evidence": "Director General / Chief Superintendent / Chief Inspector of the Osaka Prefectural Police"
+    },
+    {
+      "target": "p_kansuke_yamato, p_yui_uehara, p_taka_aki_morofushi",
+      "name": "大和敢助、上原由衣、诸伏高明",
+      "current": "RED / TOKYO_MPD",
+      "proposed": "RED / NAGANO_PD",
+      "evidence": "Nagano Prefectural Police"
+    },
+    {
+      "target": "p_jugo_yokomizo, p_chihaya_hagiwara, p_sango_yokomizo, p_misao_yamamura, p_tsuyoshi_shikatsuno, p_fumimaro_ayanokoji",
+      "name": "横沟重悟、萩原千速、横沟参悟、山村操、鹿角刚士、绫小路文麿",
+      "current": "RED / TOKYO_MPD",
+      "proposed": "RED / OTHER_PD",
+      "evidence": "Kanagawa / Shizuoka / Gunma / Nara / Kyoto prefectural police"
+    },
+    {
+      "target": "p_hachizo_onizuka",
+      "name": "鬼冢八藏",
+      "current": "RED / TOKYO_MPD",
+      "proposed": "保持（警视厅警察学校教官）",
+      "evidence": "Tokyo Metropolitan Police Academy instructor"
+    },
+    {
+      "target": "e_riesling, e_masaaki_okakura, e_yoshiaki_hara",
+      "name": "雷司令、冈仓政明、原佳明",
+      "current": "无 canon 字段",
+      "proposed": "canon: \"movie\"（同爱尔兰、库拉索）",
+      "evidence": "wiki first-appearance 只有剧场版（Movie 20 / Movie 13 / Movie 5）；Riesling 页面写明 non-canon"
+    },
+    {
+      "target": "e_tsuyoshi_shikatsuno, e_tadayoshi_uno, e_toshio_moroboshi",
+      "name": "鹿角刚士、宇野忠义、诸星登志夫",
+      "current": "无 canon 字段",
+      "proposed": "canon: \"movie\"",
+      "evidence": "wiki first-appearance 只有剧场版（Movie 14 / Movie 14 / Movie 6）"
+    },
+    {
+      "target": "e_akako_koizumi",
+      "name": "小泉红子",
+      "current": "RED / DETECTIVE，无 canon 字段",
+      "proposed": "OTHER / MAGIC_KAITO；正篇不存在（wiki 状态：Non-existing (Detective Conan)），是否需要新的 canon 值（如 magic_kaito）请定",
+      "evidence": "Akako Koizumi: first appearance Magic Kaito Chapter 6 / OVA 1"
+    }
+  ]
+}

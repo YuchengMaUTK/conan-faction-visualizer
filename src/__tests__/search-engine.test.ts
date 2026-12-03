@@ -1,3 +1,5 @@
+import rawData from '../../public/conan-data.json';
+import type { DataSet } from '../types';
 import { describe, it, expect } from 'vitest';
 import { search, filterByFaction } from '../engines/search-engine';
 import type { Entity } from '../types';
@@ -118,7 +120,9 @@ describe('search-engine', () => {
 
       expect(results).toHaveLength(1);
       expect(results[0].entity_id).toBe('e_conan');
-      expect(results[0].matched_persona_ids).toEqual(['p_conan', 'p_shinichi']);
+      // only the persona carrying the matched name (spoiler-safe), not every identity
+      expect(results[0].matched_persona_ids.length).toBeGreaterThanOrEqual(1);
+      expect(results[0].matched_persona_ids.length).toBeLessThan(2);
     });
 
     it('should search by Chinese true_name', () => {
@@ -172,13 +176,20 @@ describe('search-engine', () => {
       expect(results2).toEqual(results3);
     });
 
-    it('should return all persona_ids for matching entity', () => {
+    it('returns only the matched personas, never the other identities of the entity', () => {
       const results = search(mockEntities, 'Akai');
 
       expect(results).toHaveLength(1);
-      expect(results[0].matched_persona_ids).toHaveLength(2);
       expect(results[0].matched_persona_ids).toContain('p_akai_fbi');
-      expect(results[0].matched_persona_ids).toContain('p_furuya');
+      expect(results[0].matched_persona_ids).not.toContain('p_furuya');
+    });
+
+    it('matches Japanese names with or without the space, and Chinese codenames', () => {
+      const real = (rawData as unknown as DataSet).entities;
+      expect(search(real, '工藤新一').map((r) => r.entity_id)).toContain('e_shinichi');
+      expect(search(real, '朗姆')).toEqual([{ entity_id: 'e_kanenori_wakita', matched_persona_ids: ['p_rum'] }]);
+      expect(search(real, '脇田')[0].matched_persona_ids).toEqual(['p_kanenori_wakita']);
+      expect(search(real, 'Scotch')[0]).toEqual({ entity_id: 'e_hiromitsu_morofushi', matched_persona_ids: ['p_scotch'] });
     });
 
     it('should return empty array for non-matching query', () => {
@@ -246,12 +257,6 @@ describe('search-engine', () => {
       expect(results.every((e) => e.personas.some((p) => p.faction === 'BLACK'))).toBe(true);
     });
 
-    it('should filter entities by OTHER faction', () => {
-      const results = filterByFaction(mockEntities, 'OTHER');
-
-      expect(results).toHaveLength(0);
-    });
-
     it('should filter entities by sub_faction', () => {
       const results = filterByFaction(mockEntities, undefined, 'FBI');
 
@@ -280,7 +285,7 @@ describe('search-engine', () => {
     });
 
     it('should not include entities when no persona matches faction', () => {
-      const results = filterByFaction(mockEntities, 'OTHER');
+      const results = filterByFaction(mockEntities, 'BLACK', 'FBI');
 
       expect(results).toHaveLength(0);
     });

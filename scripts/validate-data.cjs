@@ -126,6 +126,102 @@ for (const ev of data.characterEvents) if (!HAN.test(ev.description || '')) fail
 for (const e of data.entities) for (const p of e.personas) if (p.name.zh && /[A-Za-z()\[\]]/.test(p.name.zh)) fail(`persona ${p.persona_id}: name.zh has Latin letters or brackets: ${p.name.zh}`);
 for (const ev of data.relationshipEvents) if (!HAN.test(ev.description || '')) fail(`relationshipEvent ${ev.id}: description has no Chinese text: ${JSON.stringify(ev.description)}`);
 
+// 10. Chinese names must use Simplified Chinese: no kana, no Japanese-only / traditional glyphs.
+//     JP_TRAD lists glyphs seen in scraped names together with the simplified form to use instead.
+const JP_TRAD = {
+  黒: '黑', 見: '见', 蔵: '藏', 溝: '沟', 綾: '绫', 倫: '伦', 徳: '德', 為: '为', 鈴: '铃', 岡: '冈', 倉: '仓',
+  巻: '卷', 鑑: '鉴', 識: '识', 員: '员', 諸: '诸', 滝: '泷', 斉: '齐', 広: '广', 織: '织', 無: '无', 桜: '樱',
+  鷹: '鹰', 恵: '惠', 貴: '贵', '𠮷': '吉', 鳥: '鸟', 澤: '泽', 沢: '泽', 辺: '边', 邊: '边', 戸: '户', 銀: '银',
+  渉: '涉', 歩: '步', 円: '圆', 実: '实', 県: '县', 児: '儿', 様: '样', 華: '华', 東: '东', 長: '长', 門: '门',
+  間: '间', 関: '关', 龍: '龙', 亜: '亚', 乗: '乘', 嶋: '岛', 島: '岛', 衛: '卫', 紅: '红', 葉: '叶', 達: '达',
+  靜: '静', 劍: '剑', 剣: '剑', 帰: '归', 気: '气', 読: '读', 応: '应', 図: '图', 対: '对', 発: '发', 単: '单',
+  変: '变', 鉄: '铁', 楽: '乐', 涼: '凉',
+};
+const KANA = /[぀-ヿ]/;
+const zhProblems = (z) => {
+  if (!z) return [];
+  const out = [];
+  if (KANA.test(z)) out.push('kana');
+  for (const ch of z) if (JP_TRAD[ch] && JP_TRAD[ch] !== ch) out.push(`${ch}→${JP_TRAD[ch]}`);
+  return out;
+};
+for (const e of data.entities) {
+  const names = [['true_name', e.true_name.zh], ...e.personas.map((p) => [p.persona_id, p.name.zh])];
+  for (const [k, z] of names) { const p = zhProblems(z); if (p.length) fail(`${e.entity_id} ${k}: name.zh "${z}" is not Simplified Chinese (${p.join(', ')})`); }
+  // Japanese name sanity: no leftover "undefined", romaji in brackets or footnote markers
+  for (const [k, n] of [['true_name', e.true_name], ...e.personas.map((p) => [p.persona_id, p.name])])
+    if (n.ja !== undefined && /undefined|\(|\)|\[\d+\]/.test(n.ja)) fail(`${e.entity_id} ${k}: name.ja looks unclean: ${JSON.stringify(n.ja)}`);
+}
+
+// 11. A link must not be revealed before a hidden persona at either end
+//     (hiddenUntilRevealed personas are not shown at all before their revealedAt).
+const personaById = new Map(allPersonas.map((p) => [p.persona_id, p]));
+const before = (a, b) => (a.episodeIndex !== undefined && b.episodeIndex !== undefined && a.episodeIndex < b.episodeIndex)
+  || (a.chapterIndex !== undefined && b.chapterIndex !== undefined && a.chapterIndex < b.chapterIndex);
+for (const l of data.links) {
+  for (const id of [l.source_persona_id, l.target_persona_id]) {
+    const p = personaById.get(id);
+    if (!p || !p.hiddenUntilRevealed || !p.revealedAt) continue;
+    if (!l.revealedAt || before(l.revealedAt, p.revealedAt))
+      fail(`link ${l.source_persona_id}->${l.target_persona_id} (${l.type}) is revealed before hidden persona ${id} (${JSON.stringify(p.revealedAt)})`);
+  }
+}
+
+// 12. Groups: unique ids, members exist
+const groups = data.groups || [];
+for (const d of dupes(groups.map((g) => g.id))) fail(`duplicate group id ${d}`);
+for (const g of groups) for (const m of g.members) if (!entityIds.has(m)) fail(`group ${g.id}: unknown member ${m}`);
+
+// 13. Every entity must be findable in the UI: at least one link, or membership in a group
+//     (groups are the non-event display entry: group chips + outer-ring nodes).
+const linked = new Set();
+for (const l of data.links) for (const id of [l.source_persona_id, l.target_persona_id]) if (personaOwner.has(id)) linked.add(personaOwner.get(id));
+const grouped = new Set(groups.flatMap((g) => g.members));
+for (const e of data.entities)
+  if (!linked.has(e.entity_id) && !grouped.has(e.entity_id)) fail(`entity ${e.entity_id} (${e.true_name.zh || e.true_name.en}) has no link and is in no group: it cannot be found in the UI`);
+
+// 14. Factions (plan A): only RED or BLACK, no neutral faction. BO_RESEARCHER only with BLACK.
+//     A cover identity needs a real identity on the other side in the same entity.
+for (const e of data.entities)
+  for (const p of e.personas) {
+    if (p.faction !== 'RED' && p.faction !== 'BLACK') fail(`persona ${p.persona_id}: faction must be RED or BLACK, got ${p.faction}`);
+    if (p.sub_faction === 'BO_RESEARCHER' && p.faction !== 'BLACK') fail(`persona ${p.persona_id}: BO_RESEARCHER only goes with BLACK (got ${p.faction})`);
+    if (p.cover && !e.personas.some((q) => q !== p && !q.cover && q.faction !== p.faction)) fail(`persona ${p.persona_id}: cover identity without a real identity on the other side`);
+  }
+
+// 15. First appearance and JOINs
+//     - every main-series entity (no canon) has a first_appearance; a medium needs a number (or a title for games)
+//     - the entity's first JOIN = first_appearance (episodeIndex = anime_episode, chapterIndex = manga_file,
+//       both absent when the first appearance has no main-series number)
+//     - no JOIN at ep1 / File 1 unless the first appearance really is episode 1 / File 1 (old scraper placeholder)
+//     - at most one evt-auto JOIN per entity
+for (const e of data.entities) {
+  const fa = e.first_appearance;
+  if (!e.canon && !fa) fail(`entity ${e.entity_id} (main series) has no first_appearance`);
+  if (fa && fa.medium && fa.number === undefined && !fa.title) fail(`entity ${e.entity_id}: first_appearance.medium ${fa.medium} needs a number or title`);
+  if (fa && !fa.medium && fa.manga_file === undefined && fa.anime_episode === undefined) fail(`entity ${e.entity_id}: first_appearance is empty`);
+  const joins = data.characterEvents.filter((ev) => ev.entity_id === e.entity_id && ev.type === 'JOIN');
+  const autos = joins.filter((ev) => ev.id.startsWith('evt-auto-'));
+  if (autos.length > 1) fail(`entity ${e.entity_id} has ${autos.length} evt-auto JOINs: ${autos.map((x) => x.id).join(', ')}`);
+  if (!fa) continue;
+  for (const j of joins) {
+    if (j.episodeIndex === 1 && fa.anime_episode !== 1) fail(`event ${j.id}: JOIN at episode 1 but ${e.entity_id} first appears ${JSON.stringify(fa)}`);
+    if (j.chapterIndex === 1 && fa.manga_file !== 1) fail(`event ${j.id}: JOIN at File 1 but ${e.entity_id} first appears ${JSON.stringify(fa)}`);
+  }
+  if (!joins.length) { fail(`entity ${e.entity_id} has no JOIN`); continue; }
+  const first = joins.find((j) => j.episodeIndex === fa.anime_episode && j.chapterIndex === fa.manga_file);
+  if (!first) fail(`entity ${e.entity_id}: no JOIN matches first_appearance ${JSON.stringify(fa)} (JOINs: ${joins.map((j) => `${j.id} ep${j.episodeIndex}/ch${j.chapterIndex}`).join(', ')})`);
+  for (const j of joins) {
+    const early = (j.episodeIndex !== undefined && fa.anime_episode !== undefined && j.episodeIndex < fa.anime_episode)
+      || (j.chapterIndex !== undefined && fa.manga_file !== undefined && j.chapterIndex < fa.manga_file);
+    if (early) fail(`event ${j.id}: JOIN (ep${j.episodeIndex}/ch${j.chapterIndex}) is before ${e.entity_id}'s first_appearance ${JSON.stringify(fa)}`);
+  }
+}
+
+// 16. roster (大事记 "主线" filter): known entities, no duplicates
+for (const id of data.roster || []) if (!entityIds.has(id)) fail(`roster: unknown entity ${id}`);
+for (const d of dupes(data.roster || [])) fail(`roster: duplicate ${d}`);
+
 if (errors.length) {
   console.error(`\n${errors.length} check(s) failed:`);
   for (const e of errors) console.error('  - ' + e);
