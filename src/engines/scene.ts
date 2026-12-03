@@ -92,29 +92,17 @@ export const ZONE_ANCHOR: Record<Zone, number> = {
   middle: 0.5,
   'black-edge': 0.62,
   black: 0.77,
-  /** OTHER faction (Sharon Vineyard, Toichi Kuroba): a neutral strip along the top of the black zone */
-  other: 0.8,
+  /** OTHER faction (Kaito, Toichi, Wakita before the Rum reveal, the Miyano parents …): own band, top centre */
+  other: 0.5,
 };
 
-/** x anchor of the small (non-main) nodes: the outer edge of each zone, so nobody is hidden */
-export const OUTER_ANCHOR: Record<Zone, number> = {
-  red: 0.07,
-  middle: 0.5,
-  'black-edge': 0.64,
-  black: 0.93,
-  other: 0.93,
-};
-
-/** Vertical band (0..1 of the height) a zone is limited to; zones not listed use the full height. */
-export const ZONE_Y_BAND: Partial<Record<Zone, [number, number]>> = {
-  other: [0, 0.2],
-  black: [0.18, 1],
-};
-
-/** Hard x bounds (0..1) each zone is clamped to, so the red-left / black-right split always holds. */
+/**
+ * Hard x bounds (0..1) each zone is clamped to, so the red-left / black-right split always holds.
+ * OTHER has its own band above the other zones (see engines/layout.ts), so its x range may span the middle.
+ */
 export const ZONE_BOUNDS: Record<Zone, [number, number]> = {
   red: [0.03, 0.43],
-  other: [0.6, 0.97],
+  other: [0.2, 0.8],
   middle: [0.46, 0.54],
   'black-edge': [0.56, 0.68],
   black: [0.57, 0.97],

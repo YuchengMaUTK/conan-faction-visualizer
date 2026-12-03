@@ -11,7 +11,6 @@ import {
   snapshotStates,
   ZONE_ANCHOR,
   ZONE_BOUNDS,
-  ZONE_Y_BAND,
   type SceneOptions,
 } from '../engines/scene';
 import { filterLinksBySpoiler } from '../engines/spoiler';
@@ -42,7 +41,8 @@ describe('faction anchoring', () => {
 
   it('zone bounds never overlap across the divider, so co-appearance cannot pull a node across', () => {
     const leftMax = ZONE_BOUNDS.red[1];
-    const rightMin = Math.min(ZONE_BOUNDS.black[0], ZONE_BOUNDS['black-edge'][0], ZONE_BOUNDS.other[0]);
+    // OTHER is separated vertically (its own band above the others, see layout.test.ts)
+    const rightMin = Math.min(ZONE_BOUNDS.black[0], ZONE_BOUNDS['black-edge'][0]);
     expect(leftMax).toBeLessThan(ZONE_BOUNDS.middle[0]);
     expect(ZONE_BOUNDS.middle[1]).toBeLessThan(rightMin);
     for (const [zone, [lo, hi]] of Object.entries(ZONE_BOUNDS)) {
@@ -72,12 +72,13 @@ describe('middle-band classification', () => {
     expect(classifyZone(vermouth.personas)).toBe('black-edge');
   });
 
-  it('OTHER personas get their own neutral strip at the top of the black zone, never the mole band', () => {
+  it('OTHER personas get their own neutral band (not in the black zone), never the mole band', () => {
     const vermouth = data.entities.find((e) => e.entity_id === 'e_vermouth') as Entity;
     const sharon = vermouth.personas.find((x) => x.persona_id === 'p_sharon_vineyard')!;
     expect(personaZone(vermouth, sharon)).toBe('other');
-    expect(ZONE_BOUNDS.other[0]).toBeGreaterThan(ZONE_BOUNDS.middle[1]);
-    expect(ZONE_Y_BAND.other![1]).toBeLessThanOrEqual(0.25);
+    // its x range is centred (the band sits above the other zones, see layout.test.ts)
+    expect(ZONE_BOUNDS.other[0]).toBeLessThan(ZONE_BOUNDS.middle[0]);
+    expect(ZONE_BOUNDS.other[1]).toBeGreaterThan(ZONE_BOUNDS.middle[1]);
     const sc = sceneAt({ episodeIndex: data.metadata.totalEpisodes });
     // Sharon is a revealed identity of Vermouth, so she merges into Vermouth's node on the black edge
     expect(sc.personaNode.get('p_sharon_vineyard')).toBe('e_vermouth');

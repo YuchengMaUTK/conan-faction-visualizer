@@ -1,29 +1,12 @@
 import { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import {
-  forceCollide,
-  forceLink,
-  forceManyBody,
-  forceSimulation,
-  forceX,
-  forceY,
-  type Simulation,
-  type SimulationLinkDatum,
-  type SimulationNodeDatum,
-} from 'd3-force';
+import type { Simulation } from 'd3-force';
 import type { Scene, SceneNode, SceneEdge } from '../engines/scene';
-import { OUTER_ANCHOR, ZONE_ANCHOR, ZONE_BOUNDS, ZONE_Y_BAND, sideOf } from '../engines/scene';
+import { sideOf } from '../engines/scene';
+import { createLayout, geometry, initialPosition, type SimLink, type SimNode } from '../engines/layout';
 import { CANON_LABEL } from '../engines/labels';
 import type { CoAppearancePair } from '../engines/co-appearance';
 
 const BASE_URL = import.meta.env.BASE_URL ?? '/';
-
-interface SimNode extends SimulationNodeDatum {
-  id: string;
-  r: number;
-  node: SceneNode;
-}
-
-type SimLink = SimulationLinkDatum<SimNode> & { kind: 'rel' | 'co'; weight: number; cross?: boolean };
 
 export interface RedBlackGraphProps {
   scene: Scene;
@@ -158,8 +141,7 @@ export default function RedBlackGraph({
         x = siblings.reduce((s, v) => s + (v.x ?? 0), 0) / siblings.length;
         y = siblings.reduce((s, v) => s + (v.y ?? 0), 0) / siblings.length;
       } else {
-        x = (n.isMain ? ZONE_ANCHOR : OUTER_ANCHOR)[n.zone] * w + (Math.random() - 0.5) * w * 0.12;
-        y = h / 2 + (Math.random() - 0.5) * h * 0.6;
+        ({ x, y } = initialPosition(n, geometry(w, h, compact), w));
       }
       next.set(n.id, { id: n.id, r, node: n, x, y });
     }
@@ -171,68 +153,7 @@ export default function RedBlackGraph({
     for (const c of coEdges) if (c.sameSide) links.push({ source: c.source, target: c.target, kind: 'co', weight: c.w });
 
     simRef.current?.stop();
-    const padTop = compact ? 58 : 76; // zone titles + group chips
-    const padBottom = compact ? 22 : 26;
-    const side = compact ? 10 : 14; // safe margin left/right (labels are clamped separately)
-    // the few people in the middle band are spread evenly down the divider
-    const middle = simNodes.filter((d) => d.node.zone === 'middle').sort((a, b) => a.node.entityId.localeCompare(b.node.entityId));
-    const slotY = new Map<string, number>();
-    // evenly spaced slots, never closer than a node diameter plus its label
-    const minGap = Math.max(...middle.map((d) => d.r * 2 + 22), 0);
-    const span = Math.max(h - padTop - padBottom - 60, minGap * middle.length);
-    middle.forEach((d, i) => slotY.set(d.id, padTop + 30 + ((i + 0.5) / middle.length) * span));
-    const yBand = (d: SimNode): [number, number] => {
-      const b = ZONE_Y_BAND[d.node.zone];
-      const lo = padTop + d.r, hi = h - padBottom - d.r - 14;
-      if (!b) return [lo, hi];
-      return [Math.max(lo, b[0] * h + padTop * 0.5 + d.r), Math.min(hi, b[1] * h - d.r)];
-    };
-    const sim = forceSimulation<SimNode, SimLink>(simNodes)
-      .force('x', forceX<SimNode>((d) => (d.node.isMain ? ZONE_ANCHOR : OUTER_ANCHOR)[d.node.zone] * w).strength((d) => (d.node.zone === 'middle' ? 0.8 : d.node.isMain ? 0.1 : 0.25)))
-      .force('y', forceY<SimNode>((d) => slotY.get(d.id) ?? (yBand(d)[0] + yBand(d)[1]) / 2).strength((d) => (d.node.zone === 'middle' ? 0.5 : 0.06)))
-      .force('charge', forceManyBody<SimNode>().strength((d) => (d.node.isMain ? -(compact ? 30 : 60) - d.r * (compact ? 3 : 6) : compact ? -8 : -14)))
-      .force('collide', forceCollide<SimNode>((d) => d.r + (d.node.isMain ? (compact ? 5 : 9) : 3)).iterations(2))
-      .force(
-        'link',
-        forceLink<SimNode, SimLink>(links)
-          .id((d) => d.id)
-          .distance((l) => (l.kind === 'co' ? 60 : compact ? 50 : 80))
-          .strength((l) => (l.kind === 'co' ? 0.02 + 0.1 * l.weight : l.cross ? 0.004 : 0.06))
-      )
-      .force('cluster', (alpha: number) => {
-        // pull a selected group / a person's relations towards their centre (zone bounds still apply)
-        if (!clusterIds || clusterIds.size < 2) return;
-        const ms = simNodes.filter((d) => clusterIds.has(d.id));
-        if (ms.length < 2) return;
-        const cx = ms.reduce((a, d) => a + (d.x ?? 0), 0) / ms.length;
-        const cy = ms.reduce((a, d) => a + (d.y ?? 0), 0) / ms.length;
-        // a group (no selected person among them) is pulled harder than a person's relations
-        const pull = selectedId && clusterIds.has(selectedId) ? 0.06 : 0.2;
-        for (const d of ms) {
-          d.vx = (d.vx ?? 0) + (cx - (d.x ?? 0)) * pull * alpha;
-          d.vy = (d.vy ?? 0) + (cy - (d.y ?? 0)) * pull * alpha;
-        }
-      })
-      .force('bounds', () => {
-        for (const d of simNodes) {
-          const [lo, hi] = ZONE_BOUNDS[d.node.zone];
-          const minX = Math.max(lo * w, side) + d.r, maxX = Math.min(hi * w, w - side) - d.r;
-          if (d.x! < minX) { d.x = minX; d.vx = Math.abs(d.vx ?? 0) * 0.3; }
-          if (d.x! > maxX) { d.x = maxX; d.vx = -Math.abs(d.vx ?? 0) * 0.3; }
-          const [minY, maxY] = yBand(d);
-          if (d.y! < minY) d.y = minY;
-          if (d.y! > maxY) d.y = maxY;
-          // middle-band nodes stay within reach of their slot so they never overlap
-          const slot = slotY.get(d.id);
-          if (slot !== undefined) {
-            const lim = Math.max(4, minGap / 2 - d.r - 6);
-            if (d.y! < slot - lim) d.y = slot - lim;
-            if (d.y! > slot + lim) d.y = slot + lim;
-          }
-        }
-      })
-      .alpha(prev.size ? 0.6 : 1)
-      .alphaDecay(0.035);
+    const { sim } = createLayout(simNodes, links, { w, h, compact, clusterIds, selectedId, warm: prev.size > 0 });
     let raf = 0;
     sim.on('tick', () => {
       if (!raf) raf = requestAnimationFrame(() => { raf = 0; setTick((t) => t + 1); });
@@ -323,8 +244,10 @@ export default function RedBlackGraph({
         const isFocus = n.id === selectedId || n.id === hoveredId;
         const wanted = isFocus || (neighbours ? neighbours.has(n.id) : n.isMain && (n.rank < labelRank || n.zone === 'middle' || n.silhouette));
         if (!wanted) return null;
-        const prio = isFocus ? 0 : n.zone === 'middle' || n.silhouette ? 1 : neighbours ? 2 : 3 + n.rank / 100;
-        return { n, sn, isFocus, prio };
+        // group chip / search: every member is named, whatever its size (placed with collision avoidance)
+        const must = isFocus || (!focusId && !!highlightIds && highlightIds.has(n.id));
+        const prio = isFocus ? 0 : must ? 0.5 : n.zone === 'middle' || n.silhouette ? 1 : neighbours ? 2 : 3 + n.rank / 100;
+        return { n, sn, isFocus, must, prio };
       })
       .filter((c): c is NonNullable<typeof c> => !!c)
       .sort((a, b) => a.prio - b.prio);
@@ -339,25 +262,35 @@ export default function RedBlackGraph({
         const cy = Math.max(box[1], Math.min(c.y!, box[3]));
         return (cx - c.x!) ** 2 + (cy - c.y!) ** 2 < (c.r - 1) ** 2;
       });
-    for (const { n, sn, isFocus } of cands) {
+    for (const { n, sn, isFocus, must } of cands) {
       const half = (n.label.length * fs) / 2 + 2;
-      const x = Math.min(Math.max(sn.x!, minX + half), maxX - half);
-      // try below the node first, then above it
-      let placed: { y: number; box: [number, number, number, number] } | null = null;
-      for (const y of [sn.y! + sn.r + 13, sn.y! - sn.r - 5]) {
+      const cx = Math.min(Math.max(sn.x!, minX + half), maxX - half);
+      // try below the node first, then above it; members of a highlighted group also try the sides
+      // and a second ring of offsets, and are placed below anyway if every slot is taken
+      const tries: [number, number][] = [[cx, sn.y! + sn.r + 13], [cx, sn.y! - sn.r - 5]];
+      if (must) {
+        const sx = sn.r + 4 + half;
+        tries.push([sn.x! + sx, sn.y! + 4], [sn.x! - sx, sn.y! + 4], [cx, sn.y! + sn.r + 26], [cx, sn.y! - sn.r - 18], [sn.x! + sx, sn.y! - 10], [sn.x! - sx, sn.y! - 10]);
+      }
+      let placed: { x: number; y: number; box: [number, number, number, number] } | null = null;
+      for (const [tx, y] of tries) {
+        const x = Math.min(Math.max(tx, minX + half), maxX - half);
         const box: [number, number, number, number] = [x - half, y - fs, x + half, y + 3];
         const topLimit = ((compact ? 52 : 62) - view.y) / k; // keep clear of the zone titles and group chips
         const hit =
           box[1] < topLimit ||
           boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) ||
           // the two biggest names per side may overlap a small neighbour's avatar rather than vanish
-          (n.zone !== 'middle' && (n.rank >= 2 || n.zone === 'other') && hitsNode(box, n.id));
-        if (!hit || isFocus) { placed = { y, box }; break; }
+          (n.zone !== 'middle' && (n.rank >= 2 || n.zone === 'other' || !n.isMain) && hitsNode(box, n.id));
+        if (!hit || isFocus) { placed = { x, y, box }; break; }
+      }
+      if (!placed && must) {
+        const y = sn.y! + sn.r + 13;
+        placed = { x: cx, y, box: [cx - half, y - fs, cx + half, y + 3] };
       }
       if (!placed) continue;
-      const y = placed.y;
       boxes.push(placed.box);
-      out.set(n.id, { x: x - sn.x!, y: y - sn.y! });
+      out.set(n.id, { x: placed.x - sn.x!, y: placed.y - sn.y! });
     }
     return out;
   })(); // recomputed every render (positions move every tick)
@@ -412,7 +345,16 @@ export default function RedBlackGraph({
 
         {/* zones */}
         <g className="zones" aria-hidden>
-          <rect x={w * 0.455} y={0} width={w * 0.09} height={h} className="zone-band" />
+          {(() => {
+            const R = geometry(w, h, compact).rect.other;
+            return (
+              <g className="zone-other" data-testid="zone-other">
+                <rect x={R.x0} y={R.y0} width={R.x1 - R.x0} height={R.y1 - R.y0} rx={10} className="zone-other-band" />
+                <text x={R.x0 + 10} y={R.y0 + (compact ? 12 : 15)} className="zone-label zone-label-other">{compact ? '其他' : '其 他 · 立场之外'}</text>
+              </g>
+            );
+          })()}
+          <rect x={w * 0.455} y={geometry(w, h, compact).rect.middle.y0 - 6} width={w * 0.09} height={h} className="zone-band" />
           <line x1={w / 2} y1={compact ? 24 : 30} x2={w / 2} y2={h - 8} className="zone-divider" />
           <text x={w * 0.24} y={compact ? 18 : 24} className="zone-label zone-label-red">正 义 阵 营</text>
           <text x={w / 2} y={compact ? 18 : 24} className="zone-label zone-label-gold">{compact ? '卧底' : '卧 底 · 双 面'}</text>
