@@ -10,6 +10,35 @@ import { computeSnapshot } from '../engines/event-engine';
 import { computeLinks } from '../engines/relationship-engine';
 import { convertTimePoint } from '../engines/timeline-utils';
 import { search } from '../engines/search-engine';
+import {
+  clampToProgress,
+  filterLinksBySpoiler,
+  loadProgress,
+  saveProgress,
+  type SpoilerProgress,
+} from '../engines/spoiler';
+
+/** Point used for snapshots: dates are converted to episodes. */
+function snapshotPointOf(point: TimePoint, dataSet: DataSet): TimePoint {
+  if (point.publicationDate && !point.episodeIndex && !point.chapterIndex) {
+    return convertTimePoint(point, 'episode', dataSet.episodeChapterMappings);
+  }
+  return point;
+}
+
+/** Snapshot + spoiler-filtered links at a point. */
+function computeAt(dataSet: DataSet, point: TimePoint, progress: SpoilerProgress | null) {
+  const snapshotPoint = snapshotPointOf(point, dataSet);
+  return {
+    factionSnapshot: computeSnapshot(dataSet, snapshotPoint),
+    links: filterLinksBySpoiler(
+      computeLinks(dataSet, snapshotPoint),
+      snapshotPoint,
+      progress,
+      dataSet.episodeChapterMappings
+    ),
+  };
+}
 
 /**
  * Clamp a TimePoint to the valid range defined by the DataSet.
@@ -72,8 +101,10 @@ export interface AppState {
   selectedArcId: string | null;
 
   // Graph state
-  godEyeMode: boolean;
   graphFactionFilters: Record<string, boolean>;
+
+  // Spoiler guard: "I've seen up to anime episode N / manga chapter M" (null = no limit)
+  spoilerProgress: SpoilerProgress | null;
 
   // Actions
   loadData: (url: string) => Promise<void>;
@@ -83,8 +114,8 @@ export interface AppState {
   selectCharacter: (id: string | null) => void;
   selectCP: (id: string | null) => void;
   selectArc: (arcId: string | null) => void;
-  toggleGodEyeMode: () => void;
   setGraphFactionFilter: (key: string, value: boolean) => void;
+  setSpoilerProgress: (progress: SpoilerProgress | null) => void;
 }
 
 
@@ -111,7 +142,6 @@ export const useStore = create<AppState>((set, get) => ({
   selectedArcId: null,
 
   // Graph state
-  godEyeMode: false,
   graphFactionFilters: {
     RED: true,
     BLACK: true,
@@ -131,6 +161,8 @@ export const useStore = create<AppState>((set, get) => ({
     MAGIC_KAITO: true,
   },
 
+  spoilerProgress: typeof localStorage !== 'undefined' ? loadProgress() : null,
+
   loadData: async (url: string) => {
     set({ loadingState: 'loading', loadError: undefined });
     try {
@@ -147,19 +179,18 @@ export const useStore = create<AppState>((set, get) => ({
       }
 
       const data = result.value;
-      const latestTimePoint: TimePoint = {
-        episodeIndex: data.metadata.totalEpisodes,
-      };
-
-      const snapshot = computeSnapshot(data, latestTimePoint);
-      const computedLinks = computeLinks(data, latestTimePoint);
+      const { spoilerProgress } = get();
+      const latestTimePoint = clampToProgress(
+        { episodeIndex: data.metadata.totalEpisodes },
+        spoilerProgress,
+        data.episodeChapterMappings
+      );
 
       set({
         dataSet: data,
         loadingState: 'loaded',
         currentTimePoint: latestTimePoint,
-        factionSnapshot: snapshot,
-        links: computedLinks,
+        ...computeAt(data, latestTimePoint, spoilerProgress),
       });
     } catch (err) {
       set({
@@ -173,15 +204,8 @@ export const useStore = create<AppState>((set, get) => ({
     const { dataSet } = get();
     if (!dataSet) return;
 
-    const clamped = clampTimePoint(point, dataSet);
-
-    let snapshotPoint = clamped;
-    if (clamped.publicationDate && !clamped.episodeIndex && !clamped.chapterIndex) {
-      snapshotPoint = convertTimePoint(clamped, 'episode', dataSet.episodeChapterMappings);
-    }
-
-    const snapshot = computeSnapshot(dataSet, snapshotPoint);
-    const computedLinks = computeLinks(dataSet, snapshotPoint);
+    const { spoilerProgress } = get();
+    const clamped = clampToProgress(clampTimePoint(point, dataSet), spoilerProgress, dataSet.episodeChapterMappings);
 
     // Re-apply search if active
     const { searchQuery } = get();
@@ -193,8 +217,7 @@ export const useStore = create<AppState>((set, get) => ({
 
     set({
       currentTimePoint: clamped,
-      factionSnapshot: snapshot,
-      links: computedLinks,
+      ...computeAt(dataSet, clamped, spoilerProgress),
       searchResults,
     });
   },
@@ -206,25 +229,14 @@ export const useStore = create<AppState>((set, get) => ({
       return;
     }
 
-    const converted = convertTimePoint(
-      currentTimePoint,
-      mode,
-      dataSet.episodeChapterMappings
-    );
-
-    let snapshotPoint = converted;
-    if (converted.publicationDate && !converted.episodeIndex && !converted.chapterIndex) {
-      snapshotPoint = convertTimePoint(converted, 'episode', dataSet.episodeChapterMappings);
-    }
-
-    const snapshot = computeSnapshot(dataSet, snapshotPoint);
-    const computedLinks = computeLinks(dataSet, snapshotPoint);
+    const { spoilerProgress } = get();
+    const converted = convertTimePoint(currentTimePoint, mode, dataSet.episodeChapterMappings);
+    const clamped = mode === 'date' ? converted : clampToProgress(converted, spoilerProgress, dataSet.episodeChapterMappings);
 
     set({
       timelineMode: mode,
-      currentTimePoint: converted,
-      factionSnapshot: snapshot,
-      links: computedLinks,
+      currentTimePoint: clamped,
+      ...computeAt(dataSet, clamped, spoilerProgress),
     });
   },
 
@@ -300,28 +312,39 @@ export const useStore = create<AppState>((set, get) => ({
       point = { episodeIndex: arc.startEpisodeIndex };
     }
 
-    const snapshotPoint = point.publicationDate && !point.episodeIndex && !point.chapterIndex
-      ? convertTimePoint(point, 'episode', dataSet.episodeChapterMappings)
-      : point;
-
-    const snapshot = computeSnapshot(dataSet, snapshotPoint);
-    const computedLinks = computeLinks(dataSet, snapshotPoint);
+    const { spoilerProgress } = get();
+    const clamped = point.publicationDate ? point : clampToProgress(point, spoilerProgress, dataSet.episodeChapterMappings);
 
     set({
       selectedArcId: arcId,
-      currentTimePoint: point,
-      factionSnapshot: snapshot,
-      links: computedLinks,
+      currentTimePoint: clamped,
+      ...computeAt(dataSet, clamped, spoilerProgress),
     });
-  },
-
-  toggleGodEyeMode: () => {
-    set((state) => ({ godEyeMode: !state.godEyeMode }));
   },
 
   setGraphFactionFilter: (key: string, value: boolean) => {
     set((state) => ({
       graphFactionFilters: { ...state.graphFactionFilters, [key]: value },
     }));
+  },
+
+  setSpoilerProgress: (progress: SpoilerProgress | null) => {
+    saveProgress(progress);
+    const { dataSet, currentTimePoint } = get();
+    if (!dataSet) {
+      set({ spoilerProgress: progress });
+      return;
+    }
+    // with a new limit, jump to the furthest point the viewer has seen
+    const latest: TimePoint =
+      currentTimePoint.chapterIndex !== undefined
+        ? { chapterIndex: dataSet.metadata.totalChapters }
+        : { episodeIndex: dataSet.metadata.totalEpisodes };
+    const target = progress ? clampToProgress(latest, progress, dataSet.episodeChapterMappings) : currentTimePoint;
+    set({
+      spoilerProgress: progress,
+      currentTimePoint: target,
+      ...computeAt(dataSet, target, progress),
+    });
   },
 }));

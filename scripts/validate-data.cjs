@@ -87,6 +87,9 @@ data.storyArcs.forEach((a) => {
   checkBounds(`storyArc ${a.id} start`, { episodeIndex: a.startEpisodeIndex, chapterIndex: a.startChapterIndex });
   checkBounds(`storyArc ${a.id} end`, { episodeIndex: a.endEpisodeIndex, chapterIndex: a.endChapterIndex });
 });
+for (const e of data.entities) for (const p of e.personas) if (p.revealedAt) checkBounds(`persona ${p.persona_id} revealedAt`, p.revealedAt);
+for (const e of data.entities) for (const p of e.personas) if (p.hiddenUntilRevealed && !p.revealedAt) fail(`persona ${p.persona_id}: hiddenUntilRevealed needs revealedAt`);
+data.links.forEach((l) => { if (l.revealedAt) checkBounds(`link ${l.source_persona_id}->${l.target_persona_id} revealedAt`, l.revealedAt); });
 for (const e of data.entities) if (e.first_appearance) checkBounds(`entity ${e.entity_id} first_appearance`, { episodeIndex: e.first_appearance.anime_episode, chapterIndex: e.first_appearance.manga_file });
 
 // 7. unique event ids / relationship ids (links have no id field: use source+target+type)
@@ -95,6 +98,18 @@ for (const d of dupes(allEventIds)) fail(`duplicate event id ${d}`);
 for (const d of dupes(data.storyArcs.map((a) => a.id))) fail(`duplicate storyArc id ${d}`);
 const linkKeys = data.links.map((l) => [l.source_persona_id, l.target_persona_id].sort().join('|') + '|' + l.type);
 for (const d of dupes(linkKeys)) fail(`duplicate link ${d}`);
+
+// 7b. no two entities may point at the same wiki page (normalised: decoded, '_' = ' ', case-insensitive).
+//     Redirect pages (/wiki/Rye → Shuichi Akai) cannot be detected offline; scrape-wiki-entities.ts
+//     resolves redirects through the API before creating entities.
+const wikiKey = (u) => { const m = u.match(/\/wiki\/([^?#]+)/); let p = m ? m[1] : u; try { p = decodeURIComponent(p); } catch {} return p.replace(/_/g, ' ').trim().toLowerCase(); };
+const wikiOwners = new Map();
+for (const e of data.entities) {
+  if (!e.wiki_url) continue;
+  const k = wikiKey(e.wiki_url);
+  if (wikiOwners.has(k)) fail(`entities ${wikiOwners.get(k)} and ${e.entity_id} share wiki_url ${e.wiki_url}`);
+  else wikiOwners.set(k, e.entity_id);
+}
 
 // 8. storyArcs sorted by start episode (then start chapter)
 for (let i = 1; i < data.storyArcs.length; i++) {
@@ -105,6 +120,11 @@ for (let i = 1; i < data.storyArcs.length; i++) {
 
 // 9. every persona has a Chinese name
 for (const e of data.entities) for (const p of e.personas) if (!p.name.zh) fail(`persona ${p.persona_id} has no name.zh`);
+// the UI shows event text as-is: every description must be Chinese (no English templates such as "X first appearance")
+const HAN = /[\u3400-\u9fff]/;
+for (const ev of data.characterEvents) if (!HAN.test(ev.description || '')) fail(`event ${ev.id}: description has no Chinese text: ${JSON.stringify(ev.description)}`);
+for (const e of data.entities) for (const p of e.personas) if (p.name.zh && /[A-Za-z()\[\]]/.test(p.name.zh)) fail(`persona ${p.persona_id}: name.zh has Latin letters or brackets: ${p.name.zh}`);
+for (const ev of data.relationshipEvents) if (!HAN.test(ev.description || '')) fail(`relationshipEvent ${ev.id}: description has no Chinese text: ${JSON.stringify(ev.description)}`);
 
 if (errors.length) {
   console.error(`\n${errors.length} check(s) failed:`);

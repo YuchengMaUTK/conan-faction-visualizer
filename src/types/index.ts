@@ -9,6 +9,15 @@ export interface TimePoint {
   publicationDate?: string; // YYYY-MM 格式
 }
 
+/**
+ * 揭晓时间点（防剧透）。观众在这一集 / 这一话得知该信息，之前视为剧透。
+ * Reveal point: the anime episode and/or manga chapter at which the viewer learns something.
+ */
+export interface RevealPoint {
+  episodeIndex?: number;
+  chapterIndex?: number;
+}
+
 /** 集数-话数映射（含发行日期） */
 export interface EpisodeChapterMapping {
   episodeIndex: number;
@@ -142,6 +151,10 @@ export interface Persona {
   is_default_display: boolean;
   /** 简要描述（可选，如职业） */
   description?: I18nName;
+  /** 该身份被揭晓属于此 Entity 的时间点（可选）。之前它作为独立人物显示，不合并、不能翻牌 */
+  revealedAt?: RevealPoint;
+  /** 该身份的存在本身就是秘密（如降谷零的公安身份）：revealedAt 之前完全不显示，连同它的关系 */
+  hiddenUntilRevealed?: boolean;
 }
 
 // ============================================================
@@ -210,6 +223,8 @@ export interface Link {
   label: I18nName;
   /** 关系状态（可选） */
   status?: string;
+  /** 关系揭晓的时间点（可选）。时间点或观看进度早于它时不显示 */
+  revealedAt?: RevealPoint;
 }
 
 // ============================================================
@@ -220,7 +235,7 @@ export interface Link {
 /**
  * 角色事件类型
  * - PLOT：主线剧情节点，只做时间轴标注，不改变角色状态
- * - FAKE_DEATH：假死。表世界模式按已死亡显示（不出现在关系图中），上帝视角按存活显示
+ * - FAKE_DEATH：假死。按存活显示，假死事件之后在节点和档案卡上加“假死”小标
  */
 export type CharacterEventType = 'JOIN' | 'LEAVE' | 'DEATH' | 'EXPOSED' | 'DEFECT' | 'PLOT' | 'FAKE_DEATH';
 

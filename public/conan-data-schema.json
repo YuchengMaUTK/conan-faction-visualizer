@@ -185,6 +185,14 @@
           "type": "boolean",
           "description": "是否为默认展示身份 / Whether this is the default display persona"
         },
+        "revealedAt": {
+          "$ref": "#/$defs/RevealPoint",
+          "description": "该身份被揭晓属于此 Entity 的时间点（可选，之前视为剧透）/ When the viewer learns this persona belongs to this entity (optional; a spoiler before it)"
+        },
+        "hiddenUntilRevealed": {
+          "type": "boolean",
+          "description": "该身份的存在本身就是秘密：revealedAt 之前完全不显示（连同其关系）/ The existence of this identity is itself a secret: not drawn at all before revealedAt, nor its links"
+        },
         "description": {
           "$ref": "#/$defs/I18nName",
           "description": "简要描述（可选，如职业） / Brief description (optional)"
@@ -285,7 +293,21 @@
         "status": {
           "type": "string",
           "description": "关系状态（可选） / Relationship status (optional)"
+        },
+        "revealedAt": {
+          "$ref": "#/$defs/RevealPoint",
+          "description": "该关系被揭晓的时间点（可选，之前不显示）/ When this link is revealed (optional; hidden before it)"
         }
+      }
+    },
+    "RevealPoint": {
+      "type": "object",
+      "description": "揭晓时间点（动画集数和/或漫画话数）/ Reveal point (anime episode and/or manga chapter)",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "episodeIndex": { "type": "integer", "minimum": 1, "description": "动画集数 / Anime episode" },
+        "chapterIndex": { "type": "integer", "minimum": 1, "description": "漫画话数 / Manga chapter (File)" }
       }
     },
     "CharacterEvent": {
@@ -311,7 +333,7 @@
         "type": {
           "type": "string",
           "enum": ["JOIN", "LEAVE", "DEATH", "EXPOSED", "DEFECT", "PLOT", "FAKE_DEATH"],
-          "description": "事件类型 / Event type. PLOT = 剧情节点，不改变状态 / plot milestone, no status change; FAKE_DEATH = 假死：表世界按死亡显示，上帝视角按存活显示 / fake death: dead in Surface Mode, alive in God Eye Mode"
+          "description": "事件类型 / Event type. PLOT = 剧情节点，不改变状态 / plot milestone, no status change; FAKE_DEATH = 假死：按存活显示，并加“假死”标记 / fake death: shown alive with a 假死 badge"
         },
         "episodeIndex": {
           "type": "integer",
