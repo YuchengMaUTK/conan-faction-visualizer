@@ -11,7 +11,7 @@ const data = rawData as unknown as DataSet;
 
 function furuyaCard(point: TimePoint) {
   const sc = buildScene(data, snapshotStates(computeSnapshot(data, point)), filterLinksBySpoiler(data.links, point, null, data.episodeChapterMappings), point, {
-    showSupporting: false, factionFilters: {},
+    factionFilters: {},
   });
   const node = sc.nodes.find((n) => n.id === 'e_furuya')!;
   return render(<PersonCard node={node} dataSet={data} point={point} mode="chapter" progress={null} onClose={() => {}} onJump={() => {}} />);
@@ -43,7 +43,7 @@ describe('person card fake death', () => {
         { id: 'fx2', entity_id: 'e_gin', type: 'FAKE_DEATH', episodeIndex: 10, description: '假死测试' },
       ],
     };
-    const sc = buildScene(fake, snapshotStates(computeSnapshot(fake, point)), [], point, { showSupporting: false, factionFilters: {} });
+    const sc = buildScene(fake, snapshotStates(computeSnapshot(fake, point)), [], point, { factionFilters: {} });
     const node = sc.nodes.find((n) => n.entityId === 'e_gin')!;
     expect(node.fakeDead).toBe(true);
     const { container, unmount } = render(<PersonCard node={node} dataSet={fake} point={point} mode="episode" progress={null} onClose={() => {}} onJump={() => {}} />);
@@ -57,7 +57,7 @@ describe('person card fake death', () => {
 describe('person card text is Chinese', () => {
   it('Hondou Eisuke card: no English template text, event times as 第 N 集', () => {
     const point = { episodeIndex: 500 };
-    const sc = buildScene(data, snapshotStates(computeSnapshot(data, point)), [], point, { showSupporting: true, factionFilters: {} });
+    const sc = buildScene(data, snapshotStates(computeSnapshot(data, point)), [], point, { factionFilters: {} });
     const node = sc.nodes.find((n) => n.entityId === 'e_eisuke_hondou' || n.label === '本堂瑛祐');
     expect(node).toBeDefined();
     const { container, unmount } = render(<PersonCard node={node!} dataSet={data} point={point} mode="episode" progress={null} onClose={() => {}} onJump={() => {}} />);

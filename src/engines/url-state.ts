@@ -1,14 +1,15 @@
 /**
  * Shareable view state in the URL query string.
  *
- *   ?v=story           view: graph (default) | story
- *   &t=e491 / t=c595   time point: anime episode / manga chapter
+ *   ?t=e491 / t=c595   time point: anime episode / manga chapter
  *   &sel=e_akai        selected person (entity or persona id)
- *   &sup=1             show supporting characters
+ *   &g=g_akai_family   highlighted group (quick-access chip)
+ *   &feed=1            大事记 (events) panel open
  *   &co=1              show co-appearance lines
  *   &off=OTHER,PSB     faction / sub-faction filters switched off
  *
- * The old surface/god switch (&m=god, &flip=...) was removed; those params are ignored.
+ * Removed params from earlier versions are ignored: m= / flip= (surface/god switch),
+ * v=story (the storyline page, replaced by the 大事记 panel), sup= (everyone is always drawn).
  *
  * Spoiler progress is NOT in the URL (it is the viewer's own, kept in localStorage);
  * a shared time point is clamped to the receiver's progress.
@@ -16,17 +17,16 @@
 import type { TimePoint } from '../types';
 
 export interface UrlViewState {
-  view: 'graph' | 'story';
   time?: TimePoint;
   selected?: string;
-  showSupporting: boolean;
+  group?: string;
+  feedOpen: boolean;
   showCoAppearance: boolean;
   filtersOff: string[];
 }
 
 export const DEFAULT_URL_STATE: UrlViewState = {
-  view: 'graph',
-  showSupporting: false,
+  feedOpen: false,
   showCoAppearance: false,
   filtersOff: [],
 };
@@ -41,7 +41,6 @@ const list = (v: string | null) =>
 export function parseUrlState(search: string): UrlViewState {
   const q = new URLSearchParams(search.startsWith('?') ? search.slice(1) : search);
   const state: UrlViewState = { ...DEFAULT_URL_STATE, filtersOff: [] };
-  if (q.get('v') === 'story') state.view = 'story';
   const t = q.get('t');
   const tm = t?.match(/^([ec])(\d{1,5})$/);
   if (tm) {
@@ -50,7 +49,9 @@ export function parseUrlState(search: string): UrlViewState {
   }
   const sel = q.get('sel');
   if (sel && ID_RE.test(sel)) state.selected = sel;
-  state.showSupporting = q.get('sup') === '1';
+  const g = q.get('g');
+  if (g && ID_RE.test(g)) state.group = g;
+  state.feedOpen = q.get('feed') === '1';
   state.showCoAppearance = q.get('co') === '1';
   state.filtersOff = list(q.get('off'));
   return state;
@@ -59,11 +60,11 @@ export function parseUrlState(search: string): UrlViewState {
 /** Serialise; default values are omitted so the plain URL stays clean. */
 export function serializeUrlState(s: UrlViewState): string {
   const q = new URLSearchParams();
-  if (s.view !== 'graph') q.set('v', s.view);
   if (s.time?.episodeIndex !== undefined) q.set('t', `e${s.time.episodeIndex}`);
   else if (s.time?.chapterIndex !== undefined) q.set('t', `c${s.time.chapterIndex}`);
   if (s.selected) q.set('sel', s.selected);
-  if (s.showSupporting) q.set('sup', '1');
+  if (s.group) q.set('g', s.group);
+  if (s.feedOpen) q.set('feed', '1');
   if (s.showCoAppearance) q.set('co', '1');
   if (s.filtersOff.length) q.set('off', [...s.filtersOff].sort().join(','));
   const str = q.toString().replace(/%2C/g, ',');

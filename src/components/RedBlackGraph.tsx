@@ -11,7 +11,8 @@ import {
   type SimulationNodeDatum,
 } from 'd3-force';
 import type { Scene, SceneNode, SceneEdge } from '../engines/scene';
-import { ZONE_ANCHOR, ZONE_BOUNDS, ZONE_Y_BAND, sideOf } from '../engines/scene';
+import { OUTER_ANCHOR, ZONE_ANCHOR, ZONE_BOUNDS, ZONE_Y_BAND, sideOf } from '../engines/scene';
+import { CANON_LABEL } from '../engines/labels';
 import type { CoAppearancePair } from '../engines/co-appearance';
 
 const BASE_URL = import.meta.env.BASE_URL ?? '/';
@@ -35,6 +36,8 @@ export interface RedBlackGraphProps {
   onBackgroundClick: () => void;
   /** search hits: when set, every other node is faded */
   highlightIds?: ReadonlySet<string> | null;
+  /** nodes pulled together (a selected group, or a person and their direct relations) */
+  clusterIds?: ReadonlySet<string> | null;
 }
 
 const RING: Record<string, string> = {
@@ -50,6 +53,8 @@ function avatarUrl(a?: string) {
 }
 
 function radiusFor(n: SceneNode, min: number, max: number, compact: boolean): number {
+  // supporting characters: small dots on the outer ring of their zone
+  if (!n.isMain) return compact ? 4.5 : 7;
   const t = max === min ? 0.5 : Math.sqrt((n.appearances - min) / (max - min));
   const r = (compact ? 7 : 12) + t * (compact ? 11 : 22);
   return n.zone === 'middle' ? Math.max(r, compact ? 14 : 22) : r;
@@ -73,6 +78,7 @@ export default function RedBlackGraph({
   onNodeClick,
   onBackgroundClick,
   highlightIds,
+  clusterIds,
 }: RedBlackGraphProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 1000, h: 560 });
@@ -152,7 +158,7 @@ export default function RedBlackGraph({
         x = siblings.reduce((s, v) => s + (v.x ?? 0), 0) / siblings.length;
         y = siblings.reduce((s, v) => s + (v.y ?? 0), 0) / siblings.length;
       } else {
-        x = ZONE_ANCHOR[n.zone] * w + (Math.random() - 0.5) * w * 0.12;
+        x = (n.isMain ? ZONE_ANCHOR : OUTER_ANCHOR)[n.zone] * w + (Math.random() - 0.5) * w * 0.12;
         y = h / 2 + (Math.random() - 0.5) * h * 0.6;
       }
       next.set(n.id, { id: n.id, r, node: n, x, y });
@@ -165,7 +171,7 @@ export default function RedBlackGraph({
     for (const c of coEdges) if (c.sameSide) links.push({ source: c.source, target: c.target, kind: 'co', weight: c.w });
 
     simRef.current?.stop();
-    const padTop = compact ? 34 : 44;
+    const padTop = compact ? 58 : 76; // zone titles + group chips
     const padBottom = compact ? 22 : 26;
     const side = compact ? 10 : 14; // safe margin left/right (labels are clamped separately)
     // the few people in the middle band are spread evenly down the divider
@@ -182,10 +188,10 @@ export default function RedBlackGraph({
       return [Math.max(lo, b[0] * h + padTop * 0.5 + d.r), Math.min(hi, b[1] * h - d.r)];
     };
     const sim = forceSimulation<SimNode, SimLink>(simNodes)
-      .force('x', forceX<SimNode>((d) => ZONE_ANCHOR[d.node.zone] * w).strength((d) => (d.node.zone === 'middle' ? 0.8 : 0.1)))
+      .force('x', forceX<SimNode>((d) => (d.node.isMain ? ZONE_ANCHOR : OUTER_ANCHOR)[d.node.zone] * w).strength((d) => (d.node.zone === 'middle' ? 0.8 : d.node.isMain ? 0.1 : 0.25)))
       .force('y', forceY<SimNode>((d) => slotY.get(d.id) ?? (yBand(d)[0] + yBand(d)[1]) / 2).strength((d) => (d.node.zone === 'middle' ? 0.5 : 0.06)))
-      .force('charge', forceManyBody<SimNode>().strength((d) => -(compact ? 30 : 60) - d.r * (compact ? 3 : 6)))
-      .force('collide', forceCollide<SimNode>((d) => d.r + (compact ? 5 : 9)).iterations(2))
+      .force('charge', forceManyBody<SimNode>().strength((d) => (d.node.isMain ? -(compact ? 30 : 60) - d.r * (compact ? 3 : 6) : compact ? -8 : -14)))
+      .force('collide', forceCollide<SimNode>((d) => d.r + (d.node.isMain ? (compact ? 5 : 9) : 3)).iterations(2))
       .force(
         'link',
         forceLink<SimNode, SimLink>(links)
@@ -193,6 +199,20 @@ export default function RedBlackGraph({
           .distance((l) => (l.kind === 'co' ? 60 : compact ? 50 : 80))
           .strength((l) => (l.kind === 'co' ? 0.02 + 0.1 * l.weight : l.cross ? 0.004 : 0.06))
       )
+      .force('cluster', (alpha: number) => {
+        // pull a selected group / a person's relations towards their centre (zone bounds still apply)
+        if (!clusterIds || clusterIds.size < 2) return;
+        const ms = simNodes.filter((d) => clusterIds.has(d.id));
+        if (ms.length < 2) return;
+        const cx = ms.reduce((a, d) => a + (d.x ?? 0), 0) / ms.length;
+        const cy = ms.reduce((a, d) => a + (d.y ?? 0), 0) / ms.length;
+        // a group (no selected person among them) is pulled harder than a person's relations
+        const pull = selectedId && clusterIds.has(selectedId) ? 0.06 : 0.2;
+        for (const d of ms) {
+          d.vx = (d.vx ?? 0) + (cx - (d.x ?? 0)) * pull * alpha;
+          d.vy = (d.vy ?? 0) + (cy - (d.y ?? 0)) * pull * alpha;
+        }
+      })
       .force('bounds', () => {
         for (const d of simNodes) {
           const [lo, hi] = ZONE_BOUNDS[d.node.zone];
@@ -219,7 +239,7 @@ export default function RedBlackGraph({
     });
     simRef.current = sim;
     return () => { sim.stop(); cancelAnimationFrame(raf); };
-  }, [scene, coEdges, size, compact]);
+  }, [scene, coEdges, size, compact, clusterIds]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // --- neighbourhood for hover / selection highlight ---
   const focusId = hoveredId ?? selectedId;
@@ -301,7 +321,7 @@ export default function RedBlackGraph({
         const sn = sims.get(n.id);
         if (!sn || sn.x === undefined || sn.y === undefined) return null;
         const isFocus = n.id === selectedId || n.id === hoveredId;
-        const wanted = isFocus || (neighbours ? neighbours.has(n.id) : n.rank < labelRank || n.zone === 'middle' || n.silhouette);
+        const wanted = isFocus || (neighbours ? neighbours.has(n.id) : n.isMain && (n.rank < labelRank || n.zone === 'middle' || n.silhouette));
         if (!wanted) return null;
         const prio = isFocus ? 0 : n.zone === 'middle' || n.silhouette ? 1 : neighbours ? 2 : 3 + n.rank / 100;
         return { n, sn, isFocus, prio };
@@ -326,7 +346,7 @@ export default function RedBlackGraph({
       let placed: { y: number; box: [number, number, number, number] } | null = null;
       for (const y of [sn.y! + sn.r + 13, sn.y! - sn.r - 5]) {
         const box: [number, number, number, number] = [x - half, y - fs, x + half, y + 3];
-        const topLimit = ((compact ? 26 : 34) - view.y) / k; // keep clear of the zone titles
+        const topLimit = ((compact ? 52 : 62) - view.y) / k; // keep clear of the zone titles and group chips
         const hit =
           box[1] < topLimit ||
           boxes.some((b) => box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1]) ||
@@ -342,16 +362,24 @@ export default function RedBlackGraph({
     return out;
   })(); // recomputed every render (positions move every tick)
 
+  // edge labels: always for a hovered node; for a selected node only when it has few relations
+  // (the person card lists them all, so a hub like Furuya does not turn into a pile of text)
+  // without a focused person, a highlighted set (group chip / search) lights the lines inside it
+  const inSet = (e: SceneEdge) => !focusId && !!highlightIds && highlightIds.has(e.source) && highlightIds.has(e.target);
+  const focusEdgeCount = focusId
+    ? scene.edges.filter((e) => e.source === focusId || e.target === focusId).length
+    : scene.edges.filter(inSet).length;
+  const showEdgeLabels = !!hoveredId || focusEdgeCount <= 6;
   const renderEdge = (e: SceneEdge) => {
     const a = sims.get(e.source), b = sims.get(e.target);
     if (!a || !b) return null;
-    const active = neighbours ? neighbours.has(e.source) && neighbours.has(e.target) && (e.source === focusId || e.target === focusId) : false;
+    const active = neighbours ? neighbours.has(e.source) && neighbours.has(e.target) && (e.source === focusId || e.target === focusId || inSet(e)) : false;
     const faded = neighbours && !active;
     const tone = e.cross ? 'cross' : a.node.zone === 'other' || b.node.zone === 'other' ? 'neutral' : a.node.zone === 'red' ? 'red' : 'black';
     return (
       <g key={e.id} className={`edge edge-${tone}${active ? ' is-active' : ''}${faded ? ' is-faded' : ''}`}>
         <path d={edgePath(a, b)} />
-        {active && (
+        {active && showEdgeLabels && (
           <text x={((a.x ?? 0) + (b.x ?? 0)) / 2} y={((a.y ?? 0) + (b.y ?? 0)) / 2 - 4} className="edge-label">
             {e.label}
           </text>
@@ -424,6 +452,7 @@ export default function RedBlackGraph({
                 faded ? 'is-faded' : '',
                 isFocus ? 'is-focus' : '',
                 n.zone === 'middle' ? 'is-mole' : '',
+                n.isMain ? '' : 'is-minor',
               ].join(' ');
               return (
                 <g
@@ -435,7 +464,7 @@ export default function RedBlackGraph({
                   onPointerEnter={() => onHover(n.id)}
                   onPointerLeave={() => onHover(null)}
                   role="button"
-                  aria-label={n.fakeDead ? `${n.label}（假死）` : n.label}
+                  aria-label={`${n.label}${n.fakeDead ? '（假死）' : ''}${n.canon ? `（${CANON_LABEL[n.canon] ?? n.canon}）` : ''}`}
                   tabIndex={0}
                   onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') onNodeClick(n); }}
                 >
@@ -451,6 +480,12 @@ export default function RedBlackGraph({
                     )}
                     <circle r={r} className="node-ring" stroke={ring} strokeWidth={n.zone === 'middle' ? 2.5 : n.rank < labelRank ? 2.2 : 1.6} strokeDasharray={n.silhouette ? '3 3' : undefined} />
                     {n.dimmed && <line x1={-r * 0.7} y1={-r * 0.7} x2={r * 0.7} y2={r * 0.7} className="dead-mark" />}
+                    {n.canon && r >= 9 && (
+                      <g className="canon-badge" transform={`translate(0,${r + 1})`} data-testid={`canon-badge-${n.id}`}>
+                        <rect x={-17} y={-6} width={34} height={12} rx={6} />
+                        <text dy="0.35em">{CANON_LABEL[n.canon] ?? n.canon}</text>
+                      </g>
+                    )}
                     {n.fakeDead && (
                       <g className="fake-badge" transform={`translate(${r * 0.72},${-r * 0.78})`} data-testid={`fake-badge-${n.id}`}>
                         <rect x={-13} y={-7} width={26} height={14} rx={7} />

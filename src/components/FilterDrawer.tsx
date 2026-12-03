@@ -1,3 +1,5 @@
+import { SUB_FACTIONS } from '../engines/labels';
+
 export interface CPItem {
   id: string;
   a: string;
@@ -15,13 +17,13 @@ export interface FilterDrawerProps {
   open: boolean;
   filters: Record<string, boolean>;
   onFilter: (key: string, value: boolean) => void;
-  showSupporting: boolean;
-  onShowSupporting: (on: boolean) => void;
   showCoAppearance: boolean;
   onShowCoAppearance: (on: boolean) => void;
   coAvailable: boolean;
   onClose: () => void;
   nodeCount: number;
+  /** sub-factions that occur in the data (others are not listed) */
+  subKeys?: string[];
   edgeCount: number;
 }
 
@@ -31,17 +33,8 @@ const FACTIONS: { key: string; label: string; cls: string }[] = [
   { key: 'OTHER', label: '其他', cls: 'other' },
 ];
 
-const SUBS: { key: string; label: string }[] = [
-  { key: 'FBI', label: 'FBI' },
-  { key: 'CIA', label: 'CIA' },
-  { key: 'PSB', label: '公安' },
-  { key: 'TOKYO_MPD', label: '警视厅' },
-  { key: 'DETECTIVE', label: '侦探与亲友' },
-  { key: 'DETECTIVE_BOYS', label: '少年侦探团' },
-  { key: 'BO_CORE', label: '组织核心' },
-  { key: 'BO_OUTER', label: '组织成员' },
-  { key: 'KAITOU_KID', label: '怪盗基德' },
-];
+/** sub-factions come from the single label table (labels.ts) */
+const SUBS = SUB_FACTIONS;
 
 function Switch({ on, onChange, label, hint, disabled, testId }: { on: boolean; onChange: (v: boolean) => void; label: string; hint?: string; disabled?: boolean; testId?: string }) {
   return (
@@ -85,7 +78,6 @@ export default function FilterDrawer(p: FilterDrawerProps) {
       </section>
       <section>
         <h3>显示</h3>
-        <Switch on={p.showSupporting} onChange={p.onShowSupporting} label="显示配角" hint="默认只显示主线人物" testId="toggle-supporting" />
         <Switch on={p.showCoAppearance} onChange={p.onShowCoAppearance} label="同框关系" hint={p.coAvailable ? '淡线：截至当前时间点同框的集数 / 话数' : '同框数据未加载'} disabled={!p.coAvailable} testId="toggle-co" />
       </section>
       <section>
@@ -99,7 +91,7 @@ export default function FilterDrawer(p: FilterDrawerProps) {
       </section>
       <section>
         <h3>组织</h3>
-        {SUBS.map((f) => (
+        {SUBS.filter((f) => !p.subKeys || p.subKeys.includes(f.key)).map((f) => (
           <label key={f.key} className="check">
             <input type="checkbox" checked={p.filters[f.key] !== false} onChange={(e) => p.onFilter(f.key, e.target.checked)} />
             {f.label}
@@ -110,6 +102,7 @@ export default function FilterDrawer(p: FilterDrawerProps) {
         <h3>图例</h3>
         <p><i className="dot dot-red" /> 正义　<i className="dot dot-black" /> 组织　<i className="dot dot-gold" /> 卧底 · 双面</p>
         <p><span className="line line-cross" /> 跨阵营关系　<span className="line line-co" /> 同框</p>
+        <p>小圆点：配角，放在各阵营外圈　<b className="canon-chip">剧场版</b> <b className="canon-chip">魔术快斗</b>：非正篇人物，不受防剧透进度限制</p>
         <p className="muted">{p.nodeCount} 个人物 · {p.edgeCount} 条关系</p>
       </section>
     </aside>

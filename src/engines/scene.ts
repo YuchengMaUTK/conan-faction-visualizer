@@ -27,6 +27,7 @@ import type {
 } from '../types';
 import { isRevealedAt } from './spoiler';
 import { eventIndexForMode } from './event-engine';
+import { CODENAME_ZH, FACTION_LABEL, LINK_TYPE_LABEL, SUB_LABEL } from './labels';
 
 export type Zone = 'red' | 'black' | 'middle' | 'black-edge' | 'other';
 export type NodeFaction = Faction | 'DUAL';
@@ -52,7 +53,10 @@ export interface SceneNode {
   appearances: number;
   /** importance rank among visible nodes on the same side (0 = biggest) */
   rank: number;
+  /** main character: full-size node in the zone; others are small nodes on the zone's outer ring */
   isMain: boolean;
+  /** Entity.canon (movie / magic_kaito): always shown, badge in the UI */
+  canon?: string;
   /**
    * Faction label of a merged (entity) node, derived only from revealed identities.
    * GOLD = 双面 · 立场未明: red and black identities are linked but the true identity is still secret.
@@ -77,7 +81,6 @@ export interface Scene {
 }
 
 export interface SceneOptions {
-  showSupporting: boolean;
   factionFilters: Record<string, boolean>;
 }
 
@@ -91,6 +94,15 @@ export const ZONE_ANCHOR: Record<Zone, number> = {
   black: 0.77,
   /** OTHER faction (Sharon Vineyard, Toichi Kuroba): a neutral strip along the top of the black zone */
   other: 0.8,
+};
+
+/** x anchor of the small (non-main) nodes: the outer edge of each zone, so nobody is hidden */
+export const OUTER_ANCHOR: Record<Zone, number> = {
+  red: 0.07,
+  middle: 0.5,
+  'black-edge': 0.64,
+  black: 0.93,
+  other: 0.93,
 };
 
 /** Vertical band (0..1 of the height) a zone is limited to; zones not listed use the full height. */
@@ -138,12 +150,7 @@ export function personaZone(_entity: Entity, persona: Persona): Zone {
   return 'other';
 }
 
-export const FACTION_LABEL: Record<string, string> = { RED: '正义阵营', BLACK: '黑衣组织', OTHER: '其他' };
-export const SUB_LABEL: Record<string, string> = {
-  FBI: 'FBI', CIA: 'CIA', MI6: 'MI6', PSB: '公安', TOKYO_MPD: '警视厅', OSAKA_PD: '大阪府警', NAGANO_PD: '长野县警',
-  OTHER_PD: '警察', DETECTIVE: '侦探', DETECTIVE_BOYS: '少年侦探团', BO_CORE: '组织核心', BO_OUTER: '组织成员',
-  BO_INFILTRATOR: '卧底', BO_DEFECTOR: '叛逃者', KAITOU_KID: '怪盗基德',
-};
+export { FACTION_LABEL, SUB_LABEL, CODENAME_ZH } from './labels';
 
 /**
  * Stance of a merged group. If its identities span red and black while the entity's true identity
@@ -159,37 +166,28 @@ export function stanceOf(entity: Entity, revealed: Persona[]): NonNullable<Scene
   return { label: sub ? `${FACTION_LABEL[def.faction]} · ${sub}` : FACTION_LABEL[def.faction], tone: def.faction };
 }
 
-/** Chinese names of org codenames (the persona codename field is English). */
-export const CODENAME_ZH: Record<string, string> = {
-  Gin: '琴酒', Vodka: '伏特加', Vermouth: '贝尔摩德', Sherry: '雪莉', Kir: '基尔', Bourbon: '波本',
-  Rye: '黑麦威士忌', Chianti: '基安蒂', Korn: '科恩', Tequila: '龙舌兰', Calvados: '卡尔瓦多斯',
-  Scotch: '苏格兰威士忌', Pisco: '皮斯科', Rum: '朗姆', Irish: '爱尔兰威士忌', Curacao: '库拉索',
-};
-
 export function codenameLabel(p: Persona): string {
   return p.codename ? CODENAME_ZH[p.codename] ?? p.codename : displayName(p);
 }
 
 /**
- * Main-line characters shown by default: anyone with a BLACK persona, cross-faction entities,
- * FBI/CIA/PSB members, and anyone appearing in a link.
+ * Main characters (full-size nodes): members of the quick-access groups (赤井一家, 警校组 …),
+ * anyone with a BLACK persona, cross-faction entities, FBI/CIA/PSB members, and anyone with at
+ * least two relations. Everyone else is still drawn, as a small node on the outer ring of their zone.
  */
 export function mainLineEntityIds(data: DataSet): Set<string> {
-  const inLinks = new Set<string>();
-  for (const l of data.links) {
-    inLinks.add(l.source_persona_id);
-    inLinks.add(l.target_persona_id);
-  }
+  const linkCount = new Map<string, number>();
+  for (const l of data.links)
+    for (const p of new Set([l.source_persona_id, l.target_persona_id])) linkCount.set(p, (linkCount.get(p) ?? 0) + 1);
+  const quick = new Set((data.groups ?? []).filter((g) => g.quick).flatMap((g) => g.members));
   const out = new Set<string>();
   for (const e of data.entities) {
+    const links = e.personas.reduce((n, p) => n + (linkCount.get(p.persona_id) ?? 0), 0);
     if (
+      quick.has(e.entity_id) ||
+      links >= 2 ||
       isCrossFaction(e.personas) ||
-      e.personas.some(
-        (p) =>
-          p.faction === 'BLACK' ||
-          (p.sub_faction !== undefined && MAIN_SUB_FACTIONS.has(p.sub_faction)) ||
-          inLinks.has(p.persona_id)
-      )
+      e.personas.some((p) => p.faction === 'BLACK' || (p.sub_faction !== undefined && MAIN_SUB_FACTIONS.has(p.sub_faction)))
     ) {
       out.add(e.entity_id);
     }
@@ -208,17 +206,7 @@ function passesFilter(p: Persona, filters: Record<string, boolean>): boolean {
   return true;
 }
 
-const LINK_TYPE_LABELS: Record<Link['type'], string> = {
-  romantic: '恋人',
-  family: '家人',
-  master_apprentice: '师徒',
-  colleague: '同事',
-  rivalry: '对手',
-  friendship: '友情',
-  superior_subordinate: '上下级',
-  classmate: '同期',
-  other: '其他',
-};
+const LINK_TYPE_LABELS: Record<string, string> = LINK_TYPE_LABEL;
 
 function displayName(p: Persona): string {
   return p.name.zh || p.name.en;
@@ -276,7 +264,6 @@ export function buildScene(
 
   for (const entity of data.entities) {
     const isMain = main.has(entity.entity_id);
-    if (!opts.showSupporting && !isMain) continue;
     const present = entity.personas.filter((p) => {
       const s = stateByPersona.get(p.persona_id);
       return s && isVisibleStatus(s) && joined(p) && passesFilter(p, opts.factionFilters);
@@ -295,6 +282,7 @@ export function buildScene(
       appearances: entity.base_appearances,
       rank: 0,
       isMain,
+      canon: entity.canon,
     };
 
     if (revealed.length > 0) {

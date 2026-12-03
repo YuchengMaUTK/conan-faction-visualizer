@@ -1068,7 +1068,7 @@
           },
           "faction": "BLACK",
           "sub_faction": "BO_CORE",
-          "avatar": "avatars/p_kanenori_wakita.png",
+          "avatar": "avatars/silhouette.svg",
           "codename": "Rum",
           "is_default_display": false,
           "description": {
@@ -1335,7 +1335,7 @@
           },
           "faction": "OTHER",
           "sub_faction": "KAITOU_KID",
-          "avatar": "avatars/p_toichi_kuroba.jpg",
+          "avatar": "avatars/p_kaitou_kid.png",
           "codename": null,
           "is_default_display": false,
           "description": {
@@ -4766,7 +4766,7 @@
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
-          "avatar": "avatars/p_ayako_suzuki.jpg",
+          "avatar": "avatars/p_ayako_suzuki.png",
           "is_default_display": true,
           "description": {
             "en": "Sonoko's older sister",

@@ -23,7 +23,7 @@ const p = (id: string, faction: Persona['faction'], extra: Partial<Persona> = {}
 });
 
 const opts = (o: Partial<SceneOptions> = {}): SceneOptions => ({
-  showSupporting: false, factionFilters: {}, ...o,
+  factionFilters: {}, ...o,
 });
 
 function sceneAt(point: TimePoint, o: Partial<SceneOptions> = {}) {
@@ -63,9 +63,11 @@ describe('middle-band classification', () => {
     expect(classifyZone([p('a', 'OTHER')])).toBe('other');
   });
 
-  it('puts exactly Akai, Furuya, Miyano Shiho and Hondou Hidemi in the middle band, Vermouth on the black edge', () => {
+  it('puts exactly Akai, Furuya, Morofushi Hiromitsu, Miyano Shiho and Hondou Hidemi in the middle band, Vermouth on the black edge', () => {
     const cross = data.entities.filter((e) => isCrossFaction(e.personas)).map((e) => e.entity_id).sort();
-    expect(cross).toEqual(['e_akai', 'e_furuya', 'e_hondou', 'e_miyano_shiho']);
+    expect(cross).toEqual(['e_akai', 'e_furuya', 'e_hiromitsu_morofushi', 'e_hondou', 'e_miyano_shiho']);
+    // Wakita (OTHER sushi chef + BLACK Rum) sits on the black edge like Vermouth, never in the mole band
+    expect(classifyZone(data.entities.find((e) => e.entity_id === 'e_kanenori_wakita')!.personas)).toBe('black-edge');
     const vermouth = data.entities.find((e) => e.entity_id === 'e_vermouth')!;
     expect(classifyZone(vermouth.personas)).toBe('black-edge');
   });
@@ -76,21 +78,21 @@ describe('middle-band classification', () => {
     expect(personaZone(vermouth, sharon)).toBe('other');
     expect(ZONE_BOUNDS.other[0]).toBeGreaterThan(ZONE_BOUNDS.middle[1]);
     expect(ZONE_Y_BAND.other![1]).toBeLessThanOrEqual(0.25);
-    const sc = sceneAt({ episodeIndex: data.metadata.totalEpisodes }, { showSupporting: true });
+    const sc = sceneAt({ episodeIndex: data.metadata.totalEpisodes });
     // Sharon is a revealed identity of Vermouth, so she merges into Vermouth's node on the black edge
     expect(sc.personaNode.get('p_sharon_vineyard')).toBe('e_vermouth');
-    // OTHER-only entities (Toichi Kuroba, Kaitou Kid) sit in the neutral strip
+    // OTHER-only entities (Toichi Kuroba / first Kid, Kaito Kuroba / Kaitou Kid) sit in the neutral strip
     expect(sc.nodes.find((n) => n.id === 'e_toichi_kuroba')?.zone).toBe('other');
-    expect(sc.nodes.find((n) => n.id === 'e_kaitou_kid')?.zone).toBe('other');
+    expect(sc.nodes.find((n) => n.id === 'e_kaito_kuroba')?.zone).toBe('other');
     // links touching OTHER are never drawn as gold cross-faction links
     const others = new Set(sc.nodes.filter((n) => n.zone === 'other').map((n) => n.id));
     expect(sc.edges.filter((e) => others.has(e.source) || others.has(e.target)).every((e) => !e.cross)).toBe(true);
   });
 
-  it('main line: BLACK personas, cross-faction, FBI/CIA/PSB and anyone in a link (~40-50 people)', () => {
+  it('main characters: quick groups, BLACK personas, cross-faction, FBI/CIA/PSB and anyone with 2+ relations', () => {
     const main = mainLineEntityIds(data);
-    expect(main.size).toBeGreaterThanOrEqual(35);
-    expect(main.size).toBeLessThanOrEqual(55);
+    expect(main.size).toBeGreaterThanOrEqual(80);
+    expect(main.size).toBeLessThan(data.entities.length);
     for (const id of ['e_akai', 'e_furuya', 'e_gin', 'e_vermouth', 'e_jodie', 'e_shinichi']) {
       if (data.entities.some((e) => e.entity_id === id)) expect(main.has(id)).toBe(true);
     }
@@ -225,8 +227,26 @@ describe('scene: single (god) view', () => {
   it('every revealed cross-faction entity is one node in the middle band, Vermouth on the black edge', () => {
     const sc = sceneAt(latest);
     const middle = sc.nodes.filter((n) => n.zone === 'middle').map((n) => n.id).sort();
-    expect(middle).toEqual(['e_akai', 'e_furuya', 'e_hondou', 'e_miyano_shiho']);
+    expect(middle).toEqual(['e_akai', 'e_furuya', 'e_hiromitsu_morofushi', 'e_hondou', 'e_miyano_shiho']);
     expect(sc.nodes.find((n) => n.id === 'e_vermouth')?.zone).toBe('black-edge');
+  });
+
+  it('phase 3 reveals: Scotch alone before File 1021, Rum apart from Wakita before File 1066, Kid before Kaito', () => {
+    const before = sceneAt({ chapterIndex: 1000 });
+    const scotch = before.nodes.find((n) => n.personaIds.includes('p_scotch'))!;
+    expect(scotch).toMatchObject({ zone: 'black', label: '苏格兰威士忌', personaIds: ['p_scotch'] });
+    expect(before.nodes.some((n) => n.personaIds.includes('p_hiromitsu_morofushi'))).toBe(false);
+    const after = sceneAt({ chapterIndex: 1021 });
+    expect(after.nodes.find((n) => n.id === 'e_hiromitsu_morofushi')?.zone).toBe('middle');
+
+    const r = sceneAt({ chapterIndex: 1065 });
+    expect(r.nodes.find((n) => n.id === 'p_rum')?.zone).toBe('black');
+    expect(r.nodes.find((n) => n.personaIds.includes('p_kanenori_wakita'))?.zone).toBe('other');
+    expect(sceneAt({ chapterIndex: 1066 }).nodes.find((n) => n.id === 'e_kanenori_wakita')?.personaIds.sort()).toEqual(['p_kanenori_wakita', 'p_rum']);
+
+    const k = sceneAt({ chapterIndex: 157 });
+    expect(k.nodes.find((n) => n.personaIds.includes('p_kaitou_kid'))?.personaIds).toEqual(['p_kaitou_kid']);
+    expect(k.nodes.some((n) => n.personaIds.includes('p_kaito_kuroba'))).toBe(false);
   });
 
   it('cross-faction links are flagged', () => {
@@ -236,10 +256,16 @@ describe('scene: single (god) view', () => {
     expect(sc.edges.some((e) => e.cross)).toBe(true);
   });
 
-  it('shows supporting characters only when asked', () => {
-    const a = sceneAt(latest).nodes.length;
-    const b = sceneAt(latest, { showSupporting: true }).nodes.length;
-    expect(b).toBeGreaterThan(a);
+  it('draws everyone who has appeared: main characters full size, the rest as small outer-ring nodes', () => {
+    const sc = sceneAt(latest);
+    const drawn = new Set(sc.nodes.map((n) => n.entityId));
+    const appeared = new Set(snapshotStates(computeSnapshot(data, latest)).map((s) => s.entity_id));
+    for (const id of appeared) expect(drawn.has(id)).toBe(true);
+    expect(sc.nodes.some((n) => !n.isMain)).toBe(true);
+    // movie-only characters are always drawn, even at the very start
+    const early = sceneAt({ episodeIndex: 1 });
+    expect(early.nodes.find((n) => n.entityId === 'e_irish')).toMatchObject({ canon: 'movie' });
+    expect(early.nodes.find((n) => n.entityId === 'e_akako_koizumi')).toMatchObject({ canon: 'magic_kaito' });
   });
 
   it('FAKE_DEATH: shown alive with the 假死 badge flag (only after the event); DEATH dimmed', () => {

@@ -86,7 +86,7 @@ describe('event-engine — PLOT and FAKE_DEATH', () => {
   });
 
   const sceneAt = (data: DataSet, ep: number) =>
-    buildScene(data, snapshotStates(computeSnapshot(data, { episodeIndex: ep })), [], { episodeIndex: ep }, { showSupporting: true, factionFilters: {} });
+    buildScene(data, snapshotStates(computeSnapshot(data, { episodeIndex: ep })), [], { episodeIndex: ep }, { factionFilters: {} });
 
   it('FAKE_DEAD is drawn alive (not dimmed) with the fake-death badge flag', () => {
     const data = makeData([

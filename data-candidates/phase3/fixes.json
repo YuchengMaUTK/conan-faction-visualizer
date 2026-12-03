@@ -142,7 +142,7 @@
         },
         "faction": "OTHER",
         "sub_faction": "KAITOU_KID",
-        "avatar": "avatars/p_toichi_kuroba.jpg",
+        "avatar": "avatars/p_kaitou_kid.png",
         "codename": null,
         "is_default_display": false,
         "description": {
@@ -155,7 +155,7 @@
           "chapterIndex": 573
         }
       },
-      "why": "头像暂用 wiki 已有的盗一头像（不新画）。"
+      "why": "头像用 wiki 已有的怪盗基德形象（p_kaitou_kid.png，同一身白衣）：不能用盗一本人的脸，否则在「新一的童年冒险」篇之前单独显示的初代基德节点会泄露他是谁。不新画。"
     },
     {
       "id": "fix-rum",
@@ -177,7 +177,7 @@
         },
         "faction": "BLACK",
         "sub_faction": "BO_CORE",
-        "avatar": "avatars/p_kanenori_wakita.png",
+        "avatar": "avatars/silhouette.svg",
         "codename": "Rum",
         "is_default_display": false,
         "description": {
@@ -213,7 +213,7 @@
           }
         }
       },
-      "why": "wiki infobox 的 japanese-name 写的是「ラム」，「脇田 兼則」取自正文。头像暂与胁田共用。"
+      "why": "wiki infobox 的 japanese-name 写的是「ラム」，「脇田 兼則」取自正文。朗姆没有不泄露身份的 wiki 图（Rum 页面是指向胁田的剧透软重定向），头像用通用剪影：用胁田的脸会在 File 1066 前泄露身份。"
     },
     {
       "id": "fix-irish",

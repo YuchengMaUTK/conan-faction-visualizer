@@ -45,8 +45,8 @@ All checks passed!
 | high | moveEvent | 事件 evt-auto-e_kaitou_kid（JOIN ep76/ch156「怪盗基德首次登场」）改挂 e_kaito_kuroba / p_kaitou_kid<br>*正篇 File 156 / 动画 76 的基德是快斗（初代基德八年前已失踪），归到第二代基德。* | `fix-merge-kid:evt-auto-e_kaitou_kid` |
 | **low** | appearances | appearances.json：e_kaitou_kid 的出场列表并入 e_kaito_kuroba（并集）<br>*e_kaitou_kid 的出场列表来自 wiki「Kaitou Kid Appearances」，可能含初代基德（盗一）在回忆里的出场（例如动画 472–473），无法逐集区分，全部并入快斗；会让快斗的共同出场线略多。* | `fix-merge-kid:appearances` |
 | high | mergeEntity | 合并 e_kaitou_kid → e_kaito_kuroba：p_kaitou_kid 成为黑羽快斗的身份（第二代怪盗基德）；快斗本人身份在正篇首次露面（File 159 / 动画 76）前不显示；改挂事件 1 条，指向 e_kaitou_kid 的关系 0 条（原数据里没有） | `fix-merge-kid` |
-| high | addPersona | 黑羽盗一新增身份 p_toichi_kid「怪盗基德（初代）」，揭晓点：「新一的童年冒险」篇（Manga 570–573，动画 472–473）<br>*头像暂用 wiki 已有的盗一头像（不新画）。* | `fix-toichi-kid` |
-| high | addPersona | 胁田兼则新增身份 p_rum「朗姆」（代号 Rum），揭晓点：FBI 连续杀人事件（Manga 1061–1066，动画 1077–1079）；true_name.ja 由「ラム」改为「脇田 兼則」<br>*wiki infobox 的 japanese-name 写的是「ラム」，「脇田 兼則」取自正文。头像暂与胁田共用。* | `fix-rum` |
+| high | addPersona | 黑羽盗一新增身份 p_toichi_kid「怪盗基德（初代）」，揭晓点：「新一的童年冒险」篇（Manga 570–573，动画 472–473）<br>*头像用 wiki 已有的怪盗基德形象（p_kaitou_kid.png，同一身白衣）：不能用盗一本人的脸，否则在「新一的童年冒险」篇之前单独显示的初代基德节点会泄露他是谁。不新画。* | `fix-toichi-kid` |
+| high | addPersona | 胁田兼则新增身份 p_rum「朗姆」（代号 Rum），揭晓点：FBI 连续杀人事件（Manga 1061–1066，动画 1077–1079）；true_name.ja 由「ラム」改为「脇田 兼則」<br>*wiki infobox 的 japanese-name 写的是「ラム」，「脇田 兼則」取自正文。朗姆没有不泄露身份的 wiki 图（Rum 页面是指向胁田的剧透软重定向），头像用通用剪影：用胁田的脸会在 File 1066 前泄露身份。* | `fix-rum` |
 | high | addEntity | 新增 e_irish 爱尔兰（剧场版第13部，canon: movie）<br>*status=dead 需要 DEATH 事件：剧场版事件不设集数/话数（默认显示）。头像按现有脚本从 wiki 取 Irish Profile.jpg，取不到则用剪影。* | `fix-irish` |
 | high | addEntity | 新增 e_curacao 库拉索（剧场版第20部，canon: movie）<br>*同上。* | `fix-curacao` |
 | high | addEntities | 新增铃木家三人：e_shiro_suzuki 铃木史郎、e_tomoko_suzuki 铃木朋子、e_ayako_suzuki 铃木绫子<br>*首次登场、日文名取自各自 wiki infobox。sub_faction 沿用现有平民角色的 DETECTIVE 写法。* | `fix-suzuki` |

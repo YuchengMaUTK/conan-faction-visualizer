@@ -1,4 +1,5 @@
 import type { Entity, Faction, SubFaction, I18nName } from '../types';
+import { CODENAME_ZH } from './labels';
 
 /**
  * Search result: an Entity and all its Persona IDs.
@@ -8,76 +9,47 @@ export interface SearchResult {
   matched_persona_ids: string[];
 }
 
+/** Lower-case, spaces / middle dots removed: "工藤 新一" = "工藤新一", "james black" = "jamesblack". */
+function norm(v: string): string {
+  return v.toLowerCase().replace(/[\s·・\-_]/g, '');
+}
+
 /**
  * Check if any language field in an I18nName matches the query (case-insensitive).
  */
 function matchesI18nName(name: I18nName, query: string): boolean {
-  const lowerQuery = query.toLowerCase();
-  return Object.values(name).some(
-    (v) => typeof v === 'string' && v.toLowerCase().includes(lowerQuery)
-  );
+  const q = norm(query);
+  return Object.values(name).some((v) => typeof v === 'string' && norm(v).includes(q));
 }
 
 /**
- * Multi-language fuzzy search across Entities and their Personas.
+ * Multi-language fuzzy search across Entities and their Personas: Chinese / Japanese / English /
+ * romaji names, codenames (English and Chinese, e.g. "Rum" / "朗姆") and nicknames / aliases.
  *
- * Search logic:
- * 1. For each Entity, search in `true_name` all language fields (en, ja, ja_romaji, zh, etc.)
- * 2. For each Persona, search in `name` all language fields and `codename`
- * 3. Search in Entity's `nicknames` all language fields (if present)
- * 4. Case-insensitive matching
- * 5. When any Persona matches, return ALL persona_ids of that Entity
- *
- * Requirements: 3.6, 7.1, 7.2, 7.3
+ * Spoiler-safe: only the personas that actually matched are returned. A match on the entity's
+ * true name or a nickname returns the persona carrying that name (or the default persona),
+ * never the entity's other identities — so searching "胁田" does not light up 朗姆 before
+ * the reveal, and "降谷零" does not light up 安室透 / 波本.
  */
 export function search(entities: Entity[], query: string): SearchResult[] {
   if (!query || query.trim() === '') return [];
-
-  const lowerQuery = query.toLowerCase();
+  const q = query.trim();
   const results: SearchResult[] = [];
 
   for (const entity of entities) {
-    let matched = false;
-
-    // 1. Search in Entity's true_name
-    if (matchesI18nName(entity.true_name, lowerQuery)) {
-      matched = true;
+    const hit = new Set<string>();
+    for (const persona of entity.personas) {
+      if (matchesI18nName(persona.name, q)) hit.add(persona.persona_id);
+      const cn = persona.codename;
+      if (cn && (norm(cn).includes(norm(q)) || (CODENAME_ZH[cn] && norm(CODENAME_ZH[cn]).includes(norm(q))))) hit.add(persona.persona_id);
     }
-
-    // 2. Search in each Persona's name and codename
-    if (!matched) {
-      for (const persona of entity.personas) {
-        if (matchesI18nName(persona.name, lowerQuery)) {
-          matched = true;
-          break;
-        }
-        if (
-          persona.codename &&
-          persona.codename.toLowerCase().includes(lowerQuery)
-        ) {
-          matched = true;
-          break;
-        }
-      }
+    const trueNameHit = matchesI18nName(entity.true_name, q) || (entity.nicknames ?? []).some((n) => matchesI18nName(n, q));
+    if (trueNameHit && hit.size === 0) {
+      const same = entity.personas.filter((p) => p.name.en === entity.true_name.en || p.name.zh === entity.true_name.zh);
+      const target = same.length ? same : entity.personas.filter((p) => p.is_default_display);
+      for (const p of target) hit.add(p.persona_id);
     }
-
-    // 3. Search in Entity's nicknames
-    if (!matched && entity.nicknames) {
-      for (const nickname of entity.nicknames) {
-        if (matchesI18nName(nickname, lowerQuery)) {
-          matched = true;
-          break;
-        }
-      }
-    }
-
-    // 5. If matched, return ALL persona_ids of this Entity
-    if (matched) {
-      results.push({
-        entity_id: entity.entity_id,
-        matched_persona_ids: entity.personas.map((p) => p.persona_id),
-      });
-    }
+    if (hit.size) results.push({ entity_id: entity.entity_id, matched_persona_ids: [...hit] });
   }
 
   return results;

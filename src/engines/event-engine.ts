@@ -156,6 +156,10 @@ export function computeSnapshot(data: DataSet, timePoint: TimePoint): FactionSna
       status = statusFromEventType(event.type) ?? status;
     }
 
+    // Movie-only / Magic Kaito-only characters (entity.canon) are always shown, not gated by the
+    // main-series point; their own events carry no episode/chapter, so take the entity status.
+    if (status === null && entity.canon) status = entity.status === 'dead' ? 'DEAD' : 'ACTIVE';
+
     // No status-bearing event yet (none at all, or only PLOT) — entity hasn't appeared yet
     if (status === null) continue;
 

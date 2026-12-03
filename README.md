@@ -10,11 +10,16 @@ A comprehensive visualization tool for tracking character factions, relationship
 - **"Who is the mole?" opening**: in surface mode the BLACK personas of Akai, Furuya, Miyano Shiho and Hondou Hidemi are masked `?` cards; click to flip them, flip all to enter god view
 - **APTX-4869 capsule timeline**: pinned to the bottom of the screen, with a play button that steps through key events (adjustable speed), event captions and anime-episode / manga-chapter modes
 - **Spoiler guard**: "I've seen up to anime episode N / manga chapter M" (localStorage); later events, identity reveals (`Persona.revealedAt`) and links (`Link.revealedAt`) stay hidden
-- **Storyline view**: every main-line character as a line moving between a Justice band and an Organization band — infiltration, reveal, exposure, defection, death
+- **大事记 (events) panel**: a collapsible panel on the right of the graph listing key events by story arc; it follows the APTX pill (scrolls to the current point, later events greyed out), clicking an event moves the pill, and it can be narrowed to one person or one kind of event
+- **Everyone is on the map**: main characters as full nodes in their red/black zone, every other character as a small node on the outer ring of their zone
+- **Group chips**: 赤井一家, 警校组, 工藤家, 毛利家, 服部家·远山家, 黑羽家·怪盗基德, 少年侦探团, FBI, 公安, 黑衣组织核心 — one click highlights the group and pulls it together
+- **Relations encyclopedia**: ~300 relations (family, classmates, mentors, lovers, rivals …) sourced from the wiki with revision ids; clicking a person lists their family and friends and highlights every related line
+- **Search** by Chinese name, Japanese name, English / romaji, codename (Rum / 朗姆) or alias; spoiler-safe (an identity that is not revealed yet is never lit up)
+- **Movie-only (剧场版) and Magic Kaito-only (魔术快斗) characters** are always shown and badged; they are not gated by the main-series spoiler progress
 - **Character card**: flip between identities, key events, first appearance (episode and chapter); bottom sheet on mobile
 - **Co-appearance lines**: faint weighted lines computed in the browser from `public/appearances.json`, counted only up to the current point
 - **Shareable URLs**: view, mode, time point, filters, flips and selected person live in the query string
-- **Filters in a side drawer**, supporting characters behind a toggle, hover to spotlight neighbours and link labels
+- **Filters in a side drawer** (faction and every sub-faction, one shared label table), hover to spotlight neighbours and link labels
 
 ## 🚀 Live Demo
 
@@ -79,6 +84,12 @@ See `public/conan-data-schema.json` for the complete data schema.
 
 剧情数据来源于 Detective Conan World wiki，经整理改写。
 
+### 头像版权说明 / Image credits
+
+角色图片来自 Detective Conan World wiki，版权归青山刚昌 / 小学馆 / TMS 所有，本项目为非官方粉丝作品，非商业用途。
+
+Character images come from the Detective Conan World wiki; copyright belongs to Gosho Aoyama / Shogakukan / TMS. This is an unofficial, non-commercial fan project.
+
 ### Black Organization timeline pipeline (`scripts/bo-timeline/`)
 
 Re-runnable steps that turn the wiki's [Black Organization timeline](https://www.detectiveconanworld.com/wiki/Black_Organization_timeline) into reviewed candidate data:
@@ -121,7 +132,7 @@ Same MediaWiki client as the timeline pipeline (project User-Agent, ≤1 request
 ### Tech Stack
 
 - **Frontend**: React 18 + TypeScript
-- **Visualization**: d3-force + SVG (custom red/black layout), hand-drawn SVG storyline
+- **Visualization**: d3-force + SVG (custom red/black layout)
 - **Build Tool**: Vite
 - **State Management**: Zustand
 - **Testing**: Vitest + Testing Library + fast-check
@@ -136,7 +147,7 @@ src/
 │   ├── RedBlackApp.tsx  # Shell: header, URL state, playback, spoiler guard
 │   ├── RedBlackGraph.tsx # d3-force + SVG red/black graph (zones, masks, flips)
 │   ├── CapsuleTimeline.tsx # APTX-4869 capsule timeline with play button
-│   ├── StorylineView.tsx # Plan B storyline (Justice / Org bands)
+│   ├── EventsPanel.tsx   # 大事记: key events by arc, synced with the pill
 │   ├── PersonCard.tsx   # Character card (identities, key events)
 │   ├── FilterDrawer.tsx / SpoilerDialog.tsx
 │   └── ...
@@ -145,7 +156,7 @@ src/
 │   ├── event-engine.ts  # Snapshots at a time point
 │   ├── scene.ts         # Zones, middle band, masking, merging for the first screen
 │   ├── spoiler.ts       # Spoiler progress, Persona/Link revealedAt
-│   ├── storyline.ts     # Storyline lines and markers
+│   ├── labels.ts        # Faction / sub-faction / canon / relation labels (one table)
 │   ├── co-appearance.ts # Co-appearance counts up to a point
 │   ├── url-state.ts     # Shareable query-string state
 │   └── ...
