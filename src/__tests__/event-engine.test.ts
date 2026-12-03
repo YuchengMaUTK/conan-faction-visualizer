@@ -36,7 +36,7 @@ function makeData(events: CharacterEvent[]): DataSet {
 
 const statusOf = (data: DataSet, ep: number, entity: string) => {
   const s = computeSnapshot(data, { episodeIndex: ep });
-  return [...s.redFaction, ...s.blackFaction, ...s.otherFaction].find((c) => c.entity_id === entity)?.status;
+  return [...s.redFaction, ...s.blackFaction].find((c) => c.entity_id === entity)?.status;
 };
 
 describe('event-engine — PLOT and FAKE_DEATH', () => {
@@ -139,7 +139,7 @@ describe('event-engine — anime/manga order differs (mode-specific indices)', (
   const withMappings = (events: CharacterEvent[]) => ({ ...makeData(events), episodeChapterMappings: mappings });
   const chapterStatus = (data: DataSet, ch: number, entity: string) => {
     const s = computeSnapshot(data, { chapterIndex: ch });
-    return [...s.redFaction, ...s.blackFaction, ...s.otherFaction].find((c) => c.entity_id === entity)?.status;
+    return [...s.redFaction, ...s.blackFaction].find((c) => c.entity_id === entity)?.status;
   };
 
   it('ep128/ch13: uses the event chapter in chapter mode and the event episode in episode mode', () => {

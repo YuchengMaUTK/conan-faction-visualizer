@@ -69,11 +69,25 @@ export interface I18nName {
 // Entity 辅助类型
 // ============================================================
 
-/** 首次登场信息 */
+/** 首次登场不在正篇时的来源 */
+export type FirstAppearanceMedium = 'movie' | 'magic_kaito' | 'tv_special' | 'game';
+
+/**
+ * 首次登场信息（取自 wiki infobox 的 first-appearance）。
+ * - 正篇：manga_file / anime_episode
+ * - 首次登场在剧场版、《魔术快斗》、特别篇或游戏：medium + number（游戏用 title）；
+ *   之后在正篇出场的，同时记录正篇的首次话数 / 集数（如小田切敏郎只有 { medium: 'movie', number: 4 }）
+ * 该 entity 的第一条 JOIN 与这里的正篇编号一致；没有任何正篇编号时 JOIN 不设编号（始终显示）。
+ */
 export interface FirstAppearance {
-  /** 漫画话数（File 编号） */
+  medium?: FirstAppearanceMedium;
+  /** 剧场版第几部 / 《魔术快斗》第几话 / 特别篇第几部 */
+  number?: number;
+  /** 没有编号的来源（游戏）的标题 */
+  title?: string;
+  /** 正篇漫画话数（File 编号） */
   manga_file?: number;
-  /** 动画集数 */
+  /** 正篇动画集数 */
   anime_episode?: number;
 }
 
@@ -109,8 +123,8 @@ export interface Relative {
 // 阵营与子阵营
 // ============================================================
 
-/** 阵营（RED=正义方, BLACK=黑衣组织, OTHER=其他） */
-export type Faction = 'RED' | 'BLACK' | 'OTHER';
+/** 阵营（RED=正义方, BLACK=黑衣组织）。没有中立阵营：按观众当时的认知归入红或黑 */
+export type Faction = 'RED' | 'BLACK';
 
 /** 子阵营 */
 export type SubFaction =
@@ -127,6 +141,9 @@ export type SubFaction =
   | 'BO_CORE'
   | 'BO_OUTER'
   | 'MAGIC_KAITO'
+  | 'KAITOU_KID'
+  /** 组织研究员（宫野夫妇）：只能和 BLACK 搭配，画在黑区靠中线、虚线描边 */
+  | 'BO_RESEARCHER'
   | string;
 
 // ============================================================
@@ -153,6 +170,8 @@ export interface Persona {
   description?: I18nName;
   /** 该身份被揭晓属于此 Entity 的时间点（可选）。之前它作为独立人物显示，不合并、不能翻牌 */
   revealedAt?: RevealPoint;
+  /** 伪装身份：同一 Entity 另一阵营的真身揭晓后，合并节点进真身的阵营区，不算双面卧底（胁田兼则 → 朗姆） */
+  cover?: boolean;
   /** 该身份的存在本身就是秘密（如降谷零的公安身份）：revealedAt 之前完全不显示，连同它的关系 */
   hiddenUntilRevealed?: boolean;
 }
@@ -327,11 +346,10 @@ export interface CharacterState {
   currentEvent?: CharacterEvent;
 }
 
-/** 阵营快照（含三阵营） */
+/** 阵营快照（红、黑两阵营） */
 export interface FactionSnapshot {
   redFaction: CharacterState[];
   blackFaction: CharacterState[];
-  otherFaction: CharacterState[];
 }
 
 // ============================================================
@@ -348,6 +366,8 @@ export interface DataSet {
   storyArcs: StoryArc[];
   /** 人物群组（可选） */
   groups?: Group[];
+  /** 第三期主要人物名单（entity_id，可选）：大事记“主线”筛选只列这些人的首次登场 */
+  roster?: string[];
   metadata: {
     version: string;
     lastUpdated: string;

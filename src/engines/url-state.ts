@@ -6,7 +6,7 @@
  *   &g=g_akai_family   highlighted group (quick-access chip)
  *   &feed=1            大事记 (events) panel open
  *   &co=1              show co-appearance lines
- *   &off=OTHER,PSB     faction / sub-faction filters switched off
+ *   &off=BLACK,PSB     faction / sub-faction filters switched off
  *
  * Removed params from earlier versions are ignored: m= / flip= (surface/god switch),
  * v=story (the storyline page, replaced by the 大事记 panel), sup= (everyone is always drawn).

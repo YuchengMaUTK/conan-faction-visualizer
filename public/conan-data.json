@@ -504,7 +504,7 @@
         }
       ],
       "first_appearance": {
-        "manga_file": 1,
+        "manga_file": 2,
         "anime_episode": 1
       },
       "voice_actors": {
@@ -689,7 +689,7 @@
         }
       ],
       "first_appearance": {
-        "manga_file": 238,
+        "manga_file": 239,
         "anime_episode": 176
       },
       "voice_actors": {
@@ -724,7 +724,7 @@
             "ja_romaji": "Sharon Vin'yādo",
             "zh": "莎朗·温亚德"
           },
-          "faction": "OTHER",
+          "faction": "BLACK",
           "avatar": "avatars/p_sharon_vineyard.jpg",
           "is_default_display": false,
           "description": {
@@ -751,8 +751,8 @@
       "base_appearances": 54,
       "wiki_url": "https://www.detectiveconanworld.com/wiki/Jodie_Starling",
       "first_appearance": {
-        "manga_file": 230,
-        "anime_episode": 170
+        "manga_file": 270,
+        "anime_episode": 226
       },
       "voice_actors": {
         "ja": "一城みゆ希",
@@ -793,7 +793,7 @@
       "base_appearances": 137,
       "wiki_url": "https://www.detectiveconanworld.com/wiki/Miwako_Sato",
       "first_appearance": {
-        "manga_file": 180,
+        "manga_file": 190,
         "anime_episode": 130
       },
       "voice_actors": {
@@ -835,8 +835,8 @@
       "base_appearances": 583,
       "wiki_url": "https://www.detectiveconanworld.com/wiki/Wataru_Takagi",
       "first_appearance": {
-        "manga_file": 180,
-        "anime_episode": 130
+        "manga_file": 171,
+        "anime_episode": 66
       },
       "voice_actors": {
         "ja": "高木渉",
@@ -946,7 +946,11 @@
             "chapterIndex": 1008
           }
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 300,
+        "anime_episode": 219
+      }
     },
     {
       "entity_id": "e_rikumichi_kusuda",
@@ -973,7 +977,11 @@
           "avatar": "avatars/p_rikumichi_kusuda.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 595,
+        "anime_episode": 496
+      }
     },
     {
       "entity_id": "e_ethan_hondou",
@@ -1000,7 +1008,11 @@
           "avatar": "avatars/p_ethan_hondou.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 584,
+        "anime_episode": 485
+      }
     },
     {
       "entity_id": "e_ki_ichiro_numabuchi",
@@ -1027,7 +1039,11 @@
           "avatar": "avatars/p_ki_ichiro_numabuchi.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 187,
+        "anime_episode": 118
+      }
     },
     {
       "entity_id": "e_kanenori_wakita",
@@ -1049,14 +1065,15 @@
             "ja_romaji": "Wakita Kanenori",
             "zh": "胁田兼则"
           },
-          "faction": "OTHER",
+          "faction": "RED",
           "avatar": "avatars/p_kanenori_wakita.png",
           "is_default_display": true,
           "description": {
             "en": "Sushi chef at Iroha Sushi",
             "zh": "伊吕波寿司的厨师",
             "ja": "いろは寿司の板前"
-          }
+          },
+          "cover": true
         },
         {
           "persona_id": "p_rum",
@@ -1081,7 +1098,11 @@
             "chapterIndex": 1066
           }
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 607,
+        "anime_episode": 502
+      }
     },
     {
       "entity_id": "e_eisuke_hondou",
@@ -1108,7 +1129,11 @@
           "avatar": "avatars/p_eisuke_hondou.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 508,
+        "anime_episode": 429
+      }
     },
     {
       "entity_id": "e_yoshiaki_hara",
@@ -1136,7 +1161,11 @@
           "is_default_display": true
         }
       ],
-      "canon": "movie"
+      "canon": "movie",
+      "first_appearance": {
+        "medium": "movie",
+        "number": 5
+      }
     },
     {
       "entity_id": "e_masaaki_okakura",
@@ -1164,7 +1193,11 @@
           "is_default_display": true
         }
       ],
-      "canon": "movie"
+      "canon": "movie",
+      "first_appearance": {
+        "medium": "movie",
+        "number": 13
+      }
     },
     {
       "entity_id": "e_kate_lauren",
@@ -1191,7 +1224,11 @@
           "avatar": "avatars/p_kate_lauren.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "game",
+        "title": "The Great Deduction of Three People"
+      }
     },
     {
       "entity_id": "e_man_in_bar_black_organization",
@@ -1218,7 +1255,11 @@
           "avatar": "avatars/p_man_in_bar_black_organization.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "tv_special",
+        "number": 6
+      }
     },
     {
       "entity_id": "e_yusaku_kudo",
@@ -1245,7 +1286,11 @@
           "avatar": "avatars/p_yusaku_kudo.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 51,
+        "anime_episode": 43
+      }
     },
     {
       "entity_id": "e_atsushi_miyano",
@@ -1267,12 +1312,16 @@
             "ja_romaji": "Miyano Atsushi",
             "zh": "宫野厚司"
           },
-          "faction": "OTHER",
+          "faction": "BLACK",
           "sub_faction": "BO_RESEARCHER",
           "avatar": "avatars/p_atsushi_miyano.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 1011,
+        "anime_episode": 340
+      }
     },
     {
       "entity_id": "e_hiroshi_agasa",
@@ -1299,7 +1348,11 @@
           "avatar": "avatars/p_hiroshi_agasa.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 2,
+        "anime_episode": 1
+      }
     },
     {
       "entity_id": "e_toichi_kuroba",
@@ -1321,9 +1374,10 @@
             "ja_romaji": "Kuroba Tōichi",
             "zh": "黑羽盗一"
           },
-          "faction": "OTHER",
+          "faction": "RED",
           "avatar": "avatars/p_toichi_kuroba.jpg",
-          "is_default_display": true
+          "is_default_display": true,
+          "sub_faction": "MAGIC_KAITO"
         },
         {
           "persona_id": "p_toichi_kid",
@@ -1333,7 +1387,7 @@
             "ja_romaji": "Kaitō Kiddo",
             "zh": "怪盗基德（初代）"
           },
-          "faction": "OTHER",
+          "faction": "RED",
           "sub_faction": "KAITOU_KID",
           "avatar": "avatars/p_kaitou_kid.png",
           "codename": null,
@@ -1348,7 +1402,12 @@
             "chapterIndex": 573
           }
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "magic_kaito",
+        "number": 1,
+        "anime_episode": 219
+      }
     },
     {
       "entity_id": "e_suguru_itakura",
@@ -1375,7 +1434,11 @@
           "avatar": "avatars/p_suguru_itakura.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 377,
+        "anime_episode": 307
+      }
     },
     {
       "entity_id": "e_pisco",
@@ -1402,7 +1465,11 @@
           "avatar": "avatars/p_pisco.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 239,
+        "anime_episode": 176
+      }
     },
     {
       "entity_id": "e_hiromitsu_morofushi",
@@ -1495,7 +1562,11 @@
           "ja": "レオナ・ブッフホルツ"
         }
       ],
-      "canon": "movie"
+      "canon": "movie",
+      "first_appearance": {
+        "medium": "movie",
+        "number": 20
+      }
     },
     {
       "entity_id": "e_juzo_megure",
@@ -1522,7 +1593,11 @@
           "avatar": "avatars/p_juzo_megure.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 1,
+        "anime_episode": 1
+      }
     },
     {
       "entity_id": "e_ninzaburo_shiratori",
@@ -1549,7 +1624,12 @@
           "avatar": "avatars/p_ninzaburo_shiratori.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "movie",
+        "number": 1,
+        "manga_file": 209
+      }
     },
     {
       "entity_id": "e_kazunobu_chiba",
@@ -1576,7 +1656,11 @@
           "avatar": "avatars/p_kazunobu_chiba.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 269,
+        "anime_episode": 138
+      }
     },
     {
       "entity_id": "e_kiyonaga_matsumoto",
@@ -1603,7 +1687,11 @@
           "avatar": "avatars/p_kiyonaga_matsumoto.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 78,
+        "anime_episode": 18
+      }
     },
     {
       "entity_id": "e_hyoue_kuroda",
@@ -1630,7 +1718,11 @@
           "avatar": "avatars/p_hyoue_kuroda.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 913,
+        "anime_episode": 810
+      }
     },
     {
       "entity_id": "e_chosuke_takagi",
@@ -1657,7 +1749,11 @@
           "avatar": "avatars/p_chosuke_takagi.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 450,
+        "anime_episode": 390
+      }
     },
     {
       "entity_id": "e_manabu_fujimaki",
@@ -1684,7 +1780,11 @@
           "avatar": "avatars/p_manabu_fujimaki.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 404,
+        "anime_episode": 358
+      }
     },
     {
       "entity_id": "e_toshiro_odagiri",
@@ -1711,7 +1811,11 @@
           "avatar": "avatars/p_toshiro_odagiri.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "movie",
+        "number": 4
+      }
     },
     {
       "entity_id": "e_tadayoshi_uno",
@@ -1739,7 +1843,11 @@
           "is_default_display": true
         }
       ],
-      "canon": "movie"
+      "canon": "movie",
+      "first_appearance": {
+        "medium": "movie",
+        "number": 14
+      }
     },
     {
       "entity_id": "e_ginzo_nakamori",
@@ -1766,7 +1874,13 @@
           "avatar": "avatars/p_ginzo_nakamori.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "magic_kaito",
+        "number": 1,
+        "manga_file": 156,
+        "anime_episode": 76
+      }
     },
     {
       "entity_id": "e_shintaro_chaki",
@@ -1793,7 +1907,11 @@
           "avatar": "avatars/p_shintaro_chaki.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 156,
+        "anime_episode": 76
+      }
     },
     {
       "entity_id": "e_yumi_miyamoto",
@@ -1820,7 +1938,11 @@
           "avatar": "avatars/p_yumi_miyamoto.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 208,
+        "anime_episode": 146
+      }
     },
     {
       "entity_id": "e_naeko_miike",
@@ -1847,7 +1969,11 @@
           "avatar": "avatars/p_naeko_miike.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 741,
+        "anime_episode": 624
+      }
     },
     {
       "entity_id": "e_officer_numata",
@@ -1874,7 +2000,11 @@
           "avatar": "avatars/p_officer_numata.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 439,
+        "anime_episode": 350
+      }
     },
     {
       "entity_id": "e_inspector_hatori",
@@ -1901,7 +2031,11 @@
           "avatar": "avatars/p_inspector_hatori.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 1123,
+        "anime_episode": 1184
+      }
     },
     {
       "entity_id": "e_hachizo_onizuka",
@@ -1928,7 +2062,11 @@
           "avatar": "avatars/p_hachizo_onizuka.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 1135,
+        "anime_episode": 1029
+      }
     },
     {
       "entity_id": "e_officer_tome",
@@ -1955,7 +2093,10 @@
           "avatar": "avatars/p_officer_tome.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "anime_episode": 74
+      }
     },
     {
       "entity_id": "e_female_forensics_member",
@@ -1982,7 +2123,10 @@
           "avatar": "avatars/p_female_forensics_member.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "anime_episode": 184
+      }
     },
     {
       "entity_id": "e_toshio_moroboshi",
@@ -2010,7 +2154,11 @@
           "is_default_display": true
         }
       ],
-      "canon": "movie"
+      "canon": "movie",
+      "first_appearance": {
+        "medium": "movie",
+        "number": 6
+      }
     },
     {
       "entity_id": "e_detective_kobayashi",
@@ -2037,7 +2185,12 @@
           "avatar": "avatars/p_detective_kobayashi.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "movie",
+        "number": 3,
+        "anime_episode": 146
+      }
     },
     {
       "entity_id": "e_detective_yokoyama",
@@ -2064,7 +2217,12 @@
           "avatar": "avatars/p_detective_yokoyama.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "movie",
+        "number": 3,
+        "anime_episode": 147
+      }
     },
     {
       "entity_id": "e_detective_takikawa",
@@ -2091,7 +2249,11 @@
           "avatar": "avatars/p_detective_takikawa.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 404,
+        "anime_episode": 358
+      }
     },
     {
       "entity_id": "e_detective_nakamura",
@@ -2118,7 +2280,11 @@
           "avatar": "avatars/p_detective_nakamura.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 404,
+        "anime_episode": 358
+      }
     },
     {
       "entity_id": "e_detective_fukui",
@@ -2145,7 +2311,11 @@
           "avatar": "avatars/p_detective_fukui.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 404,
+        "anime_episode": 358
+      }
     },
     {
       "entity_id": "e_detective_kawanaka",
@@ -2172,7 +2342,11 @@
           "avatar": "avatars/p_detective_kawanaka.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 404,
+        "anime_episode": 358
+      }
     },
     {
       "entity_id": "e_detective_saitoh",
@@ -2199,7 +2373,11 @@
           "avatar": "avatars/p_detective_saitoh.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 404,
+        "anime_episode": 358
+      }
     },
     {
       "entity_id": "e_detective_horita",
@@ -2226,7 +2404,11 @@
           "avatar": "avatars/p_detective_horita.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 404,
+        "anime_episode": 358
+      }
     },
     {
       "entity_id": "e_detective_takano",
@@ -2253,7 +2435,11 @@
           "avatar": "avatars/p_detective_takano.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 404,
+        "anime_episode": 358
+      }
     },
     {
       "entity_id": "e_detective_sogawa",
@@ -2280,7 +2466,11 @@
           "avatar": "avatars/p_detective_sogawa.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 404,
+        "anime_episode": 358
+      }
     },
     {
       "entity_id": "e_detective_sugita",
@@ -2307,7 +2497,11 @@
           "avatar": "avatars/p_detective_sugita.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 404,
+        "anime_episode": 358
+      }
     },
     {
       "entity_id": "e_detective_okumura",
@@ -2334,7 +2528,11 @@
           "avatar": "avatars/p_detective_okumura.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 404,
+        "anime_episode": 358
+      }
     },
     {
       "entity_id": "e_detective_hirota",
@@ -2361,7 +2559,10 @@
           "avatar": "avatars/p_detective_hirota.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "anime_episode": 413
+      }
     },
     {
       "entity_id": "e_jinpei_matsuda",
@@ -2388,7 +2589,11 @@
           "avatar": "avatars/p_jinpei_matsuda.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 366,
+        "anime_episode": 301
+      }
     },
     {
       "entity_id": "e_kenji_hagiwara",
@@ -2415,7 +2620,11 @@
           "avatar": "avatars/p_kenji_hagiwara.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 1021,
+        "anime_episode": 304
+      }
     },
     {
       "entity_id": "e_masayoshi_sato",
@@ -2442,7 +2651,11 @@
           "avatar": "avatars/p_masayoshi_sato.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 267,
+        "anime_episode": 205
+      }
     },
     {
       "entity_id": "e_wataru_date",
@@ -2469,7 +2682,11 @@
           "avatar": "avatars/p_wataru_date.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 804,
+        "anime_episode": 681
+      }
     },
     {
       "entity_id": "e_superintendent_general_hakuba",
@@ -2496,7 +2713,11 @@
           "avatar": "avatars/p_superintendent_general_hakuba.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "magic_kaito",
+        "number": 15
+      }
     },
     {
       "entity_id": "e_inspector_yuminaga",
@@ -2523,7 +2744,11 @@
           "avatar": "avatars/p_inspector_yuminaga.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 394,
+        "anime_episode": 325
+      }
     },
     {
       "entity_id": "e_inspector_momose",
@@ -2550,7 +2775,11 @@
           "avatar": "avatars/p_inspector_momose.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 385,
+        "anime_episode": 312
+      }
     },
     {
       "entity_id": "e_yuya_kazami",
@@ -2577,7 +2806,12 @@
           "avatar": "avatars/p_yuya_kazami.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "movie",
+        "number": 20,
+        "manga_file": 998
+      }
     },
     {
       "entity_id": "e_detective_terashima",
@@ -2604,7 +2838,10 @@
           "avatar": "avatars/p_detective_terashima.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "anime_episode": 360
+      }
     },
     {
       "entity_id": "e_detective_kojima",
@@ -2631,7 +2868,12 @@
           "avatar": "avatars/p_detective_kojima.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "movie",
+        "number": 3,
+        "anime_episode": 146
+      }
     },
     {
       "entity_id": "e_detective_miyazaki",
@@ -2658,7 +2900,11 @@
           "avatar": "avatars/p_detective_miyazaki.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 404,
+        "anime_episode": 358
+      }
     },
     {
       "entity_id": "e_detective_tomokawa",
@@ -2685,7 +2931,10 @@
           "avatar": "avatars/p_detective_tomokawa.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "anime_episode": 150
+      }
     },
     {
       "entity_id": "e_detective_yama",
@@ -2712,7 +2961,10 @@
           "avatar": "avatars/p_detective_yama.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "anime_episode": 81
+      }
     },
     {
       "entity_id": "e_inspector_yuminaga_s_assistant",
@@ -2739,7 +2991,11 @@
           "avatar": "avatars/p_inspector_yuminaga_s_assistant.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 622,
+        "anime_episode": 509
+      }
     },
     {
       "entity_id": "e_heizo_hattori",
@@ -2766,7 +3022,11 @@
           "avatar": "avatars/p_heizo_hattori.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 93,
+        "anime_episode": 48
+      }
     },
     {
       "entity_id": "e_ginshiro_toyama",
@@ -2793,7 +3053,11 @@
           "avatar": "avatars/p_ginshiro_toyama.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 185,
+        "anime_episode": 118
+      }
     },
     {
       "entity_id": "e_goro_otaki",
@@ -2820,7 +3084,11 @@
           "avatar": "avatars/p_goro_otaki.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 187,
+        "anime_episode": 118
+      }
     },
     {
       "entity_id": "e_kansuke_yamato",
@@ -2847,7 +3115,11 @@
           "avatar": "avatars/p_kansuke_yamato.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 613,
+        "anime_episode": 516
+      }
     },
     {
       "entity_id": "e_yui_uehara",
@@ -2874,7 +3146,11 @@
           "avatar": "avatars/p_yui_uehara.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 613,
+        "anime_episode": 516
+      }
     },
     {
       "entity_id": "e_taka_aki_morofushi",
@@ -2901,7 +3177,11 @@
           "avatar": "avatars/p_taka_aki_morofushi.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 682,
+        "anime_episode": 558
+      }
     },
     {
       "entity_id": "e_jugo_yokomizo",
@@ -2928,7 +3208,11 @@
           "avatar": "avatars/p_jugo_yokomizo.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 348,
+        "anime_episode": 284
+      }
     },
     {
       "entity_id": "e_chihaya_hagiwara",
@@ -2955,7 +3239,11 @@
           "avatar": "avatars/p_chihaya_hagiwara.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 1073,
+        "anime_episode": 1038
+      }
     },
     {
       "entity_id": "e_kyohei_nishimura",
@@ -2982,7 +3270,11 @@
           "avatar": "avatars/p_kyohei_nishimura.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 216,
+        "anime_episode": 144
+      }
     },
     {
       "entity_id": "e_detective_tamura",
@@ -3009,7 +3301,11 @@
           "avatar": "avatars/p_detective_tamura.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 216,
+        "anime_episode": 144
+      }
     },
     {
       "entity_id": "e_fumimaro_ayanokoji",
@@ -3036,7 +3332,12 @@
           "avatar": "avatars/p_fumimaro_ayanokoji.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "movie",
+        "number": 7,
+        "manga_file": 1001
+      }
     },
     {
       "entity_id": "e_detective_kurumazaki",
@@ -3063,7 +3364,10 @@
           "avatar": "avatars/p_detective_kurumazaki.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "anime_episode": 694
+      }
     },
     {
       "entity_id": "e_sango_yokomizo",
@@ -3090,7 +3394,11 @@
           "avatar": "avatars/p_sango_yokomizo.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 59,
+        "anime_episode": 9
+      }
     },
     {
       "entity_id": "e_tomonori_ogawara",
@@ -3117,7 +3425,10 @@
           "avatar": "avatars/p_tomonori_ogawara.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "anime_episode": 718
+      }
     },
     {
       "entity_id": "e_detective_tsukumo",
@@ -3144,7 +3455,11 @@
           "avatar": "avatars/p_detective_tsukumo.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 1098,
+        "anime_episode": 1148
+      }
     },
     {
       "entity_id": "e_misao_yamamura",
@@ -3171,7 +3486,11 @@
           "avatar": "avatars/p_misao_yamamura.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 136,
+        "anime_episode": 96
+      }
     },
     {
       "entity_id": "e_tsuyoshi_shikatsuno",
@@ -3199,7 +3518,11 @@
           "is_default_display": true
         }
       ],
-      "canon": "movie"
+      "canon": "movie",
+      "first_appearance": {
+        "medium": "movie",
+        "number": 14
+      }
     },
     {
       "entity_id": "e_tamekichi_matsushiro",
@@ -3226,7 +3549,10 @@
           "avatar": "avatars/p_tamekichi_matsushiro.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "anime_episode": 349
+      }
     },
     {
       "entity_id": "e_shoji_terabayashi",
@@ -3253,7 +3579,11 @@
           "avatar": "avatars/p_shoji_terabayashi.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 219,
+        "anime_episode": 153
+      }
     },
     {
       "entity_id": "e_james_black",
@@ -3280,7 +3610,11 @@
           "avatar": "avatars/p_james_black.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 325,
+        "anime_episode": 258
+      }
     },
     {
       "entity_id": "e_andre_camel",
@@ -3307,7 +3641,11 @@
           "avatar": "avatars/p_andre_camel.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 599,
+        "anime_episode": 497
+      }
     },
     {
       "entity_id": "e_amanda_hughes",
@@ -3329,11 +3667,15 @@
             "ja_romaji": "Amanda Hyūzu",
             "zh": "阿曼达·休斯"
           },
-          "faction": "OTHER",
+          "faction": "RED",
           "avatar": "avatars/p_amanda_hughes.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 948,
+        "anime_episode": 861
+      }
     },
     {
       "entity_id": "e_tsutomu_akai",
@@ -3360,7 +3702,11 @@
           "avatar": "avatars/p_tsutomu_akai.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 974,
+        "anime_episode": 881
+      }
     },
     {
       "entity_id": "e_kaito_kuroba",
@@ -3382,7 +3728,7 @@
             "ja_romaji": "Kuroba Kaito",
             "zh": "黑羽快斗"
           },
-          "faction": "OTHER",
+          "faction": "RED",
           "sub_faction": "MAGIC_KAITO",
           "avatar": "avatars/p_kaito_kuroba.jpg",
           "is_default_display": true,
@@ -3400,7 +3746,7 @@
             "ja_romaji": "Kaitō Kiddo",
             "zh": "怪盗基德"
           },
-          "faction": "OTHER",
+          "faction": "RED",
           "sub_faction": "KAITOU_KID",
           "avatar": "avatars/p_kaitou_kid.png",
           "is_default_display": false,
@@ -3410,7 +3756,13 @@
             "ja": "二代目怪盗キッド"
           }
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "magic_kaito",
+        "number": 1,
+        "manga_file": 156,
+        "anime_episode": 76
+      }
     },
     {
       "entity_id": "e_ayumi_yoshida",
@@ -3437,7 +3789,11 @@
           "avatar": "avatars/p_ayumi_yoshida.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 17,
+        "anime_episode": 1
+      }
     },
     {
       "entity_id": "e_mitsuhiko_tsuburaya",
@@ -3464,7 +3820,11 @@
           "avatar": "avatars/p_mitsuhiko_tsuburaya.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 17,
+        "anime_episode": 1
+      }
     },
     {
       "entity_id": "e_genta_kojima",
@@ -3491,7 +3851,11 @@
           "avatar": "avatars/p_genta_kojima.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 17,
+        "anime_episode": 1
+      }
     },
     {
       "entity_id": "e_sonoko_suzuki",
@@ -3518,7 +3882,11 @@
           "avatar": "avatars/p_sonoko_suzuki.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 40,
+        "anime_episode": 6
+      }
     },
     {
       "entity_id": "e_eri_kisaki",
@@ -3545,7 +3913,11 @@
           "avatar": "avatars/p_eri_kisaki.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 105,
+        "anime_episode": 32
+      }
     },
     {
       "entity_id": "e_yukiko_kudo",
@@ -3572,7 +3944,11 @@
           "avatar": "avatars/p_yukiko_kudo.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 51,
+        "anime_episode": 43
+      }
     },
     {
       "entity_id": "e_kazuha_toyama",
@@ -3599,7 +3975,11 @@
           "avatar": "avatars/p_kazuha_toyama.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 185,
+        "anime_episode": 118
+      }
     },
     {
       "entity_id": "e_masumi_sera",
@@ -3626,7 +4006,11 @@
           "avatar": "avatars/p_masumi_sera.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 768,
+        "anime_episode": 646
+      }
     },
     {
       "entity_id": "e_rumi_wakasa",
@@ -3653,7 +4037,11 @@
           "avatar": "avatars/p_rumi_wakasa.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 966,
+        "anime_episode": 889
+      }
     },
     {
       "entity_id": "e_makoto_kyogoku",
@@ -3680,7 +4068,11 @@
           "avatar": "avatars/p_makoto_kyogoku.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 219,
+        "anime_episode": 153
+      }
     },
     {
       "entity_id": "e_yoko_okino",
@@ -3707,7 +4099,11 @@
           "avatar": "avatars/p_yoko_okino.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 6,
+        "anime_episode": 3
+      }
     },
     {
       "entity_id": "e_sumiko_kobayashi",
@@ -3734,7 +4130,11 @@
           "avatar": "avatars/p_sumiko_kobayashi.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 154,
+        "anime_episode": 112
+      }
     },
     {
       "entity_id": "e_jirokichi_suzuki",
@@ -3761,7 +4161,11 @@
           "avatar": "avatars/p_jirokichi_suzuki.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 453,
+        "anime_episode": 356
+      }
     },
     {
       "entity_id": "e_azusa_enomoto",
@@ -3788,7 +4192,11 @@
           "avatar": "avatars/p_azusa_enomoto.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 438,
+        "anime_episode": 207
+      }
     },
     {
       "entity_id": "e_shukichi_haneda",
@@ -3815,7 +4223,11 @@
           "avatar": "avatars/p_shukichi_haneda.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 847,
+        "anime_episode": 731
+      }
     },
     {
       "entity_id": "e_momiji_ooka",
@@ -3842,7 +4254,12 @@
           "avatar": "avatars/p_momiji_ooka.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "movie",
+        "number": 21,
+        "manga_file": 962
+      }
     },
     {
       "entity_id": "e_muga_iori",
@@ -3869,7 +4286,12 @@
           "avatar": "avatars/p_muga_iori.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "movie",
+        "number": 21,
+        "manga_file": 981
+      }
     },
     {
       "entity_id": "e_tomoaki_araide",
@@ -3896,7 +4318,11 @@
           "avatar": "avatars/p_tomoaki_araide.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 234,
+        "anime_episode": 170
+      }
     },
     {
       "entity_id": "e_sakurako_yonehara",
@@ -3923,7 +4349,11 @@
           "avatar": "avatars/p_sakurako_yonehara.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 781,
+        "anime_episode": 652
+      }
     },
     {
       "entity_id": "e_shizuka_hattori",
@@ -3950,7 +4380,11 @@
           "avatar": "avatars/p_shizuka_hattori.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 276,
+        "anime_episode": 220
+      }
     },
     {
       "entity_id": "e_mary_sera",
@@ -3977,7 +4411,11 @@
           "avatar": "avatars/p_mary_sera.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 875,
+        "anime_episode": 756
+      }
     },
     {
       "entity_id": "e_elena_miyano",
@@ -3999,12 +4437,16 @@
             "ja_romaji": "Miyano Erēna",
             "zh": "宫野艾莲娜"
           },
-          "faction": "OTHER",
+          "faction": "BLACK",
           "sub_faction": "BO_RESEARCHER",
           "avatar": "avatars/p_elena_miyano.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 398,
+        "anime_episode": 329
+      }
     },
     {
       "entity_id": "e_kohji_haneda",
@@ -4031,7 +4473,11 @@
           "avatar": "avatars/p_kohji_haneda.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 948,
+        "anime_episode": 861
+      }
     },
     {
       "entity_id": "e_mysterious_old_man_with_bird",
@@ -4058,7 +4504,11 @@
           "avatar": "avatars/p_mysterious_old_man_with_bird.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 1102,
+        "anime_episode": 1151
+      }
     },
     {
       "entity_id": "e_mysterious_old_man",
@@ -4085,7 +4535,11 @@
           "avatar": "avatars/p_mysterious_old_man.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 1090,
+        "anime_episode": 1136
+      }
     },
     {
       "entity_id": "e_mysterious_man_with_sunglasses",
@@ -4112,7 +4566,11 @@
           "avatar": "avatars/p_mysterious_man_with_sunglasses.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 1090,
+        "anime_episode": 1136
+      }
     },
     {
       "entity_id": "e_mysterious_old_woman",
@@ -4139,7 +4597,11 @@
           "avatar": "avatars/p_mysterious_old_woman.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 1126,
+        "anime_episode": 1204
+      }
     },
     {
       "entity_id": "e_ryusuke_higo",
@@ -4166,7 +4628,11 @@
           "avatar": "avatars/p_ryusuke_higo.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 344,
+        "anime_episode": 279
+      }
     },
     {
       "entity_id": "e_hideo_akagi",
@@ -4193,7 +4659,11 @@
           "avatar": "avatars/p_hideo_akagi.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "manga_file": 68,
+        "anime_episode": 10
+      }
     },
     {
       "entity_id": "e_aoko_nakamori",
@@ -4220,7 +4690,13 @@
           "avatar": "avatars/p_aoko_nakamori.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "magic_kaito",
+        "number": 1,
+        "manga_file": 159,
+        "anime_episode": 76
+      }
     },
     {
       "entity_id": "e_chikage_kuroba",
@@ -4243,11 +4719,16 @@
             "zh": "黑羽千影"
           },
           "faction": "RED",
-          "sub_faction": "DETECTIVE",
+          "sub_faction": "MAGIC_KAITO",
           "avatar": "avatars/p_chikage_kuroba.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "magic_kaito",
+        "number": 1,
+        "anime_episode": 627
+      }
     },
     {
       "entity_id": "e_midoriko_nakamori",
@@ -4274,7 +4755,11 @@
           "avatar": "avatars/p_midoriko_nakamori.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "magic_kaito",
+        "number": 37
+      }
     },
     {
       "entity_id": "e_konosuke_jii",
@@ -4301,7 +4786,13 @@
           "avatar": "avatars/p_konosuke_jii.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "magic_kaito",
+        "number": 1,
+        "manga_file": 456,
+        "anime_episode": 219
+      }
     },
     {
       "entity_id": "e_kaitou_corbeau",
@@ -4328,7 +4819,11 @@
           "avatar": "avatars/p_kaitou_corbeau.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "magic_kaito",
+        "number": 31
+      }
     },
     {
       "entity_id": "e_akako_koizumi",
@@ -4356,7 +4851,11 @@
           "is_default_display": true
         }
       ],
-      "canon": "magic_kaito"
+      "canon": "magic_kaito",
+      "first_appearance": {
+        "medium": "magic_kaito",
+        "number": 6
+      }
     },
     {
       "entity_id": "e_saguru_hakuba",
@@ -4383,7 +4882,13 @@
           "avatar": "avatars/p_saguru_hakuba.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "magic_kaito",
+        "number": 15,
+        "manga_file": 299,
+        "anime_episode": 219
+      }
     },
     {
       "entity_id": "e_keiko_momoi",
@@ -4410,7 +4915,12 @@
           "avatar": "avatars/p_keiko_momoi.jpg",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "magic_kaito",
+        "number": 1,
+        "anime_episode": 219
+      }
     },
     {
       "entity_id": "e_takahiro_sanada",
@@ -4437,7 +4947,12 @@
           "avatar": "avatars/p_takahiro_sanada.png",
           "is_default_display": true
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "movie",
+        "number": 16,
+        "manga_file": 887
+      }
     },
     {
       "entity_id": "e_chianti",
@@ -4628,7 +5143,11 @@
             "ja": "組織のメンバー（劇場版13）"
           }
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "movie",
+        "number": 13
+      }
     },
     {
       "entity_id": "e_curacao",
@@ -4663,7 +5182,11 @@
             "ja": "ラムの側近（劇場版20）"
           }
         }
-      ]
+      ],
+      "first_appearance": {
+        "medium": "movie",
+        "number": 20
+      }
     },
     {
       "entity_id": "e_shiro_suzuki",
@@ -4819,57 +5342,57 @@
       "id": "evt-001",
       "entity_id": "e_shinichi",
       "type": "JOIN",
+      "description": "工藤新一首次登场，在热带乐园被灌下APTX4869变小为柯南",
       "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "工藤新一首次登场，在热带乐园被灌下APTX4869变小为柯南"
+      "chapterIndex": 1
     },
     {
       "id": "evt-002",
       "entity_id": "e_ran",
       "type": "JOIN",
+      "description": "毛利兰首次登场",
       "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "毛利兰首次登场"
+      "chapterIndex": 1
     },
     {
       "id": "evt-003",
       "entity_id": "e_kogoro",
       "type": "JOIN",
+      "description": "毛利小五郎首次登场",
       "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "毛利小五郎首次登场"
+      "chapterIndex": 2
     },
     {
       "id": "evt-004",
       "entity_id": "e_gin",
       "type": "JOIN",
+      "description": "琴酒首次登场，在热带乐园给工藤新一灌下APTX4869",
       "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "琴酒首次登场，在热带乐园给工藤新一灌下APTX4869"
+      "chapterIndex": 1
     },
     {
       "id": "evt-005",
       "entity_id": "e_vodka",
       "type": "JOIN",
+      "description": "伏特加首次登场",
       "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "伏特加首次登场"
+      "chapterIndex": 1
     },
     {
       "id": "evt-006",
       "entity_id": "e_akemi",
       "type": "JOIN",
+      "description": "宫野明美首次登场",
       "episodeIndex": 13,
-      "chapterIndex": 13,
-      "description": "宫野明美首次登场"
+      "chapterIndex": 13
     },
     {
       "id": "evt-007",
       "entity_id": "e_heiji",
       "type": "JOIN",
+      "description": "服部平次首次登场",
       "episodeIndex": 48,
-      "chapterIndex": 92,
-      "description": "服部平次首次登场"
+      "chapterIndex": 92
     },
     {
       "id": "evt-008",
@@ -4884,59 +5407,59 @@
       "entity_id": "e_miyano_shiho",
       "persona_id": "p_haibara",
       "type": "JOIN",
+      "description": "灰原哀逃离组织，服下APTX4869变小后转学",
       "episodeIndex": 129,
-      "chapterIndex": 176,
-      "description": "灰原哀逃离组织，服下APTX4869变小后转学"
+      "chapterIndex": 176
     },
     {
       "id": "evt-010",
       "entity_id": "e_sato",
       "type": "JOIN",
+      "description": "佐藤美和子首次登场",
       "episodeIndex": 130,
-      "chapterIndex": 180,
-      "description": "佐藤美和子首次登场"
+      "chapterIndex": 190
     },
     {
       "id": "evt-011",
       "entity_id": "e_takagi",
       "type": "JOIN",
-      "episodeIndex": 130,
-      "chapterIndex": 180,
-      "description": "高木涉首次登场"
+      "description": "高木涉首次登场",
+      "episodeIndex": 66,
+      "chapterIndex": 171
     },
     {
       "id": "evt-012",
       "entity_id": "e_jodie",
       "type": "JOIN",
-      "episodeIndex": 170,
-      "chapterIndex": 230,
-      "description": "朱蒂老师首次登场"
+      "description": "朱蒂老师首次登场",
+      "episodeIndex": 226,
+      "chapterIndex": 270
     },
     {
       "id": "evt-013",
       "entity_id": "e_vermouth",
       "type": "JOIN",
+      "description": "贝尔摩德首次登场",
       "episodeIndex": 176,
-      "chapterIndex": 238,
-      "description": "贝尔摩德首次登场"
+      "chapterIndex": 239
     },
     {
       "id": "evt-014",
       "entity_id": "e_akai",
       "persona_id": "p_akai_fbi",
       "type": "JOIN",
+      "description": "赤井秀一首次登场",
       "episodeIndex": 230,
-      "chapterIndex": 287,
-      "description": "赤井秀一首次登场"
+      "chapterIndex": 287
     },
     {
       "id": "evt-015",
       "entity_id": "e_hondou",
       "persona_id": "p_kir",
       "type": "JOIN",
+      "description": "水无怜奈（Kir）首次登场",
       "episodeIndex": 425,
-      "chapterIndex": 499,
-      "description": "水无怜奈（Kir）首次登场"
+      "chapterIndex": 499
     },
     {
       "id": "evt-016",
@@ -4951,154 +5474,136 @@
       "id": "evt-017",
       "entity_id": "e_furuya",
       "type": "JOIN",
+      "description": "安室透（波本）首次登场",
       "episodeIndex": 667,
-      "chapterIndex": 793,
-      "description": "安室透（波本）首次登场"
+      "chapterIndex": 793
     },
     {
       "id": "evt-018",
       "entity_id": "e_furuya",
       "type": "EXPOSED",
       "episodeIndex": 783,
-      "chapterIndex": 898,
+      "chapterIndex": 897,
       "description": "降谷零的公安身份被揭露——绯色篇"
     },
     {
       "id": "evt-auto-e_renya_karasuma",
       "entity_id": "e_renya_karasuma",
       "type": "JOIN",
+      "description": "乌丸莲耶首次登场",
       "episodeIndex": 219,
-      "chapterIndex": 300,
-      "description": "乌丸莲耶首次登场"
+      "chapterIndex": 300
     },
     {
       "id": "evt-auto-e_rikumichi_kusuda",
       "entity_id": "e_rikumichi_kusuda",
       "type": "JOIN",
+      "description": "楠田陆道首次登场",
       "episodeIndex": 496,
-      "chapterIndex": 595,
-      "description": "楠田陆道首次登场"
+      "chapterIndex": 595
     },
     {
       "id": "evt-auto-e_ethan_hondou",
       "entity_id": "e_ethan_hondou",
       "type": "JOIN",
+      "description": "本堂伊森首次登场",
       "episodeIndex": 485,
-      "chapterIndex": 584,
-      "description": "本堂伊森首次登场"
+      "chapterIndex": 584
     },
     {
       "id": "evt-auto-e_ki_ichiro_numabuchi",
       "entity_id": "e_ki_ichiro_numabuchi",
       "type": "JOIN",
+      "description": "沼渊己一郎首次登场",
       "episodeIndex": 118,
-      "chapterIndex": 187,
-      "description": "沼渊己一郎首次登场"
+      "chapterIndex": 187
     },
     {
       "id": "evt-auto-e_kanenori_wakita",
       "entity_id": "e_kanenori_wakita",
       "type": "JOIN",
+      "description": "胁田兼则首次登场",
       "episodeIndex": 502,
-      "chapterIndex": 607,
-      "description": "胁田兼则首次登场"
+      "chapterIndex": 607
     },
     {
       "id": "evt-auto-e_eisuke_hondou",
       "entity_id": "e_eisuke_hondou",
       "type": "JOIN",
+      "description": "本堂瑛祐首次登场",
       "episodeIndex": 429,
-      "chapterIndex": 508,
-      "description": "本堂瑛祐首次登场"
+      "chapterIndex": 508
     },
     {
       "id": "evt-auto-e_yoshiaki_hara",
       "entity_id": "e_yoshiaki_hara",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "原佳明首次登场"
+      "description": "原佳明首次登场（剧场版第 5 部）"
     },
     {
       "id": "evt-auto-e_masaaki_okakura",
       "entity_id": "e_masaaki_okakura",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "岡倉政明首次登场"
+      "description": "冈仓政明首次登场（剧场版第 13 部）"
     },
     {
       "id": "evt-auto-e_kate_lauren",
       "entity_id": "e_kate_lauren",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "凯特·劳伦首次登场"
+      "description": "凯特·劳伦首次登场（游戏《The Great Deduction of Three People》）"
     },
     {
       "id": "evt-auto-e_man_in_bar_black_organization",
       "entity_id": "e_man_in_bar_black_organization",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "酒吧里的男人（黑衣组织）首次登场"
+      "description": "酒吧里的男人（黑衣组织）首次登场（TV 特别篇第 6 部）"
     },
     {
       "id": "evt-auto-e_yusaku_kudo",
       "entity_id": "e_yusaku_kudo",
       "type": "JOIN",
+      "description": "工藤优作首次登场",
       "episodeIndex": 43,
-      "chapterIndex": 51,
-      "description": "工藤优作首次登场"
+      "chapterIndex": 51
     },
     {
       "id": "evt-auto-e_atsushi_miyano",
       "entity_id": "e_atsushi_miyano",
       "type": "JOIN",
+      "description": "宫野厚司首次登场",
       "episodeIndex": 340,
-      "chapterIndex": 1011,
-      "description": "宫野厚司首次登场"
+      "chapterIndex": 1011
     },
     {
       "id": "evt-auto-e_hiroshi_agasa",
       "entity_id": "e_hiroshi_agasa",
       "type": "JOIN",
+      "description": "阿笠博士首次登场",
       "episodeIndex": 1,
-      "chapterIndex": 2,
-      "description": "阿笠博士首次登场"
+      "chapterIndex": 2
     },
     {
       "id": "evt-auto-e_toichi_kuroba",
       "entity_id": "e_toichi_kuroba",
       "type": "JOIN",
-      "episodeIndex": 219,
-      "chapterIndex": 1,
-      "description": "黒羽盗一首次登场"
-    },
-    {
-      "id": "evt-auto-e_kaitou_kid",
-      "entity_id": "e_kaito_kuroba",
-      "type": "JOIN",
-      "episodeIndex": 76,
-      "chapterIndex": 156,
-      "description": "怪盗基德首次登场",
-      "persona_id": "p_kaitou_kid"
+      "description": "黑羽盗一首次登场",
+      "episodeIndex": 219
     },
     {
       "id": "evt-auto-e_suguru_itakura",
       "entity_id": "e_suguru_itakura",
       "type": "JOIN",
+      "description": "板仓卓首次登场",
       "episodeIndex": 307,
-      "chapterIndex": 377,
-      "description": "板倉卓首次登场"
+      "chapterIndex": 377
     },
     {
       "id": "evt-auto-e_pisco",
       "entity_id": "e_pisco",
       "type": "JOIN",
+      "description": "皮斯科首次登场",
       "episodeIndex": 176,
-      "chapterIndex": 239,
-      "description": "皮斯科首次登场"
+      "chapterIndex": 239
     },
     {
       "id": "evt-auto-e_hiromitsu_morofushi",
@@ -5113,923 +5618,877 @@
       "id": "evt-auto-e_riesling",
       "entity_id": "e_riesling",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "雷司令首次登场"
+      "description": "雷司令首次登场（剧场版第 20 部）"
     },
     {
       "id": "evt-auto-e_juzo_megure",
       "entity_id": "e_juzo_megure",
       "type": "JOIN",
+      "description": "目暮十三首次登场",
       "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "目暮十三首次登场"
+      "chapterIndex": 1
     },
     {
       "id": "evt-auto-e_ninzaburo_shiratori",
       "entity_id": "e_ninzaburo_shiratori",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 209,
-      "description": "白鸟任三郎首次登场"
+      "description": "白鸟任三郎首次登场",
+      "chapterIndex": 209
     },
     {
       "id": "evt-auto-e_kazunobu_chiba",
       "entity_id": "e_kazunobu_chiba",
       "type": "JOIN",
+      "description": "千叶和伸首次登场",
       "episodeIndex": 138,
-      "chapterIndex": 269,
-      "description": "千叶和伸首次登场"
+      "chapterIndex": 269
     },
     {
       "id": "evt-auto-e_kiyonaga_matsumoto",
       "entity_id": "e_kiyonaga_matsumoto",
       "type": "JOIN",
+      "description": "松本清长首次登场",
       "episodeIndex": 18,
-      "chapterIndex": 78,
-      "description": "松本清长首次登场"
+      "chapterIndex": 78
     },
     {
       "id": "evt-auto-e_hyoue_kuroda",
       "entity_id": "e_hyoue_kuroda",
       "type": "JOIN",
+      "description": "黑田兵卫首次登场",
       "episodeIndex": 810,
-      "chapterIndex": 913,
-      "description": "黒田兵卫首次登场"
+      "chapterIndex": 913
     },
     {
       "id": "evt-auto-e_chosuke_takagi",
       "entity_id": "e_chosuke_takagi",
       "type": "JOIN",
+      "description": "高木长介首次登场",
       "episodeIndex": 390,
-      "chapterIndex": 450,
-      "description": "高木长介首次登场"
+      "chapterIndex": 450
     },
     {
       "id": "evt-auto-e_manabu_fujimaki",
       "entity_id": "e_manabu_fujimaki",
       "type": "JOIN",
+      "description": "藤卷学首次登场",
       "episodeIndex": 358,
-      "chapterIndex": 404,
-      "description": "藤巻学首次登场"
+      "chapterIndex": 404
     },
     {
       "id": "evt-auto-e_toshiro_odagiri",
       "entity_id": "e_toshiro_odagiri",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "小田切敏郎首次登场"
+      "description": "小田切敏郎首次登场（剧场版第 4 部）"
     },
     {
       "id": "evt-auto-e_tadayoshi_uno",
       "entity_id": "e_tadayoshi_uno",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "宇野忠义首次登场"
+      "description": "宇野忠义首次登场（剧场版第 14 部）"
     },
     {
       "id": "evt-auto-e_ginzo_nakamori",
       "entity_id": "e_ginzo_nakamori",
       "type": "JOIN",
+      "description": "中森银三首次登场",
       "episodeIndex": 76,
-      "chapterIndex": 156,
-      "description": "中森银三首次登场"
+      "chapterIndex": 156
     },
     {
       "id": "evt-auto-e_shintaro_chaki",
       "entity_id": "e_shintaro_chaki",
       "type": "JOIN",
+      "description": "茶木神太郎首次登场",
       "episodeIndex": 76,
-      "chapterIndex": 156,
-      "description": "茶木神太郎首次登场"
+      "chapterIndex": 156
     },
     {
       "id": "evt-auto-e_yumi_miyamoto",
       "entity_id": "e_yumi_miyamoto",
       "type": "JOIN",
+      "description": "宫本由美首次登场",
       "episodeIndex": 146,
-      "chapterIndex": 208,
-      "description": "宫本由美首次登场"
+      "chapterIndex": 208
     },
     {
       "id": "evt-auto-e_naeko_miike",
       "entity_id": "e_naeko_miike",
       "type": "JOIN",
+      "description": "三池苗子首次登场",
       "episodeIndex": 624,
-      "chapterIndex": 741,
-      "description": "三池苗子首次登场"
+      "chapterIndex": 741
     },
     {
       "id": "evt-auto-e_officer_numata",
       "entity_id": "e_officer_numata",
       "type": "JOIN",
+      "description": "沼田首次登场",
       "episodeIndex": 350,
-      "chapterIndex": 439,
-      "description": "沼田首次登场"
+      "chapterIndex": 439
     },
     {
       "id": "evt-auto-e_inspector_hatori",
       "entity_id": "e_inspector_hatori",
       "type": "JOIN",
+      "description": "羽鸟首次登场",
       "episodeIndex": 1184,
-      "chapterIndex": 1123,
-      "description": "羽鸟首次登场"
+      "chapterIndex": 1123
     },
     {
       "id": "evt-auto-e_hachizo_onizuka",
       "entity_id": "e_hachizo_onizuka",
       "type": "JOIN",
+      "description": "鬼冢八藏首次登场",
       "episodeIndex": 1029,
-      "chapterIndex": 1135,
-      "description": "鬼冢八蔵首次登场"
+      "chapterIndex": 1135
     },
     {
       "id": "evt-auto-e_officer_tome",
       "entity_id": "e_officer_tome",
       "type": "JOIN",
-      "episodeIndex": 3,
-      "chapterIndex": 1,
-      "description": "托梅巡警首次登场"
+      "description": "托梅巡警首次登场",
+      "episodeIndex": 74
     },
     {
       "id": "evt-auto-e_female_forensics_member",
       "entity_id": "e_female_forensics_member",
       "type": "JOIN",
-      "episodeIndex": 184,
-      "chapterIndex": 1,
-      "description": "女性鑑識員首次登场"
+      "description": "女性鉴识员首次登场",
+      "episodeIndex": 184
     },
     {
       "id": "evt-auto-e_toshio_moroboshi",
       "entity_id": "e_toshio_moroboshi",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "諸星登志夫首次登场"
+      "description": "诸星登志夫首次登场（剧场版第 6 部）"
     },
     {
       "id": "evt-auto-e_detective_kobayashi",
       "entity_id": "e_detective_kobayashi",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "小林首次登场"
+      "description": "小林首次登场",
+      "episodeIndex": 146
     },
     {
       "id": "evt-auto-e_detective_yokoyama",
       "entity_id": "e_detective_yokoyama",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "横山首次登场"
+      "description": "横山首次登场",
+      "episodeIndex": 147
     },
     {
       "id": "evt-auto-e_detective_takikawa",
       "entity_id": "e_detective_takikawa",
       "type": "JOIN",
+      "description": "泷川首次登场",
       "episodeIndex": 358,
-      "chapterIndex": 404,
-      "description": "滝川首次登场"
+      "chapterIndex": 404
     },
     {
       "id": "evt-auto-e_detective_nakamura",
       "entity_id": "e_detective_nakamura",
       "type": "JOIN",
+      "description": "中村首次登场",
       "episodeIndex": 358,
-      "chapterIndex": 404,
-      "description": "中村首次登场"
+      "chapterIndex": 404
     },
     {
       "id": "evt-auto-e_detective_fukui",
       "entity_id": "e_detective_fukui",
       "type": "JOIN",
+      "description": "福井首次登场",
       "episodeIndex": 358,
-      "chapterIndex": 404,
-      "description": "福井首次登场"
+      "chapterIndex": 404
     },
     {
       "id": "evt-auto-e_detective_kawanaka",
       "entity_id": "e_detective_kawanaka",
       "type": "JOIN",
+      "description": "川中首次登场",
       "episodeIndex": 358,
-      "chapterIndex": 404,
-      "description": "川中首次登场"
+      "chapterIndex": 404
     },
     {
       "id": "evt-auto-e_detective_saitoh",
       "entity_id": "e_detective_saitoh",
       "type": "JOIN",
+      "description": "齐藤首次登场",
       "episodeIndex": 358,
-      "chapterIndex": 404,
-      "description": "斉藤首次登场"
+      "chapterIndex": 404
     },
     {
       "id": "evt-auto-e_detective_horita",
       "entity_id": "e_detective_horita",
       "type": "JOIN",
+      "description": "堀田首次登场",
       "episodeIndex": 358,
-      "chapterIndex": 404,
-      "description": "堀田首次登场"
+      "chapterIndex": 404
     },
     {
       "id": "evt-auto-e_detective_takano",
       "entity_id": "e_detective_takano",
       "type": "JOIN",
+      "description": "高野首次登场",
       "episodeIndex": 358,
-      "chapterIndex": 404,
-      "description": "高野首次登场"
+      "chapterIndex": 404
     },
     {
       "id": "evt-auto-e_detective_sogawa",
       "entity_id": "e_detective_sogawa",
       "type": "JOIN",
+      "description": "十川首次登场",
       "episodeIndex": 358,
-      "chapterIndex": 404,
-      "description": "十川首次登场"
+      "chapterIndex": 404
     },
     {
       "id": "evt-auto-e_detective_sugita",
       "entity_id": "e_detective_sugita",
       "type": "JOIN",
+      "description": "杉田首次登场",
       "episodeIndex": 358,
-      "chapterIndex": 404,
-      "description": "杉田首次登场"
+      "chapterIndex": 404
     },
     {
       "id": "evt-auto-e_detective_okumura",
       "entity_id": "e_detective_okumura",
       "type": "JOIN",
+      "description": "奥村首次登场",
       "episodeIndex": 358,
-      "chapterIndex": 404,
-      "description": "奥村首次登场"
+      "chapterIndex": 404
     },
     {
       "id": "evt-auto-e_detective_hirota",
       "entity_id": "e_detective_hirota",
       "type": "JOIN",
-      "episodeIndex": 413,
-      "chapterIndex": 1,
-      "description": "広田首次登场"
+      "description": "广田首次登场",
+      "episodeIndex": 413
     },
     {
       "id": "evt-auto-e_jinpei_matsuda",
       "entity_id": "e_jinpei_matsuda",
       "type": "JOIN",
+      "description": "松田阵平首次登场",
       "episodeIndex": 301,
-      "chapterIndex": 366,
-      "description": "松田阵平首次登场"
+      "chapterIndex": 366
     },
     {
       "id": "evt-auto-e_kenji_hagiwara",
       "entity_id": "e_kenji_hagiwara",
       "type": "JOIN",
+      "description": "萩原研二首次登场",
       "episodeIndex": 304,
-      "chapterIndex": 1021,
-      "description": "萩原研二首次登场"
+      "chapterIndex": 1021
     },
     {
       "id": "evt-auto-e_masayoshi_sato",
       "entity_id": "e_masayoshi_sato",
       "type": "JOIN",
+      "description": "佐藤正义首次登场",
       "episodeIndex": 205,
-      "chapterIndex": 267,
-      "description": "佐藤正义首次登场"
+      "chapterIndex": 267
     },
     {
       "id": "evt-auto-e_wataru_date",
       "entity_id": "e_wataru_date",
       "type": "JOIN",
+      "description": "伊达航首次登场",
       "episodeIndex": 681,
-      "chapterIndex": 804,
-      "description": "伊达航首次登场"
+      "chapterIndex": 804
     },
     {
       "id": "evt-auto-e_superintendent_general_hakuba",
       "entity_id": "e_superintendent_general_hakuba",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "白马首次登场"
+      "description": "白马首次登场（《魔术快斗》第 15 话）"
     },
     {
       "id": "evt-auto-e_inspector_yuminaga",
       "entity_id": "e_inspector_yuminaga",
       "type": "JOIN",
+      "description": "弓长首次登场",
       "episodeIndex": 325,
-      "chapterIndex": 394,
-      "description": "弓长首次登场"
+      "chapterIndex": 394
     },
     {
       "id": "evt-auto-e_inspector_momose",
       "entity_id": "e_inspector_momose",
       "type": "JOIN",
+      "description": "百濑警部首次登场",
       "episodeIndex": 312,
-      "chapterIndex": 1,
-      "description": "百濑警部首次登场"
+      "chapterIndex": 385
     },
     {
       "id": "evt-auto-e_yuya_kazami",
       "entity_id": "e_yuya_kazami",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 998,
-      "description": "风見裕也首次登场"
+      "description": "风见裕也首次登场",
+      "chapterIndex": 998
     },
     {
       "id": "evt-auto-e_detective_terashima",
       "entity_id": "e_detective_terashima",
       "type": "JOIN",
-      "episodeIndex": 360,
-      "chapterIndex": 1,
-      "description": "寺岛首次登场"
+      "description": "寺岛首次登场",
+      "episodeIndex": 360
     },
     {
       "id": "evt-auto-e_detective_kojima",
       "entity_id": "e_detective_kojima",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "小岛首次登场"
+      "description": "小岛首次登场",
+      "episodeIndex": 146
     },
     {
       "id": "evt-auto-e_detective_miyazaki",
       "entity_id": "e_detective_miyazaki",
       "type": "JOIN",
+      "description": "宫崎首次登场",
       "episodeIndex": 358,
-      "chapterIndex": 404,
-      "description": "宫崎首次登场"
+      "chapterIndex": 404
     },
     {
       "id": "evt-auto-e_detective_tomokawa",
       "entity_id": "e_detective_tomokawa",
       "type": "JOIN",
-      "episodeIndex": 150,
-      "chapterIndex": 1,
-      "description": "友川首次登场"
+      "description": "友川首次登场",
+      "episodeIndex": 150
     },
     {
       "id": "evt-auto-e_detective_yama",
       "entity_id": "e_detective_yama",
       "type": "JOIN",
-      "episodeIndex": 81,
-      "chapterIndex": 1,
-      "description": "山首次登场"
+      "description": "山首次登场",
+      "episodeIndex": 81
     },
     {
       "id": "evt-auto-e_inspector_yuminaga_s_assistant",
       "entity_id": "e_inspector_yuminaga_s_assistant",
       "type": "JOIN",
+      "description": "弓长警部的助手首次登场",
       "episodeIndex": 509,
-      "chapterIndex": 622,
-      "description": "弓长警部の副首次登场"
+      "chapterIndex": 622
     },
     {
       "id": "evt-auto-e_heizo_hattori",
       "entity_id": "e_heizo_hattori",
       "type": "JOIN",
+      "description": "服部平藏首次登场",
       "episodeIndex": 48,
-      "chapterIndex": 93,
-      "description": "服部平蔵首次登场"
+      "chapterIndex": 93
     },
     {
       "id": "evt-auto-e_ginshiro_toyama",
       "entity_id": "e_ginshiro_toyama",
       "type": "JOIN",
+      "description": "远山银司郎首次登场",
       "episodeIndex": 118,
-      "chapterIndex": 185,
-      "description": "远山银司郎首次登场"
+      "chapterIndex": 185
     },
     {
       "id": "evt-auto-e_goro_otaki",
       "entity_id": "e_goro_otaki",
       "type": "JOIN",
+      "description": "大泷悟郎首次登场",
       "episodeIndex": 118,
-      "chapterIndex": 187,
-      "description": "大泷悟郎首次登场"
+      "chapterIndex": 187
     },
     {
       "id": "evt-auto-e_kansuke_yamato",
       "entity_id": "e_kansuke_yamato",
       "type": "JOIN",
+      "description": "大和敢助首次登场",
       "episodeIndex": 516,
-      "chapterIndex": 613,
-      "description": "大和敢助首次登场"
+      "chapterIndex": 613
     },
     {
       "id": "evt-auto-e_yui_uehara",
       "entity_id": "e_yui_uehara",
       "type": "JOIN",
+      "description": "上原由衣首次登场",
       "episodeIndex": 516,
-      "chapterIndex": 613,
-      "description": "上原由衣首次登场"
+      "chapterIndex": 613
     },
     {
       "id": "evt-auto-e_taka_aki_morofushi",
       "entity_id": "e_taka_aki_morofushi",
       "type": "JOIN",
+      "description": "诸伏高明首次登场",
       "episodeIndex": 558,
-      "chapterIndex": 682,
-      "description": "诸伏高明首次登场"
+      "chapterIndex": 682
     },
     {
       "id": "evt-auto-e_jugo_yokomizo",
       "entity_id": "e_jugo_yokomizo",
       "type": "JOIN",
+      "description": "横沟重悟首次登场",
       "episodeIndex": 284,
-      "chapterIndex": 348,
-      "description": "横溝重悟首次登场"
+      "chapterIndex": 348
     },
     {
       "id": "evt-auto-e_chihaya_hagiwara",
       "entity_id": "e_chihaya_hagiwara",
       "type": "JOIN",
-      "episodeIndex": 1029,
-      "chapterIndex": 1073,
-      "description": "萩原千速首次登场"
+      "description": "萩原千速首次登场",
+      "episodeIndex": 1038,
+      "chapterIndex": 1073
     },
     {
       "id": "evt-auto-e_kyohei_nishimura",
       "entity_id": "e_kyohei_nishimura",
       "type": "JOIN",
+      "description": "西村京兵首次登场",
       "episodeIndex": 144,
-      "chapterIndex": 216,
-      "description": "西村京兵首次登场"
+      "chapterIndex": 216
     },
     {
       "id": "evt-auto-e_detective_tamura",
       "entity_id": "e_detective_tamura",
       "type": "JOIN",
+      "description": "田村首次登场",
       "episodeIndex": 144,
-      "chapterIndex": 216,
-      "description": "田村首次登场"
+      "chapterIndex": 216
     },
     {
       "id": "evt-auto-e_fumimaro_ayanokoji",
       "entity_id": "e_fumimaro_ayanokoji",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1001,
-      "description": "綾小路文麿首次登场"
+      "description": "绫小路文麿首次登场",
+      "chapterIndex": 1001
     },
     {
       "id": "evt-auto-e_detective_kurumazaki",
       "entity_id": "e_detective_kurumazaki",
       "type": "JOIN",
-      "episodeIndex": 694,
-      "chapterIndex": 1,
-      "description": "车折首次登场"
+      "description": "车折首次登场",
+      "episodeIndex": 694
     },
     {
       "id": "evt-auto-e_sango_yokomizo",
       "entity_id": "e_sango_yokomizo",
       "type": "JOIN",
+      "description": "横沟参悟首次登场",
       "episodeIndex": 9,
-      "chapterIndex": 59,
-      "description": "横沟参悟首次登场"
+      "chapterIndex": 59
     },
     {
       "id": "evt-auto-e_tomonori_ogawara",
       "entity_id": "e_tomonori_ogawara",
       "type": "JOIN",
-      "episodeIndex": 718,
-      "chapterIndex": 1,
-      "description": "大河原倫徳首次登场"
+      "description": "大河原伦德首次登场",
+      "episodeIndex": 718
     },
     {
       "id": "evt-auto-e_detective_tsukumo",
       "entity_id": "e_detective_tsukumo",
       "type": "JOIN",
+      "description": "九十九首次登场",
       "episodeIndex": 1148,
-      "chapterIndex": 1098,
-      "description": "九十九首次登场"
+      "chapterIndex": 1098
     },
     {
       "id": "evt-auto-e_misao_yamamura",
       "entity_id": "e_misao_yamamura",
       "type": "JOIN",
+      "description": "山村操首次登场",
       "episodeIndex": 96,
-      "chapterIndex": 136,
-      "description": "山村操首次登场"
+      "chapterIndex": 136
     },
     {
       "id": "evt-auto-e_tsuyoshi_shikatsuno",
       "entity_id": "e_tsuyoshi_shikatsuno",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "鹿角刚士首次登场"
+      "description": "鹿角刚士首次登场（剧场版第 14 部）"
     },
     {
       "id": "evt-auto-e_tamekichi_matsushiro",
       "entity_id": "e_tamekichi_matsushiro",
       "type": "JOIN",
-      "episodeIndex": 349,
-      "chapterIndex": 1,
-      "description": "松代為吉首次登场"
+      "description": "松代为吉首次登场",
+      "episodeIndex": 349
     },
     {
       "id": "evt-auto-e_shoji_terabayashi",
       "entity_id": "e_shoji_terabayashi",
       "type": "JOIN",
+      "description": "寺林省二首次登场",
       "episodeIndex": 153,
-      "chapterIndex": 219,
-      "description": "寺林省二首次登场"
+      "chapterIndex": 219
     },
     {
       "id": "evt-auto-e_james_black",
       "entity_id": "e_james_black",
       "type": "JOIN",
+      "description": "詹姆斯·布莱克首次登场",
       "episodeIndex": 258,
-      "chapterIndex": 325,
-      "description": "布莱克詹姆斯首次登场"
+      "chapterIndex": 325
     },
     {
       "id": "evt-auto-e_andre_camel",
       "entity_id": "e_andre_camel",
       "type": "JOIN",
+      "description": "安德烈·卡迈尔首次登场",
       "episodeIndex": 497,
-      "chapterIndex": 599,
-      "description": "安德烈·卡迈尔首次登场"
+      "chapterIndex": 599
     },
     {
       "id": "evt-auto-e_amanda_hughes",
       "entity_id": "e_amanda_hughes",
       "type": "JOIN",
+      "description": "阿曼达·休斯首次登场",
       "episodeIndex": 861,
-      "chapterIndex": 948,
-      "description": "阿曼达·休斯首次登场"
+      "chapterIndex": 948
     },
     {
       "id": "evt-auto-e_tsutomu_akai",
       "entity_id": "e_tsutomu_akai",
       "type": "JOIN",
+      "description": "赤井务武首次登场",
       "episodeIndex": 881,
-      "chapterIndex": 974,
-      "description": "赤井务武首次登场"
+      "chapterIndex": 974
     },
     {
       "id": "evt-auto-e_kaito_kuroba",
       "entity_id": "e_kaito_kuroba",
       "type": "JOIN",
+      "description": "怪盗基德首次登场",
       "episodeIndex": 76,
-      "chapterIndex": 159,
-      "description": "黑羽快斗首次登场"
+      "chapterIndex": 156,
+      "persona_id": "p_kaitou_kid"
     },
     {
       "id": "evt-auto-e_ayumi_yoshida",
       "entity_id": "e_ayumi_yoshida",
       "type": "JOIN",
+      "description": "吉田步美首次登场",
       "episodeIndex": 1,
-      "chapterIndex": 17,
-      "description": "吉田步美首次登场"
+      "chapterIndex": 17
     },
     {
       "id": "evt-auto-e_mitsuhiko_tsuburaya",
       "entity_id": "e_mitsuhiko_tsuburaya",
       "type": "JOIN",
+      "description": "圆谷光彦首次登场",
       "episodeIndex": 1,
-      "chapterIndex": 17,
-      "description": "圆谷光彦首次登场"
+      "chapterIndex": 17
     },
     {
       "id": "evt-auto-e_genta_kojima",
       "entity_id": "e_genta_kojima",
       "type": "JOIN",
+      "description": "小岛元太首次登场",
       "episodeIndex": 1,
-      "chapterIndex": 17,
-      "description": "小岛元太首次登场"
+      "chapterIndex": 17
     },
     {
       "id": "evt-auto-e_sonoko_suzuki",
       "entity_id": "e_sonoko_suzuki",
       "type": "JOIN",
+      "description": "铃木园子首次登场",
       "episodeIndex": 6,
-      "chapterIndex": 40,
-      "description": "铃木园子首次登场"
+      "chapterIndex": 40
     },
     {
       "id": "evt-auto-e_eri_kisaki",
       "entity_id": "e_eri_kisaki",
       "type": "JOIN",
+      "description": "妃英理首次登场",
       "episodeIndex": 32,
-      "chapterIndex": 105,
-      "description": "妃英理首次登场"
+      "chapterIndex": 105
     },
     {
       "id": "evt-auto-e_yukiko_kudo",
       "entity_id": "e_yukiko_kudo",
       "type": "JOIN",
+      "description": "工藤有希子首次登场",
       "episodeIndex": 43,
-      "chapterIndex": 51,
-      "description": "工藤有希子首次登场"
+      "chapterIndex": 51
     },
     {
       "id": "evt-auto-e_kazuha_toyama",
       "entity_id": "e_kazuha_toyama",
       "type": "JOIN",
+      "description": "远山和叶首次登场",
       "episodeIndex": 118,
-      "chapterIndex": 185,
-      "description": "远山和叶首次登场"
+      "chapterIndex": 185
     },
     {
       "id": "evt-auto-e_masumi_sera",
       "entity_id": "e_masumi_sera",
       "type": "JOIN",
+      "description": "世良真纯首次登场",
       "episodeIndex": 646,
-      "chapterIndex": 768,
-      "description": "世良真纯首次登场"
+      "chapterIndex": 768
     },
     {
       "id": "evt-auto-e_rumi_wakasa",
       "entity_id": "e_rumi_wakasa",
       "type": "JOIN",
+      "description": "若狭留美首次登场",
       "episodeIndex": 889,
-      "chapterIndex": 966,
-      "description": "若狭留美首次登场"
+      "chapterIndex": 966
     },
     {
       "id": "evt-auto-e_makoto_kyogoku",
       "entity_id": "e_makoto_kyogoku",
       "type": "JOIN",
+      "description": "京极真首次登场",
       "episodeIndex": 153,
-      "chapterIndex": 219,
-      "description": "京极真首次登场"
+      "chapterIndex": 219
     },
     {
       "id": "evt-auto-e_yoko_okino",
       "entity_id": "e_yoko_okino",
       "type": "JOIN",
+      "description": "冲野洋子首次登场",
       "episodeIndex": 3,
-      "chapterIndex": 6,
-      "description": "冲野洋子首次登场"
+      "chapterIndex": 6
     },
     {
       "id": "evt-auto-e_sumiko_kobayashi",
       "entity_id": "e_sumiko_kobayashi",
       "type": "JOIN",
+      "description": "小林澄子首次登场",
       "episodeIndex": 112,
-      "chapterIndex": 154,
-      "description": "小林澄子首次登场"
+      "chapterIndex": 154
     },
     {
       "id": "evt-auto-e_jirokichi_suzuki",
       "entity_id": "e_jirokichi_suzuki",
       "type": "JOIN",
+      "description": "铃木次郎吉首次登场",
       "episodeIndex": 356,
-      "chapterIndex": 453,
-      "description": "鈴木次郎吉首次登场"
+      "chapterIndex": 453
     },
     {
       "id": "evt-auto-e_azusa_enomoto",
       "entity_id": "e_azusa_enomoto",
       "type": "JOIN",
-      "episodeIndex": 152,
-      "chapterIndex": 438,
-      "description": "榎本梓首次登场"
+      "description": "榎本梓首次登场",
+      "episodeIndex": 207,
+      "chapterIndex": 438
     },
     {
       "id": "evt-auto-e_shukichi_haneda",
       "entity_id": "e_shukichi_haneda",
       "type": "JOIN",
+      "description": "羽田秀吉首次登场",
       "episodeIndex": 731,
-      "chapterIndex": 847,
-      "description": "羽田秀𠮷首次登场"
+      "chapterIndex": 847
     },
     {
       "id": "evt-auto-e_momiji_ooka",
       "entity_id": "e_momiji_ooka",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 962,
-      "description": "大岡红叶首次登场"
+      "description": "大冈红叶首次登场",
+      "chapterIndex": 962
     },
     {
       "id": "evt-auto-e_muga_iori",
       "entity_id": "e_muga_iori",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 981,
-      "description": "伊織無我首次登场"
+      "description": "伊织无我首次登场",
+      "chapterIndex": 981
     },
     {
       "id": "evt-auto-e_tomoaki_araide",
       "entity_id": "e_tomoaki_araide",
       "type": "JOIN",
+      "description": "新出智明首次登场",
       "episodeIndex": 170,
-      "chapterIndex": 234,
-      "description": "新出智明首次登场"
+      "chapterIndex": 234
     },
     {
       "id": "evt-auto-e_sakurako_yonehara",
       "entity_id": "e_sakurako_yonehara",
       "type": "JOIN",
+      "description": "米原樱子首次登场",
       "episodeIndex": 652,
-      "chapterIndex": 781,
-      "description": "米原桜子首次登场"
+      "chapterIndex": 781
     },
     {
       "id": "evt-auto-e_shizuka_hattori",
       "entity_id": "e_shizuka_hattori",
       "type": "JOIN",
+      "description": "服部静华首次登场",
       "episodeIndex": 220,
-      "chapterIndex": 276,
-      "description": "服部静华首次登场"
+      "chapterIndex": 276
     },
     {
       "id": "evt-auto-e_mary_sera",
       "entity_id": "e_mary_sera",
       "type": "JOIN",
+      "description": "世良玛丽首次登场",
       "episodeIndex": 756,
-      "chapterIndex": 875,
-      "description": "世良玛丽首次登场"
-    },
-    {
-      "id": "evt-auto-e_sharon_vineyard",
-      "entity_id": "e_vermouth",
-      "type": "JOIN",
-      "episodeIndex": 176,
-      "chapterIndex": 239,
-      "description": "莎朗·温亚德首次登场",
-      "persona_id": "p_sharon_vineyard"
+      "chapterIndex": 875
     },
     {
       "id": "evt-auto-e_elena_miyano",
       "entity_id": "e_elena_miyano",
       "type": "JOIN",
+      "description": "宫野艾莲娜首次登场",
       "episodeIndex": 329,
-      "chapterIndex": 398,
-      "description": "宫野艾莲娜首次登场"
+      "chapterIndex": 398
     },
     {
       "id": "evt-auto-e_kohji_haneda",
       "entity_id": "e_kohji_haneda",
       "type": "JOIN",
-      "episodeIndex": 850,
-      "chapterIndex": 947,
-      "description": "羽田浩司首次登场"
+      "description": "羽田浩司首次登场",
+      "episodeIndex": 861,
+      "chapterIndex": 948
     },
     {
       "id": "evt-auto-e_mysterious_old_man_with_bird",
       "entity_id": "e_mysterious_old_man_with_bird",
       "type": "JOIN",
+      "description": "带鹰的神秘老人首次登场",
       "episodeIndex": 1151,
-      "chapterIndex": 1102,
-      "description": "鷹を持つ老人首次登场"
+      "chapterIndex": 1102
     },
     {
       "id": "evt-auto-e_mysterious_old_man",
       "entity_id": "e_mysterious_old_man",
       "type": "JOIN",
+      "description": "神秘老人首次登场",
       "episodeIndex": 1136,
-      "chapterIndex": 1090,
-      "description": "神秘老人首次登场"
+      "chapterIndex": 1090
     },
     {
       "id": "evt-auto-e_mysterious_man_with_sunglasses",
       "entity_id": "e_mysterious_man_with_sunglasses",
       "type": "JOIN",
+      "description": "戴墨镜的神秘男子首次登场",
       "episodeIndex": 1136,
-      "chapterIndex": 1090,
-      "description": "戴墨镜的神秘男子首次登场"
+      "chapterIndex": 1090
     },
     {
       "id": "evt-auto-e_mysterious_old_woman",
       "entity_id": "e_mysterious_old_woman",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1126,
-      "description": "老人首次登场"
+      "description": "老人首次登场",
+      "episodeIndex": 1204,
+      "chapterIndex": 1126
     },
     {
       "id": "evt-auto-e_ryusuke_higo",
       "entity_id": "e_ryusuke_higo",
       "type": "JOIN",
+      "description": "比护隆佑首次登场",
       "episodeIndex": 279,
-      "chapterIndex": 344,
-      "description": "比护隆佑首次登场"
+      "chapterIndex": 344
     },
     {
       "id": "evt-auto-e_hideo_akagi",
       "entity_id": "e_hideo_akagi",
       "type": "JOIN",
+      "description": "赤木英雄首次登场",
       "episodeIndex": 10,
-      "chapterIndex": 68,
-      "description": "赤木英雄首次登场"
+      "chapterIndex": 68
     },
     {
       "id": "evt-auto-e_aoko_nakamori",
       "entity_id": "e_aoko_nakamori",
       "type": "JOIN",
+      "description": "中森青子首次登场",
       "episodeIndex": 76,
-      "chapterIndex": 159,
-      "description": "中森青子首次登场"
+      "chapterIndex": 159
     },
     {
       "id": "evt-auto-e_chikage_kuroba",
       "entity_id": "e_chikage_kuroba",
       "type": "JOIN",
-      "episodeIndex": 627,
-      "chapterIndex": 1,
-      "description": "黒羽千影首次登场"
+      "description": "黑羽千影首次登场",
+      "episodeIndex": 627
     },
     {
       "id": "evt-auto-e_midoriko_nakamori",
       "entity_id": "e_midoriko_nakamori",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "中森碧子首次登场"
+      "description": "中森碧子首次登场（《魔术快斗》第 37 话）"
     },
     {
       "id": "evt-auto-e_konosuke_jii",
       "entity_id": "e_konosuke_jii",
       "type": "JOIN",
+      "description": "寺井黄之助首次登场",
       "episodeIndex": 219,
-      "chapterIndex": 456,
-      "description": "寺井黄之助首次登场"
+      "chapterIndex": 456
     },
     {
       "id": "evt-auto-e_kaitou_corbeau",
       "entity_id": "e_kaitou_corbeau",
       "type": "JOIN",
-      "episodeIndex": 23,
-      "chapterIndex": 1,
-      "description": "怪盗科尔波首次登场"
+      "description": "怪盗科尔波首次登场（《魔术快斗》第 31 话）"
     },
     {
       "id": "evt-auto-e_akako_koizumi",
       "entity_id": "e_akako_koizumi",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "小泉红子首次登场"
+      "description": "小泉红子首次登场（《魔术快斗》第 6 话）"
     },
     {
       "id": "evt-auto-e_saguru_hakuba",
       "entity_id": "e_saguru_hakuba",
       "type": "JOIN",
+      "description": "白马探首次登场",
       "episodeIndex": 219,
-      "chapterIndex": 299,
-      "description": "白马探首次登场"
+      "chapterIndex": 299
     },
     {
       "id": "evt-auto-e_keiko_momoi",
       "entity_id": "e_keiko_momoi",
       "type": "JOIN",
-      "episodeIndex": 219,
-      "chapterIndex": 1,
-      "description": "桃井恵子首次登场"
+      "description": "桃井惠子首次登场",
+      "episodeIndex": 219
     },
     {
       "id": "evt-auto-e_takahiro_sanada",
       "entity_id": "e_takahiro_sanada",
       "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 887,
-      "description": "真田貴大首次登场"
+      "description": "真田贵大首次登场",
+      "chapterIndex": 887
     },
     {
       "id": "evt-auto-e_chianti",
       "entity_id": "e_chianti",
       "type": "JOIN",
+      "description": "基安蒂首次登场",
       "episodeIndex": 425,
-      "chapterIndex": 500,
-      "description": "基安蒂首次登场，组织狙击手"
+      "chapterIndex": 500
     },
     {
       "id": "evt-auto-e_korn",
       "entity_id": "e_korn",
       "type": "JOIN",
+      "description": "科恩首次登场",
       "episodeIndex": 425,
-      "chapterIndex": 500,
-      "description": "科恩首次登场，组织狙击手"
+      "chapterIndex": 500
     },
     {
       "id": "evt-auto-e_tequila",
       "entity_id": "e_tequila",
       "type": "JOIN",
+      "description": "龙舌兰首次登场",
       "episodeIndex": 54,
-      "chapterIndex": 114,
-      "description": "龙舌兰首次登场"
+      "chapterIndex": 114
     },
     {
       "id": "evt-auto-e_calvados",
       "entity_id": "e_calvados",
       "type": "JOIN",
+      "description": "卡尔瓦多斯首次登场",
       "episodeIndex": 345,
-      "chapterIndex": 433,
-      "description": "卡尔瓦多斯首次登场，组织狙击手"
+      "chapterIndex": 433
     },
     {
       "id": "evt-auto-e_scotch",
       "entity_id": "e_hiromitsu_morofushi",
       "type": "JOIN",
+      "description": "诸伏景光首次登场",
+      "persona_id": "p_scotch",
       "episodeIndex": 836,
-      "chapterIndex": 937,
-      "description": "苏格兰威士忌首次登场，公安卧底",
-      "persona_id": "p_scotch"
+      "chapterIndex": 937
     },
     {
       "id": "evt-bo-scotch-death",
@@ -6048,15 +6507,6 @@
       "episodeIndex": 1,
       "chapterIndex": 1,
       "description": "新一在热带乐园撞见琴酒与伏特加的勒索交易，被打晕后灌下APTX4869。"
-    },
-    {
-      "id": "evt-bo-s4-02",
-      "entity_id": "e_shinichi",
-      "persona_id": "p_conan",
-      "type": "JOIN",
-      "episodeIndex": 1,
-      "chapterIndex": 1,
-      "description": "新一服药后身体缩小，开始以江户川柯南的身份生活，并立誓揪出黑衣人。"
     },
     {
       "id": "evt-bo-s4-03",
@@ -6395,6 +6845,50 @@
       "episodeIndex": 683,
       "chapterIndex": 808,
       "description": "伊达航殉职后，娜塔莉以为自己被抛弃而轻生（在「拼命的爱之广播」篇中揭晓）。"
+    },
+    {
+      "id": "evt-auto-e_irish",
+      "entity_id": "e_irish",
+      "type": "JOIN",
+      "description": "爱尔兰首次登场（剧场版第 13 部）"
+    },
+    {
+      "id": "evt-auto-e_curacao",
+      "entity_id": "e_curacao",
+      "type": "JOIN",
+      "description": "库拉索首次登场（剧场版第 20 部）"
+    },
+    {
+      "id": "evt-auto-e_shiro_suzuki",
+      "entity_id": "e_shiro_suzuki",
+      "type": "JOIN",
+      "description": "铃木史郎首次登场",
+      "episodeIndex": 76,
+      "chapterIndex": 156
+    },
+    {
+      "id": "evt-auto-e_tomoko_suzuki",
+      "entity_id": "e_tomoko_suzuki",
+      "type": "JOIN",
+      "description": "铃木朋子首次登场",
+      "episodeIndex": 76,
+      "chapterIndex": 157
+    },
+    {
+      "id": "evt-auto-e_ayako_suzuki",
+      "entity_id": "e_ayako_suzuki",
+      "type": "JOIN",
+      "description": "铃木绫子首次登场",
+      "episodeIndex": 34,
+      "chapterIndex": 40
+    },
+    {
+      "id": "evt-auto-e_natalie_kuruma",
+      "entity_id": "e_natalie_kuruma",
+      "type": "JOIN",
+      "description": "娜塔莉·来间首次登场",
+      "episodeIndex": 681,
+      "chapterIndex": 804
     }
   ],
   "links": [
@@ -10866,5 +11360,92 @@
         "e_sakurako_yonehara"
       ]
     }
+  ],
+  "roster": [
+    "e_akai",
+    "e_masumi_sera",
+    "e_shukichi_haneda",
+    "e_mary_sera",
+    "e_tsutomu_akai",
+    "e_furuya",
+    "e_hiromitsu_morofushi",
+    "e_jinpei_matsuda",
+    "e_kenji_hagiwara",
+    "e_wataru_date",
+    "e_yusaku_kudo",
+    "e_shinichi",
+    "e_yukiko_kudo",
+    "e_kogoro",
+    "e_eri_kisaki",
+    "e_ran",
+    "e_heiji",
+    "e_heizo_hattori",
+    "e_shizuka_hattori",
+    "e_kazuha_toyama",
+    "e_ginshiro_toyama",
+    "e_sonoko_suzuki",
+    "e_jirokichi_suzuki",
+    "e_shiro_suzuki",
+    "e_tomoko_suzuki",
+    "e_ayako_suzuki",
+    "e_makoto_kyogoku",
+    "e_kaito_kuroba",
+    "e_toichi_kuroba",
+    "e_chikage_kuroba",
+    "e_konosuke_jii",
+    "e_aoko_nakamori",
+    "e_ginzo_nakamori",
+    "e_atsushi_miyano",
+    "e_elena_miyano",
+    "e_akemi",
+    "e_miyano_shiho",
+    "e_jodie",
+    "e_james_black",
+    "e_andre_camel",
+    "e_yuya_kazami",
+    "e_hyoue_kuroda",
+    "e_hondou",
+    "e_ethan_hondou",
+    "e_eisuke_hondou",
+    "e_juzo_megure",
+    "e_takagi",
+    "e_sato",
+    "e_ninzaburo_shiratori",
+    "e_kazunobu_chiba",
+    "e_naeko_miike",
+    "e_yumi_miyamoto",
+    "e_kiyonaga_matsumoto",
+    "e_ayumi_yoshida",
+    "e_mitsuhiko_tsuburaya",
+    "e_genta_kojima",
+    "e_hiroshi_agasa",
+    "e_gin",
+    "e_vodka",
+    "e_vermouth",
+    "e_chianti",
+    "e_korn",
+    "e_calvados",
+    "e_tequila",
+    "e_pisco",
+    "e_irish",
+    "e_curacao",
+    "e_renya_karasuma",
+    "e_kanenori_wakita",
+    "e_rumi_wakasa",
+    "e_kohji_haneda",
+    "e_amanda_hughes",
+    "e_taka_aki_morofushi",
+    "e_chihaya_hagiwara",
+    "e_kansuke_yamato",
+    "e_yui_uehara",
+    "e_tomoaki_araide",
+    "e_azusa_enomoto",
+    "e_momiji_ooka",
+    "e_saguru_hakuba",
+    "e_hachizo_onizuka",
+    "e_natalie_kuruma",
+    "e_akako_koizumi",
+    "e_muga_iori",
+    "e_sumiko_kobayashi"
   ]
 }

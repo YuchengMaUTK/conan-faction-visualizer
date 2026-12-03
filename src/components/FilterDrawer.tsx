@@ -30,7 +30,6 @@ export interface FilterDrawerProps {
 const FACTIONS: { key: string; label: string; cls: string }[] = [
   { key: 'RED', label: '正义阵营', cls: 'red' },
   { key: 'BLACK', label: '黑衣组织', cls: 'black' },
-  { key: 'OTHER', label: '其他', cls: 'other' },
 ];
 
 /** sub-factions come from the single label table (labels.ts) */

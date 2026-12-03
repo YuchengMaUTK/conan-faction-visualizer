@@ -67,13 +67,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .zone-label-red { fill: var(--c-red); }
 .zone-label-gold { fill: var(--c-gold); }
 .zone-label-black { fill: var(--c-steel); }
-.zone-other-band { fill: rgba(120,120,130,0.10); stroke: rgba(154,154,162,0.35); stroke-dasharray: 4 4; }
-.zone-label-other { fill: var(--c-neutral); font-size: 10px; letter-spacing: 2px; text-anchor: start; }
 
 .edge path { fill: none; stroke-width: 1.3; transition: opacity .25s, stroke-width .2s; }
 .edge-red path { stroke: #8a2f3a; opacity: .75; }
 .edge-black path { stroke: #5c5c68; opacity: .8; }
-.edge-neutral path { stroke: #6e6e78; opacity: .55; }
 .edge-cross path { stroke: var(--c-gold); stroke-dasharray: 3 6; stroke-width: 1; opacity: .38; animation: dash-flow 1.4s linear infinite; }
 .edge.is-active path { stroke-width: 2.4; opacity: 1; }
 .edge.is-faded path { opacity: .06; }
@@ -94,13 +91,18 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .node.is-focus .node-ring { stroke-width: 3.5; filter: url(#rb-glow); }
 .sil-q { fill: #6e6e78; text-anchor: middle; font-weight: 700; pointer-events: none; }
 .node-initial { fill: var(--c-ink-2); text-anchor: middle; pointer-events: none; }
+/* a node changing side (Wakita at the Rum reveal): pulsing halo + dashed trail while it moves */
+.migrate-halo { fill: none; stroke: var(--c-gold); stroke-width: 2.5; animation: migrate-pulse .55s ease-in-out infinite alternate; }
+.migrate-trail { stroke: var(--c-gold); stroke-width: 2; stroke-dasharray: 5 5; opacity: .8; }
+@keyframes migrate-pulse { from { stroke-opacity: .25; } to { stroke-opacity: .95; } }
+/* organisation researchers (BO_RESEARCHER): dashed ring */
+.is-researcher .node-ring { stroke-opacity: .9; }
 .mole-halo { fill: none; stroke: var(--c-gold); stroke-opacity: .35; stroke-width: 1; stroke-dasharray: 2 3; }
 .fake-badge rect { fill: #2a2140; stroke: #b79cff; stroke-width: 1; }
 .fake-badge text { fill: #e2d6ff; font-size: 8.5px; font-weight: 700; text-anchor: middle; pointer-events: none; }
 .dead-mark { stroke: #c9c6c0; stroke-width: 1.5; opacity: .7; }
 .node-label { font-size: 11px; fill: #e6dcdc; text-anchor: middle; paint-order: stroke; stroke: #0b0b0e; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
 .node-label-gold { fill: var(--c-gold-soft); }
-.node-label-neutral { fill: #b9b9c2; }
 
 /* ── overlays on the stage ── */
 .event-caption { position: absolute; left: 50%; top: 66px; transform: translateX(-50%); max-width: min(560px, 70%); display: flex; gap: 10px; align-items: baseline; padding: 7px 14px; border-radius: 8px; background: rgba(12,12,16,0.82); border: 1px solid var(--c-line); font-size: 12px; z-index: 4; pointer-events: none; animation: cap-in .4s ease-out both; }
@@ -120,7 +122,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .card-avatar { width: 72px; height: 72px; flex: none; border-radius: 50%; overflow: hidden; border: 3px solid var(--c-steel); background: #1b1b20; display: grid; place-items: center; }
 .faction-RED .card-avatar { border-color: var(--c-red); }
 .faction-BLACK .card-avatar { border-color: var(--c-steel); }
-.faction-OTHER .card-avatar { border-color: var(--c-other); }
 .card-avatar img { width: 100%; height: 100%; object-fit: cover; }
 .card-avatar.sil { border-style: dashed; border-color: #3a3a42; color: #6e6e78; font-size: 30px; font-weight: 700; }
 .card-sil { flex-direction: column; text-align: center; }
@@ -132,7 +133,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .tag-RED { background: rgba(255,90,110,0.15); color: var(--c-red); }
 .tag-BLACK { background: rgba(141,141,150,0.18); color: #c9c9d1; }
 .tag-GOLD { background: rgba(217,164,65,0.16); color: var(--c-gold); }
-.tag-OTHER { background: rgba(154,154,162,0.16); color: #c9c9d1; }
 .faction-GOLD .card-avatar { border-color: var(--c-gold); }
 .tag-status { background: transparent; border: 1px solid var(--c-line); }
 .tag-fake { background: #2a2140; border: 1px solid #b79cff; color: #e2d6ff; }

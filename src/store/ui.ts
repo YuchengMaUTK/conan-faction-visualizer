@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { FeedFilter } from '../engines/feed';
 
 /** UI-only state of the red/black screen (not part of the data store). */
 export interface UiState {
@@ -12,6 +13,9 @@ export interface UiState {
   playing: boolean;
   speed: number;
   hoveredId: string | null;
+  /** 大事记 filter chip; the timeline ticks follow it ("主线" by default) */
+  feedFilter: FeedFilter;
+  setFeedFilter: (f: FeedFilter) => void;
   setFeedOpen: (on: boolean) => void;
   setActiveGroup: (id: string | null) => void;
   setShowCoAppearance: (on: boolean) => void;
@@ -31,6 +35,8 @@ export const useUi = create<UiState>((set) => ({
   playing: false,
   speed: 1,
   hoveredId: null,
+  feedFilter: 'main',
+  setFeedFilter: (feedFilter) => set({ feedFilter }),
   setFeedOpen: (feedOpen) => set({ feedOpen }),
   setActiveGroup: (activeGroup) => set({ activeGroup }),
   setShowCoAppearance: (showCoAppearance) => set({ showCoAppearance }),

@@ -21,52 +21,93 @@ function layoutAt(point: TimePoint, w = 1440, h = 730, compact = false, clusterI
   return { nodes, geo, at };
 }
 
-describe('layout zones', () => {
-  it('the OTHER band does not overlap the red, mole or black zones', () => {
+const KUROBA = ['p_kaito_kuroba', 'p_kaitou_kid', 'p_toichi_kuroba', 'p_toichi_kid', 'p_chikage_kuroba'];
+
+describe('layout zones (plan A: red, mole band, black — no neutral band)', () => {
+  it('three areas side by side; black-edge is the strip of the black zone next to the divider', () => {
     for (const [w, h, c] of [[1440, 730, false], [390, 560, true]] as const) {
       const g = geometry(w, h, c);
-      for (const z of ['red', 'middle', 'black', 'black-edge'] as const) expect(g.rect[z].y0).toBeGreaterThan(g.rect.other.y1);
+      expect(Object.keys(g.rect).sort()).toEqual(['black', 'black-edge', 'middle', 'red']);
       expect(g.rect.red.x1).toBeLessThan(g.rect.middle.x0);
       expect(g.rect.middle.x1).toBeLessThan(g.rect.black.x0);
+      const B = g.rect.black, E = g.rect['black-edge'];
+      expect(E.x0).toBeGreaterThanOrEqual(B.x0);
+      expect(E.x1).toBeLessThanOrEqual(B.x0 + (B.x1 - B.x0) / 3);
+      expect([E.y0, E.y1]).toEqual([B.y0, B.y1]);
     }
   });
 
-  it('Wakita before the Rum reveal (File 1050) sits in the OTHER band, not in the black zone; Rum alone is in the black zone', () => {
-    const { at, geo } = layoutAt({ chapterIndex: 1050 });
+  it('File 1050 (before the Rum reveal): Wakita is in the red zone, next to the Mouri family; Rum alone is in the black zone', () => {
+    const { at, geo, nodes } = layoutAt({ chapterIndex: 1050 });
     const wakita = at((d) => d.node.personaIds.includes('p_kanenori_wakita'));
-    expect(wakita.node.zone).toBe('other');
-    expect(inRect(geo.rect.other, wakita.x!, wakita.y!)).toBe(true);
-    expect(inRect(geo.rect.black, wakita.x!, wakita.y!)).toBe(false);
+    expect(wakita.node.zone).toBe('red');
+    expect(inRect(geo.rect.red, wakita.x!, wakita.y!)).toBe(true);
+    const kogoro = at((d) => d.node.entityId === 'e_kogoro');
+    const dist = (a: SimNode, b: SimNode) => Math.hypot(a.x! - b.x!, a.y! - b.y!);
+    // closer to Kogoro than most of the red zone is
+    const reds = nodes.filter((d) => d.node.zone === 'red' && d !== kogoro && d !== wakita).map((d) => dist(d, kogoro)).sort((a, b) => a - b);
+    expect(dist(wakita, kogoro)).toBeLessThan(reds[Math.floor(reds.length / 2)]);
     const rum = at((d) => d.node.personaIds.includes('p_rum'));
     expect(rum.node.personaIds).toEqual(['p_rum']);
     expect(inRect(geo.rect.black, rum.x!, rum.y!)).toBe(true);
   });
 
-  it('after the Rum reveal (File 1066) Wakita merges with p_rum and sits on the black side', () => {
-    const { at, geo } = layoutAt({ chapterIndex: 1066 });
-    const w = at((d) => d.node.personaIds.includes('p_rum'));
-    expect(w.node.personaIds.sort()).toEqual(['p_kanenori_wakita', 'p_rum']);
-    expect(w.node.zone).toBe('black-edge');
-    expect(inRect(geo.rect['black-edge'], w.x!, w.y!)).toBe(true);
-    expect(inRect(geo.rect.other, w.x!, w.y!)).toBe(false);
-  });
-
-  it('the Miyano parents (BO_RESEARCHER), Kaito, Toichi and Amanda stay in the OTHER band at the latest point', () => {
-    const { at, geo } = layoutAt({ episodeIndex: data.metadata.totalEpisodes });
-    for (const id of ['e_atsushi_miyano', 'e_elena_miyano', 'e_kaito_kuroba', 'e_toichi_kuroba', 'e_amanda_hughes']) {
-      const d = at((x) => x.node.entityId === id);
-      expect(d.node.zone, id).toBe('other');
-      expect(inRect(geo.rect.other, d.x!, d.y!), id).toBe(true);
+  it('File 1066 and later: Wakita merges with p_rum and sits in the black zone', () => {
+    for (const point of [{ chapterIndex: 1066 }, { chapterIndex: 1100 }, { episodeIndex: 1079 }]) {
+      const { at, geo } = layoutAt(point);
+      const w = at((d) => d.node.personaIds.includes('p_rum'));
+      expect(w.node.personaIds.sort()).toEqual(['p_kanenori_wakita', 'p_rum']);
+      expect(w.node.zone).toBe('black');
+      expect(inRect(geo.rect.black, w.x!, w.y!)).toBe(true);
+      expect(inRect(geo.rect.red, w.x!, w.y!)).toBe(false);
     }
   });
 
-  it('a group chip pulling members together never drags an OTHER node out of its band', () => {
+  it('the Miyano parents (BO_RESEARCHER) are in the black zone, within its left third (next to the divider)', () => {
+    const { at, geo } = layoutAt({ episodeIndex: data.metadata.totalEpisodes });
+    const B = geo.rect.black;
+    for (const id of ['e_atsushi_miyano', 'e_elena_miyano']) {
+      const d = at((x) => x.node.entityId === id);
+      expect(d.node.zone, id).toBe('black-edge');
+      expect(inRect(B, d.x!, d.y!), id).toBe(true);
+      expect(d.x!, id).toBeLessThanOrEqual(B.x0 + (B.x1 - B.x0) / 3);
+    }
+  });
+
+  it('the Kuroba family (Kaito, Kid, Toichi, the first Kid, Chikage) and Amanda are all in the red zone', () => {
+    for (const point of [{ episodeIndex: data.metadata.totalEpisodes }, { chapterIndex: data.metadata.totalChapters }]) {
+      const { nodes, geo } = layoutAt(point);
+      for (const pid of [...KUROBA, 'p_amanda_hughes']) {
+        const d = nodes.find((x) => x.node.personaIds.includes(pid));
+        if (!d) continue; // hidden identity not drawn on its own
+        expect(d.node.zone, pid).toBe('red');
+        expect(inRect(geo.rect.red, d.x!, d.y!), pid).toBe(true);
+      }
+      expect(nodes.filter((x) => KUROBA.some((k) => x.node.personaIds.includes(k))).length).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('every node lands in the red zone, the mole band or the black zone — nowhere else', () => {
+    const points: TimePoint[] = [{ episodeIndex: 1 }, { episodeIndex: 704 }, { chapterIndex: 1050 }, { chapterIndex: 1066 }, { episodeIndex: data.metadata.totalEpisodes }];
+    for (const point of points)
+      for (const [w, h, c] of [[1440, 730, false], [390, 560, true]] as const) {
+        const { nodes, geo } = layoutAt(point, w, h, c);
+        for (const d of nodes) {
+          const inside = (['red', 'middle', 'black'] as const).filter((z) => inRect(geo.rect[z], d.x!, d.y!));
+          expect(inside.length, `${d.id} at ${JSON.stringify(point)}`).toBe(1);
+          const want = d.node.zone === 'black-edge' ? 'black' : d.node.zone;
+          expect(inside[0], d.id).toBe(want);
+        }
+      }
+  });
+
+  it('a group chip pulling members together never drags a node out of its zone', () => {
     const point = { episodeIndex: data.metadata.totalEpisodes };
-    const members = new Set(['e_kaito_kuroba', 'e_shinichi', 'e_yusaku_kudo', 'e_toichi_kuroba']);
+    const members = new Set(['e_kaito_kuroba', 'e_shinichi', 'e_yusaku_kudo', 'e_toichi_kuroba', 'e_atsushi_miyano']);
     const { nodes, geo } = layoutAt(point, 1440, 730, false, null);
     const ids = new Set(nodes.filter((d) => members.has(d.node.entityId)).map((d) => d.id));
     const again = layoutAt(point, 1440, 730, false, ids);
-    for (const d of again.nodes.filter((x) => x.node.zone === 'other')) expect(inRect(geo.rect.other, d.x!, d.y!)).toBe(true);
+    for (const d of again.nodes) expect(inRect(geo.rect[d.node.zone], d.x!, d.y!), d.id).toBe(true);
   });
 
   it('supporting characters are spread on a ring, not stacked in one column at the screen edge', () => {

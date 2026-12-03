@@ -1,18 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { StoryArc } from '../types';
+import { FEED_FILTERS, matchesFilter, type FeedEntry, type FeedFilter, type FeedKind } from '../engines/feed';
 
-export type FeedKind = 'reveal' | 'death' | 'join' | 'cp' | 'event';
-
-export interface FeedItem {
-  id: string;
-  index: number;
-  title: string;
-  kind: FeedKind;
-  /** entity this item is about (for "只看：某人") */
-  entityId?: string;
-  /** persona the item names, if any: only matches the node that persona is drawn as */
-  personaId?: string;
-}
+export type { FeedKind };
+export type FeedItem = Pick<FeedEntry, 'id' | 'index' | 'title' | 'kind' | 'entityId' | 'personaId'> & Partial<Pick<FeedEntry, 'main' | 'revealedPersonaIds'>>;
 
 export interface EventsPanelProps {
   open: boolean;
@@ -25,16 +16,12 @@ export interface EventsPanelProps {
   onClearFocus: () => void;
   onJump: (index: number) => void;
   onClose: () => void;
+  /** filter chip ("主线" by default; lifted so the timeline ticks can follow it) */
+  filter?: FeedFilter;
+  onFilter?: (f: FeedFilter) => void;
 }
 
 const KIND_LABEL: Record<FeedKind, string> = { reveal: '揭晓', death: '死亡', join: '登场', cp: '情感', event: '剧情' };
-const FILTERS: { key: 'all' | FeedKind; label: string }[] = [
-  { key: 'all', label: '全部' },
-  { key: 'reveal', label: '身份揭晓' },
-  { key: 'death', label: '死亡' },
-  { key: 'join', label: '登场' },
-  { key: 'cp', label: '情感' },
-];
 
 /**
  * 大事记: key events grouped by story arc, on the right of the graph (collapsible).
@@ -43,14 +30,18 @@ const FILTERS: { key: 'all' | FeedKind; label: string }[] = [
  * are passed in.
  */
 export default function EventsPanel(p: EventsPanelProps) {
-  const [filter, setFilter] = useState<'all' | FeedKind>('all');
+  // controlled by the app (so the timeline ticks follow it); uncontrolled fallback for standalone use
+  const [local, setLocal] = useState<FeedFilter>('main');
+  const filter: FeedFilter = p.filter ?? local;
+  const setFilter = (f: FeedFilter) => (p.onFilter ? p.onFilter(f) : setLocal(f));
   const listRef = useRef<HTMLDivElement>(null);
   const unit = p.mode === 'episode' ? '集' : '话';
 
   const shown = useMemo(
     () =>
       p.items.filter((it) => {
-        if (filter !== 'all' && it.kind !== filter) return false;
+        // items without `main` (older callers) count as main
+        if (!matchesFilter({ kind: it.kind, main: it.main ?? true }, filter)) return false;
         if (p.focus) {
           if (it.entityId !== p.focus.entityId) return false;
           if (it.personaId && !p.focus.personaIds.includes(it.personaId)) return false;
@@ -99,8 +90,8 @@ export default function EventsPanel(p: EventsPanelProps) {
         <button className="card-close" onClick={p.onClose} aria-label="收起大事记">×</button>
       </div>
       <div className="feed-chips">
-        {FILTERS.map((f) => (
-          <button key={f.key} className={`chip${filter === f.key ? ' on' : ''}`} onClick={() => setFilter(f.key)}>{f.label}</button>
+        {FEED_FILTERS.map((f) => (
+          <button key={f.key} className={`chip${filter === f.key ? ' on' : ''}`} onClick={() => setFilter(f.key)} data-testid={`feed-filter-${f.key}`}>{f.label}</button>
         ))}
         {p.focus && (
           <button className="chip on chip-focus" onClick={p.onClearFocus} title="取消人物筛选">只看：{p.focus.label} ✕</button>

@@ -2,11 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../store';
 import { useUi } from '../store/ui';
 import type { TimePoint } from '../types';
-import { buildScene, codenameLabel, mainLineEntityIds, snapshotStates, type SceneNode } from '../engines/scene';
-import { eventIndexForMode } from '../engines/event-engine';
-import { isWithinProgress, progressLimit, hasProgress } from '../engines/spoiler';
+import { buildScene, codenameLabel, snapshotStates, type SceneNode } from '../engines/scene';
+import { buildFeed, matchesFilter } from '../engines/feed';
+import { progressLimit, hasProgress } from '../engines/spoiler';
 import { coAppearancePairs, type AppearancesFile } from '../engines/co-appearance';
-import { cpEntries, relationshipEventsUpTo } from '../engines/cp';
+import { cpEntries } from '../engines/cp';
 import { parseUrlState, serializeUrlState } from '../engines/url-state';
 import RedBlackGraph from './RedBlackGraph';
 import CapsuleTimeline, { type TimelineEvent } from './CapsuleTimeline';
@@ -88,50 +88,13 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     return coAppearancePairs(appearances, ids, mode, current, { perNode: 3, minCount: 3 });
   }, [scene, appearances, mode, current, ui.showCoAppearance]);
 
-  // ---- timeline events ----
-  const timelineEvents: TimelineEvent[] = useMemo(() => {
-    if (!dataSet) return [];
-    const out: TimelineEvent[] = [];
-    for (const e of dataSet.characterEvents) {
-      const i = eventIndexForMode(e, mode, mappings);
-      if (i === undefined || i > limit || !isWithinProgress(e, spoilerProgress, mappings)) continue;
-      out.push({ index: i, title: e.description, kind: e.type === 'DEATH' ? 'death' : e.type === 'EXPOSED' || e.type === 'DEFECT' ? 'exposed' : 'event' });
-    }
-    for (const e of relationshipEventsUpTo(dataSet.relationshipEvents, mode === 'episode' ? { episodeIndex: limit } : { chapterIndex: limit }, spoilerProgress, mappings)) {
-      out.push({ index: e.index, title: `♥ ${e.description}`, kind: 'cp' });
-    }
-    for (const en of dataSet.entities) for (const p of en.personas) {
-      if (!p.revealedAt) continue;
-      const i = eventIndexForMode(p.revealedAt, mode, mappings);
-      if (i === undefined || i > limit || !isWithinProgress(p.revealedAt, spoilerProgress, mappings)) continue;
-      out.push({ index: i, title: `身份揭晓：${codenameLabel(p)}`, kind: 'reveal' });
-    }
-    return out.sort((a, b) => a.index - b.index);
-  }, [dataSet, mode, mappings, limit, spoilerProgress]);
-
-  // ---- 大事记 feed: key events (first appearances only for main characters), reveals, CP steps ----
-  const mainIds = useMemo(() => (dataSet ? mainLineEntityIds(dataSet) : new Set<string>()), [dataSet]);
-  const feedItems: FeedItem[] = useMemo(() => {
-    if (!dataSet) return [];
-    const out: FeedItem[] = [];
-    for (const e of dataSet.characterEvents) {
-      if (e.type === 'JOIN' && !mainIds.has(e.entity_id)) continue;
-      const i = eventIndexForMode(e, mode, mappings);
-      if (i === undefined || i > limit || !isWithinProgress(e, spoilerProgress, mappings)) continue;
-      const kind = e.type === 'DEATH' ? 'death' : e.type === 'JOIN' ? 'join' : e.type === 'EXPOSED' || e.type === 'DEFECT' ? 'reveal' : 'event';
-      out.push({ id: e.id, index: i, title: e.description, kind, entityId: e.entity_id, personaId: e.persona_id });
-    }
-    for (const e of relationshipEventsUpTo(dataSet.relationshipEvents, mode === 'episode' ? { episodeIndex: limit } : { chapterIndex: limit }, spoilerProgress, mappings)) {
-      out.push({ id: `cp:${e.id}`, index: e.index, title: e.description, kind: 'cp' });
-    }
-    for (const en of dataSet.entities) for (const p of en.personas) {
-      if (!p.revealedAt) continue;
-      const i = eventIndexForMode(p.revealedAt, mode, mappings);
-      if (i === undefined || i > limit || !isWithinProgress(p.revealedAt, spoilerProgress, mappings)) continue;
-      out.push({ id: `reveal:${p.persona_id}`, index: i, title: `身份揭晓：${codenameLabel(p)}`, kind: 'reveal', entityId: en.entity_id, personaId: p.persona_id });
-    }
-    return out.sort((a, b) => a.index - b.index);
-  }, [dataSet, mainIds, mode, mappings, limit, spoilerProgress]);
+  // ---- 大事记 feed + timeline ticks: one list; the ticks follow the feed filter ("主线" by default) ----
+  const feed = useMemo(() => (dataSet ? buildFeed(dataSet, mode, limit, spoilerProgress) : []), [dataSet, mode, limit, spoilerProgress]);
+  const feedItems: FeedItem[] = feed;
+  const timelineEvents: TimelineEvent[] = useMemo(
+    () => feed.filter((e) => matchesFilter(e, ui.feedFilter)).map((e) => ({ index: e.index, title: e.kind === 'cp' ? `♥ ${e.title}` : e.title, kind: e.tick })),
+    [feed, ui.feedFilter]
+  );
 
   const stops = useMemo(() => [...new Set(timelineEvents.map((e) => e.index))], [timelineEvents]);
 
@@ -231,6 +194,9 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     }
     return s.size > 1 ? s : null;
   }, [groupNodes, selectedNode, scene]);
+
+  // the Kuroba family / Kaitou Kid form their own cluster in the red zone
+  const cohesion = useMemo(() => (dataSet?.groups ?? []).filter((g) => g.id === 'g_kuroba_kid').map((g) => new Set(g.members)), [dataSet]);
 
   const share = async () => {
     try {
@@ -351,6 +317,7 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
                 onBackgroundClick={() => { store.selectCharacter(null); ui.setActiveGroup(null); }}
                 highlightIds={searchHits}
                 clusterIds={clusterIds}
+                cohesionEntityIds={cohesion}
               />
           </ErrorBoundary>
 
@@ -385,6 +352,8 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
           mode={mode}
           current={current}
           focus={selectedNode ? { entityId: selectedNode.entityId, personaIds: selectedNode.personaIds, label: selectedNode.label } : null}
+          filter={ui.feedFilter}
+          onFilter={ui.setFeedFilter}
           onClearFocus={() => store.selectCharacter(null)}
           onJump={setIndex}
           onClose={() => ui.setFeedOpen(false)}

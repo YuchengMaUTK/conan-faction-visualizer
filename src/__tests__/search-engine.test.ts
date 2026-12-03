@@ -257,12 +257,6 @@ describe('search-engine', () => {
       expect(results.every((e) => e.personas.some((p) => p.faction === 'BLACK'))).toBe(true);
     });
 
-    it('should filter entities by OTHER faction', () => {
-      const results = filterByFaction(mockEntities, 'OTHER');
-
-      expect(results).toHaveLength(0);
-    });
-
     it('should filter entities by sub_faction', () => {
       const results = filterByFaction(mockEntities, undefined, 'FBI');
 
@@ -291,7 +285,7 @@ describe('search-engine', () => {
     });
 
     it('should not include entities when no persona matches faction', () => {
-      const results = filterByFaction(mockEntities, 'OTHER');
+      const results = filterByFaction(mockEntities, 'BLACK', 'FBI');
 
       expect(results).toHaveLength(0);
     });

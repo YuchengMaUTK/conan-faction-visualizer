@@ -74,3 +74,26 @@ describe('大事记 panel', () => {
     unmount();
   });
 });
+
+describe('person card facts (round 2)', () => {
+  const card = (entityId: string, point: TimePoint) => {
+    const sc = sceneAt(point);
+    const node = sc.nodes.find((n) => n.id === entityId || n.entityId === entityId)!;
+    return render(<PersonCard node={node} dataSet={data} point={point} mode="episode" progress={null} onClose={() => {}} onJump={() => {}} scene={sc} />);
+  };
+
+  it('Toshiro Odagiri: 剧场版第 4 部, 主要登场于剧场版, no placeholder and no "第 1 集" first appearance', () => {
+    const { container, unmount } = card('e_toshiro_odagiri', { episodeIndex: 1000 });
+    expect(screen.getByTestId('card-first-appearance').textContent).toBe('剧场版第 4 部');
+    expect(screen.getByTestId('card-appearances').textContent).toBe('主要登场于剧场版');
+    expect(container.textContent).not.toMatch(/—|0 集|第 1 集/);
+    unmount();
+  });
+
+  it('the Miyano parents are labelled 组织研究员, never 黑衣组织', () => {
+    const { container, unmount } = card('e_atsushi_miyano', { episodeIndex: 1200 });
+    expect(container.querySelector('.card-tags')?.textContent).toContain('组织研究员');
+    expect(container.querySelector('.card-tags')?.textContent).not.toContain('黑衣组织');
+    unmount();
+  });
+});

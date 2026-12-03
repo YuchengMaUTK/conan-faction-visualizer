@@ -1,14 +1,13 @@
 /**
  * Force layout of the red/black graph (pure: no React, so it can be tested).
  *
- * Zones are hard rectangles that never overlap:
- *   - OTHER (Kaito, Toichi, Wakita before Rum is revealed, the Miyano parents, Amanda …):
- *     its own neutral band across the top centre, above the red / mole / black zones.
- *     (The phase-2 rule "OTHER at the top of the black zone" is gone: it made OTHER people look
- *     like org members, and a relation line could drag Wakita next to Gin before the Rum reveal.)
- *   - red (left), middle mole band, black-edge and black (right) below that band.
- * Every tick a bounds force clamps each node into its zone rectangle, so no relation line can
- * pull a node into another zone.
+ * Three areas, side by side: red (left), the mole band (middle), black (right). There is no
+ * neutral band any more (plan A): Kaito, Toichi, Amanda and Wakita before the Rum reveal are red,
+ * the Miyano parents (BO_RESEARCHER) sit in black-edge, the strip of the black zone next to the
+ * divider. Every tick a bounds force clamps each node into its zone rectangle, so no relation line
+ * can pull a node into another zone.
+ * Cohesion groups (the Kuroba family / Kaitou Kid) are pulled together a little at all times, so
+ * they form their own cluster inside the red zone.
  * Main characters gather around their zone anchor; supporting characters are spread on an
  * elliptical outer ring inside their zone (not stacked in a column at the screen edge).
  */
@@ -48,10 +47,8 @@ export function geometry(w: number, h: number, compact: boolean): Geometry {
   const padTop = compact ? 58 : 76; // zone titles + group chips
   const padBottom = compact ? 22 : 26;
   const side = compact ? 10 : 14;
-  const bandH = compact ? 58 : 84; // OTHER band height
-  const gap = compact ? 10 : 14;
   const bottom = h - padBottom - 14;
-  const below = padTop + bandH + gap;
+  const below = padTop;
   const r = (z: Zone, y0: number, y1: number): Rect => ({
     x0: Math.max(ZONE_BOUNDS[z][0] * w, side),
     x1: Math.min(ZONE_BOUNDS[z][1] * w, w - side),
@@ -62,7 +59,6 @@ export function geometry(w: number, h: number, compact: boolean): Geometry {
     padTop,
     padBottom,
     rect: {
-      other: r('other', padTop, padTop + bandH),
       red: r('red', below, bottom),
       middle: r('middle', below, bottom),
       'black-edge': r('black-edge', below, bottom),
@@ -80,6 +76,8 @@ export interface LayoutOptions {
   selectedId?: string | null;
   /** first run (alpha 1) or a re-layout of nodes that already have positions */
   warm?: boolean;
+  /** node-id sets that are always pulled together a little (the Kuroba family cluster) */
+  cohesion?: ReadonlyArray<ReadonlySet<string>>;
 }
 
 /** Outer-ring targets for the supporting characters of the red and black zones. */
@@ -117,20 +115,20 @@ export function createLayout(simNodes: SimNode[], links: SimLink[], o: LayoutOpt
   middle.forEach((d, i) => slotY.set(d.id, M.y0 + 10 + ((i + 0.5) / middle.length) * span));
 
   const centerY = (d: SimNode) => (g.rect[d.node.zone].y0 + g.rect[d.node.zone].y1) / 2;
-  const isOther = (d: SimNode) => d.node.zone === 'other';
-  const touchesOther = (l: SimLink) => isOther(l.source as SimNode) || isOther(l.target as SimNode);
+  const edge = (d: SimNode) => d.node.zone === 'black-edge';
+  const isCover = (l: SimLink) => !!(l.source as SimNode).node?.cover || !!(l.target as SimNode).node?.cover;
 
   const sim = forceSimulation<SimNode, SimLink>(simNodes)
     .force(
       'x',
       forceX<SimNode>((d) => ring.get(d.id)?.x ?? ZONE_ANCHOR[d.node.zone] * w).strength((d) =>
-        d.node.zone === 'middle' ? 0.8 : ring.has(d.id) ? 0.35 : isOther(d) ? 0.04 : 0.1
+        d.node.zone === 'middle' ? 0.8 : ring.has(d.id) ? 0.35 : edge(d) ? 0.3 : 0.1
       )
     )
     .force(
       'y',
       forceY<SimNode>((d) => ring.get(d.id)?.y ?? slotY.get(d.id) ?? centerY(d)).strength((d) =>
-        d.node.zone === 'middle' ? 0.5 : ring.has(d.id) ? 0.35 : isOther(d) ? 0.5 : 0.06
+        d.node.zone === 'middle' ? 0.5 : ring.has(d.id) ? 0.35 : 0.06
       )
     )
     .force('charge', forceManyBody<SimNode>().strength((d) => (d.node.isMain ? -(compact ? 30 : 60) - d.r * (compact ? 3 : 6) : compact ? -6 : -10)))
@@ -140,9 +138,22 @@ export function createLayout(simNodes: SimNode[], links: SimLink[], o: LayoutOpt
       forceLink<SimNode, SimLink>(links)
         .id((d) => d.id)
         .distance((l) => (l.kind === 'co' ? 60 : compact ? 50 : 80))
-        // lines to the OTHER band barely pull: OTHER people stay in their band
-        .strength((l) => (l.kind === 'co' ? 0.02 + 0.1 * l.weight : touchesOther(l) ? 0.005 : l.cross ? 0.004 : 0.06))
+        // a cover identity (Wakita before the Rum reveal) stays right next to the people it is embedded with (the Mouri family)
+        .strength((l) => (l.kind === 'co' ? 0.02 + 0.1 * l.weight : l.cross ? 0.004 : isCover(l) ? 0.35 : 0.06))
     )
+    .force('cohesion', (alpha: number) => {
+      // always-on, gentle: keeps a family (the Kurobas and both Kids) together as one cluster
+      for (const ids of o.cohesion ?? []) {
+        const ms = simNodes.filter((d) => ids.has(d.id));
+        if (ms.length < 2) continue;
+        const cx = ms.reduce((a, d) => a + (d.x ?? 0), 0) / ms.length;
+        const cy = ms.reduce((a, d) => a + (d.y ?? 0), 0) / ms.length;
+        for (const d of ms) {
+          d.vx = (d.vx ?? 0) + (cx - (d.x ?? 0)) * 0.12 * alpha;
+          d.vy = (d.vy ?? 0) + (cy - (d.y ?? 0)) * 0.12 * alpha;
+        }
+      }
+    })
     .force('cluster', (alpha: number) => {
       // pull a selected group / a person's relations towards their centre (zone bounds still apply)
       const ids = o.clusterIds;
@@ -163,10 +174,12 @@ export function createLayout(simNodes: SimNode[], links: SimLink[], o: LayoutOpt
         const R = g.rect[d.node.zone];
         const minX = R.x0 + d.r, maxX = R.x1 - d.r;
         const minY = R.y0 + d.r, maxY = R.y1 - d.r;
-        if (d.x! < minX) { d.x = minX; d.vx = Math.abs(d.vx ?? 0) * 0.3; }
-        if (d.x! > maxX) { d.x = maxX; d.vx = -Math.abs(d.vx ?? 0) * 0.3; }
-        if (d.y! < minY) { d.y = minY; d.vy = Math.abs(d.vy ?? 0) * 0.3; }
-        if (d.y! > maxY) { d.y = maxY; d.vy = -Math.abs(d.vy ?? 0) * 0.3; }
+        // clamp where the node will be after this tick (position += velocity), so it never ends a tick outside
+        const nx = d.x! + (d.vx ?? 0), ny = d.y! + (d.vy ?? 0);
+        if (nx < minX) { d.x = minX; d.vx = Math.abs(d.vx ?? 0) * 0.3; }
+        if (nx > maxX) { d.x = maxX; d.vx = -Math.abs(d.vx ?? 0) * 0.3; }
+        if (ny < minY) { d.y = minY; d.vy = Math.abs(d.vy ?? 0) * 0.3; }
+        if (ny > maxY) { d.y = maxY; d.vy = -Math.abs(d.vy ?? 0) * 0.3; }
         // middle-band nodes stay within reach of their slot so they never overlap
         const slot = slotY.get(d.id);
         if (slot !== undefined) {
@@ -184,7 +197,7 @@ export function createLayout(simNodes: SimNode[], links: SimLink[], o: LayoutOpt
 /** Initial position of a node that has no previous position. */
 export function initialPosition(n: SceneNode, g: Geometry, w: number): { x: number; y: number } {
   const R = g.rect[n.zone];
-  const x = n.zone === 'other' ? (R.x0 + R.x1) / 2 : ZONE_ANCHOR[n.zone] * w;
+  const x = ZONE_ANCHOR[n.zone] * w;
   return {
     x: Math.min(R.x1, Math.max(R.x0, x + (Math.random() - 0.5) * (R.x1 - R.x0) * 0.5)),
     y: R.y0 + (0.2 + Math.random() * 0.6) * (R.y1 - R.y0),

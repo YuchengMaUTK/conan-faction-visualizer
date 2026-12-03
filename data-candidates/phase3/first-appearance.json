@@ -1,0 +1,1108 @@
+{
+ "e_shinichi": {
+  "page": "Shinichi Kudo",
+  "revid": 411085,
+  "raw": "Manga: [[Volume 1#File 001 - The Heisei Holmes|File 1]] <br> Anime: [[Roller Coaster Murder Case|Episode 1]]",
+  "manga_file": 1,
+  "anime_episode": 1
+ },
+ "e_akai": {
+  "page": "Shuichi Akai",
+  "revid": 410681,
+  "raw": "Manga: [[Volume 29#Bus Hijacking Case|File 287]] <br> Anime: [[The Mysterious Passenger|Episode 230]]",
+  "manga_file": 287,
+  "anime_episode": 230
+ },
+ "e_furuya": {
+  "page": "Rei Furuya",
+  "revid": 416084,
+  "raw": "Manga: [[Volume_75#Private_Eye|File 793]]<br />Anime: [[Wedding Eve|Episode 667]]",
+  "manga_file": 793,
+  "anime_episode": 667
+ },
+ "e_miyano_shiho": {
+  "page": "Shiho Miyano",
+  "revid": 411482,
+  "raw": "Manga: [[Volume 2#File 016 - A Devil-like Woman|File 16]] (In a silhouette) / [[Volume 24#File 241 - The Bullet from the Past|File 241]] (first full appearance) <br> Anime:(first appeared in episode: 128-129 )-[[Reunion with the Black Organization|Episode 177]]",
+  "irregular": [
+   "Manga: File 16 (In a silhouette) / File 241 (first full appearance)",
+   "Anime:(first appeared in episode: 128-129 )-Episode 177"
+  ]
+ },
+ "e_hondou": {
+  "page": "Hidemi Hondou",
+  "revid": 407635,
+  "raw": "Manga: [[Volume 48#Black Organization vs. FBI|File 499]] <br> Anime: [[Black Impact! The Moment the Black Organization Reaches Out|Episode 425]]",
+  "manga_file": 499,
+  "anime_episode": 425
+ },
+ "e_ran": {
+  "page": "Ran Mouri",
+  "revid": 414062,
+  "raw": "Manga: [[Volume 1#File 001 - The Heisei Holmes|File 1]] <br> Anime: [[Roller Coaster Murder Case|Episode 1]]",
+  "manga_file": 1,
+  "anime_episode": 1
+ },
+ "e_kogoro": {
+  "page": "Kogoro Mouri",
+  "revid": 411206,
+  "raw": "Manga: [[Volume 1#Company President.27s Daughter Case|File 2]] <br> (mentioned in File 1) <br>Anime: [[Roller Coaster Murder Case|Episode 1]]",
+  "manga_file": 2,
+  "anime_episode": 1,
+  "irregular": [
+   "(mentioned in File 1)"
+  ]
+ },
+ "e_heiji": {
+  "page": "Heiji Hattori",
+  "revid": 414231,
+  "raw": "Manga: [[Volume 10#Great Detective of the West|File 92]] <br> Anime: [[Diplomat Murder Case|Episode 48]]",
+  "manga_file": 92,
+  "anime_episode": 48
+ },
+ "e_gin": {
+  "page": "Gin",
+  "revid": 410493,
+  "raw": "Manga: [[Volume 1#File 001 - The Heisei Holmes|File 1]] <br> Anime: [[Roller Coaster Murder Case|Episode 1]]",
+  "manga_file": 1,
+  "anime_episode": 1
+ },
+ "e_vodka": {
+  "page": "Vodka",
+  "revid": 407668,
+  "raw": "Manga: [[Volume 1#File 001 - The Heisei Holmes|File 1]] <br> Anime: [[Roller Coaster Murder Case|Episode 1]]",
+  "manga_file": 1,
+  "anime_episode": 1
+ },
+ "e_vermouth": {
+  "page": "Vermouth",
+  "revid": 413125,
+  "raw": "Manga: [[Volume 24#Hotel Party Murder Case|File 239]] <br> Anime: [[Reunion with the Black Organization|Episode 176]]",
+  "manga_file": 239,
+  "anime_episode": 176
+ },
+ "e_jodie": {
+  "page": "Jodie Starling",
+  "revid": 410696,
+  "raw": "Manga: [[Volume 27#Arcade Murder Case|File 270]] <br> Anime: [[The Battle Game Trap|Episode 226]]",
+  "manga_file": 270,
+  "anime_episode": 226
+ },
+ "e_sato": {
+  "page": "Miwako Sato",
+  "revid": 413975,
+  "raw": "Manga: [[Volume 19#Stadium Bomber Case|File 190]] <br> Anime: [[The Indiscriminate Stadium Threatening Case|Episode 130]]",
+  "manga_file": 190,
+  "anime_episode": 130
+ },
+ "e_takagi": {
+  "page": "Wataru Takagi",
+  "revid": 413812,
+  "raw": "Manga: [[Volume 18#Actor.27s Apartment Case|File 171]]<br/>Anime: [[On Location, TV Drama Murder Case|Episode 21]] (prototype) / [[Night Road Murder Case|Episode 66]] (official)",
+  "manga_file": 171,
+  "irregular": [
+   "Anime: Episode 21 (prototype) / Episode 66 (official)"
+  ]
+ },
+ "e_akemi": {
+  "page": "Akemi Miyano",
+  "revid": 407671,
+  "raw": "Manga: [[Volume 2#Masami Hirota Case|File 13]] <br> Anime: [[The Strange Person Hunt Murder Case|Episode 13]] (She is reintroduced in [[The Black Organization: One Billion Yen Robbery Case|128]], though her previous appearance is ignored.)",
+  "manga_file": 13,
+  "irregular": [
+   "Anime: Episode 13 (She is reintroduced in 128, though her previous appearance is ignored.)"
+  ]
+ },
+ "e_renya_karasuma": {
+  "page": "Renya Karasuma",
+  "revid": 412826,
+  "raw": "Manga: [[Volume 30#Kaitou Kid and the Murder|File 300]] <br> Anime: [[The Gathering of the Detectives! Shinichi Kudo vs. Kaitou Kid|Episode 219]]",
+  "manga_file": 300,
+  "anime_episode": 219
+ },
+ "e_rikumichi_kusuda": {
+  "page": "Rikumichi Kusuda",
+  "revid": 415332,
+  "raw": "Manga: [[Volume 57#Fake Patient Case|File 595]] <br> Anime: [[Clash of Red and Black|Episode 496]]",
+  "manga_file": 595,
+  "anime_episode": 496
+ },
+ "e_ethan_hondou": {
+  "page": "Ethan Hondou",
+  "revid": 407637,
+  "raw": "Manga: [[Volume 56#Missing Photo Case|File 584]] <br> Anime: [[Whereabouts of the Dark Photograph|Episode 485]]",
+  "manga_file": 584,
+  "anime_episode": 485
+ },
+ "e_ki_ichiro_numabuchi": {
+  "page": "Ki'ichiro Numabuchi",
+  "revid": 415333,
+  "raw": "Manga: [[Volume 19#Stabbed Wallet Case|File 187]] <br> Anime: [[The Naniwa Serial Murder Case|Episode 118]]",
+  "manga_file": 187,
+  "anime_episode": 118
+ },
+ "e_kanenori_wakita": {
+  "page": "Kanenori Wakita",
+  "revid": 415419,
+  "raw": "Manga: [[Volume 58#Foreign Suspect Case|File 607]] <br> Anime: [[Clash of Red and Black|Episode 502]]",
+  "manga_file": 607,
+  "anime_episode": 502
+ },
+ "e_eisuke_hondou": {
+  "page": "Eisuke Hondou",
+  "revid": 415141,
+  "raw": "Manga: [[Volume 49#Locked Car Murder Case|File 508]] <br> Anime: [[Two People Who Can't Return|Episode 429]]",
+  "manga_file": 508,
+  "anime_episode": 429
+ },
+ "e_yoshiaki_hara": {
+  "page": "Yoshiaki Hara",
+  "revid": 415326,
+  "raw": "Anime: [[Countdown to Heaven|Movie 5]]",
+  "medium": "movie",
+  "number": 5
+ },
+ "e_masaaki_okakura": {
+  "page": "Masaaki Okakura",
+  "revid": 410636,
+  "raw": "Anime: [[The Raven Chaser|Movie 13]]",
+  "medium": "movie",
+  "number": 13
+ },
+ "e_kate_lauren": {
+  "page": "Kate Lauren",
+  "revid": 409487,
+  "raw": "Playstation: [[Detective Conan: The Great Deduction of Three People|The Great Deduction of Three People]]",
+  "irregular": [
+   "Playstation: The Great Deduction of Three People"
+  ]
+ },
+ "e_man_in_bar_black_organization": {
+  "page": "Man in bar (Black Organization)",
+  "revid": 415334,
+  "raw": "Anime: [[Episode One: The Great Detective Turned Small|TV Special 6]]",
+  "irregular": [
+   "Anime: TV Special 6"
+  ]
+ },
+ "e_yusaku_kudo": {
+  "page": "Yusaku Kudo",
+  "revid": 411125,
+  "raw": "Manga: [[Volume 6#Conan Kidnapping Case|File 51]] <br> Anime: [[Conan Edogawa Kidnapping Case|Episode 43]]",
+  "manga_file": 51,
+  "anime_episode": 43
+ },
+ "e_atsushi_miyano": {
+  "page": "Atsushi Miyano",
+  "revid": 407691,
+  "raw": "Manga: [[Volume 95#Black Bunny Club|File 1011]] <br> Anime: [[Hidden Bathroom Secret|Episode 340]]",
+  "manga_file": 1011,
+  "anime_episode": 340
+ },
+ "e_hiroshi_agasa": {
+  "page": "Hiroshi Agasa",
+  "revid": 413998,
+  "raw": "Manga: [[Volume 1#Company President.27s Daughter Case|File 2]] <br> Anime: [[Roller Coaster Murder Case|Episode 1]]",
+  "manga_file": 2,
+  "anime_episode": 1
+ },
+ "e_toichi_kuroba": {
+  "page": "Toichi Kuroba",
+  "revid": 402378,
+  "raw": "[[Magic Kaito]] Chapter 1 <br> Anime: Episode 219",
+  "medium": "magic_kaito",
+  "number": 1,
+  "anime_episode": 219
+ },
+ "e_suguru_itakura": {
+  "page": "Suguru Itakura",
+  "revid": 411427,
+  "raw": "Manga: [[Volume 37|File 377]] <br> Anime: [[On the Trail of a Silent Witness|Episode 307]]",
+  "manga_file": 377,
+  "anime_episode": 307
+ },
+ "e_pisco": {
+  "page": "Pisco",
+  "revid": 407669,
+  "raw": "Manga: [[Volume 24#Hotel Party Murder Case|File 239]] <br> Anime: [[Reunion with the Black Organization|Episode 176]]",
+  "manga_file": 239,
+  "anime_episode": 176
+ },
+ "e_hiromitsu_morofushi": {
+  "page": "Hiromitsu Morofushi",
+  "revid": 407629,
+  "raw": "Manga: [[Volume 88#Girls Band Murder Case|File 937]] <br> Anime: [[The Unfriendly Girls Band|Episode 836]]",
+  "manga_file": 937,
+  "anime_episode": 836
+ },
+ "e_riesling": {
+  "page": "Riesling",
+  "revid": 415330,
+  "raw": "Anime: [[The Darkest Nightmare|Movie 20]]",
+  "medium": "movie",
+  "number": 20
+ },
+ "e_juzo_megure": {
+  "page": "Juzo Megure",
+  "revid": 409034,
+  "raw": "Manga: [[Volume 1#File 001 - The Heisei Holmes|File 1]] <br> Anime: [[Roller Coaster Murder Case|Episode 1]]",
+  "manga_file": 1,
+  "anime_episode": 1
+ },
+ "e_ninzaburo_shiratori": {
+  "page": "Ninzaburo Shiratori",
+  "revid": 412561,
+  "raw": "Manga: [[Volume 21#Treadmill Murder Case|File 209]] <br> Anime: [[The Time-Bombed Skyscraper|Movie 1]]",
+  "manga_file": 209,
+  "medium": "movie",
+  "number": 1
+ },
+ "e_kazunobu_chiba": {
+  "page": "Kazunobu Chiba",
+  "revid": 412555,
+  "raw": "Manga: [[Volume 27#Sato.27s Father Case|File 269]] <br> Anime: [[The Final Screening Murder Case|Episode 138]]",
+  "manga_file": 269,
+  "anime_episode": 138
+ },
+ "e_kiyonaga_matsumoto": {
+  "page": "Kiyonaga Matsumoto",
+  "revid": 412586,
+  "raw": "Manga: [[Volume 8#Poisoned Bride Case|File 78]] <br> Anime: [[A June Bride Murder Case|Episode 18]]",
+  "manga_file": 78,
+  "anime_episode": 18
+ },
+ "e_hyoue_kuroda": {
+  "page": "Hyoue Kuroda",
+  "revid": 407625,
+  "raw": "Manga: [[Volume 86#Kawanakajima Murder Case|File 913]] <br> Anime: [[The Darkness of the Prefectural Police|Episode 810]]",
+  "manga_file": 913,
+  "anime_episode": 810
+ },
+ "e_chosuke_takagi": {
+  "page": "Chosuke Takagi",
+  "revid": 415364,
+  "raw": "Anime: [[Metropolitan Police Detective Love Story 6|Episode 390]] <br> Manga: [[Volume 44#Takagi's Last Case|File 450]]",
+  "anime_episode": 390,
+  "manga_file": 450
+ },
+ "e_manabu_fujimaki": {
+  "page": "Manabu Fujimaki",
+  "revid": 415350,
+  "raw": "Manga: [[Volume 40#Be on Guard on a Sweet Date!|File 404]] <br> Anime: [[Metropolitan Police Detective Love Story 5|Episode 358]]",
+  "manga_file": 404,
+  "anime_episode": 358
+ },
+ "e_toshiro_odagiri": {
+  "page": "Toshiro Odagiri",
+  "revid": 415363,
+  "raw": "Anime: [[Captured in Her Eyes|Movie 4]]",
+  "medium": "movie",
+  "number": 4
+ },
+ "e_tadayoshi_uno": {
+  "page": "Tadayoshi Uno",
+  "revid": 412085,
+  "raw": "Anime: [[The Lost Ship in the Sky|Movie 14]]",
+  "medium": "movie",
+  "number": 14
+ },
+ "e_ginzo_nakamori": {
+  "page": "Ginzo Nakamori",
+  "revid": 407657,
+  "raw": "[[Magic Kaito]] Chapter 1 <br> Manga: [[Volume 16#Kaitou Kid and the Black Star|File 156]] <br> Anime: [[Conan vs. Kaitou Kid|Episode 76]]",
+  "medium": "magic_kaito",
+  "number": 1,
+  "manga_file": 156,
+  "anime_episode": 76
+ },
+ "e_shintaro_chaki": {
+  "page": "Shintaro Chaki",
+  "revid": 407658,
+  "raw": "Manga: [[Volume 16#File 156 - Chance Meeting|File 156]] <br> Anime: [[Conan vs. Kaitou Kid|Episode 76]]",
+  "manga_file": 156,
+  "anime_episode": 76
+ },
+ "e_yumi_miyamoto": {
+  "page": "Yumi Miyamoto",
+  "revid": 409036,
+  "raw": "Manga: [[Volume 21#Treadmill Murder Case|File 208]] <br> Anime: [[Metropolitan Police Detective Love Story|Episode 146]]",
+  "manga_file": 208,
+  "anime_episode": 146
+ },
+ "e_naeko_miike": {
+  "page": "Naeko Miike",
+  "revid": 407622,
+  "raw": "Manga: [[Volume 71#File 741 - The VHS of Memory|File 741]] <br> Anime: [[A Video Letter of First Love|Episode 624]]",
+  "manga_file": 741,
+  "anime_episode": 624
+ },
+ "e_officer_numata": {
+  "page": "Officer Numata",
+  "revid": 415302,
+  "raw": "Manga: [[Volume 43|File 439]] <br> Anime: [[The Forgotten Cell Phone|Episode 350]]",
+  "manga_file": 439,
+  "anime_episode": 350
+ },
+ "e_inspector_hatori": {
+  "page": "Inspector Hatori",
+  "revid": 410666,
+  "raw": "Manga: [[File 1123]] <br> Anime: [[Episode 1184]]",
+  "manga_file": 1123,
+  "anime_episode": 1184
+ },
+ "e_hachizo_onizuka": {
+  "page": "Hachizo Onizuka",
+  "revid": 404402,
+  "raw": "Manga: [[File 1135]] <br> Wild Police Story: [[Wild Police Story Volume 1|Chapter 1]] <br> Anime: [[Episode 1029]]",
+  "manga_file": 1135,
+  "anime_episode": 1029,
+  "irregular": [
+   "Wild Police Story: Chapter 1"
+  ]
+ },
+ "e_officer_tome": {
+  "page": "Officer Tome",
+  "revid": 413974,
+  "raw": "Anime: [[An Idol's Locked Room Murder Case|Episode 3]] (early prototype) / [[The Golf Driving Range Murder Case|Episode 51]] (prototype)<ref>2014 Detective Conan Character Visual Book</ref> / [[The Death God Jinnai Murder Case|Episode 74]] (official)",
+  "irregular": [
+   "Anime: Episode 3 (early prototype) / Episode 51 (prototype) / Episode 74 (official)"
+  ]
+ },
+ "e_female_forensics_member": {
+  "page": "Female forensics member",
+  "revid": 415301,
+  "raw": "Anime: [[A Cursed Mask Coldly Laughs|Episode 184]]",
+  "anime_episode": 184
+ },
+ "e_toshio_moroboshi": {
+  "page": "Toshio Moroboshi",
+  "revid": 415371,
+  "raw": "Anime: [[The Phantom of Baker Street|Movie 6]]",
+  "medium": "movie",
+  "number": 6
+ },
+ "e_detective_kobayashi": {
+  "page": "Detective Kobayashi",
+  "revid": 415366,
+  "raw": "Anime: [[The Last Wizard of the Century|Movie 3]]",
+  "medium": "movie",
+  "number": 3
+ },
+ "e_detective_yokoyama": {
+  "page": "Detective Yokoyama",
+  "revid": 415367,
+  "raw": "Anime: [[The Last Wizard of the Century|Movie 3]]",
+  "medium": "movie",
+  "number": 3
+ },
+ "e_detective_takikawa": {
+  "page": "Detective Takikawa",
+  "revid": 415359,
+  "raw": "Manga: [[Volume 40#Be on Guard on a Sweet Date!|File 404]] <br> Anime: [[Metropolitan Police Detective Love Story 5|Episode 358]]",
+  "manga_file": 404,
+  "anime_episode": 358
+ },
+ "e_detective_nakamura": {
+  "page": "Detective Nakamura",
+  "revid": 415358,
+  "raw": "Manga: [[Volume 40#Be on Guard on a Sweet Date!|File 404]] <br> Anime: [[Metropolitan Police Detective Love Story 5|Episode 358]]",
+  "manga_file": 404,
+  "anime_episode": 358
+ },
+ "e_detective_fukui": {
+  "page": "Detective Fukui",
+  "revid": 415351,
+  "raw": "Manga: [[Volume 40#Be on Guard on a Sweet Date!|File 404]] <br> Anime: [[Metropolitan Police Detective Love Story 5|Episode 358]]",
+  "manga_file": 404,
+  "anime_episode": 358
+ },
+ "e_detective_kawanaka": {
+  "page": "Detective Kawanaka",
+  "revid": 415352,
+  "raw": "Manga: [[Volume 40#Be on Guard on a Sweet Date!|File 404]] <br> Anime: [[Metropolitan Police Detective Love Story 5|Episode 358]]",
+  "manga_file": 404,
+  "anime_episode": 358
+ },
+ "e_detective_saitoh": {
+  "page": "Detective Saitoh",
+  "revid": 415349,
+  "raw": "Manga: [[Volume 40#Be on Guard on a Sweet Date!|File 404]] <br> Anime: [[Metropolitan Police Detective Love Story 5|Episode 358]]",
+  "manga_file": 404,
+  "anime_episode": 358
+ },
+ "e_detective_horita": {
+  "page": "Detective Horita",
+  "revid": 415348,
+  "raw": "Manga: [[Volume 40#Be on Guard on a Sweet Date!|File 404]] <br> Anime: [[Metropolitan Police Detective Love Story 5|Episode 358]]",
+  "manga_file": 404,
+  "anime_episode": 358
+ },
+ "e_detective_takano": {
+  "page": "Detective Takano",
+  "revid": 415369,
+  "raw": "Manga: [[Volume 40#Be on Guard on a Sweet Date!|File 404]] <br> Anime: [[Metropolitan Police Detective Love Story 5|Episode 358]]",
+  "manga_file": 404,
+  "anime_episode": 358
+ },
+ "e_detective_sogawa": {
+  "page": "Detective Sogawa",
+  "revid": 415354,
+  "raw": "Manga: [[Volume 40#Be on Guard on a Sweet Date!|File 404]] <br> Anime: [[Metropolitan Police Detective Love Story 5|Episode 358]]",
+  "manga_file": 404,
+  "anime_episode": 358
+ },
+ "e_detective_sugita": {
+  "page": "Detective Sugita",
+  "revid": 413420,
+  "raw": "Manga: [[Volume 40#Be on Guard on a Sweet Date!|File 404]] <br> Anime: [[Metropolitan Police Detective Love Story 5|Episode 358]]",
+  "manga_file": 404,
+  "anime_episode": 358
+ },
+ "e_detective_okumura": {
+  "page": "Detective Okumura",
+  "revid": 415357,
+  "raw": "Manga: [[Volume 40#Be on Guard on a Sweet Date!|File 404]] <br> Anime: [[Metropolitan Police Detective Love Story 5|Episode 358]]",
+  "manga_file": 404,
+  "anime_episode": 358
+ },
+ "e_detective_hirota": {
+  "page": "Detective Hirota",
+  "revid": 415360,
+  "raw": "Anime: [[The Half Completed Crime Mystery|Episode 413]]",
+  "anime_episode": 413
+ },
+ "e_jinpei_matsuda": {
+  "page": "Jinpei Matsuda",
+  "revid": 416113,
+  "raw": "Manga: [[Volume 36#Parade Bomber Case|File 366]] <br> Anime: [[Parade of Malice and Saint|Episode 301]]",
+  "manga_file": 366,
+  "anime_episode": 301
+ },
+ "e_kenji_hagiwara": {
+  "page": "Kenji Hagiwara",
+  "revid": 409622,
+  "raw": "Manga: [[Volume 96#Kaitou Kid and the Fairy's Lips|File 1021]] <br> Anime: [[The Trembling Police Headquarters: 12 Million Hostages|Episode 304]]",
+  "manga_file": 1021,
+  "anime_episode": 304
+ },
+ "e_masayoshi_sato": {
+  "page": "Masayoshi Sato",
+  "revid": 381258,
+  "raw": "Manga: [[Volume 27#Sato.27s Father Case|File 267]] <br> Anime: [[Metropolitan Police Detective Love Story 3|Episode 205]]",
+  "manga_file": 267,
+  "anime_episode": 205
+ },
+ "e_wataru_date": {
+  "page": "Wataru Date",
+  "revid": 407683,
+  "raw": "Manga: [[Volume 76#Overnight Deadline|File 804]] <br> Anime: [[The Life-Threatening Broadcast of Love|Episode 681]]",
+  "manga_file": 804,
+  "anime_episode": 681
+ },
+ "e_superintendent_general_hakuba": {
+  "page": "Superintendent General Hakuba",
+  "revid": 410665,
+  "raw": "Magic Kaito Manga: [[Magic Kaito Volume 3#The Great Detective Appears!!|Chapter 15]]",
+  "medium": "magic_kaito",
+  "number": 15
+ },
+ "e_inspector_yuminaga": {
+  "page": "Inspector Yuminaga",
+  "revid": 415365,
+  "raw": "Manga: [[Volume 39#File 394 - Shadow of the Red Horse|File 394]] <br> Anime: [[The Red Horse within the Flames#The Incident|Episode 325]]",
+  "manga_file": 394,
+  "anime_episode": 325
+ },
+ "e_inspector_momose": {
+  "page": "Inspector Momose",
+  "revid": 415299,
+  "raw": "Manga: [[Volume 38#File 385 - Ayumi's Worry|Chapter 385]] <br> Anime: [[Festival Dolls Dyed in the Setting Sun|Episode 312]]",
+  "manga_file": 385,
+  "anime_episode": 312
+ },
+ "e_yuya_kazami": {
+  "page": "Yuya Kazami",
+  "revid": 412557,
+  "raw": "Anime: [[The Darkest Nightmare|Movie 20]] <br> Manga: [[Volume 94#Haibara's Lost Phone Strap Case|File 998]]",
+  "medium": "movie",
+  "number": 20,
+  "manga_file": 998
+ },
+ "e_detective_terashima": {
+  "page": "Detective Terashima",
+  "revid": 415361,
+  "raw": "Anime: [[A Mysterious Spring Beetle|Episode 360]]",
+  "anime_episode": 360
+ },
+ "e_detective_kojima": {
+  "page": "Detective Kojima",
+  "revid": 411418,
+  "raw": "Anime: [[The Last Wizard of the Century|Movie 3]]",
+  "medium": "movie",
+  "number": 3
+ },
+ "e_detective_miyazaki": {
+  "page": "Detective Miyazaki",
+  "revid": 415373,
+  "raw": "Manga: [[Volume 40#Be on Guard on a Sweet Date!|File 404]] <br> Anime: [[Metropolitan Police Detective Love Story 5|Episode 358]]",
+  "manga_file": 404,
+  "anime_episode": 358
+ },
+ "e_detective_tomokawa": {
+  "page": "Detective Tomokawa",
+  "revid": 415374,
+  "raw": "Anime: [[The Truth Behind the Car Explosion Case|Episode 150]]",
+  "anime_episode": 150
+ },
+ "e_detective_yama": {
+  "page": "Detective Yama",
+  "revid": 415375,
+  "raw": "Anime: [[ The Kidnapping of a Popular Artist Case|Episode 81]]",
+  "anime_episode": 81
+ },
+ "e_inspector_yuminaga_s_assistant": {
+  "page": "Inspector Yuminaga's assistant",
+  "revid": 415355,
+  "raw": "Manga: [[Volume 60#Red, White and Yellow|File 622]] <br> Anime: [[Conan vs. Double Code Mystery#Red, White, Yellow, and the Detective Boys|Episode 509]]",
+  "manga_file": 622,
+  "anime_episode": 509
+ },
+ "e_heizo_hattori": {
+  "page": "Heizo Hattori",
+  "revid": 414232,
+  "raw": "Manga: [[Volume 10#Great Detective of the West|File 93]] <br> Anime: [[Diplomat Murder Case|Episode 48]]",
+  "manga_file": 93,
+  "anime_episode": 48
+ },
+ "e_ginshiro_toyama": {
+  "page": "Ginshiro Toyama",
+  "revid": 415894,
+  "raw": "Manga: [[Volume 19#Stabbed Wallet Case|File 185]] <br> Anime: [[The Naniwa Serial Murder Case|Episode 118]]",
+  "manga_file": 185,
+  "anime_episode": 118
+ },
+ "e_goro_otaki": {
+  "page": "Goro Otaki",
+  "revid": 414230,
+  "raw": "Manga: [[Volume 19#Stabbed Wallet Case|File 187]] <br> Anime: [[The Naniwa Serial Murder Case|Episode 118]]",
+  "manga_file": 187,
+  "anime_episode": 118
+ },
+ "e_kansuke_yamato": {
+  "page": "Kansuke Yamato",
+  "revid": 407626,
+  "raw": "Manga: [[Volume 59#Furinkazan Case|File 613]] <br> Anime: [[Furinkazan|Episode 516]]",
+  "manga_file": 613,
+  "anime_episode": 516
+ },
+ "e_yui_uehara": {
+  "page": "Yui Uehara",
+  "revid": 413999,
+  "raw": "Manga: [[Volume 59#Furinkazan Case|File 613]] <br> Anime: [[Furinkazan|Episode 516]]",
+  "manga_file": 613,
+  "anime_episode": 516
+ },
+ "e_taka_aki_morofushi": {
+  "page": "Taka'aki Morofushi",
+  "revid": 407628,
+  "raw": "Manga: [[Volume 65#Red Wall Case|File 682]] <br> Anime: [[The Mansion of Death and the Red Wall|Episode 558]]",
+  "manga_file": 682,
+  "anime_episode": 558
+ },
+ "e_jugo_yokomizo": {
+  "page": "Jugo Yokomizo",
+  "revid": 407679,
+  "raw": "Manga: [[Volume 34#Chinatown Murder Case|File 348]] <br> Anime: [[Chinatown Deja Vu in the Rain|Episode 284]]",
+  "manga_file": 348,
+  "anime_episode": 284
+ },
+ "e_chihaya_hagiwara": {
+  "page": "Chihaya Hagiwara",
+  "revid": 414975,
+  "raw": "Manga: [[The Goddess of Wind|File 1073]] <br> Anime: [[Police Academy Arc Wild Police Story CASE. Wataru Date|Episode 1038]] (young, anime-original) ; [[Chihaya Hagiwara, Goddess of the Wind|Episode 1098]]",
+  "manga_file": 1073,
+  "irregular": [
+   "Anime: Episode 1038 (young, anime-original) ; Episode 1098"
+  ]
+ },
+ "e_kyohei_nishimura": {
+  "page": "Kyohei Nishimura",
+  "revid": 412446,
+  "raw": "Manga: [[Volume 22|File 216]] <br> Anime: [[The North Star No.3 Express Leaving Ueno|Episode 144]]",
+  "manga_file": 216,
+  "anime_episode": 144
+ },
+ "e_detective_tamura": {
+  "page": "Detective Tamura",
+  "revid": 412450,
+  "raw": "Manga: [[Volume 22|File 216]] <br> Anime: [[The North Star No.3 Express Leaving Ueno|Episode 144]]",
+  "manga_file": 216,
+  "anime_episode": 144
+ },
+ "e_fumimaro_ayanokoji": {
+  "page": "Fumimaro Ayanokoji",
+  "revid": 414277,
+  "raw": "Anime: [[Crossroad in the Ancient Capital|Movie 7]] <br> Manga: [[Volume 94#File 1001 - The Crimson Demon|File 1001]]",
+  "medium": "movie",
+  "number": 7,
+  "manga_file": 1001
+ },
+ "e_detective_kurumazaki": {
+  "page": "Detective Kurumazaki",
+  "revid": 407665,
+  "raw": "Anime: [[The Missing Sweets in the Old Shop|Episode 694]]",
+  "anime_episode": 694
+ },
+ "e_sango_yokomizo": {
+  "page": "Sango Yokomizo",
+  "revid": 408826,
+  "raw": "Manga: [[Volume 6#File 059 - Festival Night|File 59]] <br> Anime: [[Tenkaichi Night Festival Murder Case|Episode 9]]",
+  "manga_file": 59,
+  "anime_episode": 9
+ },
+ "e_tomonori_ogawara": {
+  "page": "Tomonori Ogawara",
+  "revid": 415377,
+  "raw": "Anime: [[The Devil's Circuit|Episode 718]]",
+  "anime_episode": 718
+ },
+ "e_detective_tsukumo": {
+  "page": "Detective Tsukumo",
+  "revid": 415378,
+  "raw": "Manga: [[Volume 103#File 1098 - Beach House|File 1098]] <br> Anime: [[Episode 1148]]",
+  "manga_file": 1098,
+  "anime_episode": 1148
+ },
+ "e_misao_yamamura": {
+  "page": "Misao Yamamura",
+  "revid": 413446,
+  "raw": "Manga: [[Volume 14#Suspicous Uncle Case|File 136]] <br> Anime: [[The Cornered Famous Detective! Two Big Murder Cases|Episode 96]]",
+  "manga_file": 136,
+  "anime_episode": 96
+ },
+ "e_tsuyoshi_shikatsuno": {
+  "page": "Tsuyoshi Shikatsuno",
+  "revid": 415380,
+  "raw": "Anime: [[The Lost Ship in the Sky|Movie 14]]",
+  "medium": "movie",
+  "number": 14
+ },
+ "e_tamekichi_matsushiro": {
+  "page": "Tamekichi Matsushiro",
+  "revid": 415362,
+  "raw": "Anime: [[Love, Ghosts, and World Heritage|Episode 349]]",
+  "anime_episode": 349
+ },
+ "e_shoji_terabayashi": {
+  "page": "Shoji Terabayashi",
+  "revid": 405293,
+  "raw": "Manga: [[Volume 22|File 219]] <br> Anime: [[Sonoko's Dangerous Summer Story|Episode 153]]",
+  "manga_file": 219,
+  "anime_episode": 153
+ },
+ "e_james_black": {
+  "page": "James Black",
+  "revid": 407632,
+  "raw": "Manga: [[Volume 32#Kidnapped Tourist Case|File 325]] <br> Anime: [[The Man from Chicago|Episode 258]]",
+  "manga_file": 325,
+  "anime_episode": 258
+ },
+ "e_andre_camel": {
+  "page": "Andre Camel",
+  "revid": 407634,
+  "raw": "Manga: [[Volume 58#Kir Transport Case|File 599]] <br> Anime: [[Clash of Red and Black|Episode 497]]",
+  "manga_file": 599,
+  "anime_episode": 497
+ },
+ "e_amanda_hughes": {
+  "page": "Amanda Hughes",
+  "revid": 407689,
+  "raw": "Manga: [[Volume 89#File 948 - The Clenched Scissors|File 948]] <br> Anime: [[Just Like a 17 Years Old Crime Scene|Episode 861]]",
+  "manga_file": 948,
+  "anime_episode": 861
+ },
+ "e_tsutomu_akai": {
+  "page": "Tsutomu Akai",
+  "revid": 407643,
+  "raw": "Manga: [[Volume 92|File 974]] <br> Anime: [[The Wizard of the Ripples|Episode 881]]",
+  "manga_file": 974,
+  "anime_episode": 881
+ },
+ "e_kaito_kuroba": {
+  "page": "Kaito Kuroba",
+  "revid": 415748,
+  "raw": "[[Magic Kaito]] Chapter 1<br>Manga: [[Volume 16#Kaitou Kid and the Black Star|File 159]] <br> Anime: [[Conan vs. Kaitou Kid|Episode 76]]",
+  "medium": "magic_kaito",
+  "number": 1,
+  "manga_file": 159,
+  "anime_episode": 76
+ },
+ "e_ayumi_yoshida": {
+  "page": "Ayumi Yoshida",
+  "revid": 412503,
+  "raw": "Manga: [[Volume 2#Scary Building Case|File 17]] <br> Anime: [[Roller Coaster Murder Case|Episode 1]]",
+  "manga_file": 17,
+  "anime_episode": 1
+ },
+ "e_mitsuhiko_tsuburaya": {
+  "page": "Mitsuhiko Tsuburaya",
+  "revid": 407611,
+  "raw": "Manga: [[Volume 2#Scary Building Case|File 17]] <br> Anime: [[Roller Coaster Murder Case|Episode 1]]",
+  "manga_file": 17,
+  "anime_episode": 1
+ },
+ "e_genta_kojima": {
+  "page": "Genta Kojima",
+  "revid": 407612,
+  "raw": "Manga: [[Volume 2#Scary Building Case|File 17]] <br> Anime: [[Roller Coaster Murder Case|Episode 1]]",
+  "manga_file": 17,
+  "anime_episode": 1
+ },
+ "e_sonoko_suzuki": {
+  "page": "Sonoko Suzuki",
+  "revid": 407617,
+  "raw": "Manga: [[Volume 5#Bandaged Man Case|File 40]] <br> Anime: [[Valentine Murder Case|Episode 6]]",
+  "manga_file": 40,
+  "anime_episode": 6
+ },
+ "e_eri_kisaki": {
+  "page": "Eri Kisaki",
+  "revid": 413163,
+  "raw": "Manga: [[Volume 11#Coffee Shop Case|File 105]] <br> Anime: [[Coffee Shop Murder Case|Episode 32]]",
+  "manga_file": 105,
+  "anime_episode": 32
+ },
+ "e_yukiko_kudo": {
+  "page": "Yukiko Kudo",
+  "revid": 407606,
+  "raw": "Manga: [[Volume 6#Conan Kidnapping Case|File 51]] <br> Anime: [[Conan Edogawa Kidnapping Case|Episode 43]]",
+  "manga_file": 51,
+  "anime_episode": 43
+ },
+ "e_kazuha_toyama": {
+  "page": "Kazuha Toyama",
+  "revid": 415773,
+  "raw": "Manga: [[Volume 19#Stabbed Wallet Case|File 185]] <br> Anime: [[The Naniwa Serial Murder Case|Episode 118]]",
+  "manga_file": 185,
+  "anime_episode": 118
+ },
+ "e_masumi_sera": {
+  "page": "Masumi Sera",
+  "revid": 414580,
+  "raw": "Manga: [[Volume 73|File 768]] <br> Anime: [[Deduction Showdown at the Haunted Hotel|Episode 646]]",
+  "manga_file": 768,
+  "anime_episode": 646
+ },
+ "e_rumi_wakasa": {
+  "page": "Rumi Wakasa",
+  "revid": 410486,
+  "raw": "Manga: [[Volume 91#The Old Warehouse of Teitan Elementary School|File 966]] <br> Anime: [[The New Teacher's Skeleton Case|Episode 889]]",
+  "manga_file": 966,
+  "anime_episode": 889
+ },
+ "e_makoto_kyogoku": {
+  "page": "Makoto Kyogoku",
+  "revid": 407618,
+  "raw": "Manga: [[Volume 22|File 219]] <br> Anime: [[Sonoko's Dangerous Summer Story|Episode 153]]",
+  "manga_file": 219,
+  "anime_episode": 153
+ },
+ "e_yoko_okino": {
+  "page": "Yoko Okino",
+  "revid": 407652,
+  "raw": "Manga: [[Volume 1#Bloody Idol Case|File 6]] <br> Anime: [[An Idol's Locked Room Murder Case|Episode 3]]",
+  "manga_file": 6,
+  "anime_episode": 3
+ },
+ "e_sumiko_kobayashi": {
+  "page": "Sumiko Kobayashi",
+  "revid": 410502,
+  "raw": "Manga: [[Volume 16#School Mystery Case|File 154]] <br> Anime: [[The Seven Mysteries of Teitan Elementary School Case|Episode 112]]",
+  "manga_file": 154,
+  "anime_episode": 112
+ },
+ "e_jirokichi_suzuki": {
+  "page": "Jirokichi Suzuki",
+  "revid": 410505,
+  "raw": "Manga: [[Volume 44|File 453]] <br> Anime: [[Kaitou Kid's Miraculous Midair Walk|Episode 356]]",
+  "manga_file": 453,
+  "anime_episode": 356
+ },
+ "e_azusa_enomoto": {
+  "page": "Azusa Enomoto",
+  "revid": 415142,
+  "raw": "Manga: [[Volume 43#Forgotten Cellphone Case|File 438]] <br> Anime: [[The Mysterious Old Man Disappearance Case|Episode 152]] (Prototype) / [[The Deduction That Was Too Good|Episode 207]] (Official)",
+  "manga_file": 438,
+  "irregular": [
+   "Anime: Episode 152 (Prototype) / Episode 207 (Official)"
+  ]
+ },
+ "e_shukichi_haneda": {
+  "page": "Shukichi Haneda",
+  "revid": 411977,
+  "raw": "Manga: [[Volume 80#File 847 - Until I Collect All Seven|File 847]]<br />Anime: [[The Ex-Boyfriend Living Next to a Crime Scene|Episode 731]]",
+  "manga_file": 847,
+  "anime_episode": 731
+ },
+ "e_momiji_ooka": {
+  "page": "Momiji Ooka",
+  "revid": 414457,
+  "raw": "Manga: [[Volume 91|File 962]] <br> Anime: [[The Crimson Love Letter|Movie 21]]",
+  "manga_file": 962,
+  "medium": "movie",
+  "number": 21
+ },
+ "e_muga_iori": {
+  "page": "Muga Iori",
+  "revid": 414458,
+  "raw": "Manga: [[Volume 92#Murder inside Café Poirot Case|File 981]] as \"Shinichi Wada\" <br> [[Volume 93#File 983 - Solution of the Mystery at Café Poirot|File 983]] as himself <br> Anime: [[The Crimson Love Letter|Movie 21]]",
+  "medium": "movie",
+  "number": 21,
+  "irregular": [
+   "Manga: File 981 as \"Shinichi Wada\"",
+   "File 983 as himself"
+  ]
+ },
+ "e_tomoaki_araide": {
+  "page": "Tomoaki Araide",
+  "revid": 407666,
+  "raw": "Manga: [[Volume 24#Blackout Murder Case|File 234]] <br> Anime: [[The Blind Spot in the Darkness|Episode 170]]",
+  "manga_file": 234,
+  "anime_episode": 170
+ },
+ "e_sakurako_yonehara": {
+  "page": "Sakurako Yonehara",
+  "revid": 407675,
+  "raw": "Manga: [[Volume 74#Eye for an Eye|File 781]] <br> Anime: [[The Design of Poison and Mirage|Episode 652]]",
+  "manga_file": 781,
+  "anime_episode": 652
+ },
+ "e_shizuka_hattori": {
+  "page": "Shizuka Hattori",
+  "revid": 407651,
+  "raw": "Manga: [[Volume 28|File 276]] <br> Anime: [[The Client Full of Lies|Episode 220]]",
+  "manga_file": 276,
+  "anime_episode": 220
+ },
+ "e_mary_sera": {
+  "page": "Mary Sera",
+  "revid": 413225,
+  "raw": "Manga: [[Volume 83#Red Tragedy|File 875]] <br> Anime: [[The Tragedy of the Red Woman|Episode 756]]",
+  "manga_file": 875,
+  "anime_episode": 756
+ },
+ "e_elena_miyano": {
+  "page": "Elena Miyano",
+  "revid": 411943,
+  "raw": "Manga: [[Volume 39#File 398 - Torn Friendship 1|File 398]] <br> Anime: [[A Friendship That Can't Be Bought|Episode 329]]",
+  "manga_file": 398,
+  "anime_episode": 329
+ },
+ "e_kohji_haneda": {
+  "page": "Kohji Haneda",
+  "revid": 407688,
+  "raw": "Manga: [[Volume 89#File 947 - Motto|File 947]] (in a silhouette) / [[Volume 89#File 948 - The Clenched Scissors|File 948]] (first full-face appearance) <br> Anime: [[The Marriage Registration's Password|Episode 850]] (silhouette) / [[Just Like a 17 Years Old Crime Scene|Episode 861]] (first full-face appearance)",
+  "irregular": [
+   "Manga: File 947 (in a silhouette) / File 948 (first full-face appearance)",
+   "Anime: Episode 850 (silhouette) / Episode 861 (first full-face appearance)"
+  ]
+ },
+ "e_mysterious_old_man_with_bird": {
+  "page": "Mysterious Old Man with Bird",
+  "revid": 394551,
+  "raw": "Manga: [[Two Faces|File 1102]] <br> Anime: [[Kaitou Kid and the Crown Trick|Episode 1151]]",
+  "manga_file": 1102,
+  "anime_episode": 1151
+ },
+ "e_mysterious_old_man": {
+  "page": "Mysterious Old Man",
+  "revid": 376325,
+  "raw": "Manga: [[The Truth Behind the Door|File 1090]] <br> Anime: [[Episode 1136]]",
+  "manga_file": 1090,
+  "anime_episode": 1136
+ },
+ "e_mysterious_man_with_sunglasses": {
+  "page": "Mysterious man with sunglasses",
+  "revid": 394484,
+  "raw": "Manga: [[The Truth Behind the Door|File 1090]] <br> Anime: [[Episode 1136]]",
+  "manga_file": 1090,
+  "anime_episode": 1136
+ },
+ "e_mysterious_old_woman": {
+  "page": "Mysterious Old Woman",
+  "revid": 409207,
+  "raw": "Manga: [[Suspicious Visitors|File 1126]] <br> Anime: [[Who Kidnapped Conan and Azusa?|Episode 1204]]",
+  "manga_file": 1126,
+  "anime_episode": 1204
+ },
+ "e_ryusuke_higo": {
+  "page": "Ryusuke Higo",
+  "revid": 407694,
+  "raw": "Manga: [[Volume 34#Soccer Supporter Case|File 344]] <br> Anime: [[Hooligan's Labyrinth|Episode 279]]",
+  "manga_file": 344,
+  "anime_episode": 279
+ },
+ "e_hideo_akagi": {
+  "page": "Hideo Akagi",
+  "revid": 408799,
+  "raw": "Manga: [[Volume 7#File 068 - Shinichi's Sweetheart!!|File 68]] <br> Anime: [[Pro Soccer Player Blackmail Case|Episode 10]]",
+  "manga_file": 68,
+  "anime_episode": 10
+ },
+ "e_aoko_nakamori": {
+  "page": "Aoko Nakamori",
+  "revid": 408800,
+  "raw": "[[Magic Kaito]] Chapter 1 <br> Manga: File 159 <br> Anime: Episode 76",
+  "medium": "magic_kaito",
+  "number": 1,
+  "manga_file": 159,
+  "anime_episode": 76
+ },
+ "e_chikage_kuroba": {
+  "page": "Chikage Kuroba",
+  "revid": 402027,
+  "raw": "[[Magic Kaito]] Chapter 1 <br> [[Conan & Kid's Battle For Ryoma's Treasure|Episode 627]] <br> [[Magic Kaito: Kid the Phantom Thief]]",
+  "medium": "magic_kaito",
+  "number": 1,
+  "anime_episode": 627,
+  "irregular": [
+   "Magic Kaito: Kid the Phantom Thief"
+  ]
+ },
+ "e_midoriko_nakamori": {
+  "page": "Midoriko Nakamori",
+  "revid": 415338,
+  "raw": "Magic Kaito Manga: [[Green Dragon (Part 1)|Chapter 37]]",
+  "medium": "magic_kaito",
+  "number": 37
+ },
+ "e_konosuke_jii": {
+  "page": "Konosuke Jii",
+  "revid": 407600,
+  "raw": "[[Magic Kaito]] Manga: Chapter 1 <br> Manga: [[Volume 44#File 456 - Escape|File 456]] <br> Anime: [[The Gathering of the Detectives! Shinichi Kudo vs. Kaitou Kid|Episode 219]] <br> [[Magic Kaito 1412]]: [[The Revived Phantom Thief Kid|Episode 1]]",
+  "medium": "magic_kaito",
+  "number": 1,
+  "manga_file": 456,
+  "anime_episode": 219,
+  "irregular": [
+   "Magic Kaito 1412: Episode 1"
+  ]
+ },
+ "e_kaitou_corbeau": {
+  "page": "Kaitou Corbeau",
+  "revid": 415345,
+  "raw": "Magic Kaito Manga: [[Magic Kaito Volume 5#Midnight Crow|Chapter 31]] <br> Magic Kaito 1412: [[Midnight Crow|Episode 23]] <br> Detective Conan Anime: [[Movie 27]]",
+  "medium": "magic_kaito",
+  "number": 31,
+  "irregular": [
+   "Magic Kaito 1412: Episode 23",
+   "Detective Conan Anime: Movie 27"
+  ]
+ },
+ "e_akako_koizumi": {
+  "page": "Akako Koizumi",
+  "revid": 408798,
+  "raw": "''[[Magic Kaito]]'' : [[Magic Kaito Volume 1|Chapter 6]] <br> Anime: [[Conan vs. Kid vs. Yaiba - The Grand Battle for the Treasure Sword!!|OVA 1]]",
+  "medium": "magic_kaito",
+  "number": 6,
+  "irregular": [
+   "Anime: OVA 1"
+  ]
+ },
+ "e_saguru_hakuba": {
+  "page": "Saguru Hakuba",
+  "revid": 407660,
+  "raw": "[[Magic Kaito]] Chapter 15 <br> Manga: File 299 <br> Anime: Episode 219",
+  "medium": "magic_kaito",
+  "number": 15,
+  "manga_file": 299,
+  "anime_episode": 219
+ },
+ "e_keiko_momoi": {
+  "page": "Keiko Momoi",
+  "revid": 415339,
+  "raw": "[[Magic Kaito]] Chapter 1 (formally introduced in chapter 6) <br> Manga: 21 <br> Anime: [[The Gathering of the Detectives! Shinichi Kudo vs. Kaitou Kid|Episode 219]]",
+  "medium": "magic_kaito",
+  "number": 1,
+  "anime_episode": 219,
+  "irregular": [
+   "Manga: 21"
+  ]
+ },
+ "e_takahiro_sanada": {
+  "page": "Takahiro Sanada",
+  "revid": 412560,
+  "raw": "Anime: [[The Eleventh Striker|Movie 16]] <br> Manga: [[Volume 84#Kite-Flying Competition Murder Case|File 887]]",
+  "medium": "movie",
+  "number": 16,
+  "manga_file": 887
+ },
+ "e_chianti": {
+  "page": "Chianti",
+  "revid": 407672,
+  "raw": "Manga: [[Volume 48#Black Organization vs. FBI|File 500]] <br> Anime: [[Black Impact! The Moment the Black Organization Reaches Out|Episode 425]]",
+  "manga_file": 500,
+  "anime_episode": 425
+ },
+ "e_korn": {
+  "page": "Korn",
+  "revid": 407673,
+  "raw": "Manga: [[Volume 48#Black Organization vs. FBI|File 500]] <br> Anime: [[Black Impact! The Moment the Black Organization Reaches Out|Episode 425]]",
+  "manga_file": 500,
+  "anime_episode": 425
+ },
+ "e_tequila": {
+  "page": "Tequila",
+  "revid": 410359,
+  "raw": "Manga: File 114 <br> Anime: Episode 54",
+  "manga_file": 114,
+  "anime_episode": 54
+ },
+ "e_calvados": {
+  "page": "Calvados",
+  "revid": 407674,
+  "raw": "Manga: [[Volume 42#Halloween Party Case|File 433]] <br> Anime: [[Head-to-Head Match with the Black Organization: A Dual Mystery on a Full Moon Night|Episode 345]]",
+  "manga_file": 433,
+  "anime_episode": 345
+ },
+ "e_irish": {
+  "page": "Irish",
+  "revid": 415327,
+  "raw": "Anime: [[The Raven Chaser|Movie 13]]",
+  "medium": "movie",
+  "number": 13
+ },
+ "e_curacao": {
+  "page": "Curaçao",
+  "revid": 410647,
+  "raw": "Anime: [[The Darkest Nightmare|Movie 20]]",
+  "medium": "movie",
+  "number": 20
+ },
+ "e_shiro_suzuki": {
+  "page": "Shiro Suzuki",
+  "revid": 413169,
+  "raw": "Manga: [[Volume 16|File 156]] <br> Anime: [[Conan vs. Kaitou Kid|Episode 76]]",
+  "manga_file": 156,
+  "anime_episode": 76
+ },
+ "e_tomoko_suzuki": {
+  "page": "Tomoko Suzuki",
+  "revid": 407656,
+  "raw": "Manga: [[Volume 16|File 157]] <br> Anime: [[Conan vs. Kaitou Kid|Episode 76]]",
+  "manga_file": 157,
+  "anime_episode": 76
+ },
+ "e_ayako_suzuki": {
+  "page": "Ayako Suzuki",
+  "revid": 407681,
+  "raw": "Manga: [[Volume 5|File 40]] <br> Anime: [[Mountain Villa Bandaged Man Murder Case|Episode 34]]",
+  "manga_file": 40,
+  "anime_episode": 34
+ },
+ "e_natalie_kuruma": {
+  "page": "List of notable case characters",
+  "revid": 414477,
+  "raw": null
+ }
+}

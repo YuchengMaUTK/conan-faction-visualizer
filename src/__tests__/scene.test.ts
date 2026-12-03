@@ -5,7 +5,6 @@ import { computeSnapshot } from '../engines/event-engine';
 import {
   buildScene,
   classifyZone,
-  isCrossFaction,
   mainLineEntityIds,
   personaZone,
   snapshotStates,
@@ -54,40 +53,42 @@ describe('faction anchoring', () => {
 });
 
 describe('middle-band classification', () => {
-  it('RED+BLACK personas → middle; BLACK+OTHER → black side next to the divider', () => {
+  it('RED+BLACK personas → middle; a cover identity gives way to the real one; researchers → black edge', () => {
     expect(classifyZone([p('a', 'RED'), p('b', 'BLACK')])).toBe('middle');
     expect(classifyZone([p('a', 'RED'), p('b', 'RED'), p('c', 'BLACK')])).toBe('middle');
-    expect(classifyZone([p('a', 'BLACK'), p('b', 'OTHER')])).toBe('black-edge');
+    expect(classifyZone([p('a', 'RED', { cover: true }), p('b', 'BLACK')])).toBe('black');
+    expect(classifyZone([p('a', 'RED', { cover: true })])).toBe('red');
+    expect(classifyZone([p('a', 'BLACK', { sub_faction: 'BO_RESEARCHER' })])).toBe('black-edge');
     expect(classifyZone([p('a', 'BLACK')])).toBe('black');
     expect(classifyZone([p('a', 'RED')])).toBe('red');
-    expect(classifyZone([p('a', 'OTHER')])).toBe('other');
   });
 
-  it('puts exactly Akai, Furuya, Morofushi Hiromitsu, Miyano Shiho and Hondou Hidemi in the middle band, Vermouth on the black edge', () => {
-    const cross = data.entities.filter((e) => isCrossFaction(e.personas)).map((e) => e.entity_id).sort();
+  it('puts exactly Akai, Furuya, Morofushi Hiromitsu, Miyano Shiho and Hondou Hidemi in the middle band; Wakita/Rum and Vermouth in the black zone', () => {
+    const cross = data.entities.filter((e) => classifyZone(e.personas) === 'middle').map((e) => e.entity_id).sort();
     expect(cross).toEqual(['e_akai', 'e_furuya', 'e_hiromitsu_morofushi', 'e_hondou', 'e_miyano_shiho']);
-    // Wakita (OTHER sushi chef + BLACK Rum) sits on the black edge like Vermouth, never in the mole band
-    expect(classifyZone(data.entities.find((e) => e.entity_id === 'e_kanenori_wakita')!.personas)).toBe('black-edge');
-    const vermouth = data.entities.find((e) => e.entity_id === 'e_vermouth')!;
-    expect(classifyZone(vermouth.personas)).toBe('black-edge');
+    // Wakita (RED cover identity) + Rum (BLACK): the real identity decides, never the mole band
+    expect(classifyZone(data.entities.find((e) => e.entity_id === 'e_kanenori_wakita')!.personas)).toBe('black');
+    expect(classifyZone(data.entities.find((e) => e.entity_id === 'e_vermouth')!.personas)).toBe('black');
   });
 
-  it('OTHER personas get their own neutral band (not in the black zone), never the mole band', () => {
+  it('there is no neutral faction: every persona is RED or BLACK, BO_RESEARCHER only with BLACK', () => {
+    for (const e of data.entities)
+      for (const q of e.personas) {
+        expect(['RED', 'BLACK'], q.persona_id).toContain(q.faction);
+        if (q.sub_faction === 'BO_RESEARCHER') expect(q.faction, q.persona_id).toBe('BLACK');
+      }
     const vermouth = data.entities.find((e) => e.entity_id === 'e_vermouth') as Entity;
     const sharon = vermouth.personas.find((x) => x.persona_id === 'p_sharon_vineyard')!;
-    expect(personaZone(vermouth, sharon)).toBe('other');
-    // its x range is centred (the band sits above the other zones, see layout.test.ts)
-    expect(ZONE_BOUNDS.other[0]).toBeLessThan(ZONE_BOUNDS.middle[0]);
-    expect(ZONE_BOUNDS.other[1]).toBeGreaterThan(ZONE_BOUNDS.middle[1]);
+    expect(personaZone(vermouth, sharon)).toBe('black');
     const sc = sceneAt({ episodeIndex: data.metadata.totalEpisodes });
-    // Sharon is a revealed identity of Vermouth, so she merges into Vermouth's node on the black edge
+    // Sharon is a revealed identity of Vermouth, so she merges into Vermouth's node in the black zone
     expect(sc.personaNode.get('p_sharon_vineyard')).toBe('e_vermouth');
-    // OTHER-only entities (Toichi Kuroba / first Kid, Kaito Kuroba / Kaitou Kid) sit in the neutral strip
-    expect(sc.nodes.find((n) => n.id === 'e_toichi_kuroba')?.zone).toBe('other');
-    expect(sc.nodes.find((n) => n.id === 'e_kaito_kuroba')?.zone).toBe('other');
-    // links touching OTHER are never drawn as gold cross-faction links
-    const others = new Set(sc.nodes.filter((n) => n.zone === 'other').map((n) => n.id));
-    expect(sc.edges.filter((e) => others.has(e.source) || others.has(e.target)).every((e) => !e.cross)).toBe(true);
+    for (const id of ['e_toichi_kuroba', 'e_kaito_kuroba', 'e_chikage_kuroba', 'e_amanda_hughes']) expect(sc.nodes.find((n) => n.id === id)?.zone, id).toBe('red');
+    for (const id of ['e_atsushi_miyano', 'e_elena_miyano']) {
+      const n = sc.nodes.find((x) => x.id === id)!;
+      expect(n.zone, id).toBe('black-edge');
+      expect(n.stance?.label, id).toBe('组织研究员');
+    }
   });
 
   it('main characters: quick groups, BLACK personas, cross-faction, FBI/CIA/PSB and anyone with 2+ relations', () => {
@@ -225,11 +226,11 @@ describe('scene: single (god) view', () => {
     expect(after.label).toBe('乌丸莲耶');
   });
 
-  it('every revealed cross-faction entity is one node in the middle band, Vermouth on the black edge', () => {
+  it('every revealed cross-faction entity is one node in the middle band, Vermouth in the black zone', () => {
     const sc = sceneAt(latest);
     const middle = sc.nodes.filter((n) => n.zone === 'middle').map((n) => n.id).sort();
     expect(middle).toEqual(['e_akai', 'e_furuya', 'e_hiromitsu_morofushi', 'e_hondou', 'e_miyano_shiho']);
-    expect(sc.nodes.find((n) => n.id === 'e_vermouth')?.zone).toBe('black-edge');
+    expect(sc.nodes.find((n) => n.id === 'e_vermouth')?.zone).toBe('black');
   });
 
   it('phase 3 reveals: Scotch alone before File 1021, Rum apart from Wakita before File 1066, Kid before Kaito', () => {
@@ -242,8 +243,11 @@ describe('scene: single (god) view', () => {
 
     const r = sceneAt({ chapterIndex: 1065 });
     expect(r.nodes.find((n) => n.id === 'p_rum')?.zone).toBe('black');
-    expect(r.nodes.find((n) => n.personaIds.includes('p_kanenori_wakita'))?.zone).toBe('other');
-    expect(sceneAt({ chapterIndex: 1066 }).nodes.find((n) => n.id === 'e_kanenori_wakita')?.personaIds.sort()).toEqual(['p_kanenori_wakita', 'p_rum']);
+    expect(r.nodes.find((n) => n.personaIds.includes('p_kanenori_wakita'))?.zone).toBe('red');
+    const merged = sceneAt({ chapterIndex: 1066 }).nodes.find((n) => n.id === 'e_kanenori_wakita')!;
+    expect(merged.personaIds.sort()).toEqual(['p_kanenori_wakita', 'p_rum']);
+    expect(merged).toMatchObject({ zone: 'black', faction: 'BLACK', label: '胁田兼则 / 朗姆' });
+    expect(merged.stance?.label).toBe('黑衣组织 · 组织核心');
 
     const k = sceneAt({ chapterIndex: 157 });
     expect(k.nodes.find((n) => n.personaIds.includes('p_kaitou_kid'))?.personaIds).toEqual(['p_kaitou_kid']);
