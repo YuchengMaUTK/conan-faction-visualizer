@@ -413,7 +413,8 @@ async function main() {
         type: 'JOIN',
         episodeIndex: fa?.ep ?? 1,
         chapterIndex: fa?.ch ?? 1,
-        description: `${e.true_name.en} first appearance`,
+        // Chinese template: the UI shows descriptions as-is (validate-data requires Chinese text)
+        description: `${e.true_name.zh || (e.personas.find((p) => p.is_default_display) ?? e.personas[0])?.name.zh || e.true_name.en}首次登场`,
       };
     });
   data.characterEvents = [...events, ...newEvents];

@@ -120,6 +120,11 @@ for (let i = 1; i < data.storyArcs.length; i++) {
 
 // 9. every persona has a Chinese name
 for (const e of data.entities) for (const p of e.personas) if (!p.name.zh) fail(`persona ${p.persona_id} has no name.zh`);
+// the UI shows event text as-is: every description must be Chinese (no English templates such as "X first appearance")
+const HAN = /[\u3400-\u9fff]/;
+for (const ev of data.characterEvents) if (!HAN.test(ev.description || '')) fail(`event ${ev.id}: description has no Chinese text: ${JSON.stringify(ev.description)}`);
+for (const e of data.entities) for (const p of e.personas) if (p.name.zh && /[A-Za-z()\[\]]/.test(p.name.zh)) fail(`persona ${p.persona_id}: name.zh has Latin letters or brackets: ${p.name.zh}`);
+for (const ev of data.relationshipEvents) if (!HAN.test(ev.description || '')) fail(`relationshipEvent ${ev.id}: description has no Chinese text: ${JSON.stringify(ev.description)}`);
 
 if (errors.length) {
   console.error(`\n${errors.length} check(s) failed:`);

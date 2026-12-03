@@ -120,7 +120,7 @@ export default function PersonCard({ node, dataSet, point, mode, progress, onClo
             {events.map(({ e, i }) => (
               <li key={e.id} className={`ev-${e.type}${i > cur ? ' is-future' : ''}`}>
                 <button onClick={() => onJump(i)} title="跳到这个时间点">
-                  <span className="ev-when">{unit === '集' ? 'EP' : 'CH'} {i}</span>
+                  <span className="ev-when">第 {i} {unit}</span>
                   <span className="ev-type">{EVENT_LABEL[e.type]}</span>
                   <span className="ev-desc">{e.description}</span>
                 </button>

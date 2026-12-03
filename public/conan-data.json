@@ -1305,7 +1305,7 @@
         "en": "Kaitou Kid",
         "ja": "怪盗キッド",
         "ja_romaji": "Kaitō Kiddo",
-        "zh": "怪盗基德 Guàidào"
+        "zh": "怪盗基德"
       },
       "status": "alive",
       "base_appearances": 24,
@@ -1317,7 +1317,7 @@
             "en": "Kaitou Kid",
             "ja": "怪盗キッド",
             "ja_romaji": "Kaitō Kiddo",
-            "zh": "怪盗基德 Guàidào"
+            "zh": "怪盗基德"
           },
           "faction": "OTHER",
           "sub_faction": "KAITOU_KID",
@@ -1386,7 +1386,7 @@
         "en": "Hiromitsu Morofushi",
         "ja": "諸伏 景光",
         "ja_romaji": "Morofushi Hiromitsu",
-        "zh": "苏格兰 Sūgélán  苏格兰威士忌 Sūgélán"
+        "zh": "诸伏景光"
       },
       "status": "alive",
       "base_appearances": 12,
@@ -1398,7 +1398,7 @@
             "en": "Hiromitsu Morofushi",
             "ja": "諸伏 景光",
             "ja_romaji": "Morofushi Hiromitsu",
-            "zh": "苏格兰 Sūgélán  苏格兰威士忌 Sūgélán"
+            "zh": "诸伏景光"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -1573,8 +1573,9 @@
       "entity_id": "e_chosuke_takagi",
       "true_name": {
         "en": "Chosuke Takagi",
-        "ja": "高木 長介  Takagi Chōsuke)",
-        "zh": "高木长介TakagiChōsuke)"
+        "ja": "高木 長介",
+        "zh": "高木长介",
+        "ja_romaji": "Takagi Chōsuke"
       },
       "status": "alive",
       "base_appearances": 0,
@@ -1584,8 +1585,9 @@
           "persona_id": "p_chosuke_takagi",
           "name": {
             "en": "Chosuke Takagi",
-            "ja": "高木 長介  Takagi Chōsuke)",
-            "zh": "高木长介TakagiChōsuke)"
+            "ja": "高木 長介",
+            "zh": "高木长介",
+            "ja_romaji": "Takagi Chōsuke"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -1868,9 +1870,9 @@
       "entity_id": "e_officer_tome",
       "true_name": {
         "en": "Officer Tome",
-        "ja": "Tome",
-        "ja_romaji": "トメ ,Tome?",
-        "zh": "Tome"
+        "ja": "トメ",
+        "ja_romaji": "Tome",
+        "zh": "托梅巡警"
       },
       "status": "alive",
       "base_appearances": 41,
@@ -1880,9 +1882,9 @@
           "persona_id": "p_officer_tome",
           "name": {
             "en": "Officer Tome",
-            "ja": "Tome",
-            "ja_romaji": "トメ ,Tome?",
-            "zh": "Tome"
+            "ja": "トメ",
+            "ja_romaji": "Tome",
+            "zh": "托梅巡警"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -2462,9 +2464,9 @@
       "entity_id": "e_inspector_momose",
       "true_name": {
         "en": "Inspector Momose",
-        "ja": "Momose",
-        "ja_romaji": "百瀬 ,Momose?",
-        "zh": "Momose"
+        "ja": "百瀬",
+        "ja_romaji": "Momose",
+        "zh": "百濑警部"
       },
       "status": "alive",
       "base_appearances": 3,
@@ -2474,9 +2476,9 @@
           "persona_id": "p_inspector_momose",
           "name": {
             "en": "Inspector Momose",
-            "ja": "Momose",
-            "ja_romaji": "百瀬 ,Momose?",
-            "zh": "Momose"
+            "ja": "百瀬",
+            "ja_romaji": "Momose",
+            "zh": "百濑警部"
           },
           "faction": "RED",
           "sub_faction": "TOKYO_MPD",
@@ -3968,8 +3970,9 @@
       "entity_id": "e_mysterious_old_man",
       "true_name": {
         "en": "Mysterious Old Man",
-        "ja": "謎の老人  (Nazo no Rōjin)[1]",
-        "zh": "謎の老人(NazonoRōjin)[1]"
+        "ja": "謎の老人",
+        "zh": "神秘老人",
+        "ja_romaji": "Nazo no Rōjin"
       },
       "status": "alive",
       "base_appearances": 2,
@@ -3979,8 +3982,9 @@
           "persona_id": "p_mysterious_old_man",
           "name": {
             "en": "Mysterious Old Man",
-            "ja": "謎の老人  (Nazo no Rōjin)[1]",
-            "zh": "謎の老人(NazonoRōjin)[1]"
+            "ja": "謎の老人",
+            "zh": "神秘老人",
+            "ja_romaji": "Nazo no Rōjin"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -3993,8 +3997,9 @@
       "entity_id": "e_mysterious_man_with_sunglasses",
       "true_name": {
         "en": "Mysterious man with sunglasses",
-        "ja": "運転手  (Untenshu)[1]",
-        "zh": "运転手(Untenshu)[1]"
+        "ja": "運転手",
+        "zh": "戴墨镜的神秘男子",
+        "ja_romaji": "Untenshu"
       },
       "status": "alive",
       "base_appearances": 2,
@@ -4004,8 +4009,9 @@
           "persona_id": "p_mysterious_man_with_sunglasses",
           "name": {
             "en": "Mysterious man with sunglasses",
-            "ja": "運転手  (Untenshu)[1]",
-            "zh": "运転手(Untenshu)[1]"
+            "ja": "運転手",
+            "zh": "戴墨镜的神秘男子",
+            "ja_romaji": "Untenshu"
           },
           "faction": "RED",
           "sub_faction": "DETECTIVE",
@@ -4690,7 +4696,7 @@
       "type": "JOIN",
       "episodeIndex": 219,
       "chapterIndex": 300,
-      "description": "Renya Karasuma first appearance"
+      "description": "乌丸莲耶首次登场"
     },
     {
       "id": "evt-auto-e_rikumichi_kusuda",
@@ -4698,7 +4704,7 @@
       "type": "JOIN",
       "episodeIndex": 496,
       "chapterIndex": 595,
-      "description": "Rikumichi Kusuda first appearance"
+      "description": "楠田陆道首次登场"
     },
     {
       "id": "evt-auto-e_ethan_hondou",
@@ -4706,7 +4712,7 @@
       "type": "JOIN",
       "episodeIndex": 485,
       "chapterIndex": 584,
-      "description": "Ethan Hondou first appearance"
+      "description": "本堂伊森首次登场"
     },
     {
       "id": "evt-auto-e_ki_ichiro_numabuchi",
@@ -4714,7 +4720,7 @@
       "type": "JOIN",
       "episodeIndex": 118,
       "chapterIndex": 187,
-      "description": "Ki'ichiro Numabuchi first appearance"
+      "description": "沼渊己一郎首次登场"
     },
     {
       "id": "evt-auto-e_kanenori_wakita",
@@ -4722,7 +4728,7 @@
       "type": "JOIN",
       "episodeIndex": 502,
       "chapterIndex": 607,
-      "description": "Kanenori Wakita first appearance"
+      "description": "胁田兼则首次登场"
     },
     {
       "id": "evt-auto-e_eisuke_hondou",
@@ -4730,7 +4736,7 @@
       "type": "JOIN",
       "episodeIndex": 429,
       "chapterIndex": 508,
-      "description": "Eisuke Hondou first appearance"
+      "description": "本堂瑛祐首次登场"
     },
     {
       "id": "evt-auto-e_yoshiaki_hara",
@@ -4738,7 +4744,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Yoshiaki Hara first appearance"
+      "description": "原佳明首次登场"
     },
     {
       "id": "evt-auto-e_masaaki_okakura",
@@ -4746,7 +4752,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Masaaki Okakura first appearance"
+      "description": "岡倉政明首次登场"
     },
     {
       "id": "evt-auto-e_kate_lauren",
@@ -4754,7 +4760,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Kate Lauren first appearance"
+      "description": "凯特·劳伦首次登场"
     },
     {
       "id": "evt-auto-e_man_in_bar_black_organization",
@@ -4762,7 +4768,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Man in bar (Black Organization) first appearance"
+      "description": "酒吧里的男人（黑衣组织）首次登场"
     },
     {
       "id": "evt-auto-e_yusaku_kudo",
@@ -4770,7 +4776,7 @@
       "type": "JOIN",
       "episodeIndex": 43,
       "chapterIndex": 51,
-      "description": "Yusaku Kudo first appearance"
+      "description": "工藤优作首次登场"
     },
     {
       "id": "evt-auto-e_atsushi_miyano",
@@ -4778,7 +4784,7 @@
       "type": "JOIN",
       "episodeIndex": 340,
       "chapterIndex": 1011,
-      "description": "Atsushi Miyano first appearance"
+      "description": "宫野厚司首次登场"
     },
     {
       "id": "evt-auto-e_hiroshi_agasa",
@@ -4786,7 +4792,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 2,
-      "description": "Hiroshi Agasa first appearance"
+      "description": "阿笠博士首次登场"
     },
     {
       "id": "evt-auto-e_toichi_kuroba",
@@ -4794,7 +4800,7 @@
       "type": "JOIN",
       "episodeIndex": 219,
       "chapterIndex": 1,
-      "description": "Toichi Kuroba first appearance"
+      "description": "黒羽盗一首次登场"
     },
     {
       "id": "evt-auto-e_kaitou_kid",
@@ -4802,7 +4808,7 @@
       "type": "JOIN",
       "episodeIndex": 76,
       "chapterIndex": 156,
-      "description": "Kaitou Kid first appearance"
+      "description": "怪盗基德首次登场"
     },
     {
       "id": "evt-auto-e_suguru_itakura",
@@ -4810,7 +4816,7 @@
       "type": "JOIN",
       "episodeIndex": 307,
       "chapterIndex": 377,
-      "description": "Suguru Itakura first appearance"
+      "description": "板倉卓首次登场"
     },
     {
       "id": "evt-auto-e_pisco",
@@ -4818,7 +4824,7 @@
       "type": "JOIN",
       "episodeIndex": 176,
       "chapterIndex": 239,
-      "description": "Pisco first appearance"
+      "description": "皮斯科首次登场"
     },
     {
       "id": "evt-auto-e_hiromitsu_morofushi",
@@ -4826,7 +4832,7 @@
       "type": "JOIN",
       "episodeIndex": 836,
       "chapterIndex": 937,
-      "description": "Hiromitsu Morofushi first appearance"
+      "description": "诸伏景光首次登场"
     },
     {
       "id": "evt-auto-e_riesling",
@@ -4834,7 +4840,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Riesling first appearance"
+      "description": "雷司令首次登场"
     },
     {
       "id": "evt-auto-e_juzo_megure",
@@ -4842,7 +4848,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Juzo Megure first appearance"
+      "description": "目暮十三首次登场"
     },
     {
       "id": "evt-auto-e_ninzaburo_shiratori",
@@ -4850,7 +4856,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 209,
-      "description": "Ninzaburo Shiratori first appearance"
+      "description": "白鸟任三郎首次登场"
     },
     {
       "id": "evt-auto-e_kazunobu_chiba",
@@ -4858,7 +4864,7 @@
       "type": "JOIN",
       "episodeIndex": 138,
       "chapterIndex": 269,
-      "description": "Kazunobu Chiba first appearance"
+      "description": "千叶和伸首次登场"
     },
     {
       "id": "evt-auto-e_kiyonaga_matsumoto",
@@ -4866,7 +4872,7 @@
       "type": "JOIN",
       "episodeIndex": 18,
       "chapterIndex": 78,
-      "description": "Kiyonaga Matsumoto first appearance"
+      "description": "松本清长首次登场"
     },
     {
       "id": "evt-auto-e_hyoue_kuroda",
@@ -4874,7 +4880,7 @@
       "type": "JOIN",
       "episodeIndex": 810,
       "chapterIndex": 913,
-      "description": "Hyoue Kuroda first appearance"
+      "description": "黒田兵卫首次登场"
     },
     {
       "id": "evt-auto-e_chosuke_takagi",
@@ -4882,7 +4888,7 @@
       "type": "JOIN",
       "episodeIndex": 390,
       "chapterIndex": 450,
-      "description": "Chosuke Takagi first appearance"
+      "description": "高木长介首次登场"
     },
     {
       "id": "evt-auto-e_manabu_fujimaki",
@@ -4890,7 +4896,7 @@
       "type": "JOIN",
       "episodeIndex": 358,
       "chapterIndex": 404,
-      "description": "Manabu Fujimaki first appearance"
+      "description": "藤巻学首次登场"
     },
     {
       "id": "evt-auto-e_toshiro_odagiri",
@@ -4898,7 +4904,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Toshiro Odagiri first appearance"
+      "description": "小田切敏郎首次登场"
     },
     {
       "id": "evt-auto-e_tadayoshi_uno",
@@ -4906,7 +4912,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Tadayoshi Uno first appearance"
+      "description": "宇野忠义首次登场"
     },
     {
       "id": "evt-auto-e_ginzo_nakamori",
@@ -4914,7 +4920,7 @@
       "type": "JOIN",
       "episodeIndex": 76,
       "chapterIndex": 156,
-      "description": "Ginzo Nakamori first appearance"
+      "description": "中森银三首次登场"
     },
     {
       "id": "evt-auto-e_shintaro_chaki",
@@ -4922,7 +4928,7 @@
       "type": "JOIN",
       "episodeIndex": 76,
       "chapterIndex": 156,
-      "description": "Shintaro Chaki first appearance"
+      "description": "茶木神太郎首次登场"
     },
     {
       "id": "evt-auto-e_yumi_miyamoto",
@@ -4930,7 +4936,7 @@
       "type": "JOIN",
       "episodeIndex": 146,
       "chapterIndex": 208,
-      "description": "Yumi Miyamoto first appearance"
+      "description": "宫本由美首次登场"
     },
     {
       "id": "evt-auto-e_naeko_miike",
@@ -4938,7 +4944,7 @@
       "type": "JOIN",
       "episodeIndex": 624,
       "chapterIndex": 741,
-      "description": "Naeko Miike first appearance"
+      "description": "三池苗子首次登场"
     },
     {
       "id": "evt-auto-e_officer_numata",
@@ -4946,7 +4952,7 @@
       "type": "JOIN",
       "episodeIndex": 350,
       "chapterIndex": 439,
-      "description": "Officer Numata first appearance"
+      "description": "沼田首次登场"
     },
     {
       "id": "evt-auto-e_inspector_hatori",
@@ -4954,7 +4960,7 @@
       "type": "JOIN",
       "episodeIndex": 1184,
       "chapterIndex": 1123,
-      "description": "Inspector Hatori first appearance"
+      "description": "羽鸟首次登场"
     },
     {
       "id": "evt-auto-e_hachizo_onizuka",
@@ -4962,7 +4968,7 @@
       "type": "JOIN",
       "episodeIndex": 1029,
       "chapterIndex": 1135,
-      "description": "Hachizo Onizuka first appearance"
+      "description": "鬼冢八蔵首次登场"
     },
     {
       "id": "evt-auto-e_officer_tome",
@@ -4970,7 +4976,7 @@
       "type": "JOIN",
       "episodeIndex": 3,
       "chapterIndex": 1,
-      "description": "Officer Tome first appearance"
+      "description": "托梅巡警首次登场"
     },
     {
       "id": "evt-auto-e_female_forensics_member",
@@ -4978,7 +4984,7 @@
       "type": "JOIN",
       "episodeIndex": 184,
       "chapterIndex": 1,
-      "description": "Female forensics member first appearance"
+      "description": "女性鑑識員首次登场"
     },
     {
       "id": "evt-auto-e_toshio_moroboshi",
@@ -4986,7 +4992,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Toshio Moroboshi first appearance"
+      "description": "諸星登志夫首次登场"
     },
     {
       "id": "evt-auto-e_detective_kobayashi",
@@ -4994,7 +5000,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Detective Kobayashi first appearance"
+      "description": "小林首次登场"
     },
     {
       "id": "evt-auto-e_detective_yokoyama",
@@ -5002,7 +5008,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Detective Yokoyama first appearance"
+      "description": "横山首次登场"
     },
     {
       "id": "evt-auto-e_detective_takikawa",
@@ -5010,7 +5016,7 @@
       "type": "JOIN",
       "episodeIndex": 358,
       "chapterIndex": 404,
-      "description": "Detective Takikawa first appearance"
+      "description": "滝川首次登场"
     },
     {
       "id": "evt-auto-e_detective_nakamura",
@@ -5018,7 +5024,7 @@
       "type": "JOIN",
       "episodeIndex": 358,
       "chapterIndex": 404,
-      "description": "Detective Nakamura first appearance"
+      "description": "中村首次登场"
     },
     {
       "id": "evt-auto-e_detective_fukui",
@@ -5026,7 +5032,7 @@
       "type": "JOIN",
       "episodeIndex": 358,
       "chapterIndex": 404,
-      "description": "Detective Fukui first appearance"
+      "description": "福井首次登场"
     },
     {
       "id": "evt-auto-e_detective_kawanaka",
@@ -5034,7 +5040,7 @@
       "type": "JOIN",
       "episodeIndex": 358,
       "chapterIndex": 404,
-      "description": "Detective Kawanaka first appearance"
+      "description": "川中首次登场"
     },
     {
       "id": "evt-auto-e_detective_saitoh",
@@ -5042,7 +5048,7 @@
       "type": "JOIN",
       "episodeIndex": 358,
       "chapterIndex": 404,
-      "description": "Detective Saitoh first appearance"
+      "description": "斉藤首次登场"
     },
     {
       "id": "evt-auto-e_detective_horita",
@@ -5050,7 +5056,7 @@
       "type": "JOIN",
       "episodeIndex": 358,
       "chapterIndex": 404,
-      "description": "Detective Horita first appearance"
+      "description": "堀田首次登场"
     },
     {
       "id": "evt-auto-e_detective_takano",
@@ -5058,7 +5064,7 @@
       "type": "JOIN",
       "episodeIndex": 358,
       "chapterIndex": 404,
-      "description": "Detective Takano first appearance"
+      "description": "高野首次登场"
     },
     {
       "id": "evt-auto-e_detective_sogawa",
@@ -5066,7 +5072,7 @@
       "type": "JOIN",
       "episodeIndex": 358,
       "chapterIndex": 404,
-      "description": "Detective Sogawa first appearance"
+      "description": "十川首次登场"
     },
     {
       "id": "evt-auto-e_detective_sugita",
@@ -5074,7 +5080,7 @@
       "type": "JOIN",
       "episodeIndex": 358,
       "chapterIndex": 404,
-      "description": "Detective Sugita first appearance"
+      "description": "杉田首次登场"
     },
     {
       "id": "evt-auto-e_detective_okumura",
@@ -5082,7 +5088,7 @@
       "type": "JOIN",
       "episodeIndex": 358,
       "chapterIndex": 404,
-      "description": "Detective Okumura first appearance"
+      "description": "奥村首次登场"
     },
     {
       "id": "evt-auto-e_detective_hirota",
@@ -5090,7 +5096,7 @@
       "type": "JOIN",
       "episodeIndex": 413,
       "chapterIndex": 1,
-      "description": "Detective Hirota first appearance"
+      "description": "広田首次登场"
     },
     {
       "id": "evt-auto-e_jinpei_matsuda",
@@ -5098,7 +5104,7 @@
       "type": "JOIN",
       "episodeIndex": 301,
       "chapterIndex": 366,
-      "description": "Jinpei Matsuda first appearance"
+      "description": "松田阵平首次登场"
     },
     {
       "id": "evt-auto-e_kenji_hagiwara",
@@ -5106,7 +5112,7 @@
       "type": "JOIN",
       "episodeIndex": 304,
       "chapterIndex": 1021,
-      "description": "Kenji Hagiwara first appearance"
+      "description": "萩原研二首次登场"
     },
     {
       "id": "evt-auto-e_masayoshi_sato",
@@ -5114,7 +5120,7 @@
       "type": "JOIN",
       "episodeIndex": 205,
       "chapterIndex": 267,
-      "description": "Masayoshi Sato first appearance"
+      "description": "佐藤正义首次登场"
     },
     {
       "id": "evt-auto-e_wataru_date",
@@ -5122,7 +5128,7 @@
       "type": "JOIN",
       "episodeIndex": 681,
       "chapterIndex": 804,
-      "description": "Wataru Date first appearance"
+      "description": "伊达航首次登场"
     },
     {
       "id": "evt-auto-e_superintendent_general_hakuba",
@@ -5130,7 +5136,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Superintendent General Hakuba first appearance"
+      "description": "白马首次登场"
     },
     {
       "id": "evt-auto-e_inspector_yuminaga",
@@ -5138,7 +5144,7 @@
       "type": "JOIN",
       "episodeIndex": 325,
       "chapterIndex": 394,
-      "description": "Inspector Yuminaga first appearance"
+      "description": "弓长首次登场"
     },
     {
       "id": "evt-auto-e_inspector_momose",
@@ -5146,7 +5152,7 @@
       "type": "JOIN",
       "episodeIndex": 312,
       "chapterIndex": 1,
-      "description": "Inspector Momose first appearance"
+      "description": "百濑警部首次登场"
     },
     {
       "id": "evt-auto-e_yuya_kazami",
@@ -5154,7 +5160,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 998,
-      "description": "Yuya Kazami first appearance"
+      "description": "风見裕也首次登场"
     },
     {
       "id": "evt-auto-e_detective_terashima",
@@ -5162,7 +5168,7 @@
       "type": "JOIN",
       "episodeIndex": 360,
       "chapterIndex": 1,
-      "description": "Detective Terashima first appearance"
+      "description": "寺岛首次登场"
     },
     {
       "id": "evt-auto-e_detective_kojima",
@@ -5170,7 +5176,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Detective Kojima first appearance"
+      "description": "小岛首次登场"
     },
     {
       "id": "evt-auto-e_detective_miyazaki",
@@ -5178,7 +5184,7 @@
       "type": "JOIN",
       "episodeIndex": 358,
       "chapterIndex": 404,
-      "description": "Detective Miyazaki first appearance"
+      "description": "宫崎首次登场"
     },
     {
       "id": "evt-auto-e_detective_tomokawa",
@@ -5186,7 +5192,7 @@
       "type": "JOIN",
       "episodeIndex": 150,
       "chapterIndex": 1,
-      "description": "Detective Tomokawa first appearance"
+      "description": "友川首次登场"
     },
     {
       "id": "evt-auto-e_detective_yama",
@@ -5194,7 +5200,7 @@
       "type": "JOIN",
       "episodeIndex": 81,
       "chapterIndex": 1,
-      "description": "Detective Yama first appearance"
+      "description": "山首次登场"
     },
     {
       "id": "evt-auto-e_inspector_yuminaga_s_assistant",
@@ -5202,7 +5208,7 @@
       "type": "JOIN",
       "episodeIndex": 509,
       "chapterIndex": 622,
-      "description": "Inspector Yuminaga's assistant first appearance"
+      "description": "弓长警部の副首次登场"
     },
     {
       "id": "evt-auto-e_heizo_hattori",
@@ -5210,7 +5216,7 @@
       "type": "JOIN",
       "episodeIndex": 48,
       "chapterIndex": 93,
-      "description": "Heizo Hattori first appearance"
+      "description": "服部平蔵首次登场"
     },
     {
       "id": "evt-auto-e_ginshiro_toyama",
@@ -5218,7 +5224,7 @@
       "type": "JOIN",
       "episodeIndex": 118,
       "chapterIndex": 185,
-      "description": "Ginshiro Toyama first appearance"
+      "description": "远山银司郎首次登场"
     },
     {
       "id": "evt-auto-e_goro_otaki",
@@ -5226,7 +5232,7 @@
       "type": "JOIN",
       "episodeIndex": 118,
       "chapterIndex": 187,
-      "description": "Goro Otaki first appearance"
+      "description": "大泷悟郎首次登场"
     },
     {
       "id": "evt-auto-e_kansuke_yamato",
@@ -5234,7 +5240,7 @@
       "type": "JOIN",
       "episodeIndex": 516,
       "chapterIndex": 613,
-      "description": "Kansuke Yamato first appearance"
+      "description": "大和敢助首次登场"
     },
     {
       "id": "evt-auto-e_yui_uehara",
@@ -5242,7 +5248,7 @@
       "type": "JOIN",
       "episodeIndex": 516,
       "chapterIndex": 613,
-      "description": "Yui Uehara first appearance"
+      "description": "上原由衣首次登场"
     },
     {
       "id": "evt-auto-e_taka_aki_morofushi",
@@ -5250,7 +5256,7 @@
       "type": "JOIN",
       "episodeIndex": 558,
       "chapterIndex": 682,
-      "description": "Taka'aki Morofushi first appearance"
+      "description": "诸伏高明首次登场"
     },
     {
       "id": "evt-auto-e_jugo_yokomizo",
@@ -5258,7 +5264,7 @@
       "type": "JOIN",
       "episodeIndex": 284,
       "chapterIndex": 348,
-      "description": "Jugo Yokomizo first appearance"
+      "description": "横溝重悟首次登场"
     },
     {
       "id": "evt-auto-e_chihaya_hagiwara",
@@ -5266,7 +5272,7 @@
       "type": "JOIN",
       "episodeIndex": 1029,
       "chapterIndex": 1073,
-      "description": "Chihaya Hagiwara first appearance"
+      "description": "萩原千速首次登场"
     },
     {
       "id": "evt-auto-e_kyohei_nishimura",
@@ -5274,7 +5280,7 @@
       "type": "JOIN",
       "episodeIndex": 144,
       "chapterIndex": 216,
-      "description": "Kyohei Nishimura first appearance"
+      "description": "西村京兵首次登场"
     },
     {
       "id": "evt-auto-e_detective_tamura",
@@ -5282,7 +5288,7 @@
       "type": "JOIN",
       "episodeIndex": 144,
       "chapterIndex": 216,
-      "description": "Detective Tamura first appearance"
+      "description": "田村首次登场"
     },
     {
       "id": "evt-auto-e_fumimaro_ayanokoji",
@@ -5290,7 +5296,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1001,
-      "description": "Fumimaro Ayanokoji first appearance"
+      "description": "綾小路文麿首次登场"
     },
     {
       "id": "evt-auto-e_detective_kurumazaki",
@@ -5298,7 +5304,7 @@
       "type": "JOIN",
       "episodeIndex": 694,
       "chapterIndex": 1,
-      "description": "Detective Kurumazaki first appearance"
+      "description": "车折首次登场"
     },
     {
       "id": "evt-auto-e_sango_yokomizo",
@@ -5306,7 +5312,7 @@
       "type": "JOIN",
       "episodeIndex": 9,
       "chapterIndex": 59,
-      "description": "Sango Yokomizo first appearance"
+      "description": "横沟参悟首次登场"
     },
     {
       "id": "evt-auto-e_tomonori_ogawara",
@@ -5314,7 +5320,7 @@
       "type": "JOIN",
       "episodeIndex": 718,
       "chapterIndex": 1,
-      "description": "Tomonori Ogawara first appearance"
+      "description": "大河原倫徳首次登场"
     },
     {
       "id": "evt-auto-e_detective_tsukumo",
@@ -5322,7 +5328,7 @@
       "type": "JOIN",
       "episodeIndex": 1148,
       "chapterIndex": 1098,
-      "description": "Detective Tsukumo first appearance"
+      "description": "九十九首次登场"
     },
     {
       "id": "evt-auto-e_misao_yamamura",
@@ -5330,7 +5336,7 @@
       "type": "JOIN",
       "episodeIndex": 96,
       "chapterIndex": 136,
-      "description": "Misao Yamamura first appearance"
+      "description": "山村操首次登场"
     },
     {
       "id": "evt-auto-e_tsuyoshi_shikatsuno",
@@ -5338,7 +5344,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Tsuyoshi Shikatsuno first appearance"
+      "description": "鹿角刚士首次登场"
     },
     {
       "id": "evt-auto-e_tamekichi_matsushiro",
@@ -5346,7 +5352,7 @@
       "type": "JOIN",
       "episodeIndex": 349,
       "chapterIndex": 1,
-      "description": "Tamekichi Matsushiro first appearance"
+      "description": "松代為吉首次登场"
     },
     {
       "id": "evt-auto-e_shoji_terabayashi",
@@ -5354,7 +5360,7 @@
       "type": "JOIN",
       "episodeIndex": 153,
       "chapterIndex": 219,
-      "description": "Shoji Terabayashi first appearance"
+      "description": "寺林省二首次登场"
     },
     {
       "id": "evt-auto-e_james_black",
@@ -5362,7 +5368,7 @@
       "type": "JOIN",
       "episodeIndex": 258,
       "chapterIndex": 325,
-      "description": "James Black first appearance"
+      "description": "布莱克詹姆斯首次登场"
     },
     {
       "id": "evt-auto-e_andre_camel",
@@ -5370,7 +5376,7 @@
       "type": "JOIN",
       "episodeIndex": 497,
       "chapterIndex": 599,
-      "description": "Andre Camel first appearance"
+      "description": "安德烈·卡迈尔首次登场"
     },
     {
       "id": "evt-auto-e_amanda_hughes",
@@ -5378,7 +5384,7 @@
       "type": "JOIN",
       "episodeIndex": 861,
       "chapterIndex": 948,
-      "description": "Amanda Hughes first appearance"
+      "description": "阿曼达·休斯首次登场"
     },
     {
       "id": "evt-auto-e_tsutomu_akai",
@@ -5386,7 +5392,7 @@
       "type": "JOIN",
       "episodeIndex": 881,
       "chapterIndex": 974,
-      "description": "Tsutomu Akai first appearance"
+      "description": "赤井务武首次登场"
     },
     {
       "id": "evt-auto-e_kaito_kuroba",
@@ -5394,7 +5400,7 @@
       "type": "JOIN",
       "episodeIndex": 76,
       "chapterIndex": 159,
-      "description": "Kaito Kuroba first appearance"
+      "description": "黑羽快斗首次登场"
     },
     {
       "id": "evt-auto-e_ayumi_yoshida",
@@ -5402,7 +5408,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 17,
-      "description": "Ayumi Yoshida first appearance"
+      "description": "吉田步美首次登场"
     },
     {
       "id": "evt-auto-e_mitsuhiko_tsuburaya",
@@ -5410,7 +5416,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 17,
-      "description": "Mitsuhiko Tsuburaya first appearance"
+      "description": "圆谷光彦首次登场"
     },
     {
       "id": "evt-auto-e_genta_kojima",
@@ -5418,7 +5424,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 17,
-      "description": "Genta Kojima first appearance"
+      "description": "小岛元太首次登场"
     },
     {
       "id": "evt-auto-e_sonoko_suzuki",
@@ -5426,7 +5432,7 @@
       "type": "JOIN",
       "episodeIndex": 6,
       "chapterIndex": 40,
-      "description": "Sonoko Suzuki first appearance"
+      "description": "铃木园子首次登场"
     },
     {
       "id": "evt-auto-e_eri_kisaki",
@@ -5434,7 +5440,7 @@
       "type": "JOIN",
       "episodeIndex": 32,
       "chapterIndex": 105,
-      "description": "Eri Kisaki first appearance"
+      "description": "妃英理首次登场"
     },
     {
       "id": "evt-auto-e_yukiko_kudo",
@@ -5442,7 +5448,7 @@
       "type": "JOIN",
       "episodeIndex": 43,
       "chapterIndex": 51,
-      "description": "Yukiko Kudo first appearance"
+      "description": "工藤有希子首次登场"
     },
     {
       "id": "evt-auto-e_kazuha_toyama",
@@ -5450,7 +5456,7 @@
       "type": "JOIN",
       "episodeIndex": 118,
       "chapterIndex": 185,
-      "description": "Kazuha Toyama first appearance"
+      "description": "远山和叶首次登场"
     },
     {
       "id": "evt-auto-e_masumi_sera",
@@ -5458,7 +5464,7 @@
       "type": "JOIN",
       "episodeIndex": 646,
       "chapterIndex": 768,
-      "description": "Masumi Sera first appearance"
+      "description": "世良真纯首次登场"
     },
     {
       "id": "evt-auto-e_rumi_wakasa",
@@ -5466,7 +5472,7 @@
       "type": "JOIN",
       "episodeIndex": 889,
       "chapterIndex": 966,
-      "description": "Rumi Wakasa first appearance"
+      "description": "若狭留美首次登场"
     },
     {
       "id": "evt-auto-e_makoto_kyogoku",
@@ -5474,7 +5480,7 @@
       "type": "JOIN",
       "episodeIndex": 153,
       "chapterIndex": 219,
-      "description": "Makoto Kyogoku first appearance"
+      "description": "京极真首次登场"
     },
     {
       "id": "evt-auto-e_yoko_okino",
@@ -5482,7 +5488,7 @@
       "type": "JOIN",
       "episodeIndex": 3,
       "chapterIndex": 6,
-      "description": "Yoko Okino first appearance"
+      "description": "冲野洋子首次登场"
     },
     {
       "id": "evt-auto-e_sumiko_kobayashi",
@@ -5490,7 +5496,7 @@
       "type": "JOIN",
       "episodeIndex": 112,
       "chapterIndex": 154,
-      "description": "Sumiko Kobayashi first appearance"
+      "description": "小林澄子首次登场"
     },
     {
       "id": "evt-auto-e_jirokichi_suzuki",
@@ -5498,7 +5504,7 @@
       "type": "JOIN",
       "episodeIndex": 356,
       "chapterIndex": 453,
-      "description": "Jirokichi Suzuki first appearance"
+      "description": "鈴木次郎吉首次登场"
     },
     {
       "id": "evt-auto-e_azusa_enomoto",
@@ -5506,7 +5512,7 @@
       "type": "JOIN",
       "episodeIndex": 152,
       "chapterIndex": 438,
-      "description": "Azusa Enomoto first appearance"
+      "description": "榎本梓首次登场"
     },
     {
       "id": "evt-auto-e_shukichi_haneda",
@@ -5514,7 +5520,7 @@
       "type": "JOIN",
       "episodeIndex": 731,
       "chapterIndex": 847,
-      "description": "Shukichi Haneda first appearance"
+      "description": "羽田秀𠮷首次登场"
     },
     {
       "id": "evt-auto-e_momiji_ooka",
@@ -5522,7 +5528,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 962,
-      "description": "Momiji Ooka first appearance"
+      "description": "大岡红叶首次登场"
     },
     {
       "id": "evt-auto-e_muga_iori",
@@ -5530,7 +5536,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 981,
-      "description": "Muga Iori first appearance"
+      "description": "伊織無我首次登场"
     },
     {
       "id": "evt-auto-e_tomoaki_araide",
@@ -5538,7 +5544,7 @@
       "type": "JOIN",
       "episodeIndex": 170,
       "chapterIndex": 234,
-      "description": "Tomoaki Araide first appearance"
+      "description": "新出智明首次登场"
     },
     {
       "id": "evt-auto-e_sakurako_yonehara",
@@ -5546,7 +5552,7 @@
       "type": "JOIN",
       "episodeIndex": 652,
       "chapterIndex": 781,
-      "description": "Sakurako Yonehara first appearance"
+      "description": "米原桜子首次登场"
     },
     {
       "id": "evt-auto-e_shizuka_hattori",
@@ -5554,7 +5560,7 @@
       "type": "JOIN",
       "episodeIndex": 220,
       "chapterIndex": 276,
-      "description": "Shizuka Hattori first appearance"
+      "description": "服部静华首次登场"
     },
     {
       "id": "evt-auto-e_mary_sera",
@@ -5562,7 +5568,7 @@
       "type": "JOIN",
       "episodeIndex": 756,
       "chapterIndex": 875,
-      "description": "Mary Sera first appearance"
+      "description": "世良玛丽首次登场"
     },
     {
       "id": "evt-auto-e_sharon_vineyard",
@@ -5570,7 +5576,7 @@
       "type": "JOIN",
       "episodeIndex": 176,
       "chapterIndex": 239,
-      "description": "Sharon Vineyard first appearance",
+      "description": "莎朗·温亚德首次登场",
       "persona_id": "p_sharon_vineyard"
     },
     {
@@ -5579,7 +5585,7 @@
       "type": "JOIN",
       "episodeIndex": 329,
       "chapterIndex": 398,
-      "description": "Elena Miyano first appearance"
+      "description": "宫野艾莲娜首次登场"
     },
     {
       "id": "evt-auto-e_kohji_haneda",
@@ -5587,7 +5593,7 @@
       "type": "JOIN",
       "episodeIndex": 850,
       "chapterIndex": 947,
-      "description": "Kohji Haneda first appearance"
+      "description": "羽田浩司首次登场"
     },
     {
       "id": "evt-auto-e_mysterious_old_man_with_bird",
@@ -5595,7 +5601,7 @@
       "type": "JOIN",
       "episodeIndex": 1151,
       "chapterIndex": 1102,
-      "description": "Mysterious Old Man with Bird first appearance"
+      "description": "鷹を持つ老人首次登场"
     },
     {
       "id": "evt-auto-e_mysterious_old_man",
@@ -5603,7 +5609,7 @@
       "type": "JOIN",
       "episodeIndex": 1136,
       "chapterIndex": 1090,
-      "description": "Mysterious Old Man first appearance"
+      "description": "神秘老人首次登场"
     },
     {
       "id": "evt-auto-e_mysterious_man_with_sunglasses",
@@ -5611,7 +5617,7 @@
       "type": "JOIN",
       "episodeIndex": 1136,
       "chapterIndex": 1090,
-      "description": "Mysterious man with sunglasses first appearance"
+      "description": "戴墨镜的神秘男子首次登场"
     },
     {
       "id": "evt-auto-e_mysterious_old_woman",
@@ -5619,7 +5625,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1126,
-      "description": "Mysterious Old Woman first appearance"
+      "description": "老人首次登场"
     },
     {
       "id": "evt-auto-e_ryusuke_higo",
@@ -5627,7 +5633,7 @@
       "type": "JOIN",
       "episodeIndex": 279,
       "chapterIndex": 344,
-      "description": "Ryusuke Higo first appearance"
+      "description": "比护隆佑首次登场"
     },
     {
       "id": "evt-auto-e_hideo_akagi",
@@ -5635,7 +5641,7 @@
       "type": "JOIN",
       "episodeIndex": 10,
       "chapterIndex": 68,
-      "description": "Hideo Akagi first appearance"
+      "description": "赤木英雄首次登场"
     },
     {
       "id": "evt-auto-e_aoko_nakamori",
@@ -5643,7 +5649,7 @@
       "type": "JOIN",
       "episodeIndex": 76,
       "chapterIndex": 159,
-      "description": "Aoko Nakamori first appearance"
+      "description": "中森青子首次登场"
     },
     {
       "id": "evt-auto-e_chikage_kuroba",
@@ -5651,7 +5657,7 @@
       "type": "JOIN",
       "episodeIndex": 627,
       "chapterIndex": 1,
-      "description": "Chikage Kuroba first appearance"
+      "description": "黒羽千影首次登场"
     },
     {
       "id": "evt-auto-e_midoriko_nakamori",
@@ -5659,7 +5665,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Midoriko Nakamori first appearance"
+      "description": "中森碧子首次登场"
     },
     {
       "id": "evt-auto-e_konosuke_jii",
@@ -5667,7 +5673,7 @@
       "type": "JOIN",
       "episodeIndex": 219,
       "chapterIndex": 456,
-      "description": "Konosuke Jii first appearance"
+      "description": "寺井黄之助首次登场"
     },
     {
       "id": "evt-auto-e_kaitou_corbeau",
@@ -5675,7 +5681,7 @@
       "type": "JOIN",
       "episodeIndex": 23,
       "chapterIndex": 1,
-      "description": "Kaitou Corbeau first appearance"
+      "description": "怪盗科尔波首次登场"
     },
     {
       "id": "evt-auto-e_akako_koizumi",
@@ -5683,7 +5689,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 1,
-      "description": "Akako Koizumi first appearance"
+      "description": "小泉红子首次登场"
     },
     {
       "id": "evt-auto-e_saguru_hakuba",
@@ -5691,7 +5697,7 @@
       "type": "JOIN",
       "episodeIndex": 219,
       "chapterIndex": 299,
-      "description": "Saguru Hakuba first appearance"
+      "description": "白马探首次登场"
     },
     {
       "id": "evt-auto-e_keiko_momoi",
@@ -5699,7 +5705,7 @@
       "type": "JOIN",
       "episodeIndex": 219,
       "chapterIndex": 1,
-      "description": "Keiko Momoi first appearance"
+      "description": "桃井恵子首次登场"
     },
     {
       "id": "evt-auto-e_takahiro_sanada",
@@ -5707,7 +5713,7 @@
       "type": "JOIN",
       "episodeIndex": 1,
       "chapterIndex": 887,
-      "description": "Takahiro Sanada first appearance"
+      "description": "真田貴大首次登场"
     },
     {
       "id": "evt-auto-e_chianti",
@@ -6631,6 +6637,14 @@
       "chapterIndex": 752,
       "newStatus": "CONFESSED",
       "description": "工藤新一向毛利兰表白——伦敦篇"
+    },
+    {
+      "id": "revt-003",
+      "relationshipId": "rel-shinichi-ran",
+      "episodeIndex": 928,
+      "chapterIndex": 1005,
+      "newStatus": "DATING",
+      "description": "红之修学旅行：兰在清水寺亲吻新一的脸颊回应伦敦告白，两人正式交往"
     },
     {
       "id": "revt-002",

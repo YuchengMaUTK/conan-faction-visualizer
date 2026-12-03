@@ -53,3 +53,16 @@ describe('person card fake death', () => {
     unmount();
   });
 });
+
+describe('person card text is Chinese', () => {
+  it('Hondou Eisuke card: no English template text, event times as 第 N 集', () => {
+    const point = { episodeIndex: 500 };
+    const sc = buildScene(data, snapshotStates(computeSnapshot(data, point)), [], point, { showSupporting: true, factionFilters: {} });
+    const node = sc.nodes.find((n) => n.entityId === 'e_eisuke_hondou' || n.label === '本堂瑛祐');
+    expect(node).toBeDefined();
+    const { container, unmount } = render(<PersonCard node={node!} dataSet={data} point={point} mode="episode" progress={null} onClose={() => {}} onJump={() => {}} />);
+    expect(container.textContent).not.toMatch(/first appearance|EP \d|CH \d/);
+    expect(container.querySelector('.ev-when')?.textContent).toMatch(/^第 \d+ 集$/);
+    unmount();
+  });
+});
