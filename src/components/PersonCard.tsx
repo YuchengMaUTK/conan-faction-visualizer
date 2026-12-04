@@ -151,9 +151,15 @@ export default function PersonCard({ node, dataSet, point, mode, progress, onClo
                   <ul>
                     {b.rows.map(({ e, other }) => (
                       <li key={e.id}>
-                        <button onClick={() => onPick?.(other.id)} title={`查看 ${other.label}`}>
+                        <button onClick={() => onPick?.(other.id)} title={`查看 ${other.label}`} data-testid={`card-rel-${other.id}`}>
                           <b>{other.label}</b>
                           <span>{e.label}</span>
+                          {/* current state at this point: the latest relationship change, else "一方已故" when one end is dead */}
+                          {(e.statusLabel || e.dead) && (
+                            <i className={`rel-status rel-st-${e.status ?? 'DEAD'}`} data-testid="card-rel-status">
+                              {e.statusLabel ?? '一方已故'}
+                            </i>
+                          )}
                         </button>
                       </li>
                     ))}

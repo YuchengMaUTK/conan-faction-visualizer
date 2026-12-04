@@ -356,6 +356,17 @@
         "revealedAt": {
           "$ref": "#/$defs/RevealPoint",
           "description": "该关系被揭晓的时间点（可选，之前不显示）/ When this link is revealed (optional; hidden before it)"
+        },
+        "source": {
+          "type": "object",
+          "description": "出处（可选）：wiki 页面和 revid / Source (optional): wiki page and revision",
+          "required": ["page", "revid"],
+          "additionalProperties": false,
+          "properties": {
+            "page": { "type": "string", "minLength": 1 },
+            "revid": { "type": "integer", "minimum": 1 },
+            "section": { "type": "string" }
+          }
         }
       }
     },
@@ -445,8 +456,13 @@
         },
         "newStatus": {
           "type": "string",
-          "enum": ["UNCONFESSED", "CONFESSED", "DATING", "CONFIRMED", "SEPARATED"],
-          "description": "变更后的关系状态 / New relationship status"
+          "enum": ["UNCONFESSED", "CONFESSED", "DATING", "CONFIRMED", "SEPARATED", "ESTRANGED", "RECONCILED", "ALLIED", "BETRAYED", "ENDED_BY_DEATH"],
+          "description": "变更后的关系状态（ESTRANGED 反目/结怨，RECONCILED 和解，ALLIED 合作，BETRAYED 背叛，ENDED_BY_DEATH 因一方死亡而结束）/ New relationship status"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "同一关系同一时间点内的先后（从小到大；没有 order 的排在最后，按数组顺序）/ Order among events of one relationship at the same point (ascending; events without order come last, in array order)"
         },
         "description": {
           "type": "string",

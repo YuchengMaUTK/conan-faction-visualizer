@@ -250,6 +250,28 @@ for (const e of data.entities) {
 for (const id of data.roster || []) if (!entityIds.has(id)) fail(`roster: unknown entity ${id}`);
 for (const d of dupes(data.roster || [])) fail(`roster: duplicate ${d}`);
 
+// 17. relationship events (phase 5): relationshipId must name an existing link ("rel-<a>-<b>", persona ids
+//     without "p_", either order); within one relationship and one time point, `order` must not repeat
+const relIds = new Set(data.links.flatMap((l) => {
+  const a = l.source_persona_id.replace(/^p_/, ''), b = l.target_persona_id.replace(/^p_/, '');
+  return [`rel-${a}-${b}`, `rel-${b}-${a}`];
+}));
+const canonRel = (id) => {
+  const l = data.links.find((x) => [`rel-${x.source_persona_id.replace(/^p_/, '')}-${x.target_persona_id.replace(/^p_/, '')}`, `rel-${x.target_persona_id.replace(/^p_/, '')}-${x.source_persona_id.replace(/^p_/, '')}`].includes(id));
+  return l ? `${l.source_persona_id}|${l.target_persona_id}` : id;
+};
+const orderSeen = new Map();
+for (const ev of data.relationshipEvents) {
+  if (!relIds.has(ev.relationshipId)) fail(`relationshipEvent ${ev.id}: relationshipId ${ev.relationshipId} matches no link`);
+  if (ev.order === undefined) continue;
+  for (const [mode, idx] of [['ep', ev.episodeIndex], ['ch', ev.chapterIndex]]) {
+    if (idx === undefined) continue;
+    const key = `${canonRel(ev.relationshipId)}@${mode}${idx}#${ev.order}`;
+    if (orderSeen.has(key)) fail(`relationshipEvent ${ev.id}: order ${ev.order} repeats ${orderSeen.get(key)} at the same point (${mode}${idx})`);
+    else orderSeen.set(key, ev.id);
+  }
+}
+
 if (errors.length) {
   console.error(`\n${errors.length} check(s) failed:`);
   for (const e of errors) console.error('  - ' + e);

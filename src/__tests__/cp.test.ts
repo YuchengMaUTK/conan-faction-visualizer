@@ -26,7 +26,8 @@ describe('CP panel', () => {
     const c = cpEntries(data, data.links, { episodeIndex: 1000 }, { episode: 500 }, all);
     expect(c.find((x) => x.id === 'p_shinichi--p_ran')!.status).toBeUndefined();
     expect(c.find((x) => x.id === 'p_sato--p_takagi')!.status).toBe('交往中');
-    expect(c.find((x) => x.link.source_persona_id === 'p_akai_bo')!.status).toBe('已分离');
+    // phase 5: SEPARATED (order 1) then ENDED_BY_DEATH (order 2) at ep497
+    expect(c.find((x) => x.link.source_persona_id === 'p_akai_bo')!.status).toBe('已故');
   });
 
   it('lists a CP only when both people are on screen', () => {

@@ -7,7 +7,7 @@ export { arcAt };
 export interface TimelineEvent {
   index: number;
   title: string;
-  kind: 'event' | 'death' | 'reveal' | 'exposed' | 'cp';
+  kind: 'event' | 'death' | 'reveal' | 'exposed' | 'cp' | 'relation';
 }
 
 export interface CapsuleTimelineProps {

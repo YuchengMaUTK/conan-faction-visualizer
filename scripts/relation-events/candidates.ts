@@ -10,7 +10,7 @@
 
 export type Status =
   | 'UNCONFESSED' | 'CONFESSED' | 'DATING' | 'CONFIRMED' | 'SEPARATED'
-  | 'ESTRANGED' | 'RECONCILED' | 'ALLIED' | 'BETRAYED' | 'CAPTURED' | 'ENDED_BY_DEATH';
+  | 'ESTRANGED' | 'RECONCILED' | 'ALLIED' | 'BETRAYED' | 'ENDED_BY_DEATH';
 
 export interface Cand {
   id: string;
@@ -52,7 +52,7 @@ export const CANDIDATES: Cand[] = [
     id: 'revt5-furuya-akai-scarlet', a: 'p_furuya_psb', b: 'p_akai_fbi', ch: 898, ep: 783, status: 'ESTRANGED',
     desc: '绯色篇：降谷想抓住赤井、借此在组织里往上爬；赤井在电话里叫出降谷零的本名，说两人目标相同、不想与他为敌，并为"那件事"道歉——两人的旧怨第一次摆上台面。',
     confidence: 'medium',
-    reason: 'Rei Furuya timeline 写明"Shuichi\'s and Rei\'s hostility come from an incident involving an unspecified man, about whom Shuichi says he regrets"。这比现有 link 的 revealedAt（ch938 / ep837）早，按现有规则这条在第 938 话前看不到；建议关口 2 把 link revealedAt 提前到 ch898 / ep783。',
+    reason: 'Rei Furuya timeline 写明"Shuichi\'s and Rei\'s hostility come from an incident involving an unspecified man, about whom Shuichi says he regrets"。关口 2 按验收决定把 link revealedAt 提前到 ch898 / ep783、基础 label 改为「宿怨（降谷执意要抓赤井）」；这一条的描述不提苏格兰，苏格兰之死这个原因由 ch938 那一条说出。',
     src: { page: 'Rei Furuya timeline', section: 'Scarlet Showdown (894-898 / 781-783)' },
     also: ['Shuichi Akai and Rei Furuya', 'Shuichi Akai timeline'],
   },
@@ -66,37 +66,14 @@ export const CANDIDATES: Cand[] = [
   },
   {
     id: 'revt5-furuya-akai-truth-reader', a: 'p_furuya_psb', b: 'p_akai_fbi', ch: 954, ep: 866, status: 'ESTRANGED',
-    desc: '背叛的舞台回忆：苏格兰身份暴露后是自己开枪自尽的，赤井本想劝住他，却因为降谷上楼的脚步声功亏一篑；赤井揽下了"处决叛徒"的罪名——读者知道了真相，降谷仍被蒙在鼓里。',
+    desc: '读者得知真相：苏格兰是自尽的。背叛的舞台的回忆里，赤井本想劝住身份暴露的苏格兰，却因为降谷上楼的脚步声功亏一篑，随后揽下了"处决叛徒"的罪名；降谷本人仍不知道，误会照旧。',
     confidence: 'medium',
     reason: '状态不变（仍是误会），只作为关系大事记里的一条；wiki 明确写到目前为止降谷没有得知真相（"maybe one day the author will let everything be cleared"），所以没有"真相大白"事件。',
     src: { page: 'Shuichi Akai and Rei Furuya', section: 'Timeline › Past' },
     also: ['Rei Furuya', 'Shuichi Akai timeline'],
   },
-  {
-    id: 'revt5-furuya-akai-truce', a: 'p_furuya_psb', b: 'p_akai_fbi', ch: 1012, ep: 954, status: 'ALLIED',
-    desc: '黑兔俱乐部案后，降谷潜入工藤宅与赤井持枪对峙，被工藤夫妇请坐下喝茶谈话；此后降谷情绪平稳，看起来暂时放下旧怨，与赤井、柯南一同对付组织。',
-    confidence: 'low',
-    reason: '谈话内容没有公开；wiki 用的是"perhaps he agreed to put his grudge aside"和"For now, Rei is temporarily lowering his hatred"，属于推断，放低置信度。',
-    src: { page: 'Shuichi Akai and Rei Furuya', section: 'Timeline › Current' },
-    also: ['Rei Furuya timeline'],
-  },
   // ---- 降谷（安室） ↔ 柯南 --------------------------------------------------------------------
-  {
-    id: 'revt5-amuro-conan-allied', a: 'p_furuya_amuro', b: 'p_conan', ch: 1017, ep: 974, status: 'ALLIED',
-    desc: '工藤宅会面之后，安室在交通部女警连续杀人案里主动把嫌疑人的情报交给柯南，并对梓说柯南是个了不起的侦探——他已知道那次会面是柯南一手安排的。',
-    confidence: 'low',
-    reason: 'Rei Furuya timeline（Policewomen Serial Murder Case 1015–1017 / 972–974）。"合作"是我们的概括，wiki 没有直接用 ally 一词。',
-    src: { page: 'Rei Furuya timeline', section: 'Policewomen Serial Murder Case (1015-1017 / 972-974)' },
-  },
   // ---- 基尔 ↔ FBI（赤井） -------------------------------------------------------------------
-  {
-    id: 'revt5-kir-fbi-captured', a: 'p_akai_fbi', b: 'p_kir', ch: 504, ep: 425, status: 'CAPTURED',
-    desc: '黑色冲击：水无怜奈骑摩托追杀目标时出了车祸、陷入昏迷，被 FBI 秘密收押在杯户中央医院。',
-    confidence: 'medium',
-    reason: 'Hidemi Hondou 页 Black Impact（499–504 / 425）。现有 link「与 FBI 秘密合作的卧底」revealedAt 是 ch604 / ep500（本堂瑛海身份揭晓），这一条早于它，按现有规则揭晓前看不到；可以接受（揭晓后历史里补出这一步），或关口 2 另议。',
-    src: { page: 'Hidemi Hondou', section: 'Black Impact (499-504 / 425)' },
-    also: ['Shuichi Akai timeline'],
-  },
   {
     id: 'revt5-kir-fbi-allied', a: 'p_akai_fbi', b: 'p_kir', ch: 604, ep: 500, status: 'ALLIED',
     desc: '赤井和柯南识破她是 CIA 卧底；基尔答应配合计划回到组织，并继续向 FBI 传递情报。',
@@ -104,13 +81,6 @@ export const CANDIDATES: Cand[] = [
     reason: 'Shuichi Akai timeline（599–605 / 498–503）：Kir agrees to their plan… and promises to funnel information back to the FBI；时间点取现有 evt-bo-s29-04（ch604 / ep500）。',
     src: { page: 'Shuichi Akai timeline', section: 'The Black Organization\'s counterattack (599-605 / 498-503)' },
     also: ['Hidemi Hondou'],
-  },
-  {
-    id: 'revt5-kir-gin-mole', a: 'p_kir', b: 'p_gin', ch: 604, ep: 500, status: 'BETRAYED',
-    desc: '基尔的真实身份是 CIA 卧底本堂瑛海，表面上仍是琴酒的同伙，实际在为 CIA 和 FBI 做事。',
-    confidence: 'low',
-    reason: '琴酒并不知道，所以"背叛"是从观众视角说的；要不要给这种"暗中背叛"单独一个状态，等验收决定。',
-    src: { page: 'Hidemi Hondou', section: 'Clash of Red and Black (595-609 / 495-504)' },
   },
   // ---- 赤井 ↔ 柯南 --------------------------------------------------------------------------
   {
@@ -238,19 +208,12 @@ export const CANDIDATES: Cand[] = [
   },
   // ---- 平次 ↔ 和叶 --------------------------------------------------------------------------
   {
-    id: 'revt5-heiji-kazuha-confessed', a: 'p_heiji', b: 'p_kazuha_toyama', ch: 1133, status: 'CONFESSED', order: 1,
+    id: 'revt5-heiji-kazuha-confessed', a: 'p_heiji', b: 'p_kazuha_toyama', ch: 1133, status: 'CONFESSED',
     desc: '大阪 Harukas 展望台：平次又一次错过表白时机，懊恼地说出"只是想告诉和叶我喜欢她"，被赶来的和叶听见；和叶追问，平次承认是真的。',
     confidence: 'high',
     reason: 'Heiji Hattori and Kazuha Toyama 页 Volume 106 Files 1129–1133（Detective Play Murder Case）。动画尚未播出，只填 chapterIndex（动画模式下不显示）。此前多次表白被打断（931–935、958–962、1018–1021、1039–1042、1067–1069…）都没有改变状态，不单列。',
     src: { page: 'Heiji Hattori and Kazuha Toyama', section: 'Volume 106: File 1129-1133' },
     also: ['Heiji Hattori'],
-  },
-  {
-    id: 'revt5-heiji-kazuha-dating', a: 'p_heiji', b: 'p_kazuha_toyama', ch: 1133, status: 'DATING', order: 2,
-    desc: '表白之后，兰和和叶的母亲看到两人手牵手走出电梯。',
-    confidence: 'low',
-    reason: '同一页同一案。wiki 只写了牵手，没写"开始交往"，所以低置信度；也可以只保留上面的 CONFESSED。',
-    src: { page: 'Heiji Hattori and Kazuha Toyama', section: 'Volume 106: File 1129-1133' },
   },
   // ---- 小五郎 ↔ 妃英理 ------------------------------------------------------------------------
   {
@@ -320,21 +283,74 @@ export const STATUS_PROPOSAL = [
   { value: 'RECONCILED', meaning: '和解，回到正常关系', draw: '恢复该关系类型的原颜色实线，变化时闪一下"和解"标签' },
   { value: 'ALLIED', meaning: '合作/结盟（包括暂时休战一起对付共同的敌人）', draw: '青绿色实线，标签"合作"' },
   { value: 'BETRAYED', meaning: '一方背叛另一方（叛逃、卧底暴露、暗中为对立阵营做事）', draw: '深红色实线带折线（闪电）记号，标签"背叛"' },
-  { value: 'CAPTURED', meaning: '一方被另一方抓获/控制', draw: '深灰实线，被控制一端画锁形记号，标签"被捕"' },
   { value: 'ENDED_BY_DEATH', meaning: '因一方死亡而结束', draw: '淡灰色细实线（约 35% 不透明），标签"（已故）"；点到线上仍显示原 label 和历史' },
 ];
 
 export const TEST_NOTES = [
-  '说明：',
-  '- **赤井 ↔ 明美 第 100 / 128 集**：这条 link（p_akai_bo ↔ p_akemi）和诸星大身份的 revealedAt 都是 ch599 / ep497，所以第 100、128 集画面上没有这条线（明美第 128 集被杀时，观众还不知道她和赤井的关系）；第 500 集显示 `ENDED_BY_DEATH`（淡灰），历史是 SEPARATED → ENDED_BY_DEATH，两条都在第 497 集讲出，先后靠数组顺序。如果希望第 128 集起就画出"恋人 → 已故"，需要把 link revealedAt 提前，但那会剧透赤井的卧底身份，不建议。',
-  '- **新一 ↔ 兰**：第 600 集还在伦敦告白（第 621 集）之前，没有事件，显示 link 原 label「青梅竹马」（相当于 UNCONFESSED）；第 928 集是清水寺回应，`DATING`。两条都是现有数据，本期没有改。',
-  '- **降谷 ↔ 赤井 第 850 / 900 话**：第 850 话时降谷零（p_furuya_psb，revealedAt ch897）还没揭晓，这条线不画；第 900 话降谷已揭晓，但 link revealedAt 是 ch938，所以仍不画——尽管候选里已有 ch898 的 `ESTRANGED`（绯色篇电话，wiki 说两人的敌意来自那个让赤井后悔的人）。建议关口 2 把这条 link 的 revealedAt 提前到 ch898 / ep783，那样第 900 话显示 `ESTRANGED`。wiki 至今没有"真相大白"：降谷仍不知道苏格兰是因他的脚步声自尽的，所以没有对应事件；目前最新的状态是 ch1012 的 `ALLIED`（低置信度，休战合作）。',
+  '说明（关口 2，合并后）：',
+  '- **赤井 ↔ 明美**：link 和诸星大身份都在 ch599 / ep497 揭晓，第 100、128 集不画；第 500 集是 `ENDED_BY_DEATH`，history 为 SEPARATED（order 1）→ ENDED_BY_DEATH（order 2）。明美的节点本身已故，线也会按死亡变灰，但标签以 ENDED_BY_DEATH 事件为准，不再另加"一方已故"。',
+  '- **新一 ↔ 兰**：第 600 集没有事件，显示基础 label「青梅竹马」；第 928 集 `DATING`。',
+  '- **降谷 ↔ 赤井**：第 850 话降谷零还没揭晓，不画；link revealedAt 已提前到 ch898 / ep783，第 900 话画出 `ESTRANGED`，label 是「宿怨（降谷执意要抓赤井）」，事件描述不提苏格兰；第 940 话 ch938 那条事件的描述才说出苏格兰之死。ch954 那条状态仍是 ESTRANGED（读者得知真相，降谷不知道）。',
+  '- **赤井 ↔ 柯南**：赤井在 File 609 / 第 504 集"死亡"，FAKE_DEATH 在 ch824 / ep704 揭晓：第 600 集、第 823 话这条线是淡灰（读者以为他死了），第 824 话起恢复正常。',
 ];
 
 export const STATUS_NOTES = [
   '其他说明：',
-  '- UNCONFESSED 本期没有用到（它就是恋爱线没有事件时的默认状态），保留。',
-  '- 没有事件的关系线照旧按关系类型画；有事件的线在时间轴拖到事件点时做一次过渡动画（颜色/线型渐变 + 标签淡入），这属于关口 2。',
-  '- 建议 ENDED_BY_DEATH 之外，再由 characterEvents 的 DEATH（以及揭晓前的 FAKE_DEATH）自动把一端已死的线画成同样的淡灰，这样不用为每条关系写事件。',
-  '- 同一关系在同一话/集有多条事件时（本期 2 处：赤井↔明美 ch599 / ep497 与现有 revt-bo-s29-01 同点，平次↔和叶 ch1133），候选里带 `order`；schema 的 RelationshipEvent 不允许额外字段，关口 2 要么加一个可选的 `order`，要么约定按数组顺序（JS 排序是稳定的）。',
+  '- UNCONFESSED 没有事件使用（它就是恋爱线没有事件时的默认状态），保留。',
+  '- 一端已故（场景节点状态 DEAD，FAKE_DEATH 揭晓前也算）的关系线自动画成淡灰；有 ENDED_BY_DEATH 事件的关系以事件标签为准。',
+  '- 同一关系在同一时间点的多条事件按 `order` 从小到大排，没有 order 的排在后面、按数组顺序；validate-data 检查同一关系同一时间点内 order 不重复。本期用到 1 处：赤井↔明美 ch599 / ep497。',
+];
+
+/** Gate 2: the reviewer's (Sherma) decisions on existing data. Each apply() is idempotent. */
+export const GATE2_FIXES: { id: string; summary: string; apply: (data: any, revid: (page: string) => number) => string | void }[] = [
+  {
+    id: 'fix5-furuya-akai-link',
+    summary: '降谷零 ↔ 赤井秀一：revealedAt ch938 / ep837 → ch898 / ep783（绯色篇电话）；基础 label「因苏格兰之死结怨（降谷认定是赤井害死了景光）」→「宿怨（降谷执意要抓赤井）」，不提苏格兰，原因由 ch938 的 ESTRANGED 事件说出',
+    apply: (data) => {
+      const l = data.links.find((x: any) => x.source_persona_id === 'p_furuya_psb' && x.target_persona_id === 'p_akai_fbi');
+      if (!l) throw new Error('furuya-akai link missing');
+      l.label = { en: 'Long-standing grudge (Furuya is set on catching Akai)', zh: '宿怨（降谷执意要抓赤井）', ja: '因縁（降谷は赤井を捕まえることに執着）' };
+      l.revealedAt = { episodeIndex: 783, chapterIndex: 898 };
+    },
+  },
+  {
+    id: 'fix5-akai-gin-fbi-link',
+    summary: '新增关系 p_akai_fbi ↔ p_gin（rivalry，「宿敌」，revealedAt ch504 / ep425：黑色冲击里两人第一次正面交锋），source = Gin and Shuichi Akai；原 p_akai_bo ↔ p_gin 保留，表示组织时期的关系',
+    apply: (data, revid) => {
+      if (data.links.some((x: any) => x.source_persona_id === 'p_akai_fbi' && x.target_persona_id === 'p_gin')) return '已存在';
+      const at = data.links.findIndex((x: any) => x.source_persona_id === 'p_akai_bo' && x.target_persona_id === 'p_gin');
+      data.links.splice(at + 1, 0, {
+        source_persona_id: 'p_akai_fbi', target_persona_id: 'p_gin', type: 'rivalry',
+        label: { en: 'Arch-enemies', zh: '宿敌', ja: '宿敵' },
+        revealedAt: { episodeIndex: 425, chapterIndex: 504 },
+        source: { page: 'Gin and Shuichi Akai', revid: revid('Gin and Shuichi Akai'), section: 'Current Timeline' },
+      });
+    },
+  },
+  {
+    id: 'fix5-akai-jodie-reveal',
+    summary: '赤井秀一 ↔ 朱蒂「前恋人」：补 revealedAt ch677 / ep563（读者第一次得知两人交往过：Volume 65 File 677 "The Fated Individual"，动画 Detective Boys vs. Robber Group 563–564），source = Shuichi Akai（Relationships › Jodie Starling 引 File 677）',
+    apply: (data, revid) => {
+      const l = data.links.find((x: any) => x.source_persona_id === 'p_akai_fbi' && x.target_persona_id === 'p_jodie');
+      l.revealedAt = { episodeIndex: 563, chapterIndex: 677 };
+      l.source = { page: 'Shuichi Akai', revid: revid('Shuichi Akai'), section: 'Relationships analysis › Jodie Starling' };
+    },
+  },
+  {
+    id: 'fix5-revt-002',
+    summary: 'revt-002（高木 ↔ 佐藤 DATING）chapterIndex 422 → 404：第一次约会是 Volume 40 File 404 "Be on Guard on a Sweet Date!"（404–406 / 动画 358–359），episodeIndex 358 不变；ch673 的 CONFIRMED 保留',
+    apply: (data, revid) => {
+      const e = data.relationshipEvents.find((x: any) => x.id === 'revt-002');
+      e.chapterIndex = 404;
+      return `Volume 40 revid ${revid('Volume 40')}`;
+    },
+  },
+  {
+    id: 'fix5-order-akemi',
+    summary: 'revt-bo-s29-01（赤井 ↔ 明美 SEPARATED，ch599 / ep497）加 order 1；同一点的 revt5-akai-akemi-death（ENDED_BY_DEATH）是 order 2',
+    apply: (data) => {
+      const e = data.relationshipEvents.find((x: any) => x.id === 'revt-bo-s29-01');
+      e.order = 1;
+    },
+  },
 ];

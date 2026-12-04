@@ -30,6 +30,8 @@ export interface RedBlackGraphProps {
 export const MIGRATE_MS = 1600;
 /** Avatar size follows the timeline: a size change is eased over this long instead of jumping. */
 export const RESIZE_MS = 300;
+/** A relationship-state change (phase 5) pulses the line for this long. */
+export const STATUS_ANIM_MS = 1400;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
 
 const RING: Record<string, string> = {
@@ -182,6 +184,21 @@ export default function RedBlackGraph({
     return () => { sim.stop(); cancelAnimationFrame(raf); cancelAnimationFrame(migRaf); };
   }, [scene, coEdges, size, compact, clusterIds]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // --- phase 5: a short animation on the lines whose relationship state just changed ---
+  const prevStatus = useRef<Map<string, string> | null>(null);
+  const [changing, setChanging] = useState<ReadonlySet<string>>(new Set());
+  useEffect(() => {
+    const now = new Map(scene.edges.map((e) => [e.id, `${e.status ?? ''}|${e.dead ? 1 : 0}`]));
+    const prev = prevStatus.current;
+    prevStatus.current = now;
+    if (!prev) return;
+    const changed = new Set([...now].filter(([id, st]) => prev.has(id) ? prev.get(id) !== st : st !== '|0').map(([id]) => id));
+    if (!changed.size) return;
+    setChanging(changed);
+    const t = window.setTimeout(() => setChanging(new Set()), STATUS_ANIM_MS);
+    return () => window.clearTimeout(t);
+  }, [scene.edges]);
+
   // --- neighbourhood for hover / selection highlight ---
   const focusId = hoveredId ?? selectedId;
   const neighbours = useMemo(() => {
@@ -296,12 +313,29 @@ export default function RedBlackGraph({
     const active = neighbours ? neighbours.has(e.source) && neighbours.has(e.target) && (e.source === focusId || e.target === focusId || inSet(e)) : false;
     const faded = neighbours && !active;
     const tone = e.cross ? 'cross' : a.node.zone === 'red' ? 'red' : 'black';
+    // phase 5: the line follows the relationship state (colour / dash / tag); a dead end makes it faint grey,
+    // unless the link has its own ENDED_BY_DEATH event (then that state is the only mark)
+    const st = e.status ? ` st-${e.status}` : '';
+    const dead = e.dead || e.status === 'ENDED_BY_DEATH' ? ' is-dead' : '';
+    const mx = ((a.x ?? 0) + (b.x ?? 0)) / 2, my = ((a.y ?? 0) + (b.y ?? 0)) / 2;
+    const tag = e.statusLabel ?? (e.dead ? '一方已故' : undefined);
     return (
-      <g key={e.id} className={`edge edge-${tone}${active ? ' is-active' : ''}${faded ? ' is-faded' : ''}`}>
+      <g
+        key={e.id}
+        className={`edge edge-${tone}${st}${dead}${active ? ' is-active' : ''}${faded ? ' is-faded' : ''}${changing.has(e.id) ? ' is-changing' : ''}`}
+        data-testid={`edge-${e.id}`}
+        data-status={e.status ?? (e.dead ? 'DEAD' : undefined)}
+      >
         <path d={edgePath(a, b)} />
         {active && showEdgeLabels && (
-          <text x={((a.x ?? 0) + (b.x ?? 0)) / 2} y={((a.y ?? 0) + (b.y ?? 0)) / 2 - 4} className="edge-label">
+          <text x={mx} y={my - 4} className="edge-label">
             {e.label}
+          </text>
+        )}
+        {/* the state tag sits on the line itself (always for a changed relationship; for a dead end only when lit) */}
+        {tag && !faded && (e.status || active) && (
+          <text x={mx} y={my + (active && showEdgeLabels ? 10 : 3)} className="edge-status">
+            {tag}
           </text>
         )}
       </g>

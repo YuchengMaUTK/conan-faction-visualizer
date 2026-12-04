@@ -5,17 +5,21 @@ import type {
   Entity,
   RelationshipEvent,
   RelationshipKeyEvent,
+  RelationshipStatus,
+  EpisodeChapterMapping,
 } from '../types';
+import { CP_STATUS_LABEL, compareRelationshipEvents, relationshipEventsUpTo, relationshipIdsFor } from './cp';
+import type { SpoilerProgress } from './spoiler';
 
 /**
- * Sort relationship events in chronological order by episodeIndex, then chapterIndex.
+ * Sort relationship events in chronological order by episodeIndex, then chapterIndex; at the same
+ * point by `order` (events without one last, in array order).
  */
 function sortRelEventsChronologically(events: RelationshipEvent[]): RelationshipEvent[] {
-  return [...events].sort((a, b) => {
-    const aTime = a.episodeIndex ?? a.chapterIndex ?? 0;
-    const bTime = b.episodeIndex ?? b.chapterIndex ?? 0;
-    return aTime - bTime;
-  });
+  return events
+    .map((e, pos) => ({ e, pos, index: e.episodeIndex ?? e.chapterIndex ?? 0, order: e.order }))
+    .sort(compareRelationshipEvents)
+    .map((x) => x.e);
 }
 
 /**
@@ -127,4 +131,47 @@ export function getRelationshipKeyEvents(data: DataSet): RelationshipKeyEvent[] 
   });
 
   return keyEvents;
+}
+
+/** Current state of one link at a point (phase 5): the latest relationship event up to the point. */
+export interface LinkState {
+  status: RelationshipStatus;
+  /** Chinese label of the status (CP_STATUS_LABEL) */
+  statusLabel: string;
+  /** index (in the point's mode) of the event that set the status — used to animate the change */
+  since: number;
+  /** description of that event */
+  description: string;
+  /** all events up to the point, oldest first */
+  history: (RelationshipEvent & { index: number })[];
+}
+
+export const linkKey = (l: Pick<Link, 'source_persona_id' | 'target_persona_id'>) => `${l.source_persona_id}|${l.target_persona_id}`;
+
+/**
+ * State of every link that has relationship events up to `point` (within the viewer's progress).
+ * Links without events are absent: they are drawn with their own type and label.
+ * Keyed by linkKey (source|target, as stored).
+ */
+export function linkStatesAt(
+  data: Pick<DataSet, 'links' | 'relationshipEvents'> & { episodeChapterMappings: EpisodeChapterMapping[] },
+  point: TimePoint,
+  progress: SpoilerProgress | null | undefined
+): Map<string, LinkState> {
+  const events = relationshipEventsUpTo(data.relationshipEvents, point, progress, data.episodeChapterMappings);
+  const byRel = new Map<string, (RelationshipEvent & { index: number })[]>();
+  for (const e of events) byRel.set(e.relationshipId, [...(byRel.get(e.relationshipId) ?? []), e]);
+  const out = new Map<string, LinkState>();
+  for (const l of data.links) {
+    const history = relationshipIdsFor(l).flatMap((id) => byRel.get(id) ?? []);
+    if (history.length === 0) continue;
+    // the two id spellings are merged: keep the overall order
+    history.sort((a, b) => compareRelationshipEvents(
+      { index: a.index, order: a.order, pos: events.indexOf(a) },
+      { index: b.index, order: b.order, pos: events.indexOf(b) }
+    ));
+    const last = history[history.length - 1];
+    out.set(linkKey(l), { status: last.newStatus, statusLabel: CP_STATUS_LABEL[last.newStatus], since: last.index, description: last.description, history });
+  }
+  return out;
 }

@@ -1,5 +1,5 @@
 /**
- * Phase 5 gate 1 — build the relationship-event candidates from the hand-written list in
+ * Phase 5 — build the relationship-event candidates from the hand-written list in
  * scripts/relation-events/candidates.ts (read from the wiki pages fetched by fetch.ts / fetch-extra.ts).
  *
  * - matches every candidate to one of the existing links (either persona order) and derives
@@ -10,21 +10,32 @@
  *   (relationshipEventsUpTo from src/engines/cp.ts) on top of the existing 4 events;
  * - writes data-candidates/phase5/{relationship-events.json, unmatched.json, DIFF.md}.
  *
- * Usage: npx tsx scripts/relation-events/build.ts
- * Nothing is written to public/ (gate 1).
+ * Gate 2: the reviewer's decisions are applied first (GATE2_FIXES: link revealedAt / label / source,
+ * the new p_akai_fbi ↔ p_gin link, revt-002, order on revt-bo-s29-01), then the candidates are added.
+ * The build is idempotent: events with the `revt5-` prefix already in public/ are dropped and rebuilt.
+ *
+ * Usage: npx tsx scripts/relation-events/build.ts [--apply]   (--apply writes public/conan-data.json)
  */
 import * as fs from 'fs';
 import * as path from 'path';
 import { fileURLToPath } from 'url';
 import { relationshipEventsUpTo } from '../../src/engines/cp.ts';
-import { isRevealedAt } from '../../src/engines/spoiler.ts';
-import { CANDIDATES, UNMATCHED, CONSIDERED, STATUS_PROPOSAL, EXISTING_STATUS, TEST_NOTES, STATUS_NOTES, type Cand } from './candidates.ts';
+import { isRevealedAt, filterLinksBySpoiler } from '../../src/engines/spoiler.ts';
+import { computeSnapshot } from '../../src/engines/event-engine.ts';
+import { buildScene, snapshotStates } from '../../src/engines/scene.ts';
+import { linkStatesAt, linkKey } from '../../src/engines/relationship-engine.ts';
+import { CANDIDATES, UNMATCHED, CONSIDERED, STATUS_PROPOSAL, EXISTING_STATUS, TEST_NOTES, STATUS_NOTES, GATE2_FIXES, type Cand } from './candidates.ts';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 const OUT = path.join(ROOT, 'data-candidates/phase5');
-const data = JSON.parse(fs.readFileSync(path.join(ROOT, 'public/conan-data.json'), 'utf-8'));
+const DATA_FILE = path.join(ROOT, 'public/conan-data.json');
+const data = JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'));
 const pages: Record<string, { revid: number }> = JSON.parse(fs.readFileSync(path.join(OUT, 'pages.json'), 'utf-8'));
+const APPLY = process.argv.includes('--apply');
+// idempotent: drop what an earlier --apply added, then re-apply the gate-2 fixes
+data.relationshipEvents = data.relationshipEvents.filter((e: any) => !e.id.startsWith('revt5-'));
+const fixLog = GATE2_FIXES.map((f) => ({ ...f, result: f.apply(data, (page: string) => revid(page)) }));
 const WIKI = 'https://www.detectiveconanworld.com/wiki/';
 
 const personaName: Record<string, string> = {};
@@ -82,34 +93,39 @@ for (const [, list] of byRel) for (const b of list) {
 fs.writeFileSync(path.join(OUT, 'relationship-events.json'), JSON.stringify(built.map(b => b.record), null, 2) + '\n');
 fs.writeFileSync(path.join(OUT, 'unmatched.json'), JSON.stringify(UNMATCHED.map(u => ({ ...u, source: { page: u.src.page, revid: revid(u.src.page) } })), null, 2) + '\n');
 
-// ---- test points -------------------------------------------------------------------------------
-const merged = [...data.relationshipEvents, ...built.map(b => b.record.data)];
-const linkVisible = (l: any, point: any) =>
-  isRevealedAt(l.revealedAt, point, data.episodeChapterMappings) &&
-  [l.source_persona_id, l.target_persona_id].every(p => isRevealedAt(personaReveal[p], point, data.episodeChapterMappings));
+// ---- merged dataset + test points (same pipeline as the app: snapshot → spoiler-filtered links → scene) ----
+data.relationshipEvents.push(...built.map(b => b.record.data));
+if (APPLY) {
+  data.metadata.version = '2.4.0';
+  data.metadata.lastUpdated = '2026-12-04';
+}
+const sceneAt = (point: any) => buildScene(
+  data, snapshotStates(computeSnapshot(data, point)), filterLinksBySpoiler(data.links, point, null, data.episodeChapterMappings), point,
+  { factionFilters: {}, linkState: (() => { const m = linkStatesAt(data, point, null); return (l: any) => m.get(linkKey(l)); })() });
 function stateAt(a: string, b: string, point: any) {
+  const scene = sceneAt(point);
+  const na = scene.personaNode.get(a), nb = scene.personaNode.get(b);
+  const edge = scene.edges.find(e => (e.source === na && e.target === nb) || (e.source === nb && e.target === na));
   const link = findLink(a, b);
-  const ids = [relId(link), `rel-${link.target_persona_id.replace(/^p_/, '')}-${link.source_persona_id.replace(/^p_/, '')}`];
-  const hist = relationshipEventsUpTo(merged, point, null, data.episodeChapterMappings).filter(e => ids.includes(e.relationshipId));
-  const last = hist[hist.length - 1];
-  return {
-    visible: linkVisible(link, point),
-    status: last?.newStatus ?? link.status ?? '（无事件，显示 link 原 label）',
-    history: hist.map(e => `${e.newStatus}@${pt({ ch: e.chapterIndex, ep: e.episodeIndex })}`).join(' → ') || '—',
-    label: link.label.zh,
-  };
+  const st = linkStatesAt(data, point, null).get(linkKey(link));
+  return { edge, history: st?.history.map(e => `${e.newStatus}@${pt({ ch: e.chapterIndex, ep: e.episodeIndex })}`).join(' → ') || '—' };
 }
 const TESTS: { title: string; a: string; b: string; points: any[] }[] = [
   { title: '赤井 ↔ 明美', a: 'p_akai_bo', b: 'p_akemi', points: [{ episodeIndex: 100 }, { episodeIndex: 128 }, { episodeIndex: 500 }] },
   { title: '新一 ↔ 兰', a: 'p_shinichi', b: 'p_ran', points: [{ episodeIndex: 600 }, { episodeIndex: 928 }] },
-  { title: '降谷 ↔ 赤井', a: 'p_furuya_psb', b: 'p_akai_fbi', points: [{ chapterIndex: 850 }, { chapterIndex: 900 }] },
+  { title: '降谷 ↔ 赤井', a: 'p_furuya_psb', b: 'p_akai_fbi', points: [{ chapterIndex: 850 }, { chapterIndex: 900 }, { chapterIndex: 940 }] },
+  { title: '赤井 ↔ 柯南', a: 'p_akai_fbi', b: 'p_conan', points: [{ episodeIndex: 600 }, { chapterIndex: 823 }, { chapterIndex: 824 }] },
 ];
 const testRows: string[] = [];
 for (const t of TESTS) for (const p of t.points) {
-  const s = stateAt(t.a, t.b, p);
-  testRows.push(`| ${t.title} | ${p.episodeIndex !== undefined ? `第 ${p.episodeIndex} 集` : `第 ${p.chapterIndex} 话`} | ${s.visible ? '显示' : '**不显示**（关系或身份未揭晓）'} | ${s.visible ? `\`${s.status}\`` : `（数据里是 \`${s.status}\`）`} | ${s.history} |`);
+  const { edge, history } = stateAt(t.a, t.b, p);
+  const when = p.episodeIndex !== undefined ? `第 ${p.episodeIndex} 集` : `第 ${p.chapterIndex} 话`;
+  testRows.push(edge
+    ? `| ${t.title} | ${when} | 画出 | ${edge.status ? `\`${edge.status}\`（${edge.statusLabel}）` : '—（基础样式）'}${edge.dead ? '，一端已故 → 淡灰' : ''} | ${edge.label} | ${history} |`
+    : `| ${t.title} | ${when} | **不画**（关系或身份未揭晓） | — | — | ${history} |`);
 }
 fs.writeFileSync(path.join(OUT, 'test-points.json'), JSON.stringify(testRows, null, 2) + '\n');
+if (APPLY) fs.writeFileSync(DATA_FILE, JSON.stringify(data, null, 2) + '\n');
 
 // ---- DIFF.md -----------------------------------------------------------------------------------
 const confOrder: Record<string, number> = { low: 0, medium: 1, high: 2 };
@@ -124,28 +140,30 @@ const row = (b: Built) => {
 };
 const head = '| ID | 关系 | 话 / 集 | newStatus | 描述 | 置信度 | 说明 | 来源 |\n|---|---|---|---|---|---|---|---|';
 const lines: string[] = [];
-lines.push('# 第五期 B：关系随剧情变化 — 关口 1 候选 diff', '');
-lines.push('由 `npx tsx scripts/relation-events/build.ts` 从 `scripts/relation-events/candidates.ts` 生成，请勿手改。没有改 `public/`、schema、engine、界面。', '');
+lines.push('# 第五期 B：关系随剧情变化 — 候选 diff（关口 1 候选 + 关口 2 验收决定）', '');
+lines.push('由 `npx tsx scripts/relation-events/build.ts` 从 `scripts/relation-events/candidates.ts` 生成，请勿手改。关口 1 已通过验收；关口 2 按验收决定修改候选后，用 `build.ts --apply` 合进了 `public/conan-data.json`（可重复运行：先去掉已合入的 `revt5-*` 再重建）。', '');
+lines.push('## 关口 2：按验收决定应用的修改', '', '| ID | 内容 |', '|---|---|', ...fixLog.map(f => `| \`${f.id}\` | ${f.summary}${f.result ? `（${f.result}）` : ''} |`), '');
+lines.push('验收决定删掉的候选：`revt5-kir-fbi-captured`（CAPTURED 不加；基尔被 FBI 带走已由 evt-bo-s26-02 记录）、`revt5-furuya-akai-truce`、`revt5-amuro-conan-allied`、`revt5-kir-gin-mole`、`revt5-heiji-kazuha-dating`（平次↔和叶只保留 CONFESSED）。死亡自动变灰：按场景节点的状态（读者已知死亡；FAKE_DEATH 揭晓前算死亡、揭晓后恢复）在引擎里算，不写成事件；有 ENDED_BY_DEATH 事件的关系以事件标签为准。', '');
 lines.push('读取方式同第一期：`scripts/bo-timeline/mw-client.ts`（同一 User-Agent、≤1 请求/秒、`scripts/cache/` 缓存不提交）。`scripts/relation-events/fetch.ts` 读第三期名单（`conan-data.json` 的 `roster`，85 人）的人物页，`fetch-extra.ts` 读人物页 Relationships 里 `{{main|…}}` 指向的双人关系页和 Category:Relationships 里双方都在名单上的页面，以及人物 timeline 页。所有页面的 revid 在 `pages.json`。description 是自己写的中文概括。', '');
 lines.push('话数/集数按现有约定：`chapterIndex` = 漫画 File 号，`episodeIndex` = 动画集号（日本播出编号）；发生在正篇之前、在回忆中揭示的变化，取 wiki 记载的第一次讲出这段往事的一话/集（同第四期 `revt-bo-s29-01`）。relationshipId 按 `src/engines/cp.ts` 的约定 `rel-<a>-<b>`（persona id 去掉 `p_`），a/b 取现有 link 的 source/target 顺序。', '');
 lines.push('## 总览', '');
-lines.push(`- 候选 relationshipEvents **${built.length}** 条（现有 4 条不动）：high ${count('high')} / medium ${count('medium')} / low ${count('low')}`);
-lines.push(`- 涉及关系 **${byRel.size}** 条（共 304 条 link）`);
+lines.push(`- 合入的 relationshipEvents **${built.length}** 条（现有 4 条保留，按验收决定改了 2 条）：high ${count('high')} / medium ${count('medium')} / low ${count('low')}`);
+lines.push(`- 涉及关系 **${byRel.size}** 条（共 ${data.links.length} 条 link）`);
 lines.push(`- 对不上现有 link 的变化点 **${UNMATCHED.length}** 条（单列在下面和 \`unmatched.json\`，不进候选）`);
 lines.push(`- 带 ⚠ 的候选 **${built.filter(b => b.warnings.length).length}** 条（早于 link/身份揭晓点，或同一话/集有多条）`);
 lines.push('- 文件：`relationship-events.json`（候选，格式同第一期/第四期：id / kind / data / description / confidence / confidence_reason / source{page, section?, revid, also[]}，同一话/集有多条时另有 `order`）、`unmatched.json`、`pages.json`、`test-points.json`', '');
 lines.push('## 一、测试点', '');
-lines.push('用"现有 4 条 + 本期候选"、按 CP 面板同样的规则（`relationshipEventsUpTo`：取该点之前、按本模式下的序号排序的最后一条；link 和两端身份都要已揭晓才画）算出来的状态：', '');
-lines.push('| 关系 | 时间点 | 关系线 | 状态 | 截至该点的事件 |', '|---|---|---|---|---|', ...testRows, '');
+lines.push('合并后的数据、和界面同一条管线（快照 → 防剧透过滤 link → `buildScene` + `linkStatesAt`）算出来的结果：', '');
+lines.push('| 关系 | 时间点 | 关系线 | 状态 | 线上 label | 截至该点的事件 |', '|---|---|---|---|---|---|', ...testRows, '');
 lines.push(...TEST_NOTES, '');
 lines.push(`## 二、低置信度候选（${count('low')}）`, '', head, ...sorted.filter(b => b.cand.confidence === 'low').map(row), '');
 lines.push(`## 三、其余候选（${count('medium') + count('high')}）`, '', '按置信度（medium 在前）、再按关系分组。', '', head, ...sorted.filter(b => b.cand.confidence !== 'low').map(row), '');
 lines.push(`## 四、对不上现有关系的变化点（${UNMATCHED.length}）`, '', '| 双方 | 话 / 集 | 变化 | 为什么对不上 | 来源 |', '|---|---|---|---|---|',
   ...UNMATCHED.map(u => `| ${u.who} | ${pt(u)} | ${u.desc} | ${u.why} | ${u.src.page.replace(/_/g, ' ')} ${revid(u.src.page)} |`), '');
-lines.push('## 五、新增 newStatus 的提案', '', '### 现有的值（schema `RelationshipEvent.newStatus` enum）', '',
+lines.push('## 五、newStatus', '', '### 现有的值（schema `RelationshipEvent.newStatus` enum）', '',
   '| 值 | 含义 | 现在怎么显示 | 关口 2 打算怎么画 | 现有事件 | 本期候选 |', '|---|---|---|---|---|---|',
-  ...EXISTING_STATUS.map(s => `| \`${s.value}\` | ${s.meaning} | ${s.now} | ${s.draw} | ${data.relationshipEvents.filter((e: any) => e.newStatus === s.value).length} | ${statusUse(s.value)} |`), '');
-lines.push('### 准备新增的值', '', '| 值 | 含义 | 界面上打算怎么画 | 本期候选 |', '|---|---|---|---|',
+  ...EXISTING_STATUS.map(s => `| \`${s.value}\` | ${s.meaning} | ${s.now} | ${s.draw} | ${data.relationshipEvents.filter((e: any) => !e.id.startsWith('revt5-') && e.newStatus === s.value).length} | ${statusUse(s.value)} |`), '');
+lines.push('### 新增的值（验收已接受；CAPTURED 未接受）', '', '| 值 | 含义 | 界面上怎么画 | 本期事件 |', '|---|---|---|---|',
   ...STATUS_PROPOSAL.map(s => `| \`${s.value}\` | ${s.meaning} | ${s.draw} | ${statusUse(s.value)} |`), '');
 lines.push(...STATUS_NOTES, '');
 lines.push(`## 六、看过但没有做成候选的（${CONSIDERED.length}）`, '', '| 关系 | 为什么没做 |', '|---|---|', ...CONSIDERED.map(c => `| ${c.who} | ${c.why} |`), '');

@@ -84,7 +84,7 @@
         }
       ]
     },
-    "confidence_reason": "Rei Furuya timeline 写明\"Shuichi's and Rei's hostility come from an incident involving an unspecified man, about whom Shuichi says he regrets\"。这比现有 link 的 revealedAt（ch938 / ep837）早，按现有规则这条在第 938 话前看不到；建议关口 2 把 link revealedAt 提前到 ch898 / ep783。"
+    "confidence_reason": "Rei Furuya timeline 写明\"Shuichi's and Rei's hostility come from an incident involving an unspecified man, about whom Shuichi says he regrets\"。关口 2 按验收决定把 link revealedAt 提前到 ch898 / ep783、基础 label 改为「宿怨（降谷执意要抓赤井）」；这一条的描述不提苏格兰，苏格兰之死这个原因由 ch938 那一条说出。"
   },
   {
     "id": "revt5-furuya-akai-scotch",
@@ -125,9 +125,9 @@
       "episodeIndex": 866,
       "chapterIndex": 954,
       "newStatus": "ESTRANGED",
-      "description": "背叛的舞台回忆：苏格兰身份暴露后是自己开枪自尽的，赤井本想劝住他，却因为降谷上楼的脚步声功亏一篑；赤井揽下了\"处决叛徒\"的罪名——读者知道了真相，降谷仍被蒙在鼓里。"
+      "description": "读者得知真相：苏格兰是自尽的。背叛的舞台的回忆里，赤井本想劝住身份暴露的苏格兰，却因为降谷上楼的脚步声功亏一篑，随后揽下了\"处决叛徒\"的罪名；降谷本人仍不知道，误会照旧。"
     },
-    "description": "背叛的舞台回忆：苏格兰身份暴露后是自己开枪自尽的，赤井本想劝住他，却因为降谷上楼的脚步声功亏一篑；赤井揽下了\"处决叛徒\"的罪名——读者知道了真相，降谷仍被蒙在鼓里。",
+    "description": "读者得知真相：苏格兰是自尽的。背叛的舞台的回忆里，赤井本想劝住身份暴露的苏格兰，却因为降谷上楼的脚步声功亏一篑，随后揽下了\"处决叛徒\"的罪名；降谷本人仍不知道，误会照旧。",
     "confidence": "medium",
     "source": {
       "page": "Shuichi Akai and Rei Furuya",
@@ -145,79 +145,6 @@
       ]
     },
     "confidence_reason": "状态不变（仍是误会），只作为关系大事记里的一条；wiki 明确写到目前为止降谷没有得知真相（\"maybe one day the author will let everything be cleared\"），所以没有\"真相大白\"事件。"
-  },
-  {
-    "id": "revt5-furuya-akai-truce",
-    "kind": "relationshipEvent",
-    "data": {
-      "id": "revt5-furuya-akai-truce",
-      "relationshipId": "rel-furuya_psb-akai_fbi",
-      "episodeIndex": 954,
-      "chapterIndex": 1012,
-      "newStatus": "ALLIED",
-      "description": "黑兔俱乐部案后，降谷潜入工藤宅与赤井持枪对峙，被工藤夫妇请坐下喝茶谈话；此后降谷情绪平稳，看起来暂时放下旧怨，与赤井、柯南一同对付组织。"
-    },
-    "description": "黑兔俱乐部案后，降谷潜入工藤宅与赤井持枪对峙，被工藤夫妇请坐下喝茶谈话；此后降谷情绪平稳，看起来暂时放下旧怨，与赤井、柯南一同对付组织。",
-    "confidence": "low",
-    "source": {
-      "page": "Shuichi Akai and Rei Furuya",
-      "section": "Timeline › Current",
-      "revid": 414252,
-      "also": [
-        {
-          "page": "Rei Furuya timeline",
-          "revid": 399786
-        }
-      ]
-    },
-    "confidence_reason": "谈话内容没有公开；wiki 用的是\"perhaps he agreed to put his grudge aside\"和\"For now, Rei is temporarily lowering his hatred\"，属于推断，放低置信度。"
-  },
-  {
-    "id": "revt5-amuro-conan-allied",
-    "kind": "relationshipEvent",
-    "data": {
-      "id": "revt5-amuro-conan-allied",
-      "relationshipId": "rel-furuya_amuro-conan",
-      "episodeIndex": 974,
-      "chapterIndex": 1017,
-      "newStatus": "ALLIED",
-      "description": "工藤宅会面之后，安室在交通部女警连续杀人案里主动把嫌疑人的情报交给柯南，并对梓说柯南是个了不起的侦探——他已知道那次会面是柯南一手安排的。"
-    },
-    "description": "工藤宅会面之后，安室在交通部女警连续杀人案里主动把嫌疑人的情报交给柯南，并对梓说柯南是个了不起的侦探——他已知道那次会面是柯南一手安排的。",
-    "confidence": "low",
-    "source": {
-      "page": "Rei Furuya timeline",
-      "section": "Policewomen Serial Murder Case (1015-1017 / 972-974)",
-      "revid": 399786,
-      "also": []
-    },
-    "confidence_reason": "Rei Furuya timeline（Policewomen Serial Murder Case 1015–1017 / 972–974）。\"合作\"是我们的概括，wiki 没有直接用 ally 一词。"
-  },
-  {
-    "id": "revt5-kir-fbi-captured",
-    "kind": "relationshipEvent",
-    "data": {
-      "id": "revt5-kir-fbi-captured",
-      "relationshipId": "rel-akai_fbi-kir",
-      "episodeIndex": 425,
-      "chapterIndex": 504,
-      "newStatus": "CAPTURED",
-      "description": "黑色冲击：水无怜奈骑摩托追杀目标时出了车祸、陷入昏迷，被 FBI 秘密收押在杯户中央医院。"
-    },
-    "description": "黑色冲击：水无怜奈骑摩托追杀目标时出了车祸、陷入昏迷，被 FBI 秘密收押在杯户中央医院。",
-    "confidence": "medium",
-    "source": {
-      "page": "Hidemi Hondou",
-      "section": "Black Impact (499-504 / 425)",
-      "revid": 407635,
-      "also": [
-        {
-          "page": "Shuichi Akai timeline",
-          "revid": 413068
-        }
-      ]
-    },
-    "confidence_reason": "Hidemi Hondou 页 Black Impact（499–504 / 425）。现有 link「与 FBI 秘密合作的卧底」revealedAt 是 ch604 / ep500（本堂瑛海身份揭晓），这一条早于它，按现有规则揭晓前看不到；可以接受（揭晓后历史里补出这一步），或关口 2 另议。"
   },
   {
     "id": "revt5-kir-fbi-allied",
@@ -244,27 +171,6 @@
       ]
     },
     "confidence_reason": "Shuichi Akai timeline（599–605 / 498–503）：Kir agrees to their plan… and promises to funnel information back to the FBI；时间点取现有 evt-bo-s29-04（ch604 / ep500）。"
-  },
-  {
-    "id": "revt5-kir-gin-mole",
-    "kind": "relationshipEvent",
-    "data": {
-      "id": "revt5-kir-gin-mole",
-      "relationshipId": "rel-kir-gin",
-      "episodeIndex": 500,
-      "chapterIndex": 604,
-      "newStatus": "BETRAYED",
-      "description": "基尔的真实身份是 CIA 卧底本堂瑛海，表面上仍是琴酒的同伙，实际在为 CIA 和 FBI 做事。"
-    },
-    "description": "基尔的真实身份是 CIA 卧底本堂瑛海，表面上仍是琴酒的同伙，实际在为 CIA 和 FBI 做事。",
-    "confidence": "low",
-    "source": {
-      "page": "Hidemi Hondou",
-      "section": "Clash of Red and Black (595-609 / 495-504)",
-      "revid": 407635,
-      "also": []
-    },
-    "confidence_reason": "琴酒并不知道，所以\"背叛\"是从观众视角说的；要不要给这种\"暗中背叛\"单独一个状态，等验收决定。"
   },
   {
     "id": "revt5-akai-conan-allied",
@@ -653,29 +559,7 @@
         }
       ]
     },
-    "confidence_reason": "Heiji Hattori and Kazuha Toyama 页 Volume 106 Files 1129–1133（Detective Play Murder Case）。动画尚未播出，只填 chapterIndex（动画模式下不显示）。此前多次表白被打断（931–935、958–962、1018–1021、1039–1042、1067–1069…）都没有改变状态，不单列。",
-    "order": 1
-  },
-  {
-    "id": "revt5-heiji-kazuha-dating",
-    "kind": "relationshipEvent",
-    "data": {
-      "id": "revt5-heiji-kazuha-dating",
-      "relationshipId": "rel-heiji-kazuha_toyama",
-      "chapterIndex": 1133,
-      "newStatus": "DATING",
-      "description": "表白之后，兰和和叶的母亲看到两人手牵手走出电梯。"
-    },
-    "description": "表白之后，兰和和叶的母亲看到两人手牵手走出电梯。",
-    "confidence": "low",
-    "source": {
-      "page": "Heiji Hattori and Kazuha Toyama",
-      "section": "Volume 106: File 1129-1133",
-      "revid": 411958,
-      "also": []
-    },
-    "confidence_reason": "同一页同一案。wiki 只写了牵手，没写\"开始交往\"，所以低置信度；也可以只保留上面的 CONFESSED。",
-    "order": 2
+    "confidence_reason": "Heiji Hattori and Kazuha Toyama 页 Volume 106 Files 1129–1133（Detective Play Murder Case）。动画尚未播出，只填 chapterIndex（动画模式下不显示）。此前多次表白被打断（931–935、958–962、1018–1021、1039–1042、1067–1069…）都没有改变状态，不单列。"
   },
   {
     "id": "revt5-kogoro-eri-separated",

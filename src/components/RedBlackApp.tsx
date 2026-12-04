@@ -8,6 +8,7 @@ import { progressLimit, hasProgress } from '../engines/spoiler';
 import { coAppearancePairs, type AppearancesFile } from '../engines/co-appearance';
 import { appearanceCounter, buildAppearanceIndex, isEstimated } from '../engines/appearance-size';
 import { cpEntries } from '../engines/cp';
+import { linkKey, linkStatesAt } from '../engines/relationship-engine';
 import { parseUrlState, serializeUrlState } from '../engines/url-state';
 import RedBlackGraph from './RedBlackGraph';
 import CapsuleTimeline, { type TimelineEvent } from './CapsuleTimeline';
@@ -81,12 +82,14 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
   const sizeLimit = Math.min(current, limit);
   const scene = useMemo(() => {
     if (!dataSet || !factionSnapshot) return null;
+    const states = linkStatesAt(dataSet, point, spoilerProgress);
     return buildScene(dataSet, snapshotStates(factionSnapshot), links, point, {
       factionFilters: graphFactionFilters,
+      linkState: (l) => states.get(linkKey(l)),
       appearances: appearanceCounter(appearanceIndex, mode, sizeLimit, total),
       appearancesEstimated: isEstimated(appearanceIndex),
     });
-  }, [dataSet, factionSnapshot, links, current, mode, graphFactionFilters, appearanceIndex, sizeLimit]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [dataSet, factionSnapshot, links, current, mode, graphFactionFilters, appearanceIndex, sizeLimit, spoilerProgress]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const coPairs = useMemo(() => {
     if (!scene || !ui.showCoAppearance) return [];
@@ -98,7 +101,7 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
   const feed = useMemo(() => (dataSet ? buildFeed(dataSet, mode, limit, spoilerProgress) : []), [dataSet, mode, limit, spoilerProgress]);
   const feedItems: FeedItem[] = feed;
   const timelineEvents: TimelineEvent[] = useMemo(
-    () => feed.filter((e) => matchesFilter(e, ui.feedFilter)).map((e) => ({ index: e.index, title: e.kind === 'cp' ? `♥ ${e.title}` : e.title, kind: e.tick })),
+    () => feed.filter((e) => matchesFilter(e, ui.feedFilter)).map((e) => ({ index: e.index, title: e.kind === 'cp' ? `♥ ${e.title}` : e.kind === 'relation' ? `⇄ ${e.title}` : e.title, kind: e.tick })),
     [feed, ui.feedFilter]
   );
 

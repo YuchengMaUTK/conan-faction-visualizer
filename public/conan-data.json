@@ -1,8 +1,8 @@
 {
   "$schema": "./conan-data-schema.json",
   "metadata": {
-    "version": "2.3.0",
-    "lastUpdated": "2026-12-03",
+    "version": "2.4.0",
+    "lastUpdated": "2026-12-04",
     "totalEpisodes": 1221,
     "totalChapters": 1169
   },
@@ -7525,6 +7525,15 @@
         "en": "Ex-lovers",
         "zh": "前恋人",
         "ja": "元恋人"
+      },
+      "revealedAt": {
+        "episodeIndex": 563,
+        "chapterIndex": 677
+      },
+      "source": {
+        "page": "Shuichi Akai",
+        "revid": 410681,
+        "section": "Relationships analysis › Jodie Starling"
       }
     },
     {
@@ -7563,6 +7572,25 @@
     },
     {
       "source_persona_id": "p_akai_fbi",
+      "target_persona_id": "p_gin",
+      "type": "rivalry",
+      "label": {
+        "en": "Arch-enemies",
+        "zh": "宿敌",
+        "ja": "宿敵"
+      },
+      "revealedAt": {
+        "episodeIndex": 425,
+        "chapterIndex": 504
+      },
+      "source": {
+        "page": "Gin and Shuichi Akai",
+        "revid": 309701,
+        "section": "Current Timeline"
+      }
+    },
+    {
+      "source_persona_id": "p_akai_fbi",
       "target_persona_id": "p_conan",
       "type": "friendship",
       "label": {
@@ -7576,13 +7604,13 @@
       "target_persona_id": "p_akai_fbi",
       "type": "rivalry",
       "label": {
-        "en": "Feud over Scotch's death",
-        "zh": "因苏格兰之死结怨（降谷认定是赤井害死了景光）",
-        "ja": "スコッチの死をめぐる因縁"
+        "en": "Long-standing grudge (Furuya is set on catching Akai)",
+        "zh": "宿怨（降谷执意要抓赤井）",
+        "ja": "因縁（降谷は赤井を捕まえることに執着）"
       },
       "revealedAt": {
-        "episodeIndex": 837,
-        "chapterIndex": 938
+        "episodeIndex": 783,
+        "chapterIndex": 898
       }
     },
     {
@@ -11290,7 +11318,7 @@
       "id": "revt-002",
       "relationshipId": "rel-sato-takagi",
       "episodeIndex": 358,
-      "chapterIndex": 422,
+      "chapterIndex": 404,
       "newStatus": "DATING",
       "description": "佐藤美和子与高木涉开始交往"
     },
@@ -11300,7 +11328,199 @@
       "episodeIndex": 497,
       "chapterIndex": 599,
       "newStatus": "SEPARATED",
-      "description": "赤井暴露离开组织后与明美分开；明美死前发给他的最后一封短信问：如果她脱离组织，能不能真正和她交往。"
+      "description": "赤井暴露离开组织后与明美分开；明美死前发给他的最后一封短信问：如果她脱离组织，能不能真正和她交往。",
+      "order": 1
+    },
+    {
+      "id": "revt5-akai-akemi-death",
+      "relationshipId": "rel-akai_bo-akemi",
+      "episodeIndex": 497,
+      "chapterIndex": 599,
+      "newStatus": "ENDED_BY_DEATH",
+      "description": "詹姆斯讲出赤井的过去：分开两年后，明美在十亿日元抢劫案后被琴酒杀害，赤井一直留着她死前发来的最后一封短信。"
+    },
+    {
+      "id": "revt5-akai-jodie-ex",
+      "relationshipId": "rel-akai_fbi-jodie",
+      "episodeIndex": 563,
+      "chapterIndex": 677,
+      "newStatus": "SEPARATED",
+      "description": "朱蒂和赤井五年前交往过；赤井为卧底接近明美、又真的爱上了她，于是和朱蒂分手。"
+    },
+    {
+      "id": "revt5-furuya-akai-scarlet",
+      "relationshipId": "rel-furuya_psb-akai_fbi",
+      "episodeIndex": 783,
+      "chapterIndex": 898,
+      "newStatus": "ESTRANGED",
+      "description": "绯色篇：降谷想抓住赤井、借此在组织里往上爬；赤井在电话里叫出降谷零的本名，说两人目标相同、不想与他为敌，并为\"那件事\"道歉——两人的旧怨第一次摆上台面。"
+    },
+    {
+      "id": "revt5-furuya-akai-scotch",
+      "relationshipId": "rel-furuya_psb-akai_fbi",
+      "episodeIndex": 837,
+      "chapterIndex": 938,
+      "newStatus": "ESTRANGED",
+      "description": "少女乐队案：世良说出哥哥是赤井秀一时，降谷心里认定正是她哥哥杀了苏格兰——结怨的原因第一次点明。"
+    },
+    {
+      "id": "revt5-furuya-akai-truth-reader",
+      "relationshipId": "rel-furuya_psb-akai_fbi",
+      "episodeIndex": 866,
+      "chapterIndex": 954,
+      "newStatus": "ESTRANGED",
+      "description": "读者得知真相：苏格兰是自尽的。背叛的舞台的回忆里，赤井本想劝住身份暴露的苏格兰，却因为降谷上楼的脚步声功亏一篑，随后揽下了\"处决叛徒\"的罪名；降谷本人仍不知道，误会照旧。"
+    },
+    {
+      "id": "revt5-kir-fbi-allied",
+      "relationshipId": "rel-akai_fbi-kir",
+      "episodeIndex": 500,
+      "chapterIndex": 604,
+      "newStatus": "ALLIED",
+      "description": "赤井和柯南识破她是 CIA 卧底；基尔答应配合计划回到组织，并继续向 FBI 传递情报。"
+    },
+    {
+      "id": "revt5-akai-conan-allied",
+      "relationshipId": "rel-akai_fbi-conan",
+      "episodeIndex": 500,
+      "chapterIndex": 604,
+      "newStatus": "ALLIED",
+      "description": "红与黑的冲击：赤井和柯南在医院天台交换计划，一起说服基尔回组织，又合谋了来叶山的假死。"
+    },
+    {
+      "id": "revt5-shiho-gin-defect",
+      "relationshipId": "rel-gin-miyano_shiho",
+      "episodeIndex": 129,
+      "chapterIndex": 178,
+      "newStatus": "BETRAYED",
+      "description": "姐姐被琴酒杀害后，雪莉拒绝继续研究，被关押时服下 APTX4869 变小逃出组织；琴酒下令把她找回来，死活不论。"
+    },
+    {
+      "id": "revt5-shiho-vodka-defect",
+      "relationshipId": "rel-vodka-miyano_shiho",
+      "episodeIndex": 129,
+      "chapterIndex": 178,
+      "newStatus": "BETRAYED",
+      "description": "雪莉叛逃，原本的组织同伴伏特加奉琴酒之命追捕她。"
+    },
+    {
+      "id": "revt5-rye-gin-exposed",
+      "relationshipId": "rel-akai_bo-gin",
+      "episodeIndex": 497,
+      "chapterIndex": 599,
+      "newStatus": "BETRAYED",
+      "description": "FBI 埋伏琴酒的行动因卡迈尔失误败露，组织发现\"莱伊\"诸星大是 FBI 卧底，琴酒没有现身。"
+    },
+    {
+      "id": "revt5-date-natalie-death",
+      "relationshipId": "rel-wataru_date-natalie_kuruma",
+      "episodeIndex": 683,
+      "chapterIndex": 808,
+      "newStatus": "ENDED_BY_DEATH",
+      "description": "伊达航在车祸中殉职，娜塔莉得知后绝望轻生（在「拼命的爱之广播」篇中揭晓）。"
+    },
+    {
+      "id": "revt5-matsuda-sato-death",
+      "relationshipId": "rel-jinpei_matsuda-sato",
+      "episodeIndex": 304,
+      "chapterIndex": 373,
+      "newStatus": "ENDED_BY_DEATH",
+      "description": "三年前松田在摩天轮上拆弹时殉职，最后一条短信告诉佐藤下一个爆炸地点，也说出了对她的心意。"
+    },
+    {
+      "id": "revt5-calvados-vermouth-death",
+      "relationshipId": "rel-vermouth-calvados",
+      "episodeIndex": 345,
+      "chapterIndex": 434,
+      "newStatus": "ENDED_BY_DEATH",
+      "description": "满月之夜，卡尔瓦多斯双腿被赤井打伤、又被贝尔摩德丢下，在码头开枪自尽。"
+    },
+    {
+      "id": "revt5-sonoko-makoto-dating",
+      "relationshipId": "rel-sonoko_suzuki-makoto_kyogoku",
+      "episodeIndex": 154,
+      "chapterIndex": 221,
+      "newStatus": "DATING",
+      "description": "伊豆度假：京极真救下园子后说出\"世界上最爱你的人\"这句告白，两人从此开始交往（随后京极出国比赛，变成异地恋）。"
+    },
+    {
+      "id": "revt5-shiratori-kobayashi-dating",
+      "relationshipId": "rel-ninzaburo_shiratori-sumiko_kobayashi",
+      "episodeIndex": 585,
+      "chapterIndex": 708,
+      "newStatus": "DATING",
+      "description": "小林老师因为自己长得像佐藤而误会白鸟，冷淡了一阵；白鸟当着她的面重复了当年在书店说过的那段法条，小林终于认出他就是那个男孩，白鸟表白，两人开始交往。"
+    },
+    {
+      "id": "revt5-takagi-shiratori-reconciled",
+      "relationshipId": "rel-takagi-ninzaburo_shiratori",
+      "episodeIndex": 583,
+      "chapterIndex": 705,
+      "newStatus": "RECONCILED",
+      "description": "白鸟认定小林才是自己的初恋，辞去\"佐藤美和子防卫线\"总指挥，让其他警官别再妨碍高木和佐藤——两个情敌从此成了普通同事。"
+    },
+    {
+      "id": "revt5-takagi-sato-kiss",
+      "relationshipId": "rel-sato-takagi",
+      "episodeIndex": 535,
+      "chapterIndex": 673,
+      "newStatus": "CONFIRMED",
+      "description": "高木为保护他人中枪后保住性命，佐藤在病房里主动吻了他——两人关系正式确定。"
+    },
+    {
+      "id": "revt5-yumi-shukichi-ex",
+      "relationshipId": "rel-yumi_miyamoto-shukichi_haneda",
+      "episodeIndex": 731,
+      "chapterIndex": 847,
+      "newStatus": "SEPARATED",
+      "description": "由美在案发现场隔壁重遇大学时代的男友秀吉；她当年提出分手、又一直等不到联络，坚持称他是\"前男友\"，秀吉却以为两人还在交往。"
+    },
+    {
+      "id": "revt5-yumi-shukichi-together",
+      "relationshipId": "rel-yumi_miyamoto-shukichi_haneda",
+      "episodeIndex": 1033,
+      "chapterIndex": 1043,
+      "newStatus": "DATING",
+      "description": "两人已经复合并开始同居；由美怀疑秀吉行踪可疑而跟踪他，结果他只是在和棋士们练棋。"
+    },
+    {
+      "id": "revt5-chiba-miike-recognized",
+      "relationshipId": "rel-kazunobu_chiba-naeko_miike",
+      "episodeIndex": 974,
+      "chapterIndex": 1017,
+      "newStatus": "CONFESSED",
+      "description": "交通部女警连续杀人案：苗子用十三年前千叶说过的话拦住闯红灯的他，千叶终于认出她就是儿时的苗子，苗子抱住他说\"太慢了\"。"
+    },
+    {
+      "id": "revt5-chiba-miike-dating",
+      "relationshipId": "rel-kazunobu_chiba-naeko_miike",
+      "episodeIndex": 1033,
+      "chapterIndex": 1043,
+      "newStatus": "DATING",
+      "description": "两人已是情侣（wiki 说目前同居），会为奶油炖菜要不要浇在饭上这种小事吵架。"
+    },
+    {
+      "id": "revt5-heiji-kazuha-confessed",
+      "relationshipId": "rel-heiji-kazuha_toyama",
+      "chapterIndex": 1133,
+      "newStatus": "CONFESSED",
+      "description": "大阪 Harukas 展望台：平次又一次错过表白时机，懊恼地说出\"只是想告诉和叶我喜欢她\"，被赶来的和叶听见；和叶追问，平次承认是真的。"
+    },
+    {
+      "id": "revt5-kogoro-eri-separated",
+      "relationshipId": "rel-kogoro-eri_kisaki",
+      "episodeIndex": 32,
+      "chapterIndex": 105,
+      "newStatus": "SEPARATED",
+      "description": "妃英理第一次登场：她和小五郎是从小的恋人、结婚多年，但十年前因性格冲突分居，兰一直想让父母复合。"
+    },
+    {
+      "id": "revt5-wakasa-kuroda-grudge",
+      "relationshipId": "rel-rumi_wakasa-hyoue_kuroda",
+      "episodeIndex": 1167,
+      "chapterIndex": 1109,
+      "newStatus": "ESTRANGED",
+      "description": "十七年前的回忆：浅香醒来时看到黑田在羽田浩司的房间里，误以为他就是凶手，扑上去和他搏斗直到被打晕——这就是两人之间敌意的来源。"
     }
   ],
   "episodeChapterMappings": [
