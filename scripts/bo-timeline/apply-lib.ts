@@ -135,7 +135,7 @@ export function applyCandidates(input: any, files: { section: number; items: Can
         case 'characterEvent': {
           const ev = { ...d, ...(c.persona_id ? { persona_id: c.persona_id } : {}) };
           // keep schema key order: id, entity_id, persona_id, type, ...
-          const ordered: any = { id: ev.id, entity_id: ev.entity_id, ...(ev.persona_id ? { persona_id: ev.persona_id } : {}), type: ev.type, episodeIndex: ev.episodeIndex, chapterIndex: ev.chapterIndex, ...(ev.onlyIn ? { onlyIn: ev.onlyIn } : {}), description: ev.description };
+          const ordered: any = { id: ev.id, entity_id: ev.entity_id, ...(ev.persona_id ? { persona_id: ev.persona_id } : {}), type: ev.type, episodeIndex: ev.episodeIndex, chapterIndex: ev.chapterIndex, ...(ev.onlyIn ? { onlyIn: ev.onlyIn } : {}), ...(ev.revealedAt ? { revealedAt: ev.revealedAt } : {}), description: ev.description };
           for (const k of Object.keys(ordered)) if (ordered[k] === undefined) delete ordered[k];
           const where = `${ordered.episodeIndex !== undefined ? `ep${ordered.episodeIndex}` : '（无集数）'}/${ordered.chapterIndex !== undefined ? `ch${ordered.chapterIndex}` : '（无话数）'}${ordered.onlyIn ? `，仅${ordered.onlyIn === 'manga' ? '漫画' : '动画'}模式` : ''}`;
           const summary = `${ordered.type} ${ordered.entity_id}${ordered.persona_id ? `（${ordered.persona_id}）` : ''} ${where}：${ordered.description}`;

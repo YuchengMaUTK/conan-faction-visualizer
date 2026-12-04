@@ -1,0 +1,28 @@
+[
+  {
+    "id": "revt-bo-s29-01",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt-bo-s29-01",
+      "relationshipId": "rel-akai_bo-akemi",
+      "episodeIndex": 497,
+      "chapterIndex": 599,
+      "newStatus": "SEPARATED",
+      "description": "赤井暴露离开组织后与明美分开；明美死前发给他的最后一封短信问：如果她脱离组织，能不能真正和她交往。"
+    },
+    "description": "赤井暴露离开组织后与明美分开；明美死前发给他的最后一封短信问：如果她脱离组织，能不能真正和她交往。",
+    "confidence": "medium",
+    "source": {
+      "page": "Black_Organization_timeline",
+      "section": 29,
+      "revid": 394350,
+      "also": [
+        {
+          "page": "Shuichi Akai timeline",
+          "revid": 413068
+        }
+      ]
+    },
+    "confidence_reason": "两人分开发生在正篇之前，时间点取 wiki 首次讲出这段往事的一话/集；对应已有关系 p_akai_bo ↔ p_akemi（status 已是 SEPARATED）。"
+  }
+]

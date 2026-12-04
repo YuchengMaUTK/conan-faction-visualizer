@@ -136,6 +136,10 @@
           "type": "integer",
           "description": "正篇动画首次登场集数 / First main-series TV episode",
           "minimum": 1
+        },
+        "note": {
+          "type": "string",
+          "description": "说明（例如动画首次登场为什么不按最早的一集算，带 wiki page + revid）/ Note, e.g. why the anime first appearance is not the earliest episode"
         }
       }
     },
@@ -216,6 +220,10 @@
         "cover": {
           "type": "boolean",
           "description": "伪装身份：真身（同一 Entity 里另一阵营的身份）揭晓后并入真身的阵营区，不算双面卧底（如胁田兼则 → 朗姆）/ Cover identity: once the real identity is revealed the merged node goes to the real identity's zone, not the mole band"
+        },
+        "silhouetteUntilRevealed": {
+          "type": "boolean",
+          "description": "revealedAt 之前画成通用剪影（头像本身会剧透，如波本用的是安室的脸）/ Drawn as the generic silhouette before revealedAt (the picture itself would spoil, e.g. Bourbon shows Amuro's face)"
         },
         "hiddenUntilRevealed": {
           "type": "boolean",
@@ -384,7 +392,7 @@
         "type": {
           "type": "string",
           "enum": ["JOIN", "LEAVE", "DEATH", "EXPOSED", "DEFECT", "PLOT", "FAKE_DEATH"],
-          "description": "事件类型 / Event type. PLOT = 剧情节点，不改变状态 / plot milestone, no status change; FAKE_DEATH = 假死：按存活显示，并加“假死”标记 / fake death: shown alive with a 假死 badge"
+          "description": "事件类型 / Event type. PLOT = 剧情节点，不改变状态 / plot milestone, no status change; FAKE_DEATH = 假死：revealedAt 之前按死亡显示，之后按存活显示 / fake death: shown dead until revealedAt, alive after. 带 persona_id 的 JOIN / DEATH / FAKE_DEATH 只改变该身份的状态 / JOIN, DEATH and FAKE_DEATH with a persona_id only change that persona's status"
         },
         "episodeIndex": {
           "type": "integer",
@@ -398,6 +406,10 @@
           "type": "string",
           "enum": ["manga", "anime"],
           "description": "仅在某一版本成立（可选）。manga = 只在漫画模式显示，动画模式下忽略且不经映射换算；anime 反之 / Only true in one adaptation (optional): the event is ignored in the other timeline mode, with no mapping fallback"
+        },
+        "revealedAt": {
+          "$ref": "#/$defs/RevealPoint",
+          "description": "假死被观众得知的时间点（FAKE_DEATH 必填）：之前按死亡显示，之后按存活显示 / When the viewer learns a FAKE_DEATH was fake (required for FAKE_DEATH)"
         },
         "description": {
           "type": "string",
@@ -469,9 +481,15 @@
     "StoryArc": {
       "type": "object",
       "description": "剧情篇章 / Story arc",
-      "required": ["id", "name", "description", "startEpisodeIndex", "startChapterIndex"],
+      "required": ["id", "name", "description"],
+      "anyOf": [{ "required": ["startEpisodeIndex"] }, { "required": ["startChapterIndex"] }],
       "additionalProperties": false,
       "properties": {
+        "level": {
+          "type": "integer",
+          "enum": [1, 2],
+          "description": "层级（可选，默认 1）：1 = 时间轴下方的篇章标签；2 = 子篇章，只作为药丸气泡的副标题和大事记的小节标题 / 1 = timeline label (default), 2 = sub-arc: bubble subtitle and 大事记 sub-heading"
+        },
         "id": {
           "type": "string",
           "description": "篇章唯一标识符 / Unique arc identifier",

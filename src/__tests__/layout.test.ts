@@ -6,12 +6,20 @@ import { buildScene, snapshotStates } from '../engines/scene';
 import { filterLinksBySpoiler } from '../engines/spoiler';
 import { createLayout, geometry, inRect, initialPosition, nodeRadii, type SimLink, type SimNode } from '../engines/layout';
 import { labelsOverAvatars, placeLabels, type Pos } from '../engines/label-layout';
+import appearancesFile from '../../public/appearances.json';
+import { appearanceCounter, buildAppearanceIndex } from '../engines/appearance-size';
+import type { AppearancesFile } from '../engines/co-appearance';
 
 const data = rawData as unknown as DataSet;
+const appIndex = buildAppearanceIndex(appearancesFile as unknown as AppearancesFile);
 
 /** Run the real force layout to rest for the scene at `point` (deterministic enough: positions are clamped). */
 function layoutAt(point: TimePoint, w = 1440, h = 730, compact = false, clusterIds: Set<string> | null = null) {
-  const sc = buildScene(data, snapshotStates(computeSnapshot(data, point)), filterLinksBySpoiler(data.links, point, null, data.episodeChapterMappings), point, { factionFilters: {} });
+  const sc = buildScene(data, snapshotStates(computeSnapshot(data, point)), filterLinksBySpoiler(data.links, point, null, data.episodeChapterMappings), point, {
+    factionFilters: {},
+    // avatar size follows the timeline (phase 4), as in the app
+    appearances: appearanceCounter(appIndex, point.chapterIndex !== undefined ? 'chapter' : 'episode', (point.chapterIndex ?? point.episodeIndex)!, point.chapterIndex !== undefined ? data.metadata.totalChapters : data.metadata.totalEpisodes),
+  });
   const g = geometry(w, h, compact);
   const radius = nodeRadii(sc.nodes, compact);
   const nodes: SimNode[] = sc.nodes.map((n) => ({ id: n.id, node: n, r: radius.get(n.id)!, ...initialPosition(n, g, w) }));

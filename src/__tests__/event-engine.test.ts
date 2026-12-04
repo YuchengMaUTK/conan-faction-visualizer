@@ -75,14 +75,49 @@ describe('event-engine — PLOT and FAKE_DEATH', () => {
     expect(gin.status).toBe('ACTIVE');
   });
 
-  it('FAKE_DEATH yields FAKE_DEAD; a later JOIN brings the character back', () => {
+  it('FAKE_DEATH yields FAKE_DEAD; a JOIN with a persona_id only brings back that persona', () => {
     const data = makeData([
       { id: 'a', entity_id: 'e_akai', type: 'JOIN', episodeIndex: 1, description: '' },
       { id: 'b', entity_id: 'e_akai', type: 'FAKE_DEATH', episodeIndex: 10, description: '' },
       { id: 'c', entity_id: 'e_akai', persona_id: 'p_akai_okiya', type: 'JOIN', episodeIndex: 20, description: '' },
     ]);
+    const persona = (ep: number, id: string) => snapshotStates(computeSnapshot(data, { episodeIndex: ep })).find((c) => c.persona_id === id)?.status;
     expect(statusOf(data, 10, 'e_akai')).toBe('FAKE_DEAD');
-    expect(statusOf(data, 20, 'e_akai')).toBe('ACTIVE');
+    expect(persona(19, 'p_akai_okiya')).toBeUndefined();
+    expect(persona(20, 'p_akai_okiya')).toBe('ACTIVE');
+    expect(persona(20, 'p_akai_fbi')).toBe('FAKE_DEAD');
+  });
+
+  it('FAKE_DEATH is a death until its revealedAt, alive after', () => {
+    const data = makeData([
+      { id: 'a', entity_id: 'e_akai', type: 'JOIN', episodeIndex: 1, description: '' },
+      { id: 'b', entity_id: 'e_akai', persona_id: 'p_akai_fbi', type: 'FAKE_DEATH', episodeIndex: 10, revealedAt: { episodeIndex: 30 }, description: '' },
+    ]);
+    const fbi = (ep: number) => sceneAt(data, ep).nodes.find((n) => n.personaIds.includes('p_akai_fbi'))!;
+    expect(statusOf(data, 29, 'e_akai')).toBe('DEAD');
+    expect(fbi(29).dimmed).toBe(true);
+    expect(fbi(29).fakeDead).toBe(false);
+    expect(fbi(30).dimmed).toBe(false);
+    expect(fbi(30).fakeDead).toBe(true);
+  });
+
+  it('DEATH with a persona_id only kills that persona; the other one stays alive', () => {
+    const data = makeData([
+      { id: 'a', entity_id: 'e_akai', persona_id: 'p_akai_fbi', type: 'JOIN', episodeIndex: 1, description: '' },
+      { id: 'b', entity_id: 'e_akai', persona_id: 'p_akai_okiya', type: 'DEATH', episodeIndex: 5, description: '' },
+    ]);
+    const st = snapshotStates(computeSnapshot(data, { episodeIndex: 6 }));
+    expect(st.find((c) => c.persona_id === 'p_akai_okiya')?.status).toBe('DEAD');
+    // an identity without a JOIN of its own appears with the entity's first JOIN
+    expect(st.find((c) => c.persona_id === 'p_akai_fbi')?.status).toBe('ACTIVE');
+  });
+
+  it('anime mode: an event with only a chapterIndex beyond the last mapping is hidden (not animated yet)', () => {
+    const mappings = [{ episodeIndex: 1, chapterIndex: 1, publicationDate: '1996-01' }, { episodeIndex: 1077, chapterIndex: 1061, publicationDate: '2023-04' }];
+    expect(eventIndexForMode({ chapterIndex: 1150 }, 'episode', mappings)).toBeUndefined();
+    expect(eventIndexForMode({ chapterIndex: 1150 }, 'chapter', mappings)).toBe(1150);
+    expect(eventIndexForMode({ chapterIndex: 1000 }, 'episode', mappings)).toBeDefined();
+    expect(eventIndexForMode({ chapterIndex: 1150, episodeIndex: 1210 }, 'episode', mappings)).toBe(1210);
   });
 
   const sceneAt = (data: DataSet, ep: number) =>

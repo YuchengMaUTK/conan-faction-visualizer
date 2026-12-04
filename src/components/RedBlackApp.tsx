@@ -6,6 +6,7 @@ import { buildScene, codenameLabel, snapshotStates, type SceneNode } from '../en
 import { buildFeed, matchesFilter } from '../engines/feed';
 import { progressLimit, hasProgress } from '../engines/spoiler';
 import { coAppearancePairs, type AppearancesFile } from '../engines/co-appearance';
+import { appearanceCounter, buildAppearanceIndex, isEstimated } from '../engines/appearance-size';
 import { cpEntries } from '../engines/cp';
 import { parseUrlState, serializeUrlState } from '../engines/url-state';
 import RedBlackGraph from './RedBlackGraph';
@@ -75,12 +76,17 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
   }, [ui.feedOpen, ui.activeGroup, current, total, mode, selectedCharacterId, ui.showCoAppearance, graphFactionFilters]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- scene ----
+  // avatar size: appearances up to the current point (capped by the spoiler progress), sorted once
+  const appearanceIndex = useMemo(() => buildAppearanceIndex(appearances), [appearances]);
+  const sizeLimit = Math.min(current, limit);
   const scene = useMemo(() => {
     if (!dataSet || !factionSnapshot) return null;
     return buildScene(dataSet, snapshotStates(factionSnapshot), links, point, {
       factionFilters: graphFactionFilters,
+      appearances: appearanceCounter(appearanceIndex, mode, sizeLimit, total),
+      appearancesEstimated: isEstimated(appearanceIndex),
     });
-  }, [dataSet, factionSnapshot, links, current, mode, graphFactionFilters]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [dataSet, factionSnapshot, links, current, mode, graphFactionFilters, appearanceIndex, sizeLimit]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const coPairs = useMemo(() => {
     if (!scene || !ui.showCoAppearance) return [];

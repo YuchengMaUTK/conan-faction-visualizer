@@ -142,8 +142,11 @@ export function parseAppearancePage(rawWikitext: string): ParsedAppearancePage {
   const result: ParsedAppearancePage = { warnings };
   for (const s of splitSections(wikitext)) {
     if (s.level !== 2) continue;
-    const isManga = /^manga$/i.test(s.title);
-    const isAnime = /^anime(\s*\(.*\))?$/i.test(s.title);
+    // pages of Magic Kaito characters name the main sections "Detective Conan Manga" / "Detective Conan Anime"
+    // (next to "Magic Kaito Manga", which does not count); before phase 4 these were skipped, so Kid, Kaito
+    // and Aoko had empty lists
+    const isManga = /^(detective conan\s+)?manga$/i.test(s.title);
+    const isAnime = /^(detective conan\s+)?anime(\s*\(.*\))?$/i.test(s.title);
     if (!isManga && !isAnime) continue;
     const list = parseAppearancesBlock(s.body);
     if (!list) {
@@ -175,4 +178,20 @@ export function resolveAppearances(list: AppearanceList | undefined, total: numb
   const set = new Set<number>();
   for (const e of list.entries) if (!isBackgroundOnly(e.note) && e.number >= 1 && e.number <= total) set.add(e.number);
   return [...set].sort((a, b) => a - b);
+}
+
+/**
+ * Per-character exclusions applied after parsing (re-scrapes must not bring these back).
+ * - e_akemi, anime episode 13: Akemi Miyano page (revid 407671) infobox — "She is reintroduced in 128,
+ *   though her previous appearance is ignored". Her anime first appearance counts as episode 128;
+ *   the manga keeps File 13.
+ */
+export const APPEARANCE_EXCLUSIONS: Record<string, { episodes?: number[]; chapters?: number[]; why: string }> = {
+  e_akemi: { episodes: [13], why: 'Akemi Miyano (revid 407671): "She is reintroduced in 128, though her previous appearance is ignored"' },
+};
+
+/** Drop the excluded issues of one entity from a resolved list. */
+export function applyExclusions(entityId: string, kind: 'episodes' | 'chapters', numbers: number[]): number[] {
+  const drop = new Set(APPEARANCE_EXCLUSIONS[entityId]?.[kind] ?? []);
+  return drop.size ? numbers.filter((n) => !drop.has(n)) : numbers;
 }

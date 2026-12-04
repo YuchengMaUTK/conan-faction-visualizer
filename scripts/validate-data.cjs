@@ -111,11 +111,35 @@ for (const e of data.entities) {
   else wikiOwners.set(k, e.entity_id);
 }
 
-// 8. storyArcs sorted by start episode (then start chapter)
-for (let i = 1; i < data.storyArcs.length; i++) {
-  const a = data.storyArcs[i - 1], b = data.storyArcs[i];
-  if (a.startEpisodeIndex > b.startEpisodeIndex || (a.startEpisodeIndex === b.startEpisodeIndex && a.startChapterIndex > b.startChapterIndex))
-    fail(`storyArcs not sorted: ${a.id} (ep${a.startEpisodeIndex}) before ${b.id} (ep${b.startEpisodeIndex})`);
+// 8. storyArcs: a start in at least one mode, end not before start; within each level sorted by start
+//    (episode when both arcs have one, otherwise chapter)
+for (const a of data.storyArcs) {
+  if (a.startEpisodeIndex === undefined && a.startChapterIndex === undefined) fail(`storyArc ${a.id}: needs startEpisodeIndex or startChapterIndex`);
+  if (a.endEpisodeIndex !== undefined && (a.startEpisodeIndex === undefined || a.endEpisodeIndex < a.startEpisodeIndex)) fail(`storyArc ${a.id}: bad episode range`);
+  if (a.endChapterIndex !== undefined && (a.startChapterIndex === undefined || a.endChapterIndex < a.startChapterIndex)) fail(`storyArc ${a.id}: bad chapter range`);
+}
+for (const level of [1, 2]) {
+  const arcs = data.storyArcs.filter((a) => (a.level || 1) === level);
+  for (let i = 1; i < arcs.length; i++) {
+    const a = arcs[i - 1], b = arcs[i];
+    const byEp = a.startEpisodeIndex !== undefined && b.startEpisodeIndex !== undefined;
+    const out = byEp
+      ? a.startEpisodeIndex > b.startEpisodeIndex || (a.startEpisodeIndex === b.startEpisodeIndex && (a.startChapterIndex ?? 0) > (b.startChapterIndex ?? 0))
+      : a.startChapterIndex !== undefined && b.startChapterIndex !== undefined && a.startChapterIndex > b.startChapterIndex;
+    if (out) fail(`storyArcs (level ${level}) not sorted: ${a.id} before ${b.id}`);
+  }
+}
+
+// 8b. FAKE_DEATH needs revealedAt (when the viewer learns it was fake), not before the event itself
+for (const ev of data.characterEvents) {
+  if (ev.type === 'FAKE_DEATH') {
+    const r = ev.revealedAt;
+    if (!r || (r.episodeIndex === undefined && r.chapterIndex === undefined)) fail(`event ${ev.id}: FAKE_DEATH needs revealedAt`);
+    else if ((r.episodeIndex !== undefined && ev.episodeIndex !== undefined && r.episodeIndex < ev.episodeIndex)
+      || (r.chapterIndex !== undefined && ev.chapterIndex !== undefined && r.chapterIndex < ev.chapterIndex))
+      fail(`event ${ev.id}: revealedAt ${JSON.stringify(r)} is before the event`);
+    else checkBounds(`event ${ev.id} revealedAt`, r);
+  } else if (ev.revealedAt) fail(`event ${ev.id}: revealedAt is only for FAKE_DEATH`);
 }
 
 // 9. every persona has a Chinese name
@@ -214,6 +238,10 @@ for (const e of data.entities) {
   for (const j of joins) {
     const early = (j.episodeIndex !== undefined && fa.anime_episode !== undefined && j.episodeIndex < fa.anime_episode)
       || (j.chapterIndex !== undefined && fa.manga_file !== undefined && j.chapterIndex < fa.manga_file);
+    // a codename can be known before the person appears (Bourbon from File 622, Amuro first appears in 793):
+    // the JOIN of a BLACK persona with a codename may come before the entity's first appearance
+    const jp = j.persona_id && e.personas.find((p) => p.persona_id === j.persona_id);
+    if (early && jp && jp.codename && jp.faction === 'BLACK') continue;
     if (early) fail(`event ${j.id}: JOIN (ep${j.episodeIndex}/ch${j.chapterIndex}) is before ${e.entity_id}'s first_appearance ${JSON.stringify(fa)}`);
   }
 }

@@ -125,3 +125,20 @@ describe('scraper redirect handling', () => {
     expect([...skip2.keys()]).toEqual(['Bourbon']);
   });
 });
+
+describe('appearance exclusions', () => {
+  it('drops Akemi Miyano\'s anime episode 13 (reintroduced in 128) and nothing else', async () => {
+    const { applyExclusions, APPEARANCE_EXCLUSIONS } = await import('./parse-lib');
+    expect(applyExclusions('e_akemi', 'episodes', [13, 128, 129])).toEqual([128, 129]);
+    expect(applyExclusions('e_akemi', 'chapters', [13, 14, 16])).toEqual([13, 14, 16]);
+    expect(applyExclusions('e_gin', 'episodes', [13])).toEqual([13]);
+    expect(APPEARANCE_EXCLUSIONS.e_akemi.why).toMatch(/407671/);
+  });
+
+  it('public/appearances.json no longer lists episode 13 for Akemi', async () => {
+    const app = (await import('../../public/appearances.json')).default as any;
+    expect(app.characters.e_akemi.episodes).not.toContain(13);
+    expect(app.characters.e_akemi.episodes[0]).toBe(128);
+    expect(app.characters.e_akemi.chapters).toContain(13);
+  });
+});

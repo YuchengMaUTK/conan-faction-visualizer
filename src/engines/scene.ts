@@ -13,7 +13,8 @@
  * - A persona whose revealedAt is later than the current point is drawn on its own, in its
  *   surface faction, never merged. A single-persona entity in that state is a silhouette
  *   (e.g. the Boss before ep942 / File 1008).
- * - FAKE_DEAD is shown as alive, with a "假死" badge (fakeDead).
+ * - A FAKE_DEATH is shown as a death until its revealedAt (when the viewer learns it was fake), then
+ *   alive with a "假死" badge (fakeDead). Status is per identity: a merged node takes the latest one.
  * - There is no neutral zone (plan A): everyone is red or black by what the viewer knows at the time.
  *   A cover identity (Persona.cover: Wakita) is red until its real identity is revealed; the merged
  *   node then goes to the real identity's side (Rum → black), not to the mole band.
@@ -54,6 +55,8 @@ export interface SceneNode {
   fakeDead: boolean;
   status: CharacterState['status'];
   appearances: number;
+  /** the count is a linear estimate (no appearance list for this person: appearance-size.ts) */
+  appearancesEstimated?: boolean;
   /** importance rank among visible nodes on the same side (0 = biggest) */
   rank: number;
   /** main character: full-size node in the zone; others are small nodes on the zone's outer ring */
@@ -89,6 +92,10 @@ export interface Scene {
 
 export interface SceneOptions {
   factionFilters: Record<string, boolean>;
+  /** appearances up to the current point (avatar size); default: Entity.base_appearances */
+  appearances?: AppearanceCounter;
+  /** true for people whose count is estimated (no appearance list) */
+  appearancesEstimated?: (entity: Entity) => boolean;
 }
 
 export const MAIN_SUB_FACTIONS = new Set(['FBI', 'CIA', 'PSB']);
@@ -242,6 +249,35 @@ export function mergedDisplay(revealed: Persona[], point: TimePoint, data: DataS
   return revealed.filter((p) => at(p) === latest);
 }
 
+const STATUS_WEIGHT: Record<CharacterState['status'], number> = { DEAD: 4, FAKE_DEAD: 3, LEFT: 2, EXPOSED: 1, ACTIVE: 0 };
+
+/** The most recent status among a merged node's identities (ties: the graver one). */
+export function latestState(states: CharacterState[]): CharacterState {
+  return states.reduce((best, s) => {
+    const a = best.statusAt ?? -Infinity, b = s.statusAt ?? -Infinity;
+    if (b > a || (b === a && STATUS_WEIGHT[s.status] > STATUS_WEIGHT[best.status])) return s;
+    return best;
+  });
+}
+
+/** The generic avatar used for identities without a spoiler-free picture (Rum). */
+export const isGenericAvatar = (a?: string) => !a || /silhouette/.test(a);
+
+/** Has the entity made its first main-series appearance at `point`? (no first_appearance number = yes) */
+export function hasAppeared(entity: Entity, point: TimePoint, data: DataSet): boolean {
+  const fa = entity.first_appearance;
+  if (!fa) return true;
+  const at = { episodeIndex: fa.anime_episode, chapterIndex: fa.manga_file };
+  if (at.episodeIndex === undefined && at.chapterIndex === undefined) return true;
+  return isRevealedAt(at, point, data.episodeChapterMappings);
+}
+
+/**
+ * Appearance count of an entity at `point` (drives the avatar size). The default is the total
+ * (base_appearances); buildScene's `appearances` option makes it follow the timeline.
+ */
+export type AppearanceCounter = (entity: Entity) => number;
+
 /**
  * Build the scene at `point`. `links` must already be spoiler-filtered.
  */
@@ -253,6 +289,7 @@ export function buildScene(
   opts: SceneOptions
 ): Scene {
   const main = mainLineEntityIds(data);
+  const appearancesOf: AppearanceCounter = opts.appearances ?? ((e) => e.base_appearances);
   const roster = new Set(data.roster ?? []);
   const stateByPersona = new Map(snapshotStates.map((s) => [s.persona_id, s]));
   const nodes: SceneNode[] = [];
@@ -280,17 +317,20 @@ export function buildScene(
       return s && isVisibleStatus(s) && joined(p) && passesFilter(p, opts.factionFilters);
     });
     if (present.length === 0) continue;
-    const state = stateByPersona.get(present[0].persona_id)!;
     const revealed = revealedPersonas(entity, point, data).filter((p) => present.includes(p));
     // hiddenUntilRevealed: the identity's existence is itself a secret → not drawn at all (nor its links)
     const unrevealed = present.filter((p) => !revealed.includes(p) && !p.hiddenUntilRevealed);
 
+    // status is per identity (phase 4): a merged node takes the most recent status of its identities
+    const stateOf = (ps: Persona[]) => latestState(ps.map((p) => stateByPersona.get(p.persona_id)!));
+    const statusFields = (st: CharacterState) => ({ dimmed: dimmedFor(st), fakeDead: st.status === 'FAKE_DEAD', status: st.status });
+    const state = stateOf(revealed.length ? revealed : present);
+
     const base = {
       entityId: entity.entity_id,
-      dimmed: dimmedFor(state),
-      fakeDead: state.status === 'FAKE_DEAD',
-      status: state.status,
-      appearances: entity.base_appearances,
+      ...statusFields(state),
+      appearances: appearancesOf(entity),
+      ...(opts.appearancesEstimated?.(entity) ? { appearancesEstimated: true } : {}),
       rank: 0,
       isMain,
       canon: entity.canon,
@@ -325,16 +365,21 @@ export function buildScene(
 
     // Personas not revealed yet: on their own, surface faction, no merge.
     for (const p of unrevealed) {
-      const silhouette = entity.personas.length === 1;
+      // a codename known before the person is (Bourbon from File 622, before Amuro's first appearance in 793;
+      // Rum, whose only picture is the generic one): a "朗姆 ?" silhouette, so no face gives the person away
+      // Bourbon keeps the silhouette until his reveal (silhouetteUntilRevealed: his picture is Amuro's face)
+      const codenameOnly = entity.personas.length > 1 && !!p.codename && (!!p.silhouetteUntilRevealed || isGenericAvatar(p.avatar) || !hasAppeared(entity, point, data));
+      const silhouette = entity.personas.length === 1 || codenameOnly;
       nodes.push({
         ...base,
+        ...statusFields(stateByPersona.get(p.persona_id)!),
         id: p.persona_id,
         kind: 'persona',
         personaIds: [p.persona_id],
         zone: personaZone(entity, p),
         faction: p.faction,
         sub_faction: p.sub_faction,
-        label: silhouette ? (p.codename ?? (p.faction === 'BLACK' ? 'BOSS ?' : '???')) : displayName(p),
+        label: codenameOnly ? `${codenameLabel(p)} ?` : silhouette ? (p.codename ?? (p.faction === 'BLACK' ? 'BOSS ?' : '???')) : displayName(p),
         codename: silhouette ? undefined : p.codename ?? undefined,
         avatar: silhouette ? undefined : p.avatar,
         silhouette,

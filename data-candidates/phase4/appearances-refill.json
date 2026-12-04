@@ -1,0 +1,235 @@
+{
+  "e_renya_karasuma": {
+    "before": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "after": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "pages": [
+      {
+        "page": "Renya Karasuma Appearances",
+        "revid": 410141,
+        "episodes": 0,
+        "chapters": 0
+      }
+    ]
+  },
+  "e_kate_lauren": {
+    "before": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "after": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "pages": [
+      {
+        "page": "Kate Lauren Appearances",
+        "revid": 345481,
+        "episodes": 0,
+        "chapters": 0
+      }
+    ]
+  },
+  "e_man_in_bar_black_organization": {
+    "before": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "after": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "pages": []
+  },
+  "e_superintendent_general_hakuba": {
+    "before": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "after": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "pages": [
+      {
+        "page": "Superintendent General Hakuba Appearances",
+        "revid": 313289,
+        "episodes": 0,
+        "chapters": 0
+      }
+    ]
+  },
+  "e_kaito_kuroba": {
+    "before": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "after": {
+      "episodes": 39,
+      "chapters": 63
+    },
+    "pages": [
+      {
+        "page": "Kaito Kuroba Appearances",
+        "revid": 407175,
+        "episodes": 14,
+        "chapters": 13
+      },
+      {
+        "page": "Kaitou Kid Appearances",
+        "revid": 410103,
+        "episodes": 37,
+        "chapters": 61
+      }
+    ]
+  },
+  "e_aoko_nakamori": {
+    "before": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "after": {
+      "episodes": 3,
+      "chapters": 3
+    },
+    "pages": [
+      {
+        "page": "Aoko Nakamori Appearances",
+        "revid": 410480,
+        "episodes": 3,
+        "chapters": 3
+      }
+    ]
+  },
+  "e_midoriko_nakamori": {
+    "before": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "after": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "pages": [
+      {
+        "page": "Midoriko Nakamori Appearances",
+        "revid": 367534,
+        "episodes": 0,
+        "chapters": 0
+      }
+    ]
+  },
+  "e_kaitou_corbeau": {
+    "before": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "after": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "pages": [
+      {
+        "page": "Kaitou Corbeau Appearances",
+        "revid": 372900,
+        "episodes": 0,
+        "chapters": 0
+      }
+    ]
+  },
+  "e_keiko_momoi": {
+    "before": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "after": {
+      "episodes": 1,
+      "chapters": 0
+    },
+    "pages": [
+      {
+        "page": "Keiko Momoi Appearances",
+        "revid": 412153,
+        "episodes": 1,
+        "chapters": 0
+      }
+    ]
+  },
+  "e_shiro_suzuki": {
+    "before": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "after": {
+      "episodes": 3,
+      "chapters": 5
+    },
+    "pages": [
+      {
+        "page": "Shiro Suzuki Appearances",
+        "revid": 367792,
+        "episodes": 3,
+        "chapters": 5
+      }
+    ]
+  },
+  "e_tomoko_suzuki": {
+    "before": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "after": {
+      "episodes": 3,
+      "chapters": 6
+    },
+    "pages": [
+      {
+        "page": "Tomoko Suzuki Appearances",
+        "revid": 367791,
+        "episodes": 3,
+        "chapters": 6
+      }
+    ]
+  },
+  "e_ayako_suzuki": {
+    "before": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "after": {
+      "episodes": 4,
+      "chapters": 9
+    },
+    "pages": [
+      {
+        "page": "Ayako Suzuki Appearances",
+        "revid": 345454,
+        "episodes": 4,
+        "chapters": 9
+      }
+    ]
+  },
+  "e_natalie_kuruma": {
+    "before": {
+      "episodes": 0,
+      "chapters": 0
+    },
+    "after": {
+      "episodes": 2,
+      "chapters": 0
+    },
+    "pages": [
+      {
+        "page": "Natalie Kuruma Appearances",
+        "revid": 313171,
+        "episodes": 2,
+        "chapters": 0
+      }
+    ]
+  }
+}

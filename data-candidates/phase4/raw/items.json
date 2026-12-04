@@ -1,0 +1,1569 @@
+{
+  "_comment": "Phase 4 gate 1 raw candidates, written by Claude reading the cached wiki pages (scripts/cache/phase4/, not committed). Descriptions are my own Chinese summaries, not translations. 'sources' lists supplementary pages by title; build.ts fills in their revids from data-candidates/phase4/pages.json. Rebuild with: npx tsx scripts/bo-timeline/phase4/build.ts",
+  "groups": [
+    {
+      "key": "25",
+      "section": 25,
+      "numbered": false,
+      "title": "Boss's phone number",
+      "range": {
+        "chapters": {
+          "start": 466,
+          "end": 478
+        },
+        "episodes": {
+          "start": 374,
+          "end": 396
+        }
+      },
+      "rangeNote": "小节标题没有话数；范围取正文列出的两个案件（466–474 / 374–387）和正文提到的动画第394集所在案件「怪人宅邸的大冒险」（475–478 / 394–396）。",
+      "phase1Omission": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_conan",
+          "data": {
+            "entity_id": "e_shinichi",
+            "type": "PLOT",
+            "episodeIndex": 394,
+            "chapterIndex": 475,
+            "description": "柯南根据之前录下的按键音推出了组织老板的联络号码，灰原警告他那是不能打开的\"潘多拉魔盒\"，托高木去查只会害死高木。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "wiki 只写\"动画第394集\"，漫画话数取该集所在案件的第一话（475），具体哪一话未写明。",
+          "sources": [
+            "Big Adventure in the Eccentric Mansion"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "27",
+      "section": 27,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_akai_fbi",
+          "data": {
+            "entity_id": "e_akai",
+            "type": "PLOT",
+            "episodeIndex": 462,
+            "chapterIndex": 550,
+            "description": "FBI 商量如何处置昏迷中的水无怜奈，赤井主张把她当作引组织上钩的诱饵。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Shuichi Akai timeline"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_eisuke_hondou",
+          "data": {
+            "entity_id": "e_eisuke_hondou",
+            "type": "PLOT",
+            "episodeIndex": 462,
+            "chapterIndex": 550,
+            "description": "柯南发现转学生本堂瑛祐总把话题引到水无怜奈身上，还和她用同样的测谎手法，开始怀疑他与组织有关。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "这一节横跨 550–555 / 462–465，原文没有写是哪一话，取本节第一话/集。",
+          "sources": [
+            "Eisuke Hondou"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "28",
+      "section": 28,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_eisuke_hondou",
+          "data": {
+            "entity_id": "e_eisuke_hondou",
+            "type": "PLOT",
+            "episodeIndex": 485,
+            "chapterIndex": 584,
+            "description": "柯南继续追查本堂瑛祐和他的父亲，怀疑这对父子与水无怜奈、与组织都有牵连。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "原文只概括了这一节的调查方向，没有具体情节；取本节最后一话/集。"
+        }
+      ]
+    },
+    {
+      "key": "29",
+      "section": 29,
+      "numbered": true,
+      "sectionNote": "这一节在 wiki 上只有标题、正文为空，全部事件取自补充来源（动画篇章页 Clash of Red and Black、Volume 57–59、相关人物页）。",
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_rikumichi_kusuda",
+          "data": {
+            "entity_id": "e_rikumichi_kusuda",
+            "type": "PLOT",
+            "episodeIndex": 496,
+            "chapterIndex": 597,
+            "description": "楠田陆道假装颈椎扭伤住进杯户中央医院，暗中搜寻被 FBI 藏起来的基尔；柯南和赤井从三名可疑病人里锁定了他。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "「冒牌病人」一段是 595–597 / 495–496，锁定楠田的具体一话未写明，取 597 / 496。",
+          "sources": [
+            "Clash of Red and Black",
+            "Rikumichi Kusuda"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_rikumichi_kusuda",
+          "data": {
+            "entity_id": "e_rikumichi_kusuda",
+            "type": "DEATH",
+            "episodeIndex": 497,
+            "chapterIndex": 598,
+            "description": "楠田被 FBI 识破后驾车逃走，被赤井追上时开枪自尽；他的死只有 FBI 和柯南知道。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Clash of Red and Black",
+            "Volume 58",
+            "Rikumichi Kusuda"
+          ],
+          "note": "楠田的 entity 现在 status=alive，合并后由这条 DEATH 决定状态。"
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_akai_bo",
+          "data": {
+            "entity_id": "e_akai",
+            "type": "EXPOSED",
+            "episodeIndex": 497,
+            "chapterIndex": 599,
+            "description": "詹姆斯向柯南讲出赤井的过去：他曾化名诸星大、借宫野明美接近组织，拿到代号\"莱伊\"后因 FBI 抓捕琴酒的行动失误而暴露，被迫离开组织。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Shuichi Akai timeline",
+            "Volume 58"
+          ],
+          "note": "与 p_akai_bo.revealedAt（ep497 / ch599）同一点，大事记合并成一行。"
+        },
+        {
+          "kind": "relationshipEvent",
+          "data": {
+            "relationshipId": "rel-akai_bo-akemi",
+            "episodeIndex": 497,
+            "chapterIndex": 599,
+            "newStatus": "SEPARATED",
+            "description": "赤井暴露离开组织后与明美分开；明美死前发给他的最后一封短信问：如果她脱离组织，能不能真正和她交往。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "两人分开发生在正篇之前，时间点取 wiki 首次讲出这段往事的一话/集；对应已有关系 p_akai_bo ↔ p_akemi（status 已是 SEPARATED）。",
+          "sources": [
+            "Shuichi Akai timeline"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_hondou",
+          "data": {
+            "entity_id": "e_hondou",
+            "type": "EXPOSED",
+            "episodeIndex": 500,
+            "chapterIndex": 604,
+            "description": "水无怜奈的真实身份揭开：她是潜入组织的 CIA 探员本堂瑛海，瑛祐是她的亲弟弟；她答应与 FBI 合作，重新回到组织卧底。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Volume 58",
+            "Hidemi Hondou",
+            "Clash of Red and Black"
+          ],
+          "note": "与 p_hondou / p_kir 的 revealedAt（ep500 / ch604）同一点，大事记合并成一行。"
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_ethan_hondou",
+          "data": {
+            "entity_id": "e_ethan_hondou",
+            "type": "DEATH",
+            "episodeIndex": 500,
+            "chapterIndex": 604,
+            "description": "回忆揭示：CIA 卧底本堂伊森为保住女儿瑛海的身份，让组织以为是她亲手杀了自己，随后自尽。死亡发生在正篇之前。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Volume 58",
+            "Ethan Hondou"
+          ],
+          "note": "按第一、三期做法，正篇之前的死亡记在揭晓的那一话/集（同苏格兰）。本堂伊森的 entity 现在 status=alive。"
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_gin",
+          "data": {
+            "entity_id": "e_gin",
+            "type": "PLOT",
+            "episodeIndex": 501,
+            "chapterIndex": 605,
+            "description": "琴酒觉得 FBI 这次出手太消极，怀疑赤井另有图谋；BOSS 据此要求基尔亲手杀掉赤井，证明自己的忠诚。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "「十三号星期五」一段是 605–608 / 501，具体哪一话未写明，取第一话。",
+          "sources": [
+            "Clash of Red and Black",
+            "Shuichi Akai timeline"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_andre_camel",
+          "data": {
+            "entity_id": "e_andre_camel",
+            "type": "PLOT",
+            "episodeIndex": 502,
+            "chapterIndex": 607,
+            "description": "卡迈尔向朱蒂坦白：两年前 FBI 在仓库设伏抓琴酒时，他被一个可疑的老人套出了行动，害得赤井在组织里暴露、明美因此被杀。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Volume 58",
+            "Clash of Red and Black"
+          ],
+          "note": "那个老人后来（File 1066）揭晓是朗姆，这里不写，免得剧透。"
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_akai_fbi",
+          "data": {
+            "entity_id": "e_akai",
+            "type": "FAKE_DEATH",
+            "episodeIndex": 504,
+            "chapterIndex": 609,
+            "description": "来叶山上，基尔在琴酒的监视下枪击赤井的胸口和头部，再把他的卡车连同\"尸体\"一起炸毁，以此重新取得组织的信任。",
+            "revealedAt": {
+              "episodeIndex": 704,
+              "chapterIndex": 824
+            }
+          },
+          "confidence": "high",
+          "sources": [
+            "Volume 59",
+            "Clash of Red and Black",
+            "Akai's fake death technique"
+          ],
+          "note": "描述按揭晓前的视角写。revealedAt = ch824 / ep704（与冲矢昴 = 赤井的揭晓点相同，验收决定）：之前按死亡显示，之后按存活显示，档案卡保留\"假死（已揭晓）\"。"
+        }
+      ]
+    },
+    {
+      "key": "30",
+      "section": 30,
+      "numbered": false,
+      "title": "Bourbon, Subaru Okiya, and Scar Akai",
+      "range": {
+        "chapters": {
+          "start": 622,
+          "end": 624
+        },
+        "episodes": {
+          "start": 509,
+          "end": 510
+        }
+      },
+      "rangeNote": "小节标题没有话数；正文是「红白黄纵火案」（622–624 / 509–510），话数取自 Rei Furuya timeline 和 Shuichi Akai timeline。",
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_kir",
+          "data": {
+            "entity_id": "e_hondou",
+            "type": "PLOT",
+            "episodeIndex": 509,
+            "chapterIndex": 622,
+            "description": "基尔向 FBI 通风报信：组织启用了擅长推理和情报收集的新成员\"波本\"，专门负责搜寻雪莉。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Rei Furuya timeline",
+            "Hidemi Hondou"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_akai_okiya",
+          "data": {
+            "entity_id": "e_akai",
+            "type": "PLOT",
+            "episodeIndex": 510,
+            "chapterIndex": 624,
+            "description": "公寓被烧掉的研究生冲矢昴经柯南牵线住进了工藤宅；灰原第一次见到他时就感到了组织成员的气息。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Shuichi Akai timeline"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_furuya_bourbon",
+          "data": {
+            "entity_id": "e_furuya",
+            "type": "JOIN",
+            "episodeIndex": 509,
+            "chapterIndex": 622,
+            "description": "组织启用新成员\"波本\"：代号第一次被提到，本人还没有露面。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Rei Furuya timeline"
+          ],
+          "note": "验收决定：带代号的黑方身份可以早于 entity 的 first_appearance（validate-data 已放开这一种）。File 793 之前画成\"波本 ?\"剪影，不显示安室的脸。"
+        }
+      ]
+    },
+    {
+      "key": "31",
+      "section": 31,
+      "numbered": true,
+      "sectionNote": "这一节在 wiki 上只有标题、正文为空，事件取自补充来源（Volume 67、Shuichi Akai timeline、Hidemi Hondou）。",
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_gin",
+          "data": {
+            "entity_id": "e_gin",
+            "type": "PLOT",
+            "episodeIndex": 578,
+            "chapterIndex": 700,
+            "description": "新闻画面里拍到一个长得像赤井、脸上有烧伤疤的男人出现在米花百货，琴酒带着伏特加、基安蒂和科恩在外面埋伏这个\"伤疤赤井\"。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "Volume 67 只在 File 700 写了组织在调查赤井之死，埋伏的具体一话未写明；取本节第一话/集。",
+          "sources": [
+            "Volume 67",
+            "Shuichi Akai timeline"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_kir",
+          "data": {
+            "entity_id": "e_hondou",
+            "type": "PLOT",
+            "episodeIndex": 581,
+            "chapterIndex": 704,
+            "description": "琴酒因\"伤疤赤井\"再次怀疑基尔，基尔反问：叫她爆头、约在来叶山的都是琴酒自己，她哪有机会做手脚？加上贝尔摩德出面，琴酒才作罢。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "人物页只写在这一案中，具体一话未写明，取本节最后一话/集。",
+          "sources": [
+            "Hidemi Hondou"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "32",
+      "section": 32,
+      "numbered": false,
+      "title": "Masumi Sera and Tooru Amuro",
+      "range": {
+        "chapters": {
+          "start": 768,
+          "end": 793
+        },
+        "episodes": {
+          "start": 646,
+          "end": 667
+        }
+      },
+      "rangeNote": "正文只有一行「ANIME 646-647」。世良真纯（ep646 / ch768）和安室透（ep667 / ch793）的首次登场已有 JOIN，没有新事件。",
+      "items": []
+    },
+    {
+      "key": "33",
+      "section": 33,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_vermouth",
+          "data": {
+            "entity_id": "e_vermouth",
+            "type": "PLOT",
+            "episodeIndex": 703,
+            "chapterIndex": 822,
+            "description": "贝尔摩德扮成\"伤疤赤井\"引开世良，又瞒着波本改动计划，打算让雪莉和货车厢一起被炸掉。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "原文没有写是哪一话，按列车上的情节顺序估在 822 / 703。",
+          "sources": [
+            "Vermouth timeline",
+            "Rei Furuya timeline"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_furuya_bourbon",
+          "data": {
+            "entity_id": "e_furuya",
+            "type": "EXPOSED",
+            "episodeIndex": 704,
+            "chapterIndex": 823,
+            "description": "神秘列车上，安室透在\"雪莉\"面前自报代号波本，还承认之前在朱蒂和卡迈尔面前出现的\"伤疤赤井\"是他扮的，用来试探赤井是不是真的死了。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Rei Furuya timeline"
+          ],
+          "note": "与 p_furuya_bourbon / p_furuya_amuro 的 revealedAt（ep704 / ch823）同一点，大事记合并成一行；wiki §33 也写的是 chapter 823。"
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_miyano_shiho",
+          "data": {
+            "entity_id": "e_miyano_shiho",
+            "type": "FAKE_DEATH",
+            "episodeIndex": 704,
+            "chapterIndex": 824,
+            "description": "货车厢被炸毁，组织以为雪莉已经死了；其实那是柯南请怪盗基德假扮的雪莉，基德乘滑翔翼脱身。",
+            "revealedAt": {
+              "episodeIndex": 704,
+              "chapterIndex": 824
+            }
+          },
+          "confidence": "high",
+          "sources": [
+            "Ai Haibara timeline",
+            "Volume 78"
+          ],
+          "note": "revealedAt = ch824 / ep704：同一话里就揭开了被炸的是基德（Volume 78 File 824 剧透框）。只作用于 p_miyano_shiho（雪莉），灰原哀不受影响。"
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_akai_okiya",
+          "data": {
+            "entity_id": "e_akai",
+            "type": "EXPOSED",
+            "episodeIndex": 704,
+            "chapterIndex": 824,
+            "description": "列车一案的最后，冲矢昴睁开眼睛看着贝尔摩德和波本——那双眼睛和赤井秀一一模一样。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Shuichi Akai timeline"
+          ],
+          "note": "按验收决定保持 p_akai_okiya.revealedAt（ch824 / ep704）：读者看到这双眼睛就等于揭晓；File 897（Volume 85）是正式确认。"
+        }
+      ]
+    },
+    {
+      "key": "34",
+      "section": 34,
+      "numbered": false,
+      "title": "Bourbon Returns",
+      "range": {
+        "chapters": {
+          "start": 825,
+          "end": 827
+        },
+        "episodes": {
+          "start": 705,
+          "end": 706
+        }
+      },
+      "rangeNote": "小节标题没有话数；正文对应「网球聚会」一案的结尾（827 / 706），话数取自 Vermouth timeline。",
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_vermouth",
+          "data": {
+            "entity_id": "e_vermouth",
+            "type": "PLOT",
+            "episodeIndex": 706,
+            "chapterIndex": 827,
+            "description": "贝尔摩德遵守对有希子的承诺，对波本谎称已经\"把雪莉送进了坟墓\"。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Vermouth timeline"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_furuya_bourbon",
+          "data": {
+            "entity_id": "e_furuya",
+            "type": "PLOT",
+            "episodeIndex": 706,
+            "chapterIndex": 827,
+            "description": "波本决定继续留在毛利小五郎身边——他对\"沉睡的小五郎\"和那个叫柯南的孩子产生了兴趣。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Vermouth timeline"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "35",
+      "section": 35,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_vermouth",
+          "data": {
+            "entity_id": "e_vermouth",
+            "type": "PLOT",
+            "episodeIndex": 780,
+            "chapterIndex": 893,
+            "description": "贝尔摩德扮成朱蒂向卡迈尔套话，得知楠田陆道当年是在车里开枪自尽的。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "发生在本节第一话（893 / 780，教师坠楼案结尾），揭晓她扮的是朱蒂要到下一集 781。",
+          "sources": [
+            "Vermouth timeline"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_furuya_bourbon",
+          "data": {
+            "entity_id": "e_furuya",
+            "type": "PLOT",
+            "episodeIndex": 781,
+            "chapterIndex": 894,
+            "description": "波本推断出赤井假死的手法，亲自登门工藤宅与冲矢昴对质，同时派同伴在来叶山围堵朱蒂和卡迈尔。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Rei Furuya timeline",
+            "Shuichi Akai timeline"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_akai_fbi",
+          "data": {
+            "entity_id": "e_akai",
+            "type": "PLOT",
+            "episodeIndex": 783,
+            "chapterIndex": 897,
+            "description": "赤井秀一在来叶山现身截住公安的人，在电话里叫出波本的本名降谷零，并为\"那个人\"的事向他致歉；真相揭开：来叶山的死是他与柯南、基尔联手设计的假死，烧焦的尸体是楠田陆道，冲矢昴就是他的变装。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Volume 85",
+            "Shuichi Akai timeline",
+            "Akai's fake death technique"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_yusaku_kudo",
+          "data": {
+            "entity_id": "e_yusaku_kudo",
+            "type": "PLOT",
+            "episodeIndex": 783,
+            "chapterIndex": 897,
+            "description": "在工藤宅与波本对质的\"冲矢昴\"其实是工藤优作的变装，为的是洗清冲矢昴是赤井的嫌疑。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Shuichi Akai timeline"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_furuya_bourbon",
+          "data": {
+            "entity_id": "e_furuya",
+            "type": "PLOT",
+            "episodeIndex": 783,
+            "chapterIndex": 898,
+            "description": "波本对贝尔摩德谎称已经确认赤井死了，替赤井和基尔守住了秘密；他还暗示自己知道贝尔摩德与 BOSS 的关系。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "Vermouth timeline 写在动画第783集，漫画话数未写明，取本节最后一话（898）。",
+          "sources": [
+            "Vermouth timeline",
+            "Volume 85"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_kir",
+          "data": {
+            "entity_id": "e_hondou",
+            "type": "PLOT",
+            "episodeIndex": 783,
+            "chapterIndex": 898,
+            "description": "基尔发邮件提醒赤井：组织里一个代号\"朗姆\"、接近 BOSS 的人物开始行动了；赤井告诫 FBI 同伴，此人比琴酒更可怕。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "原文列在本节最后一条，没有写是哪一话，取本节最后一话/集。",
+          "sources": [
+            "Ai Haibara timeline"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_rum",
+          "data": {
+            "entity_id": "e_kanenori_wakita",
+            "type": "JOIN",
+            "episodeIndex": 783,
+            "chapterIndex": 898,
+            "description": "组织二号人物\"朗姆\"的代号第一次出现（本人还没有露面）。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Ai Haibara timeline"
+          ],
+          "note": "验收决定保留：从这一话起 p_rum 作为黑区的\"朗姆 ?\"剪影节点出现，File 1066 再和胁田合并。"
+        }
+      ]
+    },
+    {
+      "key": "36",
+      "section": 36,
+      "numbered": false,
+      "title": "Rum",
+      "range": null,
+      "rangeNote": "空标题（没有正文），实际是 §37–§42 这组小节的总标题。",
+      "items": []
+    },
+    {
+      "key": "37",
+      "section": 37,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_haibara",
+          "data": {
+            "entity_id": "e_miyano_shiho",
+            "type": "PLOT",
+            "episodeIndex": 793,
+            "chapterIndex": 908,
+            "description": "灰原告诉柯南：朗姆是组织的二号人物，传闻里有魁梧大汉、女人气的男人、老人三种样子；案子结束后她又想起，朗姆在一次事故中失去了一只眼睛，装的是义眼。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Ai Haibara timeline"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "38",
+      "section": 38,
+      "numbered": false,
+      "title": "Hyoue Kuroda",
+      "range": {
+        "chapters": {
+          "start": 913,
+          "end": 927
+        },
+        "episodes": {
+          "start": 810,
+          "end": 823
+        }
+      },
+      "rangeNote": "小节标题没有话数；话数取自 Hyoue Kuroda 页（初登场 913–917、调任警视厅 918–920、灰原的判断 925–927）。",
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_hyoue_kuroda",
+          "data": {
+            "entity_id": "e_hyoue_kuroda",
+            "type": "PLOT",
+            "episodeIndex": 815,
+            "chapterIndex": 920,
+            "description": "长野县警的黑田兵卫调任警视厅，接替松本清长；他身材魁梧、头发花白、一只眼受过伤，成了柯南心中朗姆的第一个嫌疑人，但灰原说没在他身上感到组织的气息。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "嫌疑人的说法来自 wiki 归纳，不是某一话的情节；时间点取他调任警视厅的那一话（920 / 815），灰原的判断在稍后的 925–927。",
+          "sources": [
+            "Hyoue Kuroda"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "39",
+      "section": 39,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_kohji_haneda",
+          "data": {
+            "entity_id": "e_kohji_haneda",
+            "type": "DEATH",
+            "episodeIndex": 861,
+            "chapterIndex": 948,
+            "description": "回忆：17 年前，棋士羽田浩司在美国参赛期间离奇死亡，他的名字也出现在 APTX4869 的受害者名单上。死亡发生在正篇之前。"
+          },
+          "confidence": "high"
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_amanda_hughes",
+          "data": {
+            "entity_id": "e_amanda_hughes",
+            "type": "DEATH",
+            "episodeIndex": 861,
+            "chapterIndex": 948,
+            "description": "同一时期，美国投资家阿曼达·休斯死在酒店房间，她的保镖浅香下落不明，被当成了凶手。死亡发生在正篇之前。"
+          },
+          "confidence": "high"
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_akai_okiya",
+          "data": {
+            "entity_id": "e_akai",
+            "type": "PLOT",
+            "episodeIndex": 862,
+            "chapterIndex": 950,
+            "description": "冲矢昴和柯南解开羽田浩司的死前讯息：从\"PUT ON MASCARA\"去掉碎镜上的字母，剩下的拼成\"ASACA RUM\"，指向朗姆是幕后主使；冲矢还透露，自己的父亲也和这起案子有关。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Shuichi Akai timeline"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "40",
+      "section": 40,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_gin",
+          "data": {
+            "entity_id": "e_gin",
+            "type": "PLOT",
+            "episodeIndex": 864,
+            "chapterIndex": 953,
+            "description": "琴酒和伏特加谈起羽田浩司一案，说那是朗姆搞砸的工作；琴酒更在意总往组织的事里插手的毛利小五郎，主张趁早除掉他。"
+          },
+          "confidence": "high"
+        }
+      ]
+    },
+    {
+      "key": "41",
+      "section": 41,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_furuya_bourbon",
+          "data": {
+            "entity_id": "e_furuya",
+            "type": "PLOT",
+            "episodeIndex": 867,
+            "chapterIndex": 957,
+            "description": "波本和贝尔摩德奉命调查名为\"ASACA\"的新歌，结果只是巧合；波本在案中发现冲矢昴是左撇子，再次怀疑他就是赤井。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Rei Furuya timeline"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "42",
+      "section": 42,
+      "numbered": false,
+      "title": "Rumi Wakasa and Kanenori Wakita",
+      "range": {
+        "chapters": {
+          "start": 966,
+          "end": 989
+        },
+        "episodes": {
+          "start": 889,
+          "end": 910
+        }
+      },
+      "rangeNote": "小节标题没有话数；话数取自 Rumi Wakasa、Kanenori Wakita 页（若狭初登场 966–968、胁田 975–977、焚烧帐篷案 987–989）。",
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_kanenori_wakita",
+          "data": {
+            "entity_id": "e_kanenori_wakita",
+            "type": "PLOT",
+            "episodeIndex": 895,
+            "chapterIndex": 977,
+            "description": "毛利事务所隔壁伊吕波寿司的新师傅胁田兼则戴着眼罩，推理也有一手，案后拜小五郎为师；他身材高大、上了年纪、左眼受伤，被柯南列为朗姆的第三个嫌疑人。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "\"第三个嫌疑人\"是 wiki 的归纳；时间点取他拜师的那一案最后一话/集（977 / 895）。",
+          "sources": [
+            "Kanenori Wakita"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_rumi_wakasa",
+          "data": {
+            "entity_id": "e_rumi_wakasa",
+            "type": "PLOT",
+            "episodeIndex": 910,
+            "chapterIndex": 989,
+            "description": "露营焚烧帐篷案中，若狭留美听到\"义眼\"时神色大变，见到黑田也愣住；灰原发现她右眼看不见，柯南还瞥见她口袋里有个像将棋棋子的东西——她成了朗姆的第二个嫌疑人。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "\"第二个嫌疑人\"是 wiki 的归纳；时间点取该案最后一话/集（989 / 910）。",
+          "sources": [
+            "Rumi Wakasa"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "43",
+      "section": 43,
+      "numbered": false,
+      "title": "The Shadow Approaching Shinichi Kudo and the True Identity of the Boss",
+      "range": null,
+      "rangeNote": "空标题（没有正文），实际是 §44–§46 这组小节的总标题。",
+      "items": []
+    },
+    {
+      "key": "44",
+      "section": 44,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_rumi_wakasa",
+          "data": {
+            "entity_id": "e_rumi_wakasa",
+            "type": "PLOT",
+            "episodeIndex": 928,
+            "chapterIndex": 1005,
+            "description": "新一在京都破案的消息在网上传开，黑田和胁田都看到了；若狭则在暗处翻看 APTX 受害者名单，工藤新一和羽田浩司的名字被标了出来，她的背上满是伤疤。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Rumi Wakasa"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "45",
+      "section": 45,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_furuya_bourbon",
+          "data": {
+            "entity_id": "e_furuya",
+            "type": "PLOT",
+            "episodeIndex": 942,
+            "chapterIndex": 1008,
+            "description": "组织没有被\"冲田总司\"的说法骗过，朗姆发邮件催促波本收集工藤新一的情报（\"时间就是金钱\"）。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Rei Furuya timeline",
+            "Volume 95"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_renya_karasuma",
+          "data": {
+            "entity_id": "e_renya_karasuma",
+            "type": "EXPOSED",
+            "episodeIndex": 942,
+            "chapterIndex": 1008,
+            "description": "优作和冲矢昴推断，羽田浩司的死前讯息\"ASACA RUM\"其实是一个词\"CARASUMA\"，指向本应早已去世的日本首富乌丸莲耶——组织的 BOSS；工藤夫妇决定留在日本应战。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Volume 95"
+          ],
+          "note": "与 p_renya_karasuma.revealedAt（ep942 / ch1008）同一点，大事记合并成一行。"
+        }
+      ]
+    },
+    {
+      "key": "46",
+      "section": 46,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_furuya_amuro",
+          "data": {
+            "entity_id": "e_furuya",
+            "type": "PLOT",
+            "episodeIndex": 954,
+            "chapterIndex": 1012,
+            "description": "安室用从兰的钱包里偷配的钥匙潜入工藤宅找新一的线索，与卸下伪装的赤井持枪对峙，随后被突然现身的工藤优作夫妇请去喝茶。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Rei Furuya timeline",
+            "Volume 95"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "47",
+      "section": 47,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_furuya_amuro",
+          "data": {
+            "entity_id": "e_furuya",
+            "type": "PLOT",
+            "episodeIndex": 1004,
+            "chapterIndex": 1029,
+            "description": "长野雪山一案中，柯南悄悄问安室认不认识朗姆；安室没有正面回答，只说朗姆是个\"非常急性子\"的人。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Rei Furuya timeline"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "48",
+      "section": 48,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_mary_sera",
+          "data": {
+            "entity_id": "e_mary_sera",
+            "type": "PLOT",
+            "episodeIndex": 1046,
+            "chapterIndex": 1049,
+            "description": "回忆：数月前在伦敦，贝尔摩德扮成赤井务武把玛丽约到沃克斯豪尔桥，被识破后强行喂她 APTX4869；玛丽跳进河里，身体缩小活了下来，贝尔摩德没能确认她的生死。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Mary Sera",
+            "Vermouth timeline",
+            "Volume 99"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "49",
+      "section": 49,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_vermouth",
+          "data": {
+            "entity_id": "e_vermouth",
+            "type": "PLOT",
+            "episodeIndex": 1072,
+            "chapterIndex": 1060,
+            "description": "贝尔摩德奉朗姆之命试探工藤优作，优作看穿圈套、将计就计；她对琴酒说这次调查令人失望，没有动手，但随时可以除掉他。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Gin",
+            "Vermouth timeline"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "50",
+      "section": 50,
+      "numbered": true,
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_gin",
+          "data": {
+            "entity_id": "e_gin",
+            "type": "PLOT",
+            "episodeIndex": 1077,
+            "chapterIndex": 1061,
+            "description": "组织破解了 FBI 的通讯密码，接连杀害多名 FBI 探员；FBI 想用假密码反设圈套，却被朗姆识破。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Gin",
+            "Kanenori Wakita",
+            "Volume 100"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_andre_camel",
+          "data": {
+            "entity_id": "e_andre_camel",
+            "type": "FAKE_DEATH",
+            "episodeIndex": 1079,
+            "chapterIndex": 1065,
+            "description": "卡迈尔在海猿岛被组织围捕，靠赤井和柯南事先藏在针织帽里的血包和纸堆演了一出\"被琴酒击毙\"，组织以为已经除掉了他。",
+            "revealedAt": {
+              "episodeIndex": 1079,
+              "chapterIndex": 1066
+            }
+          },
+          "confidence": "medium",
+          "confidence_reason": "假死发生在「猎人与猎物」（File 1065），手法在 File 1066 揭开；动画第 1077–1079 集对应 1061–1066，取最后一集 1079。",
+          "sources": [
+            "Andre Camel",
+            "Shuichi Akai timeline",
+            "Volume 100"
+          ],
+          "note": "revealedAt = ch1066 / ep1079：手法在 File 1066 揭开（Volume 100 剧透框），取这一篇的最后一话 / 最后一集。"
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_rum",
+          "data": {
+            "entity_id": "e_kanenori_wakita",
+            "type": "EXPOSED",
+            "episodeIndex": 1079,
+            "chapterIndex": 1066,
+            "description": "朗姆卸下伪装、化身胁田兼则回到伊吕波寿司——他也是两年前在仓库里识破赤井身份的那个老人，当年还把赤井和卡迈尔的照片发给科恩，下令见到就杀。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Volume 100",
+            "Kanenori Wakita",
+            "Korn"
+          ],
+          "note": "与 p_rum.revealedAt（ep1079 / ch1066）同一点，大事记合并成一行。"
+        }
+      ]
+    },
+    {
+      "key": "51",
+      "section": 51,
+      "numbered": true,
+      "sectionNote": "这一节在 wiki 上只有标题、正文为空，事件取自补充来源（Volume 104、各话页面、Rumi Wakasa 等人物页）。",
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_rum",
+          "data": {
+            "entity_id": "e_kanenori_wakita",
+            "type": "PLOT",
+            "episodeIndex": 1165,
+            "chapterIndex": 1105,
+            "description": "象棋大赛一案后，朗姆察觉了若狭留美的存在，打算让基安蒂和科恩除掉她。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Volume 104",
+            "Tears of Surrender",
+            "Kanenori Wakita"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_kohji_haneda",
+          "data": {
+            "entity_id": "e_kohji_haneda",
+            "type": "PLOT",
+            "episodeIndex": 1166,
+            "chapterIndex": 1107,
+            "description": "回忆 17 年前：朗姆为逼阿曼达为组织效力而搜捕她的保镖浅香，阿曼达吞下毒药拒绝；羽田浩司把浅香藏进书架、把\"角行\"护身符交给她，自己被朗姆杀害，临死前用碎镜留下\"CARASUMA\"。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "回忆分布在 File 1106–1108（动画 1165–1167），取 Rum 闯入羽田房间的「看守楼角」（File 1107 / 动画 1166）。",
+          "sources": [
+            "Rumi Wakasa",
+            "Kohji Haneda",
+            "The Watchtower Bishop"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_chianti",
+          "data": {
+            "entity_id": "e_chianti",
+            "type": "PLOT",
+            "episodeIndex": 1167,
+            "chapterIndex": 1109,
+            "description": "基安蒂和科恩把撑着若狭雨伞的小林老师错当成目标，开枪失手；若狭早已在楼顶埋伏，反狙击打中了基安蒂的肩膀，朗姆只得撤退。"
+          },
+          "confidence": "high",
+          "sources": [
+            "The Queen's Gambit",
+            "Volume 104"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_hyoue_kuroda",
+          "data": {
+            "entity_id": "e_hyoue_kuroda",
+            "type": "PLOT",
+            "episodeIndex": 1167,
+            "chapterIndex": 1109,
+            "description": "柯南解读出阿曼达的死前讯息是\"小心眼睛\"，黑田随即想起：17 年前与他擦身而过的那个男人，有一只像蛇一样的眼睛。"
+          },
+          "confidence": "high",
+          "sources": [
+            "The Queen's Gambit",
+            "Volume 104"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_asaka",
+          "data": {
+            "entity_id": "e_rumi_wakasa",
+            "type": "EXPOSED",
+            "episodeIndex": 1167,
+            "chapterIndex": 1109,
+            "description": "若狭留美就是浅香：柯南和赤井确认，她就是 17 年前阿曼达的保镖浅香（Rachel Asaka），不肯下水是为了遮住当年逃出燃烧的车子时留下的伤疤。"
+          },
+          "confidence": "high",
+          "sources": [
+            "The Queen's Gambit",
+            "Rumi Wakasa"
+          ],
+          "note": "挂在新身份 p_asaka（hiddenUntilRevealed，revealedAt ch1109 / ep1167）上，与揭晓行合并成一行。"
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_tsutomu_akai",
+          "data": {
+            "entity_id": "e_tsutomu_akai",
+            "type": "PLOT",
+            "episodeIndex": 1167,
+            "chapterIndex": 1109,
+            "description": "赤井回忆：17 年前羽田浩司的父亲打电话请身为 MI6 特工的赤井务武赴美调查儿子的死，务武答应在玛丽生下孩子前回来——那是秀一最后一次听到父亲的声音。"
+          },
+          "confidence": "high",
+          "sources": [
+            "The Queen's Gambit",
+            "Tsutomu Akai"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "post-1110",
+      "section": null,
+      "numbered": false,
+      "title": "1110 话以后（时间线页没有覆盖）",
+      "range": {
+        "chapters": {
+          "start": 1110,
+          "end": 1169
+        },
+        "episodes": {
+          "start": 1169,
+          "end": 1221
+        }
+      },
+      "rangeNote": "Black_Organization_timeline 最晚只写到 File 1109。File 1144 以后还没有动画化：这些事件不填 episodeIndex，动画模式下（超出最后一条集话映射的话数）不显示，以后动画化了补上 episodeIndex 即可。",
+      "items": [
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_rum",
+          "data": {
+            "entity_id": "e_kanenori_wakita",
+            "type": "PLOT",
+            "episodeIndex": 1170,
+            "chapterIndex": 1112,
+            "description": "朗姆想不通若狭为什么还留在帝丹小学；另一边优作推测，若狭一直在网上定期发布羽田案的消息，借此顺藤摸瓜找到了阿笠家的电脑和柯南。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Rumi Wakasa",
+            "Kanenori Wakita",
+            "Unsettling Parents' Visit Day"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_furuya_psb",
+          "data": {
+            "entity_id": "e_furuya",
+            "type": "PLOT",
+            "episodeIndex": 1172,
+            "chapterIndex": 1115,
+            "description": "带鹰的神秘老人从对面列车上打来电话，命令降谷零彻底调查柯南；降谷接下任务，却没有告诉打来电话的上司黑田。"
+          },
+          "confidence": "high",
+          "sources": [
+            "The Butler and the Detective",
+            "Mysterious Old Man with Bird",
+            "Hyoue Kuroda"
+          ],
+          "note": "神秘老人的身份还没揭晓，事件挂在降谷零身上；e_mysterious_old_man_with_bird 已有首次登场 JOIN（ep1151 / ch1102）。"
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_furuya_amuro",
+          "data": {
+            "entity_id": "e_furuya",
+            "type": "PLOT",
+            "episodeIndex": 1185,
+            "chapterIndex": 1125,
+            "description": "柯南发现光彦别在围巾上的徽章重得反常，拆开一看里面藏着窃听器，当场毁掉；窃听的人正是安室透。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Two-Front Strategy",
+            "Volume 106"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_andre_camel",
+          "data": {
+            "entity_id": "e_andre_camel",
+            "type": "PLOT",
+            "chapterIndex": 1147,
+            "description": "卡迈尔在命案现场与胁田兼则相遇，两人都认出了对方就是两年前仓库里的那个人。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "这一话的 wiki 页面没有剧情概要，只在\"Referencing\"一栏写了这一点；未动画化，不填 episodeIndex（动画模式下不显示）。",
+          "sources": [
+            "The Crucial Moment of Chaos"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_rumi_wakasa",
+          "data": {
+            "entity_id": "e_rumi_wakasa",
+            "type": "PLOT",
+            "chapterIndex": 1149,
+            "description": "若狭凭声音认出胁田兼则就是朗姆，在案发现场一直盯着他、不让他离开；案子一破她就当面拦人，朗姆用牙齿敲出摩斯电码召来手下开车撞进公寓制造混乱，趁乱脱身。"
+          },
+          "confidence": "medium",
+          "confidence_reason": "话页没有剧情概要；内容取自 Rumi Wakasa 页和 Volume 108 的剧透框，具体一话取摩斯电码那一话（File 1149）。未动画化，不填 episodeIndex（动画模式下不显示）。",
+          "sources": [
+            "Rumi Wakasa",
+            "Volume 108"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_rum",
+          "data": {
+            "entity_id": "e_kanenori_wakita",
+            "type": "PLOT",
+            "chapterIndex": 1150,
+            "description": "朗姆看到冲矢昴睁开的眼睛，开始怀疑他是赤井务武；冲矢则提醒柯南，同样想打倒组织的降谷零和若狭留美也未必能完全信任。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Volume 108",
+            "Rumi Wakasa"
+          ]
+        },
+        {
+          "kind": "characterEvent",
+          "persona_id": "p_mary_sera",
+          "data": {
+            "entity_id": "e_mary_sera",
+            "type": "PLOT",
+            "chapterIndex": 1153,
+            "description": "记者偷拍的照片在网上公开，朗姆从中认出世良玛丽，看穿她服下 APTX4869 后变小了，开始琢磨为什么同一种药有人死、有人变小。"
+          },
+          "confidence": "high",
+          "sources": [
+            "Mary Sera",
+            "Volume 108"
+          ],
+          "note": "验收决定改为 PLOT：读者早就知道玛丽变小了，这里是朗姆在剧情里看穿。"
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "section": 33,
+      "target": "p_akai_okiya.revealedAt",
+      "ours": {
+        "episodeIndex": 704,
+        "chapterIndex": 824
+      },
+      "wiki": [
+        {
+          "page": "Black Organization timeline",
+          "where": "§33",
+          "says": "In chapter 823, … Okiya [is confirmed] to be Shuichi Akai → ch823"
+        },
+        {
+          "page": "Shuichi Akai timeline",
+          "where": "Bell Tree Express Mystery (820–824 / 701–704)",
+          "says": "At the end of chapter 824 Subaru opens his eyes, identical to Akai's → ch824（与我们一致，但只是暗示）"
+        },
+        {
+          "page": "Black Organization timeline",
+          "where": "§35",
+          "says": "Subaru Okiya is confirmed to be Akai in disguise（893–898 / 779–783）"
+        },
+        {
+          "page": "Volume 85",
+          "where": "File 897 剧透框",
+          "says": "Subaru Okiya is really Shuichi Akai in disguise → ch897 / ep783"
+        }
+      ],
+      "note": "wiki 三种说法：823、824（暗示）、897（正式揭开）。现有数据取 824 的暗示点；没有改。",
+      "decision": "保持 ch824 / ep704（防剧透取观众最早得知的时间点）；File 897 作为\"正式确认\"写进 evt-bo-s33-04 的 note。"
+    },
+    {
+      "section": 29,
+      "target": "p_akai_bo.revealedAt",
+      "ours": {
+        "episodeIndex": 497,
+        "chapterIndex": 599
+      },
+      "wiki": [
+        {
+          "page": "Volume 58",
+          "where": "File 599 \"Akai's Past\"",
+          "says": "漫画 599 与我们一致"
+        },
+        {
+          "page": "Shuichi Akai timeline",
+          "where": "The Black Organization's counterattack (Manga: 599-605, Anime: 498-503)",
+          "says": "詹姆斯讲述赤井往事的一段被归在动画 498–503 → 动画集数可能是 498 而不是 497"
+        },
+        {
+          "page": "Clash of Red and Black",
+          "where": "Awakening (Manga: 598-599, Anime: 497)",
+          "says": "动画 497 对应 598–599 → 支持 497"
+        }
+      ],
+      "note": "动画集数 497 / 498 两种归法，漫画 599 一致；没有改。",
+      "decision": "保持 ep497（Clash of Red and Black 页把 598–599 话明确对到第 497 集）。"
+    },
+    {
+      "section": 29,
+      "target": "link p_akai_fbi ↔ p_andre_camel「FBI 同事（卡迈尔因当年失误对赤井心怀愧疚）」.revealedAt",
+      "ours": {
+        "episodeIndex": 497,
+        "chapterIndex": 599
+      },
+      "wiki": [
+        {
+          "page": "Volume 58",
+          "where": "File 607 \"Camel's Past\"",
+          "says": "卡迈尔坦白当年的失误在 File 607"
+        },
+        {
+          "page": "Clash of Red and Black",
+          "where": "Innocence (Manga: 605-608, Anime: 502)",
+          "says": "动画 502"
+        }
+      ],
+      "note": "label 里\"因当年失误心怀愧疚\"这部分要到 ch607 / ep502 才揭晓，比现有 revealedAt 晚；可以把 revealedAt 改到 ch607 / ep502，或者把 label 改成不含失误的说法。没有改。",
+      "decision": "label 不动，revealedAt 改为 ch607 / ep502（fix4-link-akai-camel）。"
+    }
+  ],
+  "storyArcs": [
+    {
+      "name": "黑色冲击",
+      "description": "基尔（水无怜奈）登场，组织暗杀议员的计划被柯南和 FBI 搅乱",
+      "startEpisodeIndex": 425,
+      "endEpisodeIndex": 425,
+      "startChapterIndex": 499,
+      "endChapterIndex": 504,
+      "source": {
+        "page": "Black Organization timeline",
+        "section": 26
+      },
+      "wikiName": "Black Impact / Assassination plot with Chianti, Korn, and Kir"
+    },
+    {
+      "name": "本堂瑛祐篇",
+      "description": "本堂瑛祐转学到帝丹高中寻找姐姐，柯南追查他与水无怜奈的关系",
+      "startEpisodeIndex": 462,
+      "endEpisodeIndex": 494,
+      "startChapterIndex": 550,
+      "endChapterIndex": 590,
+      "source": {
+        "page": "Black Organization timeline",
+        "section": 27,
+        "also": [
+          "Eisuke Hondou"
+        ]
+      },
+      "wikiName": "The Shadow of the Black Organization + Whereabouts of the Black Photograph（§27–28）"
+    },
+    {
+      "name": "疤痕赤井篇",
+      "description": "百货公司炸弹案中出现脸上有伤疤的\"赤井\"，组织在外埋伏",
+      "startEpisodeIndex": 578,
+      "endEpisodeIndex": 581,
+      "startChapterIndex": 700,
+      "endChapterIndex": 704,
+      "source": {
+        "page": "Black Organization timeline",
+        "section": 31,
+        "also": [
+          "The Crisis Beckoned by the Red Omen"
+        ]
+      },
+      "wikiName": "Ambush for Scar Akai / The Crisis Beckoned by the Red Omen"
+    },
+    {
+      "name": "神秘列车篇",
+      "description": "波本与贝尔摩德在贝尔树特快上围捕雪莉，安室透就是波本",
+      "startEpisodeIndex": 701,
+      "endEpisodeIndex": 704,
+      "startChapterIndex": 818,
+      "endChapterIndex": 824,
+      "source": {
+        "page": "Black Organization timeline",
+        "section": 33,
+        "also": [
+          "The Jet-Black Mystery Train"
+        ]
+      },
+      "wikiName": "Bourbon and Vermouth aboard the Mystery Train / The Jet-Black Mystery Train"
+    },
+    {
+      "name": "朗姆的三种传闻",
+      "description": "灰原透露朗姆是二号人物、一只眼是义眼",
+      "startEpisodeIndex": 792,
+      "endEpisodeIndex": 793,
+      "startChapterIndex": 906,
+      "endChapterIndex": 908,
+      "source": {
+        "page": "Black Organization timeline",
+        "section": 37
+      },
+      "wikiName": "The 3 Descriptions of Rum"
+    },
+    {
+      "name": "羽田浩司案（17 年前）",
+      "description": "十七年前羽田浩司与阿曼达之死，死前讯息\"ASACA RUM\"",
+      "startEpisodeIndex": 861,
+      "endEpisodeIndex": 867,
+      "startChapterIndex": 948,
+      "endChapterIndex": 957,
+      "source": {
+        "page": "Black Organization timeline",
+        "section": 39,
+        "also": [
+          "§40",
+          "§41"
+        ]
+      },
+      "wikiName": "Kohji Haneda's Murder Case from 17 years Ago + Soul Detective + A Song named ASACA（§39–41）"
+    },
+    {
+      "name": "老板身份揭晓",
+      "description": "新一在京都现身引起组织注意，优作解出\"CARASUMA\"，BOSS 是乌丸莲耶",
+      "startEpisodeIndex": 928,
+      "endEpisodeIndex": 954,
+      "startChapterIndex": 1005,
+      "endChapterIndex": 1012,
+      "source": {
+        "page": "Black Organization timeline",
+        "section": 43,
+        "also": [
+          "§44",
+          "§45",
+          "§46"
+        ]
+      },
+      "wikiName": "The Shadow Approaching Shinichi Kudo and the True Identity of the Boss（§43–46）"
+    },
+    {
+      "name": "玛丽变小之谜",
+      "description": "回忆伦敦沃克斯豪尔桥：贝尔摩德给玛丽喂下 APTX4869",
+      "startEpisodeIndex": 1045,
+      "endEpisodeIndex": 1046,
+      "startChapterIndex": 1048,
+      "endChapterIndex": 1049,
+      "source": {
+        "page": "Black Organization timeline",
+        "section": 48
+      },
+      "wikiName": "Vermouth in London"
+    },
+    {
+      "name": "猎捕浅香（17 年前的真相）",
+      "description": "象棋大赛杀人事件：若狭留美就是浅香，基安蒂被反狙击",
+      "startEpisodeIndex": 1164,
+      "endEpisodeIndex": 1167,
+      "startChapterIndex": 1103,
+      "endChapterIndex": 1109,
+      "source": {
+        "page": "Black Organization timeline",
+        "section": 51,
+        "also": [
+          "Volume 104"
+        ]
+      },
+      "wikiName": "Hunting Asaka / Chess Tournament Murder Case / The 17-Year-Old Truth"
+    },
+    {
+      "name": "混沌：朗姆与若狭正面交锋",
+      "description": "游戏主播密室杀人事件：若狭认出胁田就是朗姆，朗姆怀疑冲矢昴是赤井务武",
+      "startChapterIndex": 1147,
+      "endChapterIndex": 1150,
+      "source": {
+        "page": "Volume 108"
+      },
+      "wikiName": "Video Gamer Locked Room Murder Case（File 1147–1150，未动画化）"
+    },
+    {
+      "name": "恐吓记者杀人事件（玛丽暴露）",
+      "description": "偷拍照片公开，朗姆看穿玛丽变小",
+      "startChapterIndex": 1151,
+      "endChapterIndex": 1153,
+      "source": {
+        "page": "Volume 108"
+      },
+      "wikiName": "Blackmail Journalist Murder Case（File 1151–1153，未动画化）"
+    }
+  ],
+  "arcNotes": [
+    "§29 赤与黑的碰撞（491–504 / 595–609）对应已有 arc-005，范围一致，不新增。",
+    "§35 绯色系列（779–783 / 893–898）对应已有 arc-007 绯色篇，漫画起点我们是 894、wiki 标题是 893（893 是「教师坠楼案」的最后一话，贝尔摩德在这一话扮朱蒂套话）；不新增。",
+    "§44 红之修学旅行对应已有 arc-009（927–928 / 1000–1005），不新增。",
+    "§50 FBI 连续杀害事件对应已有 arc-012：wiki 是 1061–1066，arc-012 的 startChapterIndex 是 1062，差一话（没有改）。",
+    "已有 arc-011 警察学校篇写的是 ep1027–1031 / ch1061–1066，但 ch1061–1066 是 FBI 连续杀害事件，警校篇的话数对不上（不在本期范围，只提醒）。",
+    "已有 arc-010 朗姆篇（ep894 / ch975 起，无终点）和 arc-013 混沌篇（ep1144 / ch1144 起）：混沌篇的动画起点 ep1144 与漫画 File 1144 同号，看起来是照抄的，File 1144 还没有动画化（不在本期范围，只提醒）。"
+  ],
+  "questions": [
+    "关口 1 的问题已全部由验收人决定，见 DIFF「关口 2：按验收决定应用的修改」。"
+  ],
+  "post1110Skipped": [
+    "File 1113–1115 新干线命案：除了神秘老人命令降谷调查柯南（已补 `evt-bo-p1110-02`），是日常案件。",
+    "File 1126–1128 梓被绑架、1129–1133 侦探剧杀人案（平次向和叶告白）、1157–1159 天象馆案（平次和叶公开交往）：恋爱线，不属于黑衣组织主线，本期不补 relationshipEvents（平次↔和叶的 CONFESSED / DATING 可以另开一期）。",
+    "File 1134–1136 新一、兰与鬼屋：警校组回忆，非组织主线。",
+    "File 1144–1146 酒吧女招待命案（「被叫来的男人」「危险的重逢」）：wiki 话页只有标题、Volume 108 剧透框只写了凶手，看不出与组织有关，没补；arc-013 混沌篇从 File 1144 开始，可能与此有关，待 wiki 补充剧情后再看。",
+    "File 1163–1166 福惠坎贝尔商店抢劫案：若狭在灰原的劝阻下放弃\"走黑路\"、帮柯南制服劫匪，劫匪雇的杀手与组织无关；属于人物刻画，没补。",
+    "File 1167–1170：日常案件。"
+  ]
+}

@@ -15,7 +15,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { mwGet, ROOT } from '../bo-timeline/mw-client.ts';
-import { parseAppearancePage, resolveAppearances } from './parse-lib.ts';
+import { applyExclusions, parseAppearancePage, resolveAppearances } from './parse-lib.ts';
 
 const refresh = process.argv.includes('--refresh');
 const dataFile = path.join(ROOT, 'public/conan-data.json');
@@ -62,8 +62,8 @@ async function main() {
     }
     if (pages.length === 0) { report.push(`${entity.entity_id}: no Appearances page`); continue; }
     characters[entity.entity_id] = {
-      episodes: [...eps].sort((a, b) => a - b),
-      chapters: [...chs].sort((a, b) => a - b),
+      episodes: applyExclusions(entity.entity_id, 'episodes', [...eps].sort((a, b) => a - b)),
+      chapters: applyExclusions(entity.entity_id, 'chapters', [...chs].sort((a, b) => a - b)),
       pages,
     };
     console.log(`  ${entity.entity_id}: ${eps.size} ep, ${chs.size} ch  (${pages.join(', ')})`);

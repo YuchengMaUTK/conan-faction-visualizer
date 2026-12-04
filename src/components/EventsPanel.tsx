@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { StoryArc } from '../types';
 import { FEED_FILTERS, matchesFilter, type FeedEntry, type FeedFilter, type FeedKind } from '../engines/feed';
+import { arcAt, subArcAt } from '../engines/arcs';
 
 export type { FeedKind };
 export type FeedItem = Pick<FeedEntry, 'id' | 'index' | 'title' | 'kind' | 'entityId' | 'personaId'> & Partial<Pick<FeedEntry, 'main' | 'revealedPersonaIds'>>;
@@ -51,19 +52,19 @@ export default function EventsPanel(p: EventsPanelProps) {
     [p.items, filter, p.focus]
   );
 
-  const arcStart = (a: StoryArc) => (p.mode === 'episode' ? a.startEpisodeIndex : a.startChapterIndex);
-  const arcs = useMemo(() => [...p.arcs].sort((a, b) => arcStart(a) - arcStart(b)), [p.arcs, p.mode]); // eslint-disable-line react-hooks/exhaustive-deps
+  // level-1 arcs are the section titles, level-2 sub-arcs the sub-headings inside them
   const groups = useMemo(() => {
-    const out: { arc: StoryArc | null; items: FeedItem[] }[] = [];
+    const out: { arc: StoryArc | null; items: { it: FeedItem; sub: StoryArc | null; subStart: boolean }[] }[] = [];
     for (const it of shown) {
-      let arc: StoryArc | null = null;
-      for (const a of arcs) if (arcStart(a) <= it.index) arc = a;
-      const last = out[out.length - 1];
-      if (last && last.arc?.id === arc?.id) last.items.push(it);
-      else out.push({ arc, items: [it] });
+      const arc = arcAt(p.arcs, p.mode, it.index) ?? null;
+      const sub = subArcAt(p.arcs, p.mode, it.index) ?? null;
+      let last = out[out.length - 1];
+      if (!last || last.arc?.id !== arc?.id) { last = { arc, items: [] }; out.push(last); }
+      const prev = last.items[last.items.length - 1];
+      last.items.push({ it, sub, subStart: !!sub && prev?.sub?.id !== sub.id });
     }
     return out;
-  }, [shown, arcs]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [shown, p.arcs, p.mode]);
 
   // the item at (or last before) the current point
   const nowId = useMemo(() => {
@@ -102,7 +103,8 @@ export default function EventsPanel(p: EventsPanelProps) {
         {groups.map((g, gi) => (
           <section key={`${g.arc?.id ?? 'none'}-${gi}`}>
             <h3 className="feed-arc">— {g.arc?.name ?? '序章'} —</h3>
-            {g.items.map((it) => (
+            {g.items.map(({ it, sub, subStart }) => [
+              subStart && sub ? <h4 key={`sub-${sub.id}-${it.id}`} className="feed-subarc" data-testid="feed-subarc">{sub.name}</h4> : null,
               <button
                 key={it.id}
                 data-feed-id={it.id}
@@ -115,8 +117,8 @@ export default function EventsPanel(p: EventsPanelProps) {
                   <i className={`feed-tag tag-${it.kind}`}>{KIND_LABEL[it.kind]}</i>
                   {it.title}
                 </span>
-              </button>
-            ))}
+              </button>,
+            ])}
           </section>
         ))}
       </div>
