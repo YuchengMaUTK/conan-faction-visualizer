@@ -66,7 +66,7 @@ label 里"因当年失误心怀愧疚"这部分要到 ch607 / ep502 才揭晓，
 
 **验收决定：** label 不动，revealedAt 改为 ch607 / ep502（fix4-link-akai-camel）。
 
-## 关口 2：按验收决定应用的修改（13）
+## 关口 2：按验收决定应用的修改（15）
 
 | ID | 类型 | 内容 |
 |---|---|---|
@@ -82,6 +82,8 @@ label 里"因当年失误心怀愧疚"这部分要到 ch607 / ep502 才揭晓，
 | `fix4-arc-013` | storyArc | arc-013 混沌篇 去掉 startEpisodeIndex（原来照抄了 1144）：File 1144 还没有动画化，动画模式下不显示这个标签<br>*说明：Volume 108 各话页面的 anime 栏为空。* |
 | `fix4-status-e_rikumichi_kusuda` | entityStatus | e_rikumichi_kusuda status alive → dead（DEATH 事件用本期的 evt-bo-s29-02） |
 | `fix4-status-e_ethan_hondou` | entityStatus | e_ethan_hondou status alive → dead（DEATH 事件用本期的 evt-bo-s29-05） |
+| `fix4-bourbon-silhouette` | patchPersona | p_furuya_bourbon 加 silhouetteUntilRevealed：revealedAt（File 823 / ep704）之前一律画成"波本 ?"剪影，揭晓合并后才用安室的头像<br>*说明：验收意见：File 793–823（动画 667–704）之间用安室的脸就是剧透。* |
+| `fix4-akemi-anime` | firstAppearance | 宫野明美 动画首次登场 ep13 → ep128（漫画保持 File 13），JOIN evt-006 同步改为 ep128 / ch13<br>*说明：Akemi Miyano 页 revid 407671 的 infobox：动画第 13 集的登场在第 128 集重新改编时被忽略（"She is reintroduced in 128, though her previous appearance is ignored"）；first_appearance.note 写明了原因。* |
 | `fix4-arc-levels` | storyArc | storyArcs 加 level：现有 13 个为 level 1；新增 level 2 子篇章 11 个（arc-201 黑色冲击、arc-202 本堂瑛祐篇、arc-203 疤痕赤井篇、arc-204 神秘列车篇、arc-205 朗姆的三种传闻、arc-206 羽田浩司案（17 年前）、arc-207 老板身份揭晓、arc-208 玛丽变小之谜、arc-209 猎捕浅香（17 年前的真相）、arc-210 混沌：朗姆与若狭正面交锋、arc-211 恐吓记者杀人事件（玛丽暴露）） |
 
 代码侧（同一个 PR）：CharacterEvent.revealedAt（FAKE_DEATH 揭晓前按死亡显示）、带 persona_id 的 JOIN / DEATH / FAKE_DEATH 只作用于该身份、动画模式下只有话数且超出最后一条集话映射的事件不显示、StoryArc.level（level 2 只作气泡副标题和大事记小节标题）、带代号的黑方身份 JOIN 可以早于 first_appearance（File 793 之前波本画成剪影）。

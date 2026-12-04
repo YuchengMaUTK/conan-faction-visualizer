@@ -6,7 +6,7 @@ import { buildScene, codenameLabel, snapshotStates, type SceneNode } from '../en
 import { buildFeed, matchesFilter } from '../engines/feed';
 import { progressLimit, hasProgress } from '../engines/spoiler';
 import { coAppearancePairs, type AppearancesFile } from '../engines/co-appearance';
-import { appearanceCounter, buildAppearanceIndex } from '../engines/appearance-size';
+import { appearanceCounter, buildAppearanceIndex, isEstimated } from '../engines/appearance-size';
 import { cpEntries } from '../engines/cp';
 import { parseUrlState, serializeUrlState } from '../engines/url-state';
 import RedBlackGraph from './RedBlackGraph';
@@ -83,7 +83,8 @@ export default function RedBlackApp({ dataUrl, appearancesUrl }: Props) {
     if (!dataSet || !factionSnapshot) return null;
     return buildScene(dataSet, snapshotStates(factionSnapshot), links, point, {
       factionFilters: graphFactionFilters,
-      appearances: appearanceCounter(appearanceIndex, mode, sizeLimit),
+      appearances: appearanceCounter(appearanceIndex, mode, sizeLimit, total),
+      appearancesEstimated: isEstimated(appearanceIndex),
     });
   }, [dataSet, factionSnapshot, links, current, mode, graphFactionFilters, appearanceIndex, sizeLimit]); // eslint-disable-line react-hooks/exhaustive-deps
 

@@ -18,7 +18,7 @@ function layoutAt(point: TimePoint, w = 1440, h = 730, compact = false, clusterI
   const sc = buildScene(data, snapshotStates(computeSnapshot(data, point)), filterLinksBySpoiler(data.links, point, null, data.episodeChapterMappings), point, {
     factionFilters: {},
     // avatar size follows the timeline (phase 4), as in the app
-    appearances: appearanceCounter(appIndex, point.chapterIndex !== undefined ? 'chapter' : 'episode', (point.chapterIndex ?? point.episodeIndex)!),
+    appearances: appearanceCounter(appIndex, point.chapterIndex !== undefined ? 'chapter' : 'episode', (point.chapterIndex ?? point.episodeIndex)!, point.chapterIndex !== undefined ? data.metadata.totalChapters : data.metadata.totalEpisodes),
   });
   const g = geometry(w, h, compact);
   const radius = nodeRadii(sc.nodes, compact);

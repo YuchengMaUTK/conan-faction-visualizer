@@ -87,6 +87,20 @@ describe('codename before the person: Bourbon and Rum', () => {
     expect(nodeOf(sceneAt({ chapterIndex: 622 }).nodes, 'p_furuya_amuro')).toBeUndefined();
   });
 
+  it('Bourbon stays a silhouette until his reveal (File 823 / ep704): no Amuro face at File 800 or ep700', () => {
+    for (const pt of [{ chapterIndex: 800 }, { chapterIndex: 822 }, { episodeIndex: 700 }]) {
+      const b = nodeOf(sceneAt(pt).nodes, 'p_furuya_bourbon')!;
+      expect(b.id, JSON.stringify(pt)).toBe('p_furuya_bourbon');
+      expect(b.silhouette).toBe(true);
+      expect(b.avatar).toBeUndefined();
+      expect(b.label).toBe('波本 ?');
+    }
+    const merged = nodeOf(sceneAt({ chapterIndex: 823 }).nodes, 'p_furuya_bourbon')!;
+    expect(merged.id).toBe('e_furuya');
+    expect(merged.silhouette).toBe(false);
+    expect(merged.avatar).toBeDefined();
+  });
+
   it('Rum from File 898 as a "朗姆 ?" silhouette, merged with Wakita from File 1066', () => {
     expect(nodeOf(sceneAt({ chapterIndex: 897 }).nodes, 'p_rum')).toBeUndefined();
     const r = nodeOf(sceneAt({ chapterIndex: 898 }).nodes, 'p_rum')!;
@@ -142,5 +156,16 @@ describe('story arc levels', () => {
     expect(ch).toContain('arc-013');
     expect(ch).not.toContain('arc-011');
     expect(ep).toContain('arc-011');
+  });
+});
+
+describe('Akemi Miyano: anime first appearance is episode 128', () => {
+  it('not on the map at episode 100 in anime mode; there from episode 128; manga mode still from File 13', () => {
+    expect(nodeOf(sceneAt({ episodeIndex: 100 }).nodes, 'p_akemi')).toBeUndefined();
+    expect(nodeOf(sceneAt({ episodeIndex: 128 }).nodes, 'p_akemi')).toBeDefined();
+    expect(nodeOf(sceneAt({ chapterIndex: 13 }).nodes, 'p_akemi')).toBeDefined();
+    const e = data.entities.find((x) => x.entity_id === 'e_akemi')!;
+    expect(e.first_appearance).toMatchObject({ manga_file: 13, anime_episode: 128 });
+    expect(e.first_appearance!.note).toMatch(/407671/);
   });
 });

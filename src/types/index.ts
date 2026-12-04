@@ -93,6 +93,8 @@ export interface FirstAppearance {
   manga_file?: number;
   /** 正篇动画集数 */
   anime_episode?: number;
+  /** 说明（例如动画首次登场为什么不按最早的一集算，带 wiki page + revid） */
+  note?: string;
 }
 
 /** 声优信息 */
@@ -178,6 +180,8 @@ export interface Persona {
   cover?: boolean;
   /** 该身份的存在本身就是秘密（如降谷零的公安身份）：revealedAt 之前完全不显示，连同它的关系 */
   hiddenUntilRevealed?: boolean;
+  /** revealedAt 之前画成通用剪影：头像本身会剧透（波本用的是安室的脸） */
+  silhouetteUntilRevealed?: boolean;
 }
 
 // ============================================================

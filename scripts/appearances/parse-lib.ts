@@ -142,8 +142,11 @@ export function parseAppearancePage(rawWikitext: string): ParsedAppearancePage {
   const result: ParsedAppearancePage = { warnings };
   for (const s of splitSections(wikitext)) {
     if (s.level !== 2) continue;
-    const isManga = /^manga$/i.test(s.title);
-    const isAnime = /^anime(\s*\(.*\))?$/i.test(s.title);
+    // pages of Magic Kaito characters name the main sections "Detective Conan Manga" / "Detective Conan Anime"
+    // (next to "Magic Kaito Manga", which does not count); before phase 4 these were skipped, so Kid, Kaito
+    // and Aoko had empty lists
+    const isManga = /^(detective conan\s+)?manga$/i.test(s.title);
+    const isAnime = /^(detective conan\s+)?anime(\s*\(.*\))?$/i.test(s.title);
     if (!isManga && !isAnime) continue;
     const list = parseAppearancesBlock(s.body);
     if (!list) {

@@ -136,6 +136,10 @@
           "type": "integer",
           "description": "正篇动画首次登场集数 / First main-series TV episode",
           "minimum": 1
+        },
+        "note": {
+          "type": "string",
+          "description": "说明（例如动画首次登场为什么不按最早的一集算，带 wiki page + revid）/ Note, e.g. why the anime first appearance is not the earliest episode"
         }
       }
     },
@@ -216,6 +220,10 @@
         "cover": {
           "type": "boolean",
           "description": "伪装身份：真身（同一 Entity 里另一阵营的身份）揭晓后并入真身的阵营区，不算双面卧底（如胁田兼则 → 朗姆）/ Cover identity: once the real identity is revealed the merged node goes to the real identity's zone, not the mole band"
+        },
+        "silhouetteUntilRevealed": {
+          "type": "boolean",
+          "description": "revealedAt 之前画成通用剪影（头像本身会剧透，如波本用的是安室的脸）/ Drawn as the generic silhouette before revealedAt (the picture itself would spoil, e.g. Bourbon shows Amuro's face)"
         },
         "hiddenUntilRevealed": {
           "type": "boolean",

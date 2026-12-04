@@ -55,6 +55,8 @@ export interface SceneNode {
   fakeDead: boolean;
   status: CharacterState['status'];
   appearances: number;
+  /** the count is a linear estimate (no appearance list for this person: appearance-size.ts) */
+  appearancesEstimated?: boolean;
   /** importance rank among visible nodes on the same side (0 = biggest) */
   rank: number;
   /** main character: full-size node in the zone; others are small nodes on the zone's outer ring */
@@ -92,6 +94,8 @@ export interface SceneOptions {
   factionFilters: Record<string, boolean>;
   /** appearances up to the current point (avatar size); default: Entity.base_appearances */
   appearances?: AppearanceCounter;
+  /** true for people whose count is estimated (no appearance list) */
+  appearancesEstimated?: (entity: Entity) => boolean;
 }
 
 export const MAIN_SUB_FACTIONS = new Set(['FBI', 'CIA', 'PSB']);
@@ -326,6 +330,7 @@ export function buildScene(
       entityId: entity.entity_id,
       ...statusFields(state),
       appearances: appearancesOf(entity),
+      ...(opts.appearancesEstimated?.(entity) ? { appearancesEstimated: true } : {}),
       rank: 0,
       isMain,
       canon: entity.canon,
@@ -362,7 +367,8 @@ export function buildScene(
     for (const p of unrevealed) {
       // a codename known before the person is (Bourbon from File 622, before Amuro's first appearance in 793;
       // Rum, whose only picture is the generic one): a "朗姆 ?" silhouette, so no face gives the person away
-      const codenameOnly = entity.personas.length > 1 && !!p.codename && (isGenericAvatar(p.avatar) || !hasAppeared(entity, point, data));
+      // Bourbon keeps the silhouette until his reveal (silhouetteUntilRevealed: his picture is Amuro's face)
+      const codenameOnly = entity.personas.length > 1 && !!p.codename && (!!p.silhouetteUntilRevealed || isGenericAvatar(p.avatar) || !hasAppeared(entity, point, data));
       const silhouette = entity.personas.length === 1 || codenameOnly;
       nodes.push({
         ...base,

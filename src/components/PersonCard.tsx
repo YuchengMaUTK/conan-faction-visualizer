@@ -80,7 +80,8 @@ export default function PersonCard({ node, dataSet, point, mode, progress, onClo
   // an identity drawn on its own (not revealed yet) shows no entity facts: they belong to the other identity
   const ownFacts = node.kind === 'entity';
   const faText = ownFacts ? firstAppearanceText(entity.first_appearance) : null;
-  const appText = ownFacts ? appearancesText(entity) : null;
+  // appearances up to the current point: the same count that sizes the avatar (appearance-size.ts)
+  const appText = !ownFacts ? null : entity.canon ? appearancesText(entity) : `${node.appearancesEstimated ? '约 ' : ''}${Math.round(node.appearances)} ${mode === 'episode' ? '集' : '话'}`;
   const status = node.dimmed ? (node.status === 'LEFT' ? '离开' : '已死亡') : node.status === 'EXPOSED' ? '身份已暴露' : '活跃';
   const unit = mode === 'episode' ? '集' : '话';
 
@@ -138,7 +139,7 @@ export default function PersonCard({ node, dataSet, point, mode, progress, onClo
           {(faText || appText) && (
             <dl className="card-facts">
               {faText && <div><dt>首次登场</dt><dd data-testid="card-first-appearance">{faText}</dd></div>}
-              {appText && <div><dt>动画出场</dt><dd data-testid="card-appearances">{appText}</dd></div>}
+              {appText && <div><dt>{entity.canon ? '动画出场' : mode === 'episode' ? '动画出场' : '漫画出场'}</dt><dd data-testid="card-appearances" title={node.appearancesEstimated ? '没有逐集出场列表：按首次登场到最新一集线性估算' : '到当前时间点为止'}>{appText}</dd></div>}
             </dl>
           )}
           {relations.length > 0 && (

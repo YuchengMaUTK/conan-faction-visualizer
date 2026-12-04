@@ -8,7 +8,7 @@ import { computeSnapshot } from '../engines/event-engine';
 import { buildScene, snapshotStates } from '../engines/scene';
 import { filterLinksBySpoiler } from '../engines/spoiler';
 import { CANON_RADIUS, nodeRadii } from '../engines/layout';
-import { appearanceCounter, buildAppearanceIndex, fallbackEntities } from '../engines/appearance-size';
+import { appearanceCounter, buildAppearanceIndex, estimatedEntities, linearEstimate } from '../engines/appearance-size';
 
 const data = rawData as unknown as DataSet;
 const index = buildAppearanceIndex(appearancesFile as unknown as AppearancesFile);
@@ -18,7 +18,7 @@ function radiiAt(point: TimePoint, compact = false) {
   const limit = (point.chapterIndex ?? point.episodeIndex)!;
   const scene = buildScene(data, snapshotStates(computeSnapshot(data, point)), filterLinksBySpoiler(data.links, point, null, data.episodeChapterMappings), point, {
     factionFilters: {},
-    appearances: appearanceCounter(index, mode, limit),
+    appearances: appearanceCounter(index, mode, limit, mode === 'episode' ? data.metadata.totalEpisodes : data.metadata.totalChapters),
   });
   return { scene, r: nodeRadii(scene.nodes, compact) };
 }
@@ -62,12 +62,22 @@ describe('avatar size follows the timeline', () => {
     expect(radiusOf(irish, 'p_irish')).toBe(CANON_RADIUS(false));
   });
 
-  it('main-series people with no appearance data fall back to base_appearances', () => {
-    const fb = fallbackEntities(data, index).map((e) => e.entity_id).sort();
-    // listed in the PR: no "<Name> Appearances" data (missing or empty lists) — mostly Magic Kaito-origin people
-    // who also appear in the main series, the Suzuki parents / Ayako, Natalie, the bar man and the Boss
-    expect(fb).toEqual(['e_aoko_nakamori', 'e_ayako_suzuki', 'e_kaito_kuroba', 'e_kaitou_corbeau', 'e_kate_lauren', 'e_keiko_momoi', 'e_man_in_bar_black_organization', 'e_midoriko_nakamori', 'e_natalie_kuruma', 'e_renya_karasuma', 'e_shiro_suzuki', 'e_superintendent_general_hakuba', 'e_tomoko_suzuki']);
-    const e = data.entities.find((x) => x.entity_id === 'e_shiro_suzuki')!;
-    expect(appearanceCounter(index, 'episode', 10)(e)).toBe(e.base_appearances);
+  it('people without an appearance list are estimated linearly from their first appearance (no all-time total)', () => {
+    const est = estimatedEntities(data, index).map((e) => e.entity_id).sort();
+    // listed in the PR: still no "<Name> Appearances" list after the phase-4 refill
+    expect(est).toEqual(['e_kaitou_corbeau', 'e_kate_lauren', 'e_man_in_bar_black_organization', 'e_midoriko_nakamori', 'e_renya_karasuma', 'e_superintendent_general_hakuba']);
+    const e = { entity_id: 'x', base_appearances: 100, first_appearance: { anime_episode: 101 } } as any;
+    expect(linearEstimate(e, 'episode', 100, 1101)).toBe(0);
+    expect(linearEstimate(e, 'episode', 601, 1101)).toBe(50);
+    expect(linearEstimate(e, 'episode', 5000, 1101)).toBe(100);
+  });
+
+  it('Kaito (Kid list refilled) is not bigger than the median of his side at episode 100', () => {
+    const x = radiiAt({ episodeIndex: 100 });
+    const kaito = x.scene.nodes.find((n) => n.entityId === 'e_kaito_kuroba')!;
+    const side = x.scene.nodes.filter((n) => n.isMain && n.zone === kaito.zone && !n.canon).map((n) => x.r.get(n.id)!).sort((a, b) => a - b);
+    const median = side[Math.floor(side.length / 2)];
+    expect(x.r.get(kaito.id)!).toBeLessThanOrEqual(median);
+    expect((appearancesFile as any).characters.e_kaito_kuroba.episodes.length).toBeGreaterThan(20);
   });
 });
