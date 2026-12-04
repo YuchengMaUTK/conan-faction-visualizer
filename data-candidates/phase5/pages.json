@@ -1,0 +1,430 @@
+{
+  "Shuichi Akai": {
+    "entity": "e_akai",
+    "revid": 410681
+  },
+  "Masumi Sera": {
+    "entity": "e_masumi_sera",
+    "revid": 414580
+  },
+  "Shukichi Haneda": {
+    "entity": "e_shukichi_haneda",
+    "revid": 411977
+  },
+  "Mary Sera": {
+    "entity": "e_mary_sera",
+    "revid": 413225
+  },
+  "Tsutomu Akai": {
+    "entity": "e_tsutomu_akai",
+    "revid": 407643
+  },
+  "Rei Furuya": {
+    "entity": "e_furuya",
+    "revid": 416084
+  },
+  "Hiromitsu Morofushi": {
+    "entity": "e_hiromitsu_morofushi",
+    "revid": 407629
+  },
+  "Jinpei Matsuda": {
+    "entity": "e_jinpei_matsuda",
+    "revid": 416113
+  },
+  "Kenji Hagiwara": {
+    "entity": "e_kenji_hagiwara",
+    "revid": 409622
+  },
+  "Wataru Date": {
+    "entity": "e_wataru_date",
+    "revid": 407683
+  },
+  "Yusaku Kudo": {
+    "entity": "e_yusaku_kudo",
+    "revid": 411125
+  },
+  "Shinichi Kudo": {
+    "entity": "e_shinichi",
+    "revid": 411085
+  },
+  "Yukiko Kudo": {
+    "entity": "e_yukiko_kudo",
+    "revid": 407606
+  },
+  "Kogoro Mouri": {
+    "entity": "e_kogoro",
+    "revid": 411206
+  },
+  "Eri Kisaki": {
+    "entity": "e_eri_kisaki",
+    "revid": 413163
+  },
+  "Ran Mouri": {
+    "entity": "e_ran",
+    "revid": 414062
+  },
+  "Heiji Hattori": {
+    "entity": "e_heiji",
+    "revid": 414231
+  },
+  "Heizo Hattori": {
+    "entity": "e_heizo_hattori",
+    "revid": 414232
+  },
+  "Shizuka Hattori": {
+    "entity": "e_shizuka_hattori",
+    "revid": 407651
+  },
+  "Kazuha Toyama": {
+    "entity": "e_kazuha_toyama",
+    "revid": 415773
+  },
+  "Ginshiro Toyama": {
+    "entity": "e_ginshiro_toyama",
+    "revid": 415894
+  },
+  "Sonoko Suzuki": {
+    "entity": "e_sonoko_suzuki",
+    "revid": 407617
+  },
+  "Jirokichi Suzuki": {
+    "entity": "e_jirokichi_suzuki",
+    "revid": 410505
+  },
+  "Shiro Suzuki": {
+    "entity": "e_shiro_suzuki",
+    "revid": 413169
+  },
+  "Tomoko Suzuki": {
+    "entity": "e_tomoko_suzuki",
+    "revid": 407656
+  },
+  "Ayako Suzuki": {
+    "entity": "e_ayako_suzuki",
+    "revid": 407681
+  },
+  "Makoto Kyogoku": {
+    "entity": "e_makoto_kyogoku",
+    "revid": 407618
+  },
+  "Kaito Kuroba": {
+    "entity": "e_kaito_kuroba",
+    "revid": 415748
+  },
+  "Toichi Kuroba": {
+    "entity": "e_toichi_kuroba",
+    "revid": 402378
+  },
+  "Chikage Kuroba": {
+    "entity": "e_chikage_kuroba",
+    "revid": 402027
+  },
+  "Konosuke Jii": {
+    "entity": "e_konosuke_jii",
+    "revid": 407600
+  },
+  "Aoko Nakamori": {
+    "entity": "e_aoko_nakamori",
+    "revid": 408800
+  },
+  "Ginzo Nakamori": {
+    "entity": "e_ginzo_nakamori",
+    "revid": 407657
+  },
+  "Atsushi Miyano": {
+    "entity": "e_atsushi_miyano",
+    "revid": 407691
+  },
+  "Elena Miyano": {
+    "entity": "e_elena_miyano",
+    "revid": 411943
+  },
+  "Akemi Miyano": {
+    "entity": "e_akemi",
+    "revid": 407671
+  },
+  "Shiho Miyano": {
+    "entity": "e_miyano_shiho",
+    "revid": 411482
+  },
+  "Jodie Starling": {
+    "entity": "e_jodie",
+    "revid": 410696
+  },
+  "James Black": {
+    "entity": "e_james_black",
+    "revid": 407632
+  },
+  "Andre Camel": {
+    "entity": "e_andre_camel",
+    "revid": 407634
+  },
+  "Yuya Kazami": {
+    "entity": "e_yuya_kazami",
+    "revid": 412557
+  },
+  "Hyoue Kuroda": {
+    "entity": "e_hyoue_kuroda",
+    "revid": 407625
+  },
+  "Hidemi Hondou": {
+    "entity": "e_hondou",
+    "revid": 407635
+  },
+  "Ethan Hondou": {
+    "entity": "e_ethan_hondou",
+    "revid": 407637
+  },
+  "Eisuke Hondou": {
+    "entity": "e_eisuke_hondou",
+    "revid": 415141
+  },
+  "Juzo Megure": {
+    "entity": "e_juzo_megure",
+    "revid": 409034
+  },
+  "Wataru Takagi": {
+    "entity": "e_takagi",
+    "revid": 413812
+  },
+  "Miwako Sato": {
+    "entity": "e_sato",
+    "revid": 413975
+  },
+  "Ninzaburo Shiratori": {
+    "entity": "e_ninzaburo_shiratori",
+    "revid": 412561
+  },
+  "Kazunobu Chiba": {
+    "entity": "e_kazunobu_chiba",
+    "revid": 412555
+  },
+  "Naeko Miike": {
+    "entity": "e_naeko_miike",
+    "revid": 407622
+  },
+  "Yumi Miyamoto": {
+    "entity": "e_yumi_miyamoto",
+    "revid": 409036
+  },
+  "Kiyonaga Matsumoto": {
+    "entity": "e_kiyonaga_matsumoto",
+    "revid": 412586
+  },
+  "Ayumi Yoshida": {
+    "entity": "e_ayumi_yoshida",
+    "revid": 412503
+  },
+  "Mitsuhiko Tsuburaya": {
+    "entity": "e_mitsuhiko_tsuburaya",
+    "revid": 407611
+  },
+  "Genta Kojima": {
+    "entity": "e_genta_kojima",
+    "revid": 407612
+  },
+  "Hiroshi Agasa": {
+    "entity": "e_hiroshi_agasa",
+    "revid": 413998
+  },
+  "Gin": {
+    "entity": "e_gin",
+    "revid": 410493
+  },
+  "Vodka": {
+    "entity": "e_vodka",
+    "revid": 407668
+  },
+  "Vermouth": {
+    "entity": "e_vermouth",
+    "revid": 413125
+  },
+  "Chianti": {
+    "entity": "e_chianti",
+    "revid": 407672
+  },
+  "Korn": {
+    "entity": "e_korn",
+    "revid": 407673
+  },
+  "Calvados": {
+    "entity": "e_calvados",
+    "revid": 407674
+  },
+  "Tequila": {
+    "entity": "e_tequila",
+    "revid": 410359
+  },
+  "Pisco": {
+    "entity": "e_pisco",
+    "revid": 407669
+  },
+  "Irish": {
+    "entity": "e_irish",
+    "revid": 415327
+  },
+  "Curaçao": {
+    "entity": "e_curacao",
+    "revid": 410647
+  },
+  "Renya Karasuma": {
+    "entity": "e_renya_karasuma",
+    "revid": 412826
+  },
+  "Kanenori Wakita": {
+    "entity": "e_kanenori_wakita",
+    "revid": 415419
+  },
+  "Rumi Wakasa": {
+    "entity": "e_rumi_wakasa",
+    "revid": 410486
+  },
+  "Kohji Haneda": {
+    "entity": "e_kohji_haneda",
+    "revid": 407688
+  },
+  "Amanda Hughes": {
+    "entity": "e_amanda_hughes",
+    "revid": 407689
+  },
+  "Taka'aki Morofushi": {
+    "entity": "e_taka_aki_morofushi",
+    "revid": 407628
+  },
+  "Chihaya Hagiwara": {
+    "entity": "e_chihaya_hagiwara",
+    "revid": 414975
+  },
+  "Kansuke Yamato": {
+    "entity": "e_kansuke_yamato",
+    "revid": 407626
+  },
+  "Yui Uehara": {
+    "entity": "e_yui_uehara",
+    "revid": 413999
+  },
+  "Tomoaki Araide": {
+    "entity": "e_tomoaki_araide",
+    "revid": 407666
+  },
+  "Azusa Enomoto": {
+    "entity": "e_azusa_enomoto",
+    "revid": 415142
+  },
+  "Momiji Ooka": {
+    "entity": "e_momiji_ooka",
+    "revid": 414457
+  },
+  "Saguru Hakuba": {
+    "entity": "e_saguru_hakuba",
+    "revid": 407660
+  },
+  "Hachizo Onizuka": {
+    "entity": "e_hachizo_onizuka",
+    "revid": 404402
+  },
+  "List of notable case characters": {
+    "entity": "e_natalie_kuruma",
+    "revid": 414477
+  },
+  "Akako Koizumi": {
+    "entity": "e_akako_koizumi",
+    "revid": 408798
+  },
+  "Muga Iori": {
+    "entity": "e_muga_iori",
+    "revid": 414458
+  },
+  "Sumiko Kobayashi": {
+    "entity": "e_sumiko_kobayashi",
+    "revid": 410502
+  },
+  "Ai Haibara and Mitsuhiko Tsuburaya": {
+    "entity": null,
+    "revid": 291866
+  },
+  "Conan Edogawa and Ai Haibara": {
+    "entity": null,
+    "revid": 413485
+  },
+  "Conan Edogawa and Ayumi Yoshida": {
+    "entity": null,
+    "revid": 413028
+  },
+  "Gin and Sherry": {
+    "entity": null,
+    "revid": 291868
+  },
+  "Gin and Shuichi Akai": {
+    "entity": null,
+    "revid": 309701
+  },
+  "Gin and Vermouth": {
+    "entity": null,
+    "revid": 357651
+  },
+  "Heiji Hattori and Kazuha Toyama": {
+    "entity": null,
+    "revid": 411958
+  },
+  "Kaito Kuroba and Aoko Nakamori": {
+    "entity": null,
+    "revid": 402015
+  },
+  "Kazunobu Chiba and Naeko Miike": {
+    "entity": null,
+    "revid": 413031
+  },
+  "Kogoro Mouri and Eri Kisaki": {
+    "entity": null,
+    "revid": 351155
+  },
+  "Ninzaburo Shiratori and Sumiko Kobayashi": {
+    "entity": null,
+    "revid": 399432
+  },
+  "Rei Furuya timeline": {
+    "entity": null,
+    "revid": 399786
+  },
+  "Shinichi Kudo and Kaito Kuroba": {
+    "entity": null,
+    "revid": 310304
+  },
+  "Shinichi Kudo and Ran Mouri": {
+    "entity": null,
+    "revid": 415275
+  },
+  "Shuichi Akai and Akemi Miyano": {
+    "entity": null,
+    "revid": 361535
+  },
+  "Shuichi Akai and Rei Furuya": {
+    "entity": null,
+    "revid": 414252
+  },
+  "Shuichi Akai timeline": {
+    "entity": null,
+    "revid": 413068
+  },
+  "Shukichi Haneda and Yumi Miyamoto": {
+    "entity": null,
+    "revid": 371432
+  },
+  "Sonoko Suzuki and Makoto Kyogoku": {
+    "entity": null,
+    "revid": 352192
+  },
+  "Vermouth timeline": {
+    "entity": null,
+    "revid": 393731
+  },
+  "Wataru Takagi and Miwako Sato": {
+    "entity": null,
+    "revid": 414978
+  },
+  "Yusaku Kudo and Yukiko Kudo": {
+    "entity": null,
+    "revid": 393764
+  }
+}

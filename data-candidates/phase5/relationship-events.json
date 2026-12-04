@@ -1,0 +1,732 @@
+[
+  {
+    "id": "revt5-akai-akemi-death",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-akai-akemi-death",
+      "relationshipId": "rel-akai_bo-akemi",
+      "episodeIndex": 497,
+      "chapterIndex": 599,
+      "newStatus": "ENDED_BY_DEATH",
+      "description": "詹姆斯讲出赤井的过去：分开两年后，明美在十亿日元抢劫案后被琴酒杀害，赤井一直留着她死前发来的最后一封短信。"
+    },
+    "description": "詹姆斯讲出赤井的过去：分开两年后，明美在十亿日元抢劫案后被琴酒杀害，赤井一直留着她死前发来的最后一封短信。",
+    "confidence": "high",
+    "source": {
+      "page": "Shuichi Akai timeline",
+      "section": "The Black Organization's counterattack (599-605 / 498-503)",
+      "revid": 413068,
+      "also": [
+        {
+          "page": "Shuichi Akai and Akemi Miyano",
+          "revid": 361535
+        },
+        {
+          "page": "Akemi Miyano",
+          "revid": 407671
+        }
+      ]
+    },
+    "confidence_reason": "明美死于正篇开头（漫画 File 16 / 动画第 128 集），但她和诸星大的恋人关系到 File 599 / 第 497 集才讲出来（link 和 p_akai_bo 的 revealedAt 都在这里），所以取揭晓点；排在现有 revt-bo-s29-01（SEPARATED，同一话）之后。",
+    "order": 2
+  },
+  {
+    "id": "revt5-akai-jodie-ex",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-akai-jodie-ex",
+      "relationshipId": "rel-akai_fbi-jodie",
+      "episodeIndex": 563,
+      "chapterIndex": 677,
+      "newStatus": "SEPARATED",
+      "description": "朱蒂和赤井五年前交往过；赤井为卧底接近明美、又真的爱上了她，于是和朱蒂分手。"
+    },
+    "description": "朱蒂和赤井五年前交往过；赤井为卧底接近明美、又真的爱上了她，于是和朱蒂分手。",
+    "confidence": "high",
+    "source": {
+      "page": "Shuichi Akai",
+      "section": "Relationships analysis › Jodie Starling",
+      "revid": 410681,
+      "also": [
+        {
+          "page": "Jodie Starling",
+          "revid": 410696
+        }
+      ]
+    },
+    "confidence_reason": "Shuichi Akai 页引 File 677 \"The Fated Individual\"；Jodie 页把 677–679 对到动画 563–564。现有 link「前恋人」没有 revealedAt，等于从第 1 集就剧透了这段过去（只列出，没有改）。"
+  },
+  {
+    "id": "revt5-furuya-akai-scarlet",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-furuya-akai-scarlet",
+      "relationshipId": "rel-furuya_psb-akai_fbi",
+      "episodeIndex": 783,
+      "chapterIndex": 898,
+      "newStatus": "ESTRANGED",
+      "description": "绯色篇：降谷想抓住赤井、借此在组织里往上爬；赤井在电话里叫出降谷零的本名，说两人目标相同、不想与他为敌，并为\"那件事\"道歉——两人的旧怨第一次摆上台面。"
+    },
+    "description": "绯色篇：降谷想抓住赤井、借此在组织里往上爬；赤井在电话里叫出降谷零的本名，说两人目标相同、不想与他为敌，并为\"那件事\"道歉——两人的旧怨第一次摆上台面。",
+    "confidence": "medium",
+    "source": {
+      "page": "Rei Furuya timeline",
+      "section": "Scarlet Showdown (894-898 / 781-783)",
+      "revid": 399786,
+      "also": [
+        {
+          "page": "Shuichi Akai and Rei Furuya",
+          "revid": 414252
+        },
+        {
+          "page": "Shuichi Akai timeline",
+          "revid": 413068
+        }
+      ]
+    },
+    "confidence_reason": "Rei Furuya timeline 写明\"Shuichi's and Rei's hostility come from an incident involving an unspecified man, about whom Shuichi says he regrets\"。这比现有 link 的 revealedAt（ch938 / ep837）早，按现有规则这条在第 938 话前看不到；建议关口 2 把 link revealedAt 提前到 ch898 / ep783。"
+  },
+  {
+    "id": "revt5-furuya-akai-scotch",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-furuya-akai-scotch",
+      "relationshipId": "rel-furuya_psb-akai_fbi",
+      "episodeIndex": 837,
+      "chapterIndex": 938,
+      "newStatus": "ESTRANGED",
+      "description": "少女乐队案：世良说出哥哥是赤井秀一时，降谷心里认定正是她哥哥杀了苏格兰——结怨的原因第一次点明。"
+    },
+    "description": "少女乐队案：世良说出哥哥是赤井秀一时，降谷心里认定正是她哥哥杀了苏格兰——结怨的原因第一次点明。",
+    "confidence": "high",
+    "source": {
+      "page": "Rei Furuya",
+      "section": "Relationships › Masumi Sera",
+      "revid": 416084,
+      "also": [
+        {
+          "page": "Shuichi Akai timeline",
+          "revid": 413068
+        },
+        {
+          "page": "Shuichi Akai and Rei Furuya",
+          "revid": 414252
+        }
+      ]
+    },
+    "confidence_reason": "Rei Furuya 页：When she announces aloud that her brother's name is Shuichi Akai, Rei inwardly comments that her brother had killed Scotch（Girls Band 936–938 / 836–837）。与现有 link revealedAt 一致。"
+  },
+  {
+    "id": "revt5-furuya-akai-truth-reader",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-furuya-akai-truth-reader",
+      "relationshipId": "rel-furuya_psb-akai_fbi",
+      "episodeIndex": 866,
+      "chapterIndex": 954,
+      "newStatus": "ESTRANGED",
+      "description": "背叛的舞台回忆：苏格兰身份暴露后是自己开枪自尽的，赤井本想劝住他，却因为降谷上楼的脚步声功亏一篑；赤井揽下了\"处决叛徒\"的罪名——读者知道了真相，降谷仍被蒙在鼓里。"
+    },
+    "description": "背叛的舞台回忆：苏格兰身份暴露后是自己开枪自尽的，赤井本想劝住他，却因为降谷上楼的脚步声功亏一篑；赤井揽下了\"处决叛徒\"的罪名——读者知道了真相，降谷仍被蒙在鼓里。",
+    "confidence": "medium",
+    "source": {
+      "page": "Shuichi Akai and Rei Furuya",
+      "section": "Timeline › Past",
+      "revid": 414252,
+      "also": [
+        {
+          "page": "Rei Furuya",
+          "revid": 416084
+        },
+        {
+          "page": "Shuichi Akai timeline",
+          "revid": 413068
+        }
+      ]
+    },
+    "confidence_reason": "状态不变（仍是误会），只作为关系大事记里的一条；wiki 明确写到目前为止降谷没有得知真相（\"maybe one day the author will let everything be cleared\"），所以没有\"真相大白\"事件。"
+  },
+  {
+    "id": "revt5-furuya-akai-truce",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-furuya-akai-truce",
+      "relationshipId": "rel-furuya_psb-akai_fbi",
+      "episodeIndex": 954,
+      "chapterIndex": 1012,
+      "newStatus": "ALLIED",
+      "description": "黑兔俱乐部案后，降谷潜入工藤宅与赤井持枪对峙，被工藤夫妇请坐下喝茶谈话；此后降谷情绪平稳，看起来暂时放下旧怨，与赤井、柯南一同对付组织。"
+    },
+    "description": "黑兔俱乐部案后，降谷潜入工藤宅与赤井持枪对峙，被工藤夫妇请坐下喝茶谈话；此后降谷情绪平稳，看起来暂时放下旧怨，与赤井、柯南一同对付组织。",
+    "confidence": "low",
+    "source": {
+      "page": "Shuichi Akai and Rei Furuya",
+      "section": "Timeline › Current",
+      "revid": 414252,
+      "also": [
+        {
+          "page": "Rei Furuya timeline",
+          "revid": 399786
+        }
+      ]
+    },
+    "confidence_reason": "谈话内容没有公开；wiki 用的是\"perhaps he agreed to put his grudge aside\"和\"For now, Rei is temporarily lowering his hatred\"，属于推断，放低置信度。"
+  },
+  {
+    "id": "revt5-amuro-conan-allied",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-amuro-conan-allied",
+      "relationshipId": "rel-furuya_amuro-conan",
+      "episodeIndex": 974,
+      "chapterIndex": 1017,
+      "newStatus": "ALLIED",
+      "description": "工藤宅会面之后，安室在交通部女警连续杀人案里主动把嫌疑人的情报交给柯南，并对梓说柯南是个了不起的侦探——他已知道那次会面是柯南一手安排的。"
+    },
+    "description": "工藤宅会面之后，安室在交通部女警连续杀人案里主动把嫌疑人的情报交给柯南，并对梓说柯南是个了不起的侦探——他已知道那次会面是柯南一手安排的。",
+    "confidence": "low",
+    "source": {
+      "page": "Rei Furuya timeline",
+      "section": "Policewomen Serial Murder Case (1015-1017 / 972-974)",
+      "revid": 399786,
+      "also": []
+    },
+    "confidence_reason": "Rei Furuya timeline（Policewomen Serial Murder Case 1015–1017 / 972–974）。\"合作\"是我们的概括，wiki 没有直接用 ally 一词。"
+  },
+  {
+    "id": "revt5-kir-fbi-captured",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-kir-fbi-captured",
+      "relationshipId": "rel-akai_fbi-kir",
+      "episodeIndex": 425,
+      "chapterIndex": 504,
+      "newStatus": "CAPTURED",
+      "description": "黑色冲击：水无怜奈骑摩托追杀目标时出了车祸、陷入昏迷，被 FBI 秘密收押在杯户中央医院。"
+    },
+    "description": "黑色冲击：水无怜奈骑摩托追杀目标时出了车祸、陷入昏迷，被 FBI 秘密收押在杯户中央医院。",
+    "confidence": "medium",
+    "source": {
+      "page": "Hidemi Hondou",
+      "section": "Black Impact (499-504 / 425)",
+      "revid": 407635,
+      "also": [
+        {
+          "page": "Shuichi Akai timeline",
+          "revid": 413068
+        }
+      ]
+    },
+    "confidence_reason": "Hidemi Hondou 页 Black Impact（499–504 / 425）。现有 link「与 FBI 秘密合作的卧底」revealedAt 是 ch604 / ep500（本堂瑛海身份揭晓），这一条早于它，按现有规则揭晓前看不到；可以接受（揭晓后历史里补出这一步），或关口 2 另议。"
+  },
+  {
+    "id": "revt5-kir-fbi-allied",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-kir-fbi-allied",
+      "relationshipId": "rel-akai_fbi-kir",
+      "episodeIndex": 500,
+      "chapterIndex": 604,
+      "newStatus": "ALLIED",
+      "description": "赤井和柯南识破她是 CIA 卧底；基尔答应配合计划回到组织，并继续向 FBI 传递情报。"
+    },
+    "description": "赤井和柯南识破她是 CIA 卧底；基尔答应配合计划回到组织，并继续向 FBI 传递情报。",
+    "confidence": "high",
+    "source": {
+      "page": "Shuichi Akai timeline",
+      "section": "The Black Organization's counterattack (599-605 / 498-503)",
+      "revid": 413068,
+      "also": [
+        {
+          "page": "Hidemi Hondou",
+          "revid": 407635
+        }
+      ]
+    },
+    "confidence_reason": "Shuichi Akai timeline（599–605 / 498–503）：Kir agrees to their plan… and promises to funnel information back to the FBI；时间点取现有 evt-bo-s29-04（ch604 / ep500）。"
+  },
+  {
+    "id": "revt5-kir-gin-mole",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-kir-gin-mole",
+      "relationshipId": "rel-kir-gin",
+      "episodeIndex": 500,
+      "chapterIndex": 604,
+      "newStatus": "BETRAYED",
+      "description": "基尔的真实身份是 CIA 卧底本堂瑛海，表面上仍是琴酒的同伙，实际在为 CIA 和 FBI 做事。"
+    },
+    "description": "基尔的真实身份是 CIA 卧底本堂瑛海，表面上仍是琴酒的同伙，实际在为 CIA 和 FBI 做事。",
+    "confidence": "low",
+    "source": {
+      "page": "Hidemi Hondou",
+      "section": "Clash of Red and Black (595-609 / 495-504)",
+      "revid": 407635,
+      "also": []
+    },
+    "confidence_reason": "琴酒并不知道，所以\"背叛\"是从观众视角说的；要不要给这种\"暗中背叛\"单独一个状态，等验收决定。"
+  },
+  {
+    "id": "revt5-akai-conan-allied",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-akai-conan-allied",
+      "relationshipId": "rel-akai_fbi-conan",
+      "episodeIndex": 500,
+      "chapterIndex": 604,
+      "newStatus": "ALLIED",
+      "description": "红与黑的冲击：赤井和柯南在医院天台交换计划，一起说服基尔回组织，又合谋了来叶山的假死。"
+    },
+    "description": "红与黑的冲击：赤井和柯南在医院天台交换计划，一起说服基尔回组织，又合谋了来叶山的假死。",
+    "confidence": "medium",
+    "source": {
+      "page": "Shuichi Akai timeline",
+      "section": "Red vs. Black (595-609 / 495-504)",
+      "revid": 413068,
+      "also": []
+    },
+    "confidence_reason": "Shuichi Akai timeline：Akai was introduced to Conan, and the two worked on a plan…；两人第一次明确合作在 599–605，取基尔答应合作的 ch604 / ep500。现有 link「搭档」没有 revealedAt。"
+  },
+  {
+    "id": "revt5-shiho-gin-defect",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-shiho-gin-defect",
+      "relationshipId": "rel-gin-miyano_shiho",
+      "episodeIndex": 129,
+      "chapterIndex": 178,
+      "newStatus": "BETRAYED",
+      "description": "姐姐被琴酒杀害后，雪莉拒绝继续研究，被关押时服下 APTX4869 变小逃出组织；琴酒下令把她找回来，死活不论。"
+    },
+    "description": "姐姐被琴酒杀害后，雪莉拒绝继续研究，被关押时服下 APTX4869 变小逃出组织；琴酒下令把她找回来，死活不论。",
+    "confidence": "high",
+    "source": {
+      "page": "Shiho Miyano",
+      "section": "Plot overview › Escape from the Black Organization",
+      "revid": 411482,
+      "also": [
+        {
+          "page": "Gin and Sherry",
+          "revid": 291868
+        }
+      ]
+    },
+    "confidence_reason": "Shiho Miyano 页 Escape from the Black Organization；时间点取现有 evt-bo-s10-01（DEFECT，ch178 / ep129），也是 p_miyano_shiho 的 revealedAt。"
+  },
+  {
+    "id": "revt5-shiho-vodka-defect",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-shiho-vodka-defect",
+      "relationshipId": "rel-vodka-miyano_shiho",
+      "episodeIndex": 129,
+      "chapterIndex": 178,
+      "newStatus": "BETRAYED",
+      "description": "雪莉叛逃，原本的组织同伴伏特加奉琴酒之命追捕她。"
+    },
+    "description": "雪莉叛逃，原本的组织同伴伏特加奉琴酒之命追捕她。",
+    "confidence": "medium",
+    "source": {
+      "page": "Shiho Miyano",
+      "section": "Relationships analysis › Gin",
+      "revid": 411482,
+      "also": []
+    },
+    "confidence_reason": "Shiho Miyano 页 Relationships › Gin：ordering Vodka to bring her back dead or alive。"
+  },
+  {
+    "id": "revt5-rye-gin-exposed",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-rye-gin-exposed",
+      "relationshipId": "rel-akai_bo-gin",
+      "episodeIndex": 497,
+      "chapterIndex": 599,
+      "newStatus": "BETRAYED",
+      "description": "FBI 埋伏琴酒的行动因卡迈尔失误败露，组织发现\"莱伊\"诸星大是 FBI 卧底，琴酒没有现身。"
+    },
+    "description": "FBI 埋伏琴酒的行动因卡迈尔失误败露，组织发现\"莱伊\"诸星大是 FBI 卧底，琴酒没有现身。",
+    "confidence": "medium",
+    "source": {
+      "page": "Gin and Shuichi Akai",
+      "section": "Background",
+      "revid": 309701,
+      "also": [
+        {
+          "page": "Shuichi Akai timeline",
+          "revid": 413068
+        }
+      ]
+    },
+    "confidence_reason": "Gin and Shuichi Akai 页 Background（File 599 pg 9–10）；与现有 evt-bo-s29-03（EXPOSED）同一点。"
+  },
+  {
+    "id": "revt5-date-natalie-death",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-date-natalie-death",
+      "relationshipId": "rel-wataru_date-natalie_kuruma",
+      "episodeIndex": 683,
+      "chapterIndex": 808,
+      "newStatus": "ENDED_BY_DEATH",
+      "description": "伊达航在车祸中殉职，娜塔莉得知后绝望轻生（在「拼命的爱之广播」篇中揭晓）。"
+    },
+    "description": "伊达航在车祸中殉职，娜塔莉得知后绝望轻生（在「拼命的爱之广播」篇中揭晓）。",
+    "confidence": "high",
+    "source": {
+      "page": "Wataru Date",
+      "section": "Relationships › Natalie Kuruma",
+      "revid": 407683,
+      "also": []
+    },
+    "confidence_reason": "Wataru Date 页 Relationships › Natalie Kuruma；Overnight Deadline 804–808 / 681–683，与现有 link revealedAt 和 evt-p3-natalie-death 一致。"
+  },
+  {
+    "id": "revt5-matsuda-sato-death",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-matsuda-sato-death",
+      "relationshipId": "rel-jinpei_matsuda-sato",
+      "episodeIndex": 304,
+      "chapterIndex": 373,
+      "newStatus": "ENDED_BY_DEATH",
+      "description": "三年前松田在摩天轮上拆弹时殉职，最后一条短信告诉佐藤下一个爆炸地点，也说出了对她的心意。"
+    },
+    "description": "三年前松田在摩天轮上拆弹时殉职，最后一条短信告诉佐藤下一个爆炸地点，也说出了对她的心意。",
+    "confidence": "high",
+    "source": {
+      "page": "Wataru Takagi and Miwako Sato",
+      "section": "Volume 36: File 369-373 / Episode 304",
+      "revid": 414978,
+      "also": [
+        {
+          "page": "Ninzaburo Shiratori",
+          "revid": 412561
+        }
+      ]
+    },
+    "confidence_reason": "Wataru Takagi and Miwako Sato 页 369–373 / 304（Sato deletes her last message from Matsuda, the one where he… confessed his love）；Ninzaburo Shiratori 页同案回忆。与现有 link revealedAt 一致。"
+  },
+  {
+    "id": "revt5-calvados-vermouth-death",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-calvados-vermouth-death",
+      "relationshipId": "rel-vermouth-calvados",
+      "episodeIndex": 345,
+      "chapterIndex": 434,
+      "newStatus": "ENDED_BY_DEATH",
+      "description": "满月之夜，卡尔瓦多斯双腿被赤井打伤、又被贝尔摩德丢下，在码头开枪自尽。"
+    },
+    "description": "满月之夜，卡尔瓦多斯双腿被赤井打伤、又被贝尔摩德丢下，在码头开枪自尽。",
+    "confidence": "high",
+    "source": {
+      "page": "Calvados",
+      "revid": 407674,
+      "also": [
+        {
+          "page": "Vermouth timeline",
+          "revid": 393731
+        }
+      ]
+    },
+    "confidence_reason": "Calvados 页（\"was dead by the end of the mission\"）、Vermouth timeline Halloween Party Case；时间点取现有 evt-bo-s24-02（ch434 / ep345）。"
+  },
+  {
+    "id": "revt5-sonoko-makoto-dating",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-sonoko-makoto-dating",
+      "relationshipId": "rel-sonoko_suzuki-makoto_kyogoku",
+      "episodeIndex": 154,
+      "chapterIndex": 221,
+      "newStatus": "DATING",
+      "description": "伊豆度假：京极真救下园子后说出\"世界上最爱你的人\"这句告白，两人从此开始交往（随后京极出国比赛，变成异地恋）。"
+    },
+    "description": "伊豆度假：京极真救下园子后说出\"世界上最爱你的人\"这句告白，两人从此开始交往（随后京极出国比赛，变成异地恋）。",
+    "confidence": "high",
+    "source": {
+      "page": "Sonoko Suzuki and Makoto Kyogoku",
+      "section": "Volume 22: Files 219-221 / Episodes 153-154",
+      "revid": 352192,
+      "also": [
+        {
+          "page": "Sonoko Suzuki",
+          "revid": 407617
+        }
+      ]
+    },
+    "confidence_reason": "Sonoko Suzuki and Makoto Kyogoku 页 219–221 / 153–154：Makoto confessing…；In the omake, Ran reveals that Makoto and Sonoko has begun dating。告白和交往在同一话，只记一条 DATING。"
+  },
+  {
+    "id": "revt5-shiratori-kobayashi-dating",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-shiratori-kobayashi-dating",
+      "relationshipId": "rel-ninzaburo_shiratori-sumiko_kobayashi",
+      "episodeIndex": 585,
+      "chapterIndex": 708,
+      "newStatus": "DATING",
+      "description": "小林老师因为自己长得像佐藤而误会白鸟，冷淡了一阵；白鸟当着她的面重复了当年在书店说过的那段法条，小林终于认出他就是那个男孩，白鸟表白，两人开始交往。"
+    },
+    "description": "小林老师因为自己长得像佐藤而误会白鸟，冷淡了一阵；白鸟当着她的面重复了当年在书店说过的那段法条，小林终于认出他就是那个男孩，白鸟表白，两人开始交往。",
+    "confidence": "high",
+    "source": {
+      "page": "Ninzaburo Shiratori and Sumiko Kobayashi",
+      "section": "Volume 68: File 708 / Episode 585",
+      "revid": 399432,
+      "also": [
+        {
+          "page": "Ninzaburo Shiratori",
+          "revid": 412561
+        }
+      ]
+    },
+    "confidence_reason": "Ninzaburo Shiratori 页 Relationships › Sumiko Kobayashi（File 706–708）；Ninzaburo Shiratori and Sumiko Kobayashi 页 Volume 68 File 708 / Episode 585。"
+  },
+  {
+    "id": "revt5-takagi-shiratori-reconciled",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-takagi-shiratori-reconciled",
+      "relationshipId": "rel-takagi-ninzaburo_shiratori",
+      "episodeIndex": 583,
+      "chapterIndex": 705,
+      "newStatus": "RECONCILED",
+      "description": "白鸟认定小林才是自己的初恋，辞去\"佐藤美和子防卫线\"总指挥，让其他警官别再妨碍高木和佐藤——两个情敌从此成了普通同事。"
+    },
+    "description": "白鸟认定小林才是自己的初恋，辞去\"佐藤美和子防卫线\"总指挥，让其他警官别再妨碍高木和佐藤——两个情敌从此成了普通同事。",
+    "confidence": "medium",
+    "source": {
+      "page": "Ninzaburo Shiratori",
+      "section": "Relationships › Sumiko Kobayashi",
+      "revid": 412561,
+      "also": [
+        {
+          "page": "Wataru Takagi",
+          "revid": 413812
+        }
+      ]
+    },
+    "confidence_reason": "Ninzaburo Shiratori 页引 File 705 \"Kobayashi-sensei's Love\"；Wataru Takagi 页：after Takagi and Sato became a couple and Shiratori was in a relationship with Kobayashi, Shiratori and Takagi became cordial colleagues。动画取 Kobayashi-sensei's Love 第一集 583。"
+  },
+  {
+    "id": "revt5-takagi-sato-kiss",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-takagi-sato-kiss",
+      "relationshipId": "rel-sato-takagi",
+      "episodeIndex": 535,
+      "chapterIndex": 673,
+      "newStatus": "CONFIRMED",
+      "description": "高木为保护他人中枪后保住性命，佐藤在病房里主动吻了他——两人关系正式确定。"
+    },
+    "description": "高木为保护他人中枪后保住性命，佐藤在病房里主动吻了他——两人关系正式确定。",
+    "confidence": "medium",
+    "source": {
+      "page": "Wataru Takagi and Miwako Sato",
+      "section": "Volume 64: Files 667-673 / Episodes 534-535",
+      "revid": 414978,
+      "also": [
+        {
+          "page": "Miwako Sato",
+          "revid": 413975
+        }
+      ]
+    },
+    "confidence_reason": "Wataru Takagi and Miwako Sato 页 Volume 64 Files 667–673 / Episodes 534–535（Sato thus kisses Takagi on the spot）；Miwako Sato 页把这一案（Whistling Killer Case）记为 670–673 / 534–535，取最后一话 673。用 CONFIRMED（现有值，确定关系）表示第一次接吻；这一步算不算\"确定关系\"请验收判断。"
+  },
+  {
+    "id": "revt5-yumi-shukichi-ex",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-yumi-shukichi-ex",
+      "relationshipId": "rel-yumi_miyamoto-shukichi_haneda",
+      "episodeIndex": 731,
+      "chapterIndex": 847,
+      "newStatus": "SEPARATED",
+      "description": "由美在案发现场隔壁重遇大学时代的男友秀吉；她当年提出分手、又一直等不到联络，坚持称他是\"前男友\"，秀吉却以为两人还在交往。"
+    },
+    "description": "由美在案发现场隔壁重遇大学时代的男友秀吉；她当年提出分手、又一直等不到联络，坚持称他是\"前男友\"，秀吉却以为两人还在交往。",
+    "confidence": "high",
+    "source": {
+      "page": "Shukichi Haneda and Yumi Miyamoto",
+      "section": "Volume 80: File 847-849 / Episodes 731-732",
+      "revid": 371432,
+      "also": [
+        {
+          "page": "Yumi Miyamoto",
+          "revid": 409036
+        }
+      ]
+    },
+    "confidence_reason": "Shukichi Haneda and Yumi Miyamoto 页 Volume 80 Files 847–849 / Episodes 731–732。与现有 link revealedAt 一致。"
+  },
+  {
+    "id": "revt5-yumi-shukichi-together",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-yumi-shukichi-together",
+      "relationshipId": "rel-yumi_miyamoto-shukichi_haneda",
+      "episodeIndex": 1033,
+      "chapterIndex": 1043,
+      "newStatus": "DATING",
+      "description": "两人已经复合并开始同居；由美怀疑秀吉行踪可疑而跟踪他，结果他只是在和棋士们练棋。"
+    },
+    "description": "两人已经复合并开始同居；由美怀疑秀吉行踪可疑而跟踪他，结果他只是在和棋士们练棋。",
+    "confidence": "medium",
+    "source": {
+      "page": "Shukichi Haneda and Yumi Miyamoto",
+      "section": "Volume 98: Files 1043-1046 / Episodes 1033-1035",
+      "revid": 371432,
+      "also": []
+    },
+    "confidence_reason": "Shukichi Haneda and Yumi Miyamoto 页 Volume 98 Files 1043–1046 / Episodes 1033–1035（because they had started living together）。File 902 的吻之后 wiki 写明\"still have not gotten back together\"（928–930），所以复合点取第一次写到同居的这一案的开头。"
+  },
+  {
+    "id": "revt5-chiba-miike-recognized",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-chiba-miike-recognized",
+      "relationshipId": "rel-kazunobu_chiba-naeko_miike",
+      "episodeIndex": 974,
+      "chapterIndex": 1017,
+      "newStatus": "CONFESSED",
+      "description": "交通部女警连续杀人案：苗子用十三年前千叶说过的话拦住闯红灯的他，千叶终于认出她就是儿时的苗子，苗子抱住他说\"太慢了\"。"
+    },
+    "description": "交通部女警连续杀人案：苗子用十三年前千叶说过的话拦住闯红灯的他，千叶终于认出她就是儿时的苗子，苗子抱住他说\"太慢了\"。",
+    "confidence": "low",
+    "source": {
+      "page": "Kazunobu Chiba and Naeko Miike",
+      "section": "Volume 95-96: Files 1013-1017 / Episode 971-974",
+      "revid": 413031,
+      "also": [
+        {
+          "page": "Naeko Miike",
+          "revid": 407622
+        }
+      ]
+    },
+    "confidence_reason": "Kazunobu Chiba and Naeko Miike 页 1013–1017 / 971–974。是相认和拥抱，不是明确的告白；用 CONFESSED（互明心意）还是 CONFIRMED，请验收判断。"
+  },
+  {
+    "id": "revt5-chiba-miike-dating",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-chiba-miike-dating",
+      "relationshipId": "rel-kazunobu_chiba-naeko_miike",
+      "episodeIndex": 1033,
+      "chapterIndex": 1043,
+      "newStatus": "DATING",
+      "description": "两人已是情侣（wiki 说目前同居），会为奶油炖菜要不要浇在饭上这种小事吵架。"
+    },
+    "description": "两人已是情侣（wiki 说目前同居），会为奶油炖菜要不要浇在饭上这种小事吵架。",
+    "confidence": "medium",
+    "source": {
+      "page": "Kazunobu Chiba and Naeko Miike",
+      "section": "Volume 98: Files 1043-1046 / Episode 1033-1035",
+      "revid": 413031,
+      "also": []
+    },
+    "confidence_reason": "Kazunobu Chiba and Naeko Miike 页 Relationship analysis（After recognizing each other, their relationship develops quickly, and currently they are living together）和 Volume 98 Files 1043–1046 / Episodes 1033–1035；取第一次明确以情侣身份出现的这一案。"
+  },
+  {
+    "id": "revt5-heiji-kazuha-confessed",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-heiji-kazuha-confessed",
+      "relationshipId": "rel-heiji-kazuha_toyama",
+      "chapterIndex": 1133,
+      "newStatus": "CONFESSED",
+      "description": "大阪 Harukas 展望台：平次又一次错过表白时机，懊恼地说出\"只是想告诉和叶我喜欢她\"，被赶来的和叶听见；和叶追问，平次承认是真的。"
+    },
+    "description": "大阪 Harukas 展望台：平次又一次错过表白时机，懊恼地说出\"只是想告诉和叶我喜欢她\"，被赶来的和叶听见；和叶追问，平次承认是真的。",
+    "confidence": "high",
+    "source": {
+      "page": "Heiji Hattori and Kazuha Toyama",
+      "section": "Volume 106: File 1129-1133",
+      "revid": 411958,
+      "also": [
+        {
+          "page": "Heiji Hattori",
+          "revid": 414231
+        }
+      ]
+    },
+    "confidence_reason": "Heiji Hattori and Kazuha Toyama 页 Volume 106 Files 1129–1133（Detective Play Murder Case）。动画尚未播出，只填 chapterIndex（动画模式下不显示）。此前多次表白被打断（931–935、958–962、1018–1021、1039–1042、1067–1069…）都没有改变状态，不单列。",
+    "order": 1
+  },
+  {
+    "id": "revt5-heiji-kazuha-dating",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-heiji-kazuha-dating",
+      "relationshipId": "rel-heiji-kazuha_toyama",
+      "chapterIndex": 1133,
+      "newStatus": "DATING",
+      "description": "表白之后，兰和和叶的母亲看到两人手牵手走出电梯。"
+    },
+    "description": "表白之后，兰和和叶的母亲看到两人手牵手走出电梯。",
+    "confidence": "low",
+    "source": {
+      "page": "Heiji Hattori and Kazuha Toyama",
+      "section": "Volume 106: File 1129-1133",
+      "revid": 411958,
+      "also": []
+    },
+    "confidence_reason": "同一页同一案。wiki 只写了牵手，没写\"开始交往\"，所以低置信度；也可以只保留上面的 CONFESSED。",
+    "order": 2
+  },
+  {
+    "id": "revt5-kogoro-eri-separated",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-kogoro-eri-separated",
+      "relationshipId": "rel-kogoro-eri_kisaki",
+      "episodeIndex": 32,
+      "chapterIndex": 105,
+      "newStatus": "SEPARATED",
+      "description": "妃英理第一次登场：她和小五郎是从小的恋人、结婚多年，但十年前因性格冲突分居，兰一直想让父母复合。"
+    },
+    "description": "妃英理第一次登场：她和小五郎是从小的恋人、结婚多年，但十年前因性格冲突分居，兰一直想让父母复合。",
+    "confidence": "medium",
+    "source": {
+      "page": "Kogoro Mouri and Eri Kisaki",
+      "section": "Relationship analysis",
+      "revid": 351155,
+      "also": [
+        {
+          "page": "Eri Kisaki",
+          "revid": 413163
+        }
+      ]
+    },
+    "confidence_reason": "Kogoro Mouri and Eri Kisaki 页 Relationship analysis（married… with the last ten spent separately）；Eri Kisaki 页引 Volume 11 File 107。时间点取现有 link revealedAt（ch105 / ep32）。家人关系用 SEPARATED（分居）是否合适请验收判断；至今没有复合，不加后续事件。"
+  },
+  {
+    "id": "revt5-wakasa-kuroda-grudge",
+    "kind": "relationshipEvent",
+    "data": {
+      "id": "revt5-wakasa-kuroda-grudge",
+      "relationshipId": "rel-rumi_wakasa-hyoue_kuroda",
+      "episodeIndex": 1167,
+      "chapterIndex": 1109,
+      "newStatus": "ESTRANGED",
+      "description": "十七年前的回忆：浅香醒来时看到黑田在羽田浩司的房间里，误以为他就是凶手，扑上去和他搏斗直到被打晕——这就是两人之间敌意的来源。"
+    },
+    "description": "十七年前的回忆：浅香醒来时看到黑田在羽田浩司的房间里，误以为他就是凶手，扑上去和他搏斗直到被打晕——这就是两人之间敌意的来源。",
+    "confidence": "medium",
+    "source": {
+      "page": "Rumi Wakasa",
+      "section": "Chess Tournament Murder Case (1103-1109 / 1164-1167)",
+      "revid": 410486,
+      "also": [
+        {
+          "page": "Hyoue Kuroda",
+          "revid": 407625
+        }
+      ]
+    },
+    "confidence_reason": "Rumi Wakasa 页 Chess Tournament Murder Case（1103–1109 / 1164–1167）回忆；Hyoue Kuroda 小节：Kuroda suspects… she thinks him as the murderer。现有 link「彼此提防」revealedAt ch989 / ep910 已经画出关系，这一条只补原因；wiki 没写误会是否解开。"
+  }
+]

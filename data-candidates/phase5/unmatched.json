@@ -1,0 +1,44 @@
+[
+  {
+    "who": "赤井秀一（FBI） ↔ 琴酒",
+    "ch": 504,
+    "ep": 425,
+    "desc": "黑色冲击：赤井从 700 码外狙击琴酒，叫他\"亲爱的恋人（宿敌）\"，两人在正篇第一次正面交锋。",
+    "why": "现有只有 p_akai_bo ↔ p_gin「宿敌」（revealedAt ch599 / ep497），没有 p_akai_fbi ↔ p_gin；ch504 时诸星大身份还没揭晓。可新增 link 或把这条挂到 p_akai_bo 上（会早于其 revealedAt）。",
+    "src": {
+      "page": "Gin and Shuichi Akai"
+    },
+    "source": {
+      "page": "Gin and Shuichi Akai",
+      "revid": 309701
+    }
+  },
+  {
+    "who": "宫野志保 ↔ 黑衣组织（整体）",
+    "ch": 178,
+    "ep": 129,
+    "desc": "叛逃。",
+    "why": "组织不是一个 persona，没有对应的 link；已用 p_gin / p_vodka ↔ p_miyano_shiho 两条 BETRAYED 代替，角色本身的 DEFECT 事件已有 evt-bo-s10-01。",
+    "src": {
+      "page": "Shiho Miyano"
+    },
+    "source": {
+      "page": "Shiho Miyano",
+      "revid": 411482
+    }
+  },
+  {
+    "who": "降谷零 ↔ 苏格兰（诸星大视角）",
+    "ch": 954,
+    "ep": 866,
+    "desc": "赤井在天台劝苏格兰别自尽，苏格兰听到脚步声后自尽，赤井揽下罪名。",
+    "why": "现有 p_akai_bo ↔ p_scotch「组织时期一同执行狙击任务」可以挂一条 ENDED_BY_DEATH，但苏格兰的死已有 DEATH 事件（evt-bo-scotch-death），建议按下面\"由死亡事件自动变灰\"的方案统一处理，不单独写。",
+    "src": {
+      "page": "Shuichi Akai and Rei Furuya"
+    },
+    "source": {
+      "page": "Shuichi Akai and Rei Furuya",
+      "revid": 414252
+    }
+  }
+]
