@@ -880,7 +880,7 @@
       "first_appearance": {
         "manga_file": 13,
         "anime_episode": 128,
-        "note": "Anime first appearance counted as episode 128: Akemi Miyano (revid 407671) infobox — \"Anime: Episode 13 (She is reintroduced in 128, though her previous appearance is ignored.)\". Manga stays File 13."
+        "note": "Akemi Miyano page (revid 407671) infobox: 'She is reintroduced in 128, though her previous appearance is ignored'. Anime first appearance counted as episode 128 (episode 13 is also left out of public/appearances.json); manga stays File 13."
       },
       "voice_actors": {
         "ja": "玉川砂記子",

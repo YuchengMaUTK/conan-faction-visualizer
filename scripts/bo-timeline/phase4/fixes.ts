@@ -109,7 +109,7 @@ export function applyPhase4Fixes(input: any, arcCandidates: any[]): { data: any;
   const akemi = entity('e_akemi');
   if (akemi.first_appearance?.anime_episode === 13) {
     akemi.first_appearance.anime_episode = 128;
-    akemi.first_appearance.note = 'Anime first appearance counted as episode 128: Akemi Miyano (revid 407671) infobox — "Anime: Episode 13 (She is reintroduced in 128, though her previous appearance is ignored.)". Manga stays File 13.';
+    akemi.first_appearance.note = "Akemi Miyano page (revid 407671) infobox: 'She is reintroduced in 128, though her previous appearance is ignored'. Anime first appearance counted as episode 128 (episode 13 is also left out of public/appearances.json); manga stays File 13.";
     const join = data.characterEvents.find((e: any) => e.id === 'evt-006');
     if (join && join.episodeIndex === 13) join.episodeIndex = 128;
     add('fix4-akemi-anime', 'firstAppearance', '宫野明美 动画首次登场 ep13 → ep128（漫画保持 File 13），JOIN evt-006 同步改为 ep128 / ch13', 'Akemi Miyano 页 revid 407671 的 infobox：动画第 13 集的登场在第 128 集重新改编时被忽略（"She is reintroduced in 128, though her previous appearance is ignored"）；first_appearance.note 写明了原因。');

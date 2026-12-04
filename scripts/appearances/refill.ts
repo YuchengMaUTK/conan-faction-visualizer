@@ -18,7 +18,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { mwGet, ROOT } from '../bo-timeline/mw-client.ts';
-import { parseAppearancePage, resolveAppearances } from './parse-lib.ts';
+import { applyExclusions, parseAppearancePage, resolveAppearances } from './parse-lib.ts';
 
 const dataFile = path.join(ROOT, 'public/conan-data.json');
 const outFile = path.join(ROOT, 'public/appearances.json');
@@ -53,8 +53,8 @@ async function main() {
       pages.push({ page: j.parse.title, revid: j.parse.revid, episodes: pe.length, chapters: pc.length });
     }
     const before = { episodes: rec.episodes.length, chapters: rec.chapters.length };
-    rec.episodes = [...eps].sort((a, b) => a - b);
-    rec.chapters = [...chs].sort((a, b) => a - b);
+    rec.episodes = applyExclusions(e.entity_id, 'episodes', [...eps].sort((a, b) => a - b));
+    rec.chapters = applyExclusions(e.entity_id, 'chapters', [...chs].sort((a, b) => a - b));
     rec.pages = [...new Set([...(rec.pages ?? []), ...pages.map((p) => p.page)])];
     if (pages.length) app.characters[e.entity_id] = rec;
     report[e.entity_id] = { before, after: { episodes: rec.episodes.length, chapters: rec.chapters.length }, pages };
