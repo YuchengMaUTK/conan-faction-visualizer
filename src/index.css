@@ -76,6 +76,35 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .edge.is-faded path { opacity: .06; }
 .edge-label { font-size: 11px; fill: var(--c-ink); text-anchor: middle; paint-order: stroke; stroke: #0b0b0e; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
 @keyframes dash-flow { to { stroke-dashoffset: -20; } }
+
+/* ---- phase 5: relationship state on the line (colour, solid / dashed, tag) ---- */
+.edge-status { font-size: 9.5px; font-weight: 600; letter-spacing: .5px; text-anchor: middle; paint-order: stroke; stroke: #0b0b0e; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; fill: var(--st, var(--c-ink-2)); }
+.edge[class*=' st-'] path { stroke: var(--st); opacity: .9; animation: none; stroke-dasharray: none; stroke-width: 1.6; }
+.edge[class*=' st-'].is-active path { stroke-width: 2.8; opacity: 1; }
+.edge.st-CONFESSED { --st: #f3a3cf; }
+.edge.st-DATING, .edge.st-CONFIRMED { --st: #ff6fa5; }
+.edge.st-DATING path, .edge.st-CONFIRMED path { stroke-width: 2.2; }
+.edge.st-SEPARATED { --st: #a88a96; }
+.edge.st-SEPARATED path { stroke-dasharray: 5 4; }
+.edge.st-ESTRANGED { --st: #ff7a3d; }
+.edge.st-ESTRANGED path { stroke-dasharray: 7 4; }
+.edge.st-RECONCILED { --st: #e8d3a5; }
+.edge.st-ALLIED { --st: #3ecfb0; }
+.edge.st-ALLIED path { stroke-width: 2; }
+.edge.st-BETRAYED { --st: #e0243f; }
+.edge.st-BETRAYED path { stroke-dasharray: 9 3 2 3; stroke-width: 1.9; }
+/* one end dead (or an ENDED_BY_DEATH event): faint grey, thin, whatever the state */
+.edge.is-dead { --st: #9a9aa3; }
+.edge.is-dead path { stroke: #9a9aa3 !important; opacity: .35 !important; stroke-width: 1 !important; stroke-dasharray: none !important; animation: none !important; }
+.edge.is-dead.is-active path { opacity: .6 !important; }
+.edge.is-dead .edge-status { fill: #b4b4bc; }
+.edge.is-faded path { opacity: .06 !important; }
+/* the moment the state changes: a short pulse */
+.edge.is-changing path { animation: rel-pulse 1.4s ease-out 1 !important; }
+.edge.is-changing .edge-status { animation: rel-tag-in 1.4s ease-out 1; }
+@keyframes rel-pulse { 0% { stroke-width: 7; opacity: 1; filter: drop-shadow(0 0 6px var(--st, #fff)); } 100% { filter: none; } }
+@keyframes rel-tag-in { 0% { opacity: 0; font-size: 14px; } 30% { opacity: 1; } 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .edge.is-changing path, .edge.is-changing .edge-status { animation: none !important; } }
 .co-edges line { stroke: var(--c-ink); stroke-linecap: round; }
 
 .node-pos { cursor: pointer; }
@@ -219,6 +248,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .tl-tick.tick-death.is-past { background: #9b9b9b; }
 .tl-tick.tick-exposed.is-past { background: #a8823a; }
 .tl-tick.tick-cp.is-past { background: #b8687c; }
+.tl-tick.tick-relation.is-past { background: #3e9f8a; }
 .tl-dot { top: calc(var(--line-y) - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--c-gold); opacity: .45; z-index: 1; }
 .tl-dot.is-past { opacity: 1; }
 .tl-pill { position: absolute; top: calc(var(--line-y) - 22px); width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center; z-index: 3; cursor: grab; transition: left .35s ease; }
@@ -324,6 +354,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .feed-tag.tag-death { background: #2a2a30; color: #c9c9d1; }
 .feed-tag.tag-join { background: #3a1418; color: #ff8a96; }
 .feed-tag.tag-cp { background: #3a1830; color: #f3a3cf; }
+.feed-tag.tag-relation { background: #123029; color: #7fe0c8; }
+.feed-status { font-size: 11px; color: var(--c-gold-soft); margin-right: 4px; font-weight: 600; }
 
 .node.is-minor .node-ring { stroke-opacity: .7; }
 .node.is-minor { opacity: .82; }
@@ -338,6 +370,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .rel-bucket li button { display: inline-flex; gap: 6px; align-items: baseline; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--c-line); font-size: 12px; color: var(--c-ink); text-align: left; }
 .rel-bucket li button:hover { border-color: var(--c-gold); }
 .rel-bucket li span { color: var(--c-mute); font-size: 11px; }
+.rel-status { font-style: normal; font-size: 10.5px; padding: 0 5px; border-radius: 4px; border: 1px solid currentColor; color: var(--c-ink-2); }
+.rel-st-CONFESSED { color: #f3a3cf; } .rel-st-DATING, .rel-st-CONFIRMED { color: #ff6fa5; } .rel-st-SEPARATED { color: #a88a96; }
+.rel-st-ESTRANGED { color: #ff7a3d; } .rel-st-RECONCILED { color: #e8d3a5; } .rel-st-ALLIED { color: #3ecfb0; } .rel-st-BETRAYED { color: #e0243f; }
+.rel-st-ENDED_BY_DEATH, .rel-st-DEAD { color: #9a9aa3; }
 
 @media (max-width: 760px) {
   .group-chips { top: 26px; left: 8px; right: 8px; }

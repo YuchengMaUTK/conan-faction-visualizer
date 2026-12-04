@@ -4,7 +4,7 @@ import { FEED_FILTERS, matchesFilter, type FeedEntry, type FeedFilter, type Feed
 import { arcAt, subArcAt } from '../engines/arcs';
 
 export type { FeedKind };
-export type FeedItem = Pick<FeedEntry, 'id' | 'index' | 'title' | 'kind' | 'entityId' | 'personaId'> & Partial<Pick<FeedEntry, 'main' | 'revealedPersonaIds'>>;
+export type FeedItem = Pick<FeedEntry, 'id' | 'index' | 'title' | 'kind' | 'entityId' | 'personaId'> & Partial<Pick<FeedEntry, 'main' | 'revealedPersonaIds' | 'entityIds' | 'personaIds' | 'status'>>;
 
 export interface EventsPanelProps {
   open: boolean;
@@ -22,7 +22,7 @@ export interface EventsPanelProps {
   onFilter?: (f: FeedFilter) => void;
 }
 
-const KIND_LABEL: Record<FeedKind, string> = { reveal: '揭晓', death: '死亡', join: '登场', cp: '情感', event: '剧情' };
+const KIND_LABEL: Record<FeedKind, string> = { reveal: '揭晓', death: '死亡', join: '登场', cp: '情感', relation: '关系', event: '剧情' };
 
 /**
  * 大事记: key events grouped by story arc, on the right of the graph (collapsible).
@@ -43,7 +43,11 @@ export default function EventsPanel(p: EventsPanelProps) {
       p.items.filter((it) => {
         // items without `main` (older callers) count as main
         if (!matchesFilter({ kind: it.kind, main: it.main ?? true }, filter)) return false;
-        if (p.focus) {
+        if (p.focus && it.entityIds) {
+          // a relationship change: shown for either person (only if that identity is the one drawn)
+          const i = it.entityIds.indexOf(p.focus.entityId);
+          if (i < 0 || !p.focus.personaIds.includes(it.personaIds![i])) return false;
+        } else if (p.focus) {
           if (it.entityId !== p.focus.entityId) return false;
           if (it.personaId && !p.focus.personaIds.includes(it.personaId)) return false;
         }
@@ -115,6 +119,7 @@ export default function EventsPanel(p: EventsPanelProps) {
                 <span className="feed-no">{it.index} {unit}</span>
                 <span className="feed-t">
                   <i className={`feed-tag tag-${it.kind}`}>{KIND_LABEL[it.kind]}</i>
+                  {it.status && <b className="feed-status" data-testid="feed-status">{it.status}</b>}
                   {it.title}
                 </span>
               </button>,

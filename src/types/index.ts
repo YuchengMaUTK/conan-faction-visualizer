@@ -267,6 +267,8 @@ export interface Link {
   status?: string;
   /** 关系揭晓的时间点（可选）。时间点或观看进度早于它时不显示 */
   revealedAt?: RevealPoint;
+  /** 出处（可选）：wiki 页面和 revid */
+  source?: { page: string; revid: number; section?: string };
 }
 
 // ============================================================
@@ -303,13 +305,21 @@ export interface CharacterEvent {
 // 关系事件（保留，后续更新）
 // ============================================================
 
-/** 情感关系状态（保留，供 RelationshipEvent 使用） */
+/**
+ * 关系状态（RelationshipEvent.newStatus）。前五个是情感线状态；第五期加入的后五个用于任何类型的关系：
+ * ESTRANGED 反目/结怨，RECONCILED 和解，ALLIED 合作，BETRAYED 背叛，ENDED_BY_DEATH 因一方死亡而结束。
+ */
 export type RelationshipStatus =
   | 'UNCONFESSED'
   | 'CONFESSED'
   | 'DATING'
   | 'CONFIRMED'
-  | 'SEPARATED';
+  | 'SEPARATED'
+  | 'ESTRANGED'
+  | 'RECONCILED'
+  | 'ALLIED'
+  | 'BETRAYED'
+  | 'ENDED_BY_DEATH';
 
 /** 关系事件 */
 export interface RelationshipEvent {
@@ -319,6 +329,10 @@ export interface RelationshipEvent {
   chapterIndex?: number;
   newStatus: RelationshipStatus;
   description: string;
+  /**
+   * 同一关系在同一时间点有多条事件时的先后（从小到大）。没有 order 的排在有 order 的之后，按原数组顺序。
+   */
+  order?: number;
 }
 
 /** 关系关键事件（时间轴标注用） */

@@ -12,8 +12,24 @@ export const CP_STATUS_LABEL: Record<RelationshipStatus, string> = {
   CONFESSED: '已表白',
   DATING: '交往中',
   CONFIRMED: '确定关系',
-  SEPARATED: '已分离',
+  SEPARATED: '已分开',
+  ESTRANGED: '结怨',
+  RECONCILED: '和解',
+  ALLIED: '合作',
+  BETRAYED: '背叛',
+  ENDED_BY_DEATH: '已故',
 };
+
+/**
+ * Order of relationship events: by index in the current mode; at the same index by `order`
+ * (ascending), events without `order` after those with one, in their array order.
+ */
+export function compareRelationshipEvents<E extends { index: number; order?: number; pos: number }>(a: E, b: E): number {
+  if (a.index !== b.index) return a.index - b.index;
+  const ao = a.order ?? Infinity, bo = b.order ?? Infinity;
+  if (ao !== bo) return ao - bo;
+  return a.pos - b.pos;
+}
 
 export interface CPEntry {
   id: string;
@@ -39,9 +55,10 @@ export function relationshipEventsUpTo(
   const p = pointIndex(point, mappings);
   if (!p) return [];
   return events
-    .map((e) => ({ ...e, index: eventIndexForMode(e, p.mode, mappings) ?? Infinity }))
+    .map((e, pos) => ({ ...e, index: eventIndexForMode(e, p.mode, mappings) ?? Infinity, pos }))
     .filter((e) => e.index <= p.value && isWithinProgress(e, progress, mappings))
-    .sort((a, b) => a.index - b.index);
+    .sort(compareRelationshipEvents)
+    .map(({ pos: _pos, ...e }) => e);
 }
 
 /**

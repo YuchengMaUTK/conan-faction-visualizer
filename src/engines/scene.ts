@@ -27,8 +27,10 @@ import type {
   Faction,
   Link,
   Persona,
+  RelationshipStatus,
   TimePoint,
 } from '../types';
+import type { LinkState } from './relationship-engine';
 import { isRevealedAt } from './spoiler';
 import { eventIndexForMode } from './event-engine';
 import { CODENAME_ZH, LINK_TYPE_LABEL, factionTag } from './labels';
@@ -79,8 +81,21 @@ export interface SceneEdge {
   source: string;
   target: string;
   type: Link['type'];
+  /** the link's own (base) label */
   label: string;
   cross: boolean;
+  /** phase 5: current relationship status (latest relationship event up to the point), if any */
+  status?: RelationshipStatus;
+  /** Chinese label of `status` */
+  statusLabel?: string;
+  /** index of the event that set `status` (drives the change animation) */
+  statusSince?: number;
+  /**
+   * one end is dead as far as the viewer knows (node status DEAD: a FAKE_DEATH counts until its reveal,
+   * then the line is back to normal). Drawn faint grey. A link with its own ENDED_BY_DEATH event shows
+   * that event's label instead of a second "已故" mark.
+   */
+  dead?: boolean;
 }
 
 export interface Scene {
@@ -96,6 +111,8 @@ export interface SceneOptions {
   appearances?: AppearanceCounter;
   /** true for people whose count is estimated (no appearance list) */
   appearancesEstimated?: (entity: Entity) => boolean;
+  /** phase 5: relationship state of a link at the point (relationship-engine linkStatesAt) */
+  linkState?: (link: Link) => LinkState | undefined;
 }
 
 export const MAIN_SUB_FACTIONS = new Set(['FBI', 'CIA', 'PSB']);
@@ -399,25 +416,32 @@ export function buildScene(
   }
 
   const zoneById = new Map(nodes.map((n) => [n.id, n.zone]));
+  const deadNode = new Set(nodes.filter((n) => n.status === 'DEAD').map((n) => n.id));
   const edges: SceneEdge[] = [];
-  const seen = new Set<string>();
+  const seen = new Map<string, number>(); // key → index in edges
   for (const l of links) {
     const s = personaToNode.get(l.source_persona_id);
     const t = personaToNode.get(l.target_persona_id);
     if (!s || !t || s === t) continue;
     const key = s < t ? `${s}|${t}` : `${t}|${s}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
+    const st = opts.linkState?.(l);
+    const at = seen.get(key);
+    // several links merged onto one pair of nodes: the first one wins, unless a later one has a status
+    if (at !== undefined && (edges[at].status || !st)) continue;
     // gold "cross-faction" between Justice, mole band and org
     const cross = sideOf(zoneById.get(s)!) !== sideOf(zoneById.get(t)!);
-    edges.push({
+    const edge: SceneEdge = {
       id: key,
       source: s,
       target: t,
       type: l.type,
       label: l.label.zh || LINK_TYPE_LABELS[l.type] || l.type,
       cross,
-    });
+      ...(st ? { status: st.status, statusLabel: st.statusLabel, statusSince: st.since } : {}),
+      ...(deadNode.has(s) || deadNode.has(t) ? { dead: true } : {}),
+    };
+    if (at !== undefined) edges[at] = edge;
+    else { seen.set(key, edges.length); edges.push(edge); }
   }
 
   return { nodes, edges, personaNode: personaToNode };

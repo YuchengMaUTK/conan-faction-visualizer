@@ -2,7 +2,7 @@
  * 大事记 feed and timeline ticks (pure, testable).
  *
  * - "主线" (main, the default): reveals (EXPOSED, DEFECT, persona reveals), deaths (DEATH, FAKE_DEATH),
- *   plot (PLOT), relationship events, and the first appearances (JOIN) of the phase-3 roster
+ *   plot (PLOT), relationship changes ("关系", romantic ones also "情感"), and the first appearances (JOIN) of the phase-3 roster
  *   (DataSet.roster). Every other JOIN only shows under "登场" or "全部".
  * - Persona reveals: one line per entity per point.
  *   a. personas of one entity revealed at the same point are merged into one line;
@@ -16,11 +16,11 @@
 import type { CharacterEvent, DataSet, Persona } from '../types';
 import { eventIndexForMode } from './event-engine';
 import { isWithinProgress, type SpoilerProgress } from './spoiler';
-import { relationshipEventsUpTo } from './cp';
+import { CP_STATUS_LABEL, relationshipEventsUpTo, relationshipIdsFor } from './cp';
 import { CODENAME_ZH, SUB_LABEL, factionTag } from './labels';
 
-export type FeedKind = 'reveal' | 'death' | 'join' | 'cp' | 'event';
-export type FeedFilter = 'main' | 'reveal' | 'death' | 'join' | 'cp' | 'all';
+export type FeedKind = 'reveal' | 'death' | 'join' | 'cp' | 'relation' | 'event';
+export type FeedFilter = 'main' | 'reveal' | 'death' | 'join' | 'relation' | 'cp' | 'all';
 
 export interface FeedEntry {
   id: string;
@@ -30,9 +30,14 @@ export interface FeedEntry {
   /** shown under the default "主线" filter */
   main: boolean;
   /** tick style on the timeline */
-  tick: 'death' | 'exposed' | 'event' | 'cp' | 'reveal';
+  tick: 'death' | 'exposed' | 'event' | 'cp' | 'relation' | 'reveal';
   /** entity this item is about (for "只看：某人") */
   entityId?: string;
+  /** relationship items are about two people: both match "只看：某人" (persona ids in personaIds) */
+  entityIds?: string[];
+  personaIds?: string[];
+  /** relationship items: the new status (CP_STATUS_LABEL) */
+  status?: string;
   /** persona the item names, if any: only matches the node that persona is drawn as */
   personaId?: string;
   /** personas revealed by this item (rule b: attached to the EXPOSED / DEFECT event) */
@@ -44,6 +49,7 @@ export const FEED_FILTERS: { key: FeedFilter; label: string }[] = [
   { key: 'reveal', label: '身份揭晓' },
   { key: 'death', label: '死亡' },
   { key: 'join', label: '登场' },
+  { key: 'relation', label: '关系' },
   { key: 'cp', label: '情感' },
   { key: 'all', label: '全部' },
 ];
@@ -51,6 +57,8 @@ export const FEED_FILTERS: { key: FeedFilter; label: string }[] = [
 export function matchesFilter(e: Pick<FeedEntry, 'kind' | 'main'>, f: FeedFilter): boolean {
   if (f === 'all') return true;
   if (f === 'main') return e.main;
+  // "关系" = every relationship change (romantic ones too); "情感" = romantic only
+  if (f === 'relation') return e.kind === 'relation' || e.kind === 'cp';
   return e.kind === f;
 }
 
@@ -110,8 +118,27 @@ export function buildFeed(
     if (kind === 'reveal' && !exposedAt.has(`${e.entity_id}@${i}`)) exposedAt.set(`${e.entity_id}@${i}`, entry);
   }
 
+  // relationship changes ("关系"; romantic links are also "情感"). A change is listed from the point its
+  // link is revealed on (never earlier: the link itself would be a spoiler), within the viewer's progress.
+  const entityOf = new Map(data.entities.flatMap((en) => en.personas.map((p) => [p.persona_id, en.entity_id] as const)));
   for (const e of relationshipEventsUpTo(data.relationshipEvents, mode === 'episode' ? { episodeIndex: limit } : { chapterIndex: limit }, progress, mappings)) {
-    out.push({ id: `cp:${e.id}`, index: e.index, title: e.description, kind: 'cp', main: true, tick: 'cp' });
+    const link = data.links.find((l) => relationshipIdsFor(l).includes(e.relationshipId));
+    if (!link) continue;
+    const linkAt = link.revealedAt ? idx(link.revealedAt) : undefined;
+    if (link.revealedAt && (linkAt === undefined || linkAt > limit || !isWithinProgress(link.revealedAt, progress, mappings))) continue;
+    const ends = [link.source_persona_id, link.target_persona_id];
+    const romantic = link.type === 'romantic';
+    out.push({
+      id: `rel:${e.id}`,
+      index: Math.max(e.index, linkAt ?? -Infinity),
+      title: e.description,
+      kind: romantic ? 'cp' : 'relation',
+      main: true,
+      tick: romantic ? 'cp' : 'relation',
+      entityIds: ends.map((p) => entityOf.get(p)!).filter(Boolean),
+      personaIds: ends,
+      status: CP_STATUS_LABEL[e.newStatus],
+    });
   }
 
   for (const en of data.entities) {
